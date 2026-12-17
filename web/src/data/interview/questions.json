@@ -11973,7 +11973,7 @@
   "id": "iq-0785",
   "title": "Deleting Every Other Number on a Circle",
   "section": "101-general",
-  "family": null,
+  "family": "josephus",
   "difficulty": null,
   "question": "Consider the integers from $1$ to $2000$ arranged in increasing order along the circumference of a circle, proceeding clockwise. Beginning at $1$, you delete this number. Then, you move to the next number, $2$, and retain it. You continue this alternating process of removing one number then keeping the next, until completing a full cycle around the circle. Upon completing each full rotation, the process repeats: starting with the deletion of the first remaining number, followed by keeping the second, and so on. Determine the last number that will be deleted from the circle.\n\nProblem $2$: what if there is no reset process after each cycle?",
   "answer": "Problem $1$: $1024$\nProblem $2$: $1952$",
@@ -19540,5 +19540,84 @@
    "ols-assumptions"
   ],
   "source": "Mathlingo"
+ },
+ {
+  "id": "iq-1229",
+  "title": "Josephus Circle of 1001, Two Eliminated per Turn",
+  "section": "141-simple-induction",
+  "family": "josephus",
+  "difficulty": 6,
+  "question": "There are $1001$ people standing in a circle, numbered clockwise from $1$ to $1001$. Person $1$ eliminates the next $2$ surviving people clockwise, then passes the turn to the next surviving person clockwise. This repeats, skipping eliminated people, until only one person remains. What is the survivor’s number?",
+  "answer": "$409$",
+  "notes": "Key fact: if $3^k$ people remain and person $1$ holds the turn, person $1$ survives. One full pass is taken by persons $1, 4, 7, \\ldots, 3^k - 2$, each removing the two after them, so $3^{k-1}$ people remain, and the last holder $3^k - 2$ removes $3^k - 1$ and $3^k$, which hands the turn back to person $1$. Induct on $k$.\n\nSo eliminate people until a power of $3$ remains: whoever holds the turn then survives. The largest power of $3$ below $1001$ is $3^6 = 729$, so $1001 - 729 = 272$ people must go. Each turn removes $2$, so that takes $136$ turns, held by persons $1, 4, \\ldots, 406$, with no wrap-around since $3 \\cdot 136 = 408 < 1001$. The turn then passes to person $3 \\cdot 136 + 1 = 409$ with $729$ people left, so person $409$ survives.\n\nIn general, for odd $n$ with $3^k \\le n < 3^{k+1}$, the survivor is $3 \\cdot \\tfrac{n - 3^k}{2} + 1$. Odd $n$ keeps $n - 3^k$ even, so the turn lands on someone exactly when $3^k$ remain.\n\nTrap: the textbook recurrence $J(n) = (J(n-1) + 3) \\bmod n$ models “every third person dies” counting from person $1$, a different order, and gives $607$. The recurrence that matches this process removes two people per turn: $g(n) = (g(n-2) + 3) \\bmod n$ ($0$-indexed, $g(1) = g(2) = 0$), which gives $409$.",
+  "hints": [
+   "Try small circles. For which numbers of people does person $1$ survive?",
+   "If $3^k$ people remain and person $1$ holds the turn, one full pass leaves $3^{k-1}$ people and hands the turn back to person $1$.",
+   "Eliminate people until $729 = 3^6$ remain. That takes $\\tfrac{1001 - 729}{2} = 136$ turns. Who holds the turn after them?"
+  ],
+  "tags": [
+   "Josephus Problem",
+   "Induction"
+  ],
+  "lessons": [
+   "mathematical-induction",
+   "recursion"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 409
+ },
+ {
+  "id": "iq-1230",
+  "title": "First Toss Heads, Given HTH Takes an Odd Number of Tosses",
+  "section": "334-recursion-markov-chain",
+  "family": "coin-toss-till-criteria",
+  "difficulty": 5,
+  "question": "A fair coin is tossed repeatedly and independently until the pattern HTH appears for the first time. Let $X$ denote the total number of tosses required. Given that $X$ is odd, what is the probability that the first toss was heads?",
+  "answer": "$\\tfrac{11}{20}$",
+  "notes": "Track progress toward HTH with states $\\varnothing$ (no progress), H and HT, and let $o_s$ be the probability that the number of tosses still to come is odd, starting from state $s$. Each toss flips the parity, so first-step analysis gives\n\n$o_{\\varnothing} = \\tfrac{1}{2}(1 - o_{H}) + \\tfrac{1}{2}(1 - o_{\\varnothing})$, $o_{H} = \\tfrac{1}{2}(1 - o_{H}) + \\tfrac{1}{2}(1 - o_{HT})$, $o_{HT} = \\tfrac{1}{2} + \\tfrac{1}{2}(1 - o_{\\varnothing})$.\n\nSolving: $o_{\\varnothing} = \\tfrac{10}{19}$, $o_{H} = \\tfrac{8}{19}$, $o_{HT} = \\tfrac{14}{19}$. In particular $P(X \\text{ odd}) = \\tfrac{10}{19}$.\n\nCondition on the first toss. After a first H the chain is in state H with one toss used, so $X$ is odd when an even number of tosses remain: probability $1 - o_{H} = \\tfrac{11}{19}$. After a first T it is back in $\\varnothing$: probability $1 - o_{\\varnothing} = \\tfrac{9}{19}$. By Bayes,\n\n$P(\\text{first H} \\mid X \\text{ odd}) = \\dfrac{\\tfrac{1}{2} \\cdot \\tfrac{11}{19}}{\\tfrac{1}{2} \\cdot \\tfrac{11}{19} + \\tfrac{1}{2} \\cdot \\tfrac{9}{19}} = \\tfrac{11}{20}$.\n\nTrap: a first T does $\\textbf{NOT}$ just delay everything by one toss and flip the parity of the H case: after T the chain restarts from $\\varnothing$, not from H, so the two conditional probabilities must be computed separately.",
+  "hints": [
+   "Set up states for your progress toward HTH, and track whether the number of tosses still to come is odd or even.",
+   "Let $o_s$ be the probability that an odd number of tosses remain from state $s \\in \\{\\varnothing, H, HT\\}$. Each toss flips the parity, so $o_{HT} = \\tfrac{1}{2} + \\tfrac{1}{2}(1 - o_{\\varnothing})$.",
+   "Solving gives $o_{\\varnothing} = \\tfrac{10}{19}$ and $o_{H} = \\tfrac{8}{19}$. A first H leaves you in state H, a first T in state $\\varnothing$. Apply Bayes to $1 - o_{H}$ and $1 - o_{\\varnothing}$."
+  ],
+  "tags": [
+   "Markov Chain",
+   "Parity",
+   "Bayes Rule"
+  ],
+  "lessons": [
+   "markov-chains",
+   "conditional-probability",
+   "bayes-rule"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.55
+ },
+ {
+  "id": "iq-1231",
+  "title": "E[M(S − M)] for 100 Uniforms",
+  "section": "452-law-of-total-expectation-continuous",
+  "family": "rv-exercises",
+  "difficulty": 6,
+  "question": "Let $X_1, \\ldots, X_{100}$ be independent random variables, each uniformly distributed on $[0, 1]$. Let $S$ be their sum and $M$ their maximum. Find $\\mathbb{E}[M(S - M)]$.",
+  "answer": "$\\tfrac{825}{17}$",
+  "notes": "Condition on $M$. Given $M = m$, the other $99$ values are i.i.d. $\\text{Uniform}[0, m]$, and $S - M$ is exactly their sum, so $\\mathbb{E}[S - M \\mid M = m] = \\tfrac{99m}{2}$.\n\nBy the law of total expectation, $\\mathbb{E}[M(S - M)] = \\mathbb{E}\\left[M \\cdot \\tfrac{99M}{2}\\right] = \\tfrac{99}{2}\\,\\mathbb{E}[M^2]$.\n\n$M$ has density $100m^{99}$ on $[0, 1]$ (it is $\\text{Beta}(100, 1)$), so $\\mathbb{E}[M^2] = \\int_0^1 m^2 \\cdot 100m^{99}\\,dm = \\tfrac{100}{102} = \\tfrac{50}{51}$. Hence $\\mathbb{E}[M(S - M)] = \\tfrac{99}{2} \\cdot \\tfrac{50}{51} = \\tfrac{825}{17} \\approx 48.53$.\n\nTrap: $M$ and $S - M$ are $\\textbf{NOT}$ independent, so $\\mathbb{E}[M]\\,\\mathbb{E}[S - M]$ is wrong. Conditioning on $M$ is what removes the dependence.",
+  "hints": [
+   "$M$ and $S - M$ are dependent. What do the other $99$ values look like once you know the maximum?",
+   "Given $M = m$, the other $99$ values are i.i.d. $\\text{Uniform}[0, m]$, so $\\mathbb{E}[S - M \\mid M] = \\tfrac{99M}{2}$.",
+   "The answer is $\\tfrac{99}{2}\\,\\mathbb{E}[M^2]$, where $M$ has density $100m^{99}$ on $[0, 1]$."
+  ],
+  "tags": [
+   "Law of Total Expectation",
+   "Order Statistics",
+   "Uniform Distribution"
+  ],
+  "lessons": [
+   "law-of-total-expectation",
+   "order-statistics",
+   "beta-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 48.529411764705884
  }
 ]

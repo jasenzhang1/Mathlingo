@@ -81,7 +81,8 @@ raw.source ??= "Mathlingo";
 if (/\$[^$]*\$/.test(raw.title ?? "")) warnings.push("title contains LaTeX: titles stay plain text");
 
 // Answer keys.
-if (typeof raw.numericAnswer === "string") {
+const fromExact = typeof raw.numericAnswer === "string";
+if (fromExact) {
   const v = evaluate(raw.numericAnswer);
   if (v === null || !Number.isFinite(v)) errors.push(`numericAnswer "${raw.numericAnswer}" does not evaluate`);
   else {
@@ -91,7 +92,7 @@ if (typeof raw.numericAnswer === "string") {
 }
 if (typeof raw.numericAnswer === "number") {
   const decimals = (String(raw.numericAnswer).split(".")[1] ?? "").length;
-  if (decimals > 0 && decimals < 5 && raw.numericPrecision === undefined)
+  if (!fromExact && decimals > 0 && decimals < 5 && raw.numericPrecision === undefined)
     warnings.push(`numericAnswer ${raw.numericAnswer} has only ${decimals} decimals: if it is a rounded copy, give the exact form as a string`);
   if (!numericMatches(raw.numericAnswer, raw.numericAnswer, raw.numericPrecision)) errors.push("numericAnswer does not match itself (bad precision?)");
 }

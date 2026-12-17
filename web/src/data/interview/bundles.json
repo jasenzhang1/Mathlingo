@@ -512,6 +512,7 @@
    "iq-0221",
    "iq-0223",
    "iq-0233",
+   "iq-1230",
    "iq-0235"
   ],
   "curated": false
@@ -1246,7 +1247,8 @@
    "iq-0617",
    "iq-0620",
    "iq-0623",
-   "iq-0631"
+   "iq-0631",
+   "iq-1231"
   ],
   "curated": false
  },
@@ -2594,6 +2596,16 @@
    "iq-1227",
    "iq-1219",
    "iq-1218"
+  ],
+  "curated": false
+ },
+ {
+  "id": "josephus-1",
+  "title": "Josephus circle",
+  "family": "josephus",
+  "questions": [
+   "iq-0785",
+   "iq-1229"
   ],
   "curated": false
  }

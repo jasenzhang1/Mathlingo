@@ -994,5 +994,11 @@
   "name": "Perturb the Data",
   "group": 100,
   "meaning": "Duplicate, add, drop or transform data and say what moves"
+ },
+ {
+  "id": "josephus",
+  "name": "Josephus Circle",
+  "group": 106,
+  "meaning": "People in a circle are eliminated in a fixed pattern; find who is left"
  }
 ]
