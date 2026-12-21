@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { InterviewGate, InterviewUpgradeCard } from "../components/interview/InterviewGate";
 import { DifficultyTag, LockIcon, StatusIcon } from "../components/interview/ProblemBits";
-import { QuestionCard, type QuestionResult } from "../components/interview/QuestionCard";
+import { QuestionCard, type QuestionExit, type QuestionResult } from "../components/interview/QuestionCard";
 import { useInterviewAccess } from "../lib/interview/access";
 import { familyById, isFreeQuestion, isLive, liveQuestions, problemNumber, problemTitle, questionById } from "../lib/interview/bank";
 import { loadQuestionStats, noteResult, type QuestionStats } from "../lib/interview/problemStats";
@@ -67,7 +67,21 @@ function Problem() {
   // Next in the list the student came from, else the next by number.
   const order = state.ids ?? liveQuestions.map((x) => x.id);
   const nextId = order[order.indexOf(q.id) + 1];
-  const goNext = () => navigate(`/interview/problems/${encodeURIComponent(nextId)}`, { state });
+  const goTo = (target: string) => navigate(`/interview/problems/${encodeURIComponent(target)}`, { state });
+  const goNext = () => goTo(nextId);
+  // Random from the same list, skipping this one and anything locked.
+  const randomPool = order.filter((x) => {
+    if (x === q.id) return false;
+    const other = questionById.get(x);
+    return other !== undefined && isLive(other) && (full || isFreeQuestion(other));
+  });
+  const goRandom = () => goTo(randomPool[Math.floor(Math.random() * randomPool.length)]);
+  const goList = () => navigate(listHref);
+  const exits: QuestionExit[] = [
+    ...(nextId ? [{ label: "Next problem", go: goNext }] : []),
+    ...(randomPool.length ? [{ label: "Random problem", go: goRandom }] : []),
+    { label: "Problem list", go: goList },
+  ];
   const family = q.family ? familyById.get(q.family) : undefined;
   const locked = !full && !isFreeQuestion(q);
   const title = problemTitle(q);
@@ -112,6 +126,7 @@ function Problem() {
                 question={q}
                 title={heading}
                 meta={metaLine}
+                exits={exits}
                 onResult={(r) => {
                   record({ question: q, correctness: r.correctness, seconds: r.seconds, mode: "problems" });
                   noteResult(q.id, r.correctness);
@@ -133,6 +148,15 @@ function Problem() {
                       className="rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
                     >
                       Next problem →
+                    </button>
+                  )}
+                  {randomPool.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={goRandom}
+                      className="rounded-full border border-[var(--line)] px-5 py-2 text-sm font-medium text-[var(--ink)] hover:border-[var(--accent)]"
+                    >
+                      Random problem
                     </button>
                   )}
                   <Link

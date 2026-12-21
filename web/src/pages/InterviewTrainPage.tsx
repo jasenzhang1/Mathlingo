@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { InterviewGate, InterviewUpgradeCard } from "../components/interview/InterviewGate";
 import { QuestionCard } from "../components/interview/QuestionCard";
 import { SkillBar } from "../components/interview/SkillBar";
@@ -54,6 +54,7 @@ function TrainLocked() {
 function TrainSection({ pool }: { pool: InterviewQuestion[] }) {
   const { sectionId = "" } = useParams();
   const section = sectionById.get(sectionId);
+  const navigate = useNavigate();
   const { skills, record, saveError } = useInterviewSkills();
   const [seen, setSeen] = useState<Set<string>>(new Set());
   // Captured at the first answer: the bars load asynchronously, so the value at mount may not be real yet.
@@ -108,6 +109,7 @@ function TrainSection({ pool }: { pool: InterviewQuestion[] }) {
         question={current}
         title={questionTitle(current)}
         showLabels
+        exits={[{ label: "Next question" }, { label: "Back to Interview Prep", go: () => navigate("/interview") }]}
         onResult={(r) => {
           const { before, after } = record({ question: current, correctness: r.correctness, seconds: r.seconds, mode: "train", section: sectionId });
           // A first-ever answer has no real "before" to compare against.

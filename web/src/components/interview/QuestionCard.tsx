@@ -2,7 +2,15 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { conceptById } from "../../data/concepts";
 import { useIsDeveloper } from "../../lib/dev/devAuth";
-import { difficultyOf, familyById, sectionLabel } from "../../lib/interview/bank";
+import {
+  difficultyOf,
+  familyById,
+  isLive,
+  problemNumber,
+  problemTitle,
+  questionById,
+  sectionLabel,
+} from "../../lib/interview/bank";
 import { ANSWER_DECIMALS, autoGrade, expectedSeconds, type AutoGrade } from "../../lib/interview/scoring";
 import { variablesOf } from "../../lib/interview/evaluate";
 import type { InterviewQuestion } from "../../lib/interview/types";
@@ -13,6 +21,12 @@ export interface QuestionResult {
   /** 1 correct, 0.5 partly, 0 missed or skipped. */
   correctness: number;
   seconds: number;
+}
+
+/** A place to go after answering. Without `go`, the parent's `onResult` decides. */
+export interface QuestionExit {
+  label: string;
+  go?: () => void;
 }
 
 type Tab = "problem" | "hints" | "solution" | "notes";
@@ -40,6 +54,24 @@ function saveNotes(id: string, text: string) {
   }
 }
 
+/** Whether the candidate has hidden the clock; remembered across questions in this browser. */
+const CLOCK_HIDDEN_KEY = "mathlingo:interview-clock-hidden";
+function loadClockHidden(): boolean {
+  try {
+    return localStorage.getItem(CLOCK_HIDDEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function saveClockHidden(hidden: boolean) {
+  try {
+    if (hidden) localStorage.setItem(CLOCK_HIDDEN_KEY, "1");
+    else localStorage.removeItem(CLOCK_HIDDEN_KEY);
+  } catch {
+    // A display preference only.
+  }
+}
+
 /**
  * One question, interview-style, laid out like quantprof.org: tabs for the
  * Problem, Hints, Solution and the candidate's own Notes. The clock starts
@@ -63,6 +95,7 @@ export function QuestionCard({
   title,
   meta,
   onResult,
+  exits,
   showLabels = false,
 }: {
   question: InterviewQuestion;
@@ -72,6 +105,11 @@ export function QuestionCard({
   /** Extra line under the title (solve stats, scenario). */
   meta?: ReactNode;
   onResult: (result: QuestionResult) => void;
+  /**
+   * Where the candidate can go once an auto-graded answer is in, shown in place
+   * of "Next"; the first is the main one. `onResult` always fires before `go`.
+   */
+  exits?: QuestionExit[];
   /** Show section and family up front. Off in mock interviews — recognising the technique is part of the test. */
   showLabels?: boolean;
 }) {
@@ -84,12 +122,22 @@ export function QuestionCard({
   const [input, setInput] = useState("");
   const [grade, setGrade] = useState<AutoGrade | null>(null);
   const [skipped, setSkipped] = useState(false);
+  /** Wrong submissions before getting it right or giving up. */
+  const [misses, setMisses] = useState(0);
   const [stoppedAt, setStoppedAt] = useState<number | null>(null);
   const [tab, setTab] = useState<Tab>("problem");
   /** Hints revealed so far; hint `i` can be opened once hints `0…i-1` have been. */
   const [hintsShown, setHintsShown] = useState(0);
   const [openHints, setOpenHints] = useState<Set<number>>(() => new Set());
   const [notes, setNotes] = useState(() => loadNotes(question.id));
+  const [clockHidden, setClockHidden] = useState(loadClockHidden);
+
+  function toggleClock() {
+    setClockHidden((h) => {
+      saveClockHidden(!h);
+      return !h;
+    });
+  }
 
   useEffect(() => {
     if (stoppedAt !== null) return;
@@ -113,6 +161,11 @@ export function QuestionCard({
       return;
     }
     setGrade(g);
+    // Wrong: say so and let them try again. The answer stays hidden until they get it or give up.
+    if (g.kind === "incorrect") {
+      setMisses((n) => n + 1);
+      return;
+    }
     setStoppedAt(Date.now());
   }
 
@@ -169,12 +222,25 @@ export function QuestionCard({
           <span className="rounded-full border border-red-300 bg-red-50 px-2.5 py-0.5 font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
             Lvl {difficultyOf(q)}/10
           </span>
-          <span
-            className={`font-mono text-sm ${overTime && !revealed ? "text-red-600" : "text-[var(--ink-soft)]"}`}
-            title={`Target: ${formatClock(expectedSeconds(q))}`}
-          >
-            {formatClock(elapsed)}
-          </span>
+          {clockHidden ? (
+            <button
+              type="button"
+              onClick={toggleClock}
+              className="rounded-md px-1.5 py-0.5 text-[var(--ink-soft)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
+              title="Show time elapsed"
+            >
+              Show time
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={toggleClock}
+              className={`rounded-md px-1.5 py-0.5 font-mono text-sm hover:bg-[var(--paper)] ${overTime && !revealed ? "text-red-600" : "text-[var(--ink-soft)]"}`}
+              title={`Target: ${formatClock(expectedSeconds(q))} · click to hide`}
+            >
+              {formatClock(elapsed)}
+            </button>
+          )}
         </div>
       </div>
 
@@ -266,6 +332,14 @@ export function QuestionCard({
                   On the right track. Give {grade.decimals} decimal places, or an exact form like a fraction.
                 </p>
               )}
+              {grade?.kind === "incorrect" && (
+                <p className="font-body mt-2 text-sm text-red-600">
+                  {grade.parsed === undefined
+                    ? "Not quite: that formula doesn't match. Try again, or give up to see the answer."
+                    : `Not quite: ${Number(grade.parsed.toPrecision(8))} isn't it. Try again, or give up to see the answer.`}
+                  {misses > 1 && ` (${misses} tries)`}
+                </p>
+              )}
               <div className="mt-3 flex gap-2">
                 {!autoGraded && (
                   <button
@@ -280,7 +354,7 @@ export function QuestionCard({
                   onClick={pass}
                   className="font-body rounded-xl border border-[var(--line)] px-5 py-2 text-sm font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]"
                 >
-                  I don't know
+                  {misses > 0 ? "Give up" : "I don't know"}
                 </button>
                 {hints.length > hintsShown && (
                   <button
@@ -299,14 +373,16 @@ export function QuestionCard({
             <div className="mt-6 space-y-4">
               {grade?.kind === "correct" && (
                 <p className="font-body rounded-xl bg-[var(--teal)]/10 px-4 py-2 text-sm font-semibold text-[var(--teal)]">
-                  Correct, in {formatClock(seconds)}.
+                  {misses > 0
+                    ? `Correct on try ${misses + 1}, in ${formatClock(seconds)}.`
+                    : `Correct, in ${formatClock(seconds)}.`}
                 </p>
               )}
-              {grade?.kind === "incorrect" && (
+              {skipped && grade?.kind === "incorrect" && (
                 <p className="font-body rounded-xl bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">
                   {grade.parsed === undefined
-                    ? "Not quite: that formula doesn't match the answer."
-                    : `Not quite: you had ${Number(grade.parsed.toPrecision(8))}.`}
+                    ? "Your last formula didn't match the answer."
+                    : `Your last answer was ${Number(grade.parsed.toPrecision(8))}.`}
                 </p>
               )}
               <div>
@@ -315,16 +391,18 @@ export function QuestionCard({
                   <CodeText text={q.answer} />
                 </p>
               </div>
-              {q.notes && (
-                <button
-                  type="button"
-                  onClick={() => setTab("solution")}
-                  className="font-body text-sm font-medium text-[var(--accent)] hover:underline"
-                >
-                  See the full solution →
-                </button>
-              )}
-              <ResultActions grade={grade} skipped={skipped} finish={finish} />
+              <div className="flex flex-wrap items-end gap-2">
+                {q.notes && (
+                  <button
+                    type="button"
+                    onClick={() => setTab("solution")}
+                    className="font-body rounded-xl bg-[var(--ink)] px-5 py-2 text-sm font-semibold text-[var(--panel)] hover:opacity-90"
+                  >
+                    See the full solution
+                  </button>
+                )}
+                <ResultActions grade={grade} skipped={skipped} misses={misses} finish={finish} exits={exits} />
+              </div>
             </div>
           )}
         </div>
@@ -398,7 +476,7 @@ export function QuestionCard({
                 <div>
                   <p className="font-body text-xs font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Solution</p>
                   <p className="font-body mt-1 whitespace-pre-wrap text-sm text-[var(--ink)]">
-                    <CodeText text={q.notes} />
+                    <SolutionText text={q.notes} />
                   </p>
                 </div>
               )}
@@ -429,7 +507,9 @@ export function QuestionCard({
                   ))}
                 </div>
               )}
-              <ResultActions grade={grade} skipped={skipped} finish={finish} />
+              <div className="flex flex-wrap items-end gap-2">
+                <ResultActions grade={grade} skipped={skipped} misses={misses} finish={finish} exits={exits} />
+              </div>
             </div>
           )}
         </div>
@@ -468,25 +548,74 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+/**
+ * A worked solution. `[[iq-0586]]` links another question, shown by its
+ * current list number and title (numbers move as the list is reordered, ids
+ * don't). The link opens in a new tab so the attempt here isn't lost.
+ */
+function SolutionText({ text }: { text: string }) {
+  const parts = text.split(/\[\[(iq-[\w-]+)\]\]/);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return <CodeText key={i} text={part} />;
+        const ref = questionById.get(part);
+        if (!ref || !isLive(ref)) return <span key={i}>another problem</span>;
+        return (
+          <Link
+            key={i}
+            to={`/interview/problems/${encodeURIComponent(ref.id)}`}
+            target="_blank"
+            rel="noopener"
+            className="font-medium text-[var(--accent)] hover:underline"
+          >
+            Problem {problemNumber(ref)}: {problemTitle(ref)}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
 /** Next (auto-graded or passed) or the self-grade buttons. */
 function ResultActions({
   grade,
   skipped,
+  misses,
   finish,
+  exits,
 }: {
   grade: AutoGrade | null;
   skipped: boolean;
+  misses: number;
   finish: (correctness: number) => void;
+  exits?: QuestionExit[];
 }) {
-  if (grade?.kind === "correct" || grade?.kind === "incorrect" || skipped) {
+  if (grade?.kind === "correct" || skipped) {
+    // Right after a wrong try counts as partly right.
+    const correctness = grade?.kind === "correct" && !skipped ? (misses > 0 ? 0.5 : 1) : 0;
+    const options = exits?.length ? exits : [{ label: "Next" }];
     return (
-      <button
-        type="button"
-        onClick={() => finish(grade?.kind === "correct" ? 1 : 0)}
-        className="font-body rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
-      >
-        Next
-      </button>
+      <>
+        {options.map((exit, i) => (
+          <button
+            key={exit.label}
+            type="button"
+            onClick={() => {
+              // Record first, then leave.
+              finish(correctness);
+              exit.go?.();
+            }}
+            className={
+              i === 0
+                ? "font-body rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
+                : "font-body rounded-xl border border-[var(--line)] px-5 py-2 text-sm font-medium text-[var(--ink)] hover:border-[var(--accent)]"
+            }
+          >
+            {exit.label}
+          </button>
+        ))}
+      </>
     );
   }
   return (
