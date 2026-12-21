@@ -109,7 +109,7 @@ All text fields follow the course formatting standard (CLAUDE.md and the
 |---|---|
 | `question` | The problem as the interviewer says it. If the key is numeric and an exact value is awkward, state the precision ("Give $4$ decimal places") and set `numericPrecision`. |
 | `answer` | The final answer only, in LaTeX: `$\tfrac{2}{11}$`. For several parts, use (a) … (b) …. |
-| `notes` | The worked solution, in LaTeX, a few short paragraphs separated by `\n\n`. Give the key insight first, then the computation, then (if useful) the alternative technique from `otherSections` or a common trap. |
+| `notes` | The worked solution, in LaTeX, a few short paragraphs separated by `\n\n`. Give the key insight first, then the computation, then (if useful) the alternative technique from `otherSections` or a common trap. If it builds on another question in the bank, link it with `[[iq-xxxx]]` (rendered as “Problem N: Title”; never write the list number, which moves) **and** spell out that question’s full proof inline, so the reader never has to leave. |
 | `hints` | Three hints, weakest first. (1) Point at the technique without naming the answer. (2) Set up the key quantity. (3) Give the expression that only needs evaluating. Each reveals a little more. |
 | Answer key | One number: `numericAnswer` as an **exact-form string** (`"C(10,5)/2^10"`, `"1/14"`, `"ln(2)/2"`). The script evaluates it, so the key is never a rounded copy. One formula in variables: `expressionAnswer` in plain text (`"n*(n-1)/2"`, `"p*(1-p)"`, with explicit `*` before `(`). Anything else (proofs, multi-part answers, "Alice"): neither, and the candidate self-grades. |
 

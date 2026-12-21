@@ -666,6 +666,12 @@
   "subtopic": "Tail Integral"
  },
  {
+  "id": "464-walds-identity",
+  "number": 464,
+  "topic": "Expected Values",
+  "subtopic": "Wald's Identity"
+ },
+ {
   "id": "470-linearity-of-expectation",
   "number": 470,
   "topic": "Expected Values",

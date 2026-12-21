@@ -6089,7 +6089,7 @@
   "difficulty": 4,
   "question": "A frog starts at point $0$ and wants to reach point $10$. Each jump is independent, and the frog may jump forward $m$ steps with probability $\\tfrac{1}{2^m}$. What is the probability that the frog lands on point $10$ sometime during its journey?",
   "answer": "$\\tfrac{1}{2}$",
-  "notes": "Realize that any trajectory that lands on point 10 has probability 1/2^10. So we need to count how many unique paths there are to get to 10, and that is 512 from a previous problem. Notice that each path corresponds to a subset of {1, 2, ..., 9}. \nTherefore, the answer is 512/1024 = 1/2, and this is the case for any value of n, not just n = 10",
+  "notes": "Any trajectory that lands on $10$ uses jumps $m_1, m_2, \\ldots, m_j$ with $m_1 + \\cdots + m_j = 10$, so it has probability $\\tfrac{1}{2^{m_1}} \\cdots \\tfrac{1}{2^{m_j}} = \\tfrac{1}{2^{10}}$. Every way of landing on $10$ is equally likely, so we only need to count them.\n\nCounting the ways is [[iq-0396]], which gets $512$. In full: a path from $0$ to $10$ is fixed by the set of points it lands on strictly between $0$ and $10$, and any subset of $\\{1, 2, \\ldots, 9\\}$ is the landing set of exactly one path (jump from each landing point to the next). So there are $2^9 = 512$ paths.\n\nThese paths are disjoint events (two different landing sets can't both happen up to $10$), so\n$P(\\text{lands on } 10) = 512 \\cdot \\tfrac{1}{2^{10}} = \\tfrac{1}{2}$.\n\nThe same count gives $2^{n-1} \\cdot \\tfrac{1}{2^n} = \\tfrac{1}{2}$ for any target $n \\ge 1$.",
   "tags": [],
   "source": "Quantprof Jumping Frog VIII",
   "numericAnswer": 0.5
@@ -8042,7 +8042,7 @@
   "difficulty": 10,
   "question": "How many i.i.d. $\\text{Uniform}(0, 1)$ random variables would you expect to draw until the total sum is $\\ge \\ln 2$?",
   "answer": "$2$",
-  "notes": "We build off a previous problem that P(X_1 + ... + X_n) <= 1 = 1/n!\nLikewise, P(X_1 + ... + X_n) <= ln(2) = ln(2)^n / n!\nWe can do this because ln(2) = 0.692 and its under 1.\n\nUsing the tail sum framework, if the sum of n items is less than the target, it's equivalent to the probability that we need at least n+1 items. \n\nP(need at least 1 value) = 1 by default\nP(need at least 2 values) = P(X_1 <= ln(2))  = ln(2)\nP(need at least 3 values) = P(X_1 + X_2 <= ln(2)) = ln(2)^2 / 2!\netc\n\nThis gives us the sum:\n1 + x + x^2 / 2! + x^3 / 3! + ...  for x = ln(2)\ne^ln(2) = 2",
+  "notes": "Let $S_n = X_1 + \\cdots + X_n$ and let $N$ be the number of draws needed. We need more than $n$ draws exactly when $S_n < \\ln 2$, so by the tail sum formula\n$\\mathbb{E}[N] = \\sum_{n \\ge 0} P(N > n) = \\sum_{n \\ge 0} P(S_n < \\ln 2)$.\n\nThe key fact is [[iq-0524]]: for $0 \\le t \\le 1$, $P(S_n < t) = \\tfrac{t^n}{n!}$. In full, by induction: $P(S_1 < t) = t$. If it holds for $n$, condition on $X_{n+1} = x$, which has density $1$ on $[0, t]$ since $t \\le 1$:\n$P(S_{n+1} < t) = \\int_0^t P(S_n < t - x)\\,dx = \\int_0^t \\tfrac{(t - x)^n}{n!}\\,dx = \\tfrac{t^{n+1}}{(n+1)!}$,\nusing the hypothesis with $t - x \\le 1$. (With $t = 1$ this is $\\tfrac{1}{n!}$, the answer to that problem.)\n\nSince $\\ln 2 \\approx 0.693 < 1$, the fact applies with $t = \\ln 2$:\n$\\mathbb{E}[N] = \\sum_{n \\ge 0} \\tfrac{(\\ln 2)^n}{n!} = e^{\\ln 2} = 2$.",
   "tags": [
    "Tail Sum",
    "Uniform Distribution"
@@ -8058,7 +8058,7 @@
   "difficulty": 11,
   "question": "Let $X_1, X_2, \\ldots$ be i.i.d. $\\text{Uniform}[0, 1]$ random variables. Also let $N$ be the number of $X_i$’s we need until their total sum exceeds $\\ln 2$. Find $\\text{Var}(N)$.",
   "answer": "$4\\ln 2 - 2$",
-  "notes": "We already know E[N] = 2, so we want to find E[N^2]\n\nLet N be the sum of indicator variables I_k for whether N > k starting from 0. So I_0 = 1 if N > 0, which is always true. I_1 = 1 if N > 1. If N = j, then we summed up the indicator variables from 0 to j-1, which is j of them.\n\nWe then calculate N^2 with the indicator variables, and notice these simplifications:\n\nI_k^2 = I_k, because 1^2 = 1 and 0^2 = 0. \nI_j * I_k for j < k = I_k, because I_k dictates I_j's behavior. If I_k = 1, I_j must also be 1. But if I_k = 0, all bets are off, and the product is 0.\n\nSo the sum simplifies to sum_{k >= 0} (I_k) * (2k+1)\n\nWe work to see that E[N^2] = sum_{k >= 0} (2k+1) E[I_k], where E[I_k] = ln(2)^k / k! from a previous problem.\n\nThen we use poisson summations to get the total of the 2nd moment to be 4ln(2) + 2\nFirst moment squared is 4\nSo in total, its 4ln(2) + 2 - 4 = 4ln(2) - 2",
+  "notes": "Write $N$ as a sum of indicators: $N = \\sum_{k \\ge 0} I_k$ with $I_k = 1$ if $N > k$. (If $N = j$, exactly $I_0, \\ldots, I_{j-1}$ are $1$.)\n\nSquare it. $I_k^2 = I_k$, and for $j < k$, $I_j I_k = I_k$ (if $N > k$ then $N > j$). So\n$N^2 = \\sum_k I_k + 2 \\sum_{j < k} I_j I_k = \\sum_k I_k + 2 \\sum_k k\\,I_k = \\sum_{k \\ge 0} (2k + 1)\\,I_k$.\n\nNow we need $\\mathbb{E}[I_k] = P(N > k) = P(X_1 + \\cdots + X_k < \\ln 2) = \\tfrac{(\\ln 2)^k}{k!}$, which is how [[iq-0526]] gets $\\mathbb{E}[N] = 2$. In full: for $0 \\le t \\le 1$, $P(X_1 + \\cdots + X_k < t) = \\tfrac{t^k}{k!}$, by induction. It is $t$ for $k = 1$, and conditioning on the last draw $X_{k+1} = x \\in [0, t]$,\n$P(X_1 + \\cdots + X_{k+1} < t) = \\int_0^t \\tfrac{(t - x)^k}{k!}\\,dx = \\tfrac{t^{k+1}}{(k+1)!}$.\nTake $t = \\ln 2 < 1$. Then $\\mathbb{E}[N] = \\sum_k \\tfrac{(\\ln 2)^k}{k!} = e^{\\ln 2} = 2$.\n\nWith $x = \\ln 2$, using $\\sum_k \\tfrac{x^k}{k!} = e^x$ and $\\sum_k k\\,\\tfrac{x^k}{k!} = x e^x$:\n$\\mathbb{E}[N^2] = \\sum_{k \\ge 0} (2k + 1)\\tfrac{x^k}{k!} = 2x e^x + e^x = 4\\ln 2 + 2$.\n\n$\\text{Var}(N) = \\mathbb{E}[N^2] - \\mathbb{E}[N]^2 = 4\\ln 2 + 2 - 4 = 4\\ln 2 - 2 \\approx 0.773$.",
   "tags": [
    "Tail Sum",
    "Indicator Variables"
@@ -8329,7 +8329,7 @@
   "difficulty": 8,
   "question": "A penguin starts at $0$ on the number line. At each step, it moves right by $1$ with probability $p$ and left by $1$ with probability $1-p$. Let $T$ be the number of steps needed for the penguin to reach $1$ for the first time. Find $\\text{Var}(T)$ when $p = \\tfrac{2}{3}$.",
   "answer": "$24$",
-  "notes": "From previous problems, we know E[T] = 3. We just need to find E[T^2] to get Var(T).\n\nWe use the first step procedure to know that P(T = 1) = 2/3, and it moves left with prob 1/3, so our new random variable is 1+ T_0 + T_1, which models the amount of total steps it takes to get to 1 if our first move is left.\n\nLet E[T_0^2] = E[T_1^2] = s, E[T_0] = E[T_1] = m = 3. We are interested in solving for s because it's E[T^2].\n\ns = p*1 + (1-p)E[(1+T_0+T_1)^2]\ns = p + (1-p) E[1 + T_0^2 + T_1^2 + 2T_0 + 2T_1 + 2T_0 T_1]\ns = p + (1-p) (1+2s+4m+2m^2)\ns = 33\n\nSo then Var(T) = E[T^2] - E[T]^2 = 33 - 3^2 = 24",
+  "notes": "Let $p = \\tfrac{2}{3}$, $m = \\mathbb{E}[T]$ and $s = \\mathbb{E}[T^2]$.\n\nFirst, $m = 3$, from [[iq-0541]]. In full: to get from $-1$ to $1$ the penguin must first reach $0$, then reach $1$ from there. Each leg is a fresh copy of $T$, independent of the other, so it takes $T_0 + T_1$ steps. Conditioning on the first step,\n$m = p \\cdot 1 + (1 - p)(1 + 2m) = 1 + \\tfrac{2}{3}m$, so $m = 3$.\n(With $p > \\tfrac{1}{2}$ the walk drifts right, so $m$ is finite and solving for it is legitimate.)\n\nSecond moment, by the same first step: $T = 1$ with probability $p$, and $T = 1 + T_0 + T_1$ with probability $1 - p$. So\n$s = p + (1 - p)\\,\\mathbb{E}\\left[(1 + T_0 + T_1)^2\\right] = p + (1 - p)\\left(1 + 2s + 4m + 2m^2\\right)$,\nexpanding the square and using independence for $\\mathbb{E}[T_0 T_1] = m^2$. With $p = \\tfrac{2}{3}$ and $m = 3$:\n$s = \\tfrac{2}{3} + \\tfrac{1}{3}(31 + 2s)$, so $3s = 33 + 2s$ and $s = 33$.\n\n$\\text{Var}(T) = s - m^2 = 33 - 9 = 24$.",
   "tags": [
    "1D Random Walk",
    "Recursion",
@@ -9017,7 +9017,7 @@
   "difficulty": 10,
   "question": "A regular hexagon has its sides labeled $A, B, C, D, E, F$ in clockwise order. Two points are chosen independently and uniformly at random from inside the hexagon. What is the probability that the line joining these two points intersects side $A$ and side $D$?",
   "answer": "$\\tfrac{4}{27}$",
-  "notes": "Lots of conditional probability here. First, notice that for the points to create a line that intersects AD, they must lie within the rectangle given by AD. The probability that they both lie in here is (2/3)^2 = (4/9).\n\nNext, use the affine transformation trick, and now we have a square. Recall from a past problem that if two points are randomly in a square, the probability that they intersect two adjacent sides is 4 *1/12 = 1/3. So the probability that they intresect a particular set of opposite sides is 1/3\n\nThis gives us (1/3) * (4/9) = 4/27.",
+  "notes": "Let the hexagon have side length $s$. Sides $A$ and $D$ are opposite and parallel, a distance $\\sqrt{3}\\,s$ apart.\n\nStep 1: both points must lie in the rectangle between $A$ and $D$.\nLet $R$ be the rectangle with sides $A$ and $D$ (the convex hull of the two sides). If the line through the two points hits $A$ and $D$, the part of it inside the hexagon is a segment from a point on $A$ to a point on $D$, which lies in $R$, and both points are on that segment. Conversely, if both points are in $R$, the line hits sides $A$ and $D$ of the hexagon exactly when it leaves $R$ through its two short sides $A$ and $D$: if it leaves through a long side of $R$ instead, it carries on into one of the corner triangles and meets a different side of the hexagon, and a line meets the boundary of a convex shape only twice.\n$R$ has area $s \\cdot \\sqrt{3}\\,s = \\sqrt{3}\\,s^2$ and the hexagon has area $\\tfrac{3\\sqrt{3}}{2}s^2$, so $R$ is $\\tfrac{2}{3}$ of the hexagon and\n$P(\\text{both points in } R) = \\left(\\tfrac{2}{3}\\right)^2 = \\tfrac{4}{9}$.\n\nStep 2: given that, the points are uniform in $R$. An affine map sends $R$ to a square, keeps the points uniform and keeps lines as lines, so we need: for two uniform points in a square, the probability the line through them hits one particular pair of opposite sides.\n\nStep 3: the square. This is the result of [[iq-0586]] ($\\tfrac{1}{12}$ for the left and bottom sides). In full:\nTake the unit square with corners $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$. If the line hits the left and bottom sides, the part inside the square runs from the left side to the bottom side, so it lies in the triangle $T = \\{x + y \\le 1\\}$, and both points do too. $T$ is half the square, so $P(\\text{both in } T) = \\left(\\tfrac{1}{2}\\right)^2 = \\tfrac{1}{4}$.\nGiven both points are in $T$, they are uniform in $T$, and the line through them crosses two of $T$’s three sides: left, bottom or the diagonal. Crossing the left and bottom sides of $T$ means crossing the left and bottom sides of the square (they are the same segments). Crossing the diagonal means the line continues into the other half and hits the top or right side, so it does $\\textbf{NOT}$ hit both left and bottom. An affine map sends $T$ to an equilateral triangle, and by its symmetry each of the three pairs of sides is equally likely: $\\tfrac{1}{3}$ each.\nSo $P(\\text{left and bottom}) = \\tfrac{1}{4} \\cdot \\tfrac{1}{3} = \\tfrac{1}{12}$.\nBy symmetry each of the $4$ pairs of adjacent sides has probability $\\tfrac{1}{12}$, together $\\tfrac{1}{3}$. The line always hits exactly two sides, so it hits a pair of opposite sides with probability $1 - \\tfrac{1}{3} = \\tfrac{2}{3}$, and by the $90^\\circ$ rotation the two opposite pairs are equally likely: $\\tfrac{1}{3}$ each.\n\nStep 4: put it together.\n$P = \\tfrac{4}{9} \\cdot \\tfrac{1}{3} = \\tfrac{4}{27}$.",
   "tags": [
    "Symmetry",
    "Affine Symmetry",
@@ -9202,7 +9202,7 @@
   "difficulty": 7,
   "question": "Determine the maximum number of regions into which 3-dimensional space can be divided using $10$ planes.\n\nPart $2$: for general $n$",
   "answer": "Part $1$: $176$\n\nPart $2$: $\\dfrac{(n+1)\\left[n(n-1) + 6\\right]}{6} = \\dfrac{n^3 + 5n + 6}{6}$",
-  "notes": "If we already have k planes, and we place the k+1-th plane, the cross-section would be a setup with k lines on a 2d surface. And we already know from a previous problem that there are (n+1 choose 2) + 1 regions. So, this k+1-th plane divides each of these regions, adding (n+1 choose 2) + 1 more.\n\nSo we have the recursive relation:\n\nf(n+1) = f(n) + (n+1 choose 2) + 1\n\nAnd we have \nf(n) \n= f(0) + (0*1/2 + 1) + ( 2c2 + 1) + (3c2 + 1)  + ... + (nc2 + 1)\n= (n+1) + (2c2 + 3c2 + ... + nc2)\n= (n+1) + (n+1 c 3)\n= (n+1) [ n(n-1)/6 + 1]\n= (n+1) [n(n-1) + 6] / 6",
+  "notes": "Let $f(n)$ be the most regions $n$ planes can make, with $f(0) = 1$.\n\nAdd the $(k+1)$-th plane in general position. It meets the $k$ existing planes in $k$ lines on itself, and those lines are in general position too. The lines cut the new plane into pieces, and each piece splits one existing region in two. So the new plane adds as many regions as $k$ lines make in a plane.\n\nThat count is [[iq-0598]]: $k$ lines make at most $\\binom{k+1}{2} + 1$ regions. In full: the $j$-th line crosses the $j - 1$ earlier lines in $j - 1$ distinct points, which cut it into $j$ pieces, and each piece splits a region in two, so it adds $j$ regions. Starting from $1$ region, $k$ lines give $1 + (1 + 2 + \\cdots + k) = \\tfrac{k(k+1)}{2} + 1 = \\binom{k+1}{2} + 1$.\n\nSo $f(k+1) = f(k) + \\binom{k+1}{2} + 1$, and\n$f(n) = 1 + \\sum_{k=0}^{n-1}\\left[\\binom{k+1}{2} + 1\\right] = 1 + n + \\sum_{j=1}^{n}\\binom{j}{2} = 1 + n + \\binom{n+1}{3}$,\nusing the hockey stick identity. Simplifying, $f(n) = \\tfrac{n^3 + 5n + 6}{6} = \\tfrac{(n+1)\\left[n(n-1) + 6\\right]}{6}$.\n\n$f(10) = 1 + 10 + \\binom{11}{3} = 1 + 10 + 165 = 176$.",
   "tags": [
    "Induction",
    "Hockeystick Identity"
@@ -9217,7 +9217,7 @@
   "difficulty": 10,
   "question": "Determine the maximum number of regions into which 3-dimensional space can be divided using $10$ spheres. For example, one sphere divides space into $2$ regions: the interior of the sphere and the exterior.\n\nPart $2$: for general $n$",
   "answer": "Part $1$: $260$\n\nPart $2$: $\\dfrac{n\\left(n^2 - 3n + 8\\right)}{3}$",
-  "notes": "If we already have k spheres, and we place the k+1-th sphere, the cross-section would be a setup with k circles on a 2d surface. And we already know from a previous problem that there are n^2-n+2 regions. So, this k+1-th plane divides each of these regions, adding n^2-n+2 more.\n\nSo we have the recursive relation:\n\nf(n+1) = f(n) + n^2 - n + 2\n\nAnd we have \nf(n) = sum_{i=0}^{n-1} i^2 - i + 2\n\nUse sum of squares formula to get n (n^2 - 3n + 8) / 3\n\nf(10) = 260",
+  "notes": "Let $f(n)$ be the most regions $n$ spheres can make. One sphere makes $f(1) = 2$.\n\nAdd the $(k+1)$-th sphere, $k \\ge 1$. It meets each of the $k$ existing spheres in a circle on its surface. Those $k$ circles cut its surface into pieces, and each piece splits one existing region in two. So the new sphere adds as many regions as $k$ circles make on a sphere.\n\nCircles on a sphere divide it the same way circles in a plane do: project stereographically from a point on no circle, which sends circles to circles and keeps the regions. The plane count is [[iq-0599]]: $k$ circles make at most $k^2 - k + 2$ regions. In full: one circle makes $2$. The $j$-th circle crosses each of the $j - 1$ earlier circles twice, in $2(j - 1)$ distinct points. These cut it into $2(j - 1)$ arcs, and each arc splits a region in two, so it adds $2(j - 1)$. So $k$ circles give $2 + 2(1 + 2 + \\cdots + (k - 1)) = 2 + k(k - 1) = k^2 - k + 2$.\n\nSo $f(k+1) = f(k) + k^2 - k + 2$ for $k \\ge 1$, and\n$f(n) = 2 + \\sum_{k=1}^{n-1}\\left(k^2 - k + 2\\right) = 2 + \\tfrac{(n-1)n(2n-1)}{6} - \\tfrac{(n-1)n}{2} + 2(n - 1) = \\tfrac{n\\left(n^2 - 3n + 8\\right)}{3}$.\n\n$f(10) = \\tfrac{10 \\cdot 78}{3} = 260$.",
   "tags": [
    "Induction",
    "Sum of Squares"
@@ -11382,7 +11382,7 @@
   "difficulty": 5,
   "question": "In a triangle, from each vertex draw $10$ distinct straight segments to ten distinct points on the opposite side (so each vertex sends $10$ segments to the opposite side). Assume no three drawn segments meet at the same interior point. How many smaller regions does the triangle get divided into?\n\nPart $2$: how many triangular regions are in this figure?",
   "answer": "Part $1$: $331$\n\nPart $2$: $4796$",
-  "notes": "Going off of the previous problem, we already have 121 regions with 10 lines drawn from two vertices. Each of the new lines will create 20 intersections, thereby creating 21 new regions.\n\nSo the answer is 121 + 10*21 = 121 + 210 = 331\n\nPart 2: \n\n66*21 triangles with vertex A\n11^2 triangles with vertices AB\n1 triangle with vertices ABC\n1000 triangles with no vertices\n\n66*21 * 3 - 11^2 * 3 + 1 + 1000 = 4796",
+  "notes": "Part $1$. Each new segment adds one region more than the number of segments it crosses: its crossing points cut it into that many plus one pieces, and each piece splits a region in two.\n\nAny two segments from different vertices cross inside the triangle. For example, take $AP$ with $P$ on $BC$ and $BQ$ with $Q$ on $AC$. $AP$ splits the triangle into $ABP$ and $APC$, with $B$ in the first and $Q$ in the second, so $BQ$ has to cross $AP$.\n\nThe segments from $A$ and $B$ alone give $121$ regions, as in [[iq-0743]]. In full: the $10$ segments from $B$ cross nothing among themselves, so they add $1$ each, giving $1 + 10 = 11$. Each segment from $A$ crosses all $10$ segments from $B$, so it adds $11$, giving $11 + 10 \\cdot 11 = 121$.\n\nEach segment from $C$ crosses all $10$ from $A$ and all $10$ from $B$, at $20$ distinct points (no three segments meet at a point), so it adds $21$. The total is $121 + 10 \\cdot 21 = 331$.\n\nPart $2$. Through each vertex there are $12$ lines: its $10$ segments plus the two sides at that vertex. Count triangles by which of $A, B, C$ are corners, with inclusion–exclusion.\nWith corner $A$: pick $2$ of the $12$ lines through $A$, and a third line not through $A$: one of the $10$ segments from $B$, the $10$ from $C$, or side $BC$. That is $\\binom{12}{2} \\cdot 21 = 66 \\cdot 21$. The same holds for $B$ and for $C$.\nWith corners $A$ and $B$: side $AB$ plus one other line through each of $A$ and $B$, which is $11^2$. The same holds for each pair of vertices. With all three corners there is $1$ triangle, $ABC$.\nWith no corner at a vertex: one segment from each vertex, $10^3 = 1000$, since any three such segments pairwise cross at three distinct points.\nTotal: $3 \\cdot 66 \\cdot 21 - 3 \\cdot 11^2 + 1 + 1000 = 4158 - 363 + 1 + 1000 = 4796$.",
   "tags": [
    "Simple Counting",
    "PIE"
@@ -14448,7 +14448,7 @@
   "difficulty": 6,
   "question": "Nine points are chosen uniformly at random inside a square with corners $(\\pm 1, \\pm 1)$. Find the expected area of the smallest square, centered at the origin, that encloses the four closest points (out of the nine selected) to the origin.\n\nThe inner square must have sides parallel to the outer square.\n\nMETHOD $1$: Order statistics\nMETHOD $2$: create a variable that describes the probability that they all lie outside of the circle.",
   "answer": "$\\tfrac{8}{5}$",
-  "notes": "Similar to the previous problem, we get f(z) = 2z from 0 to 1.\n\nThen, from expectation of order statistics, we need to find the 10th percentile of f(z), which is sqrt(2/5). But we are interested in the area of this, which is 4z^2 = 4*2/5 = 8/5",
+  "notes": "Closeness here is measured the way the square measures it: a point $(x, y)$ is reached by the centered square of half-side $Z = \\max(|x|, |y|)$, so the square we want has half-side equal to the $4$th smallest $Z$ among the $9$ points.\n\nThe distribution of $Z$ is worked out in [[iq-0966]]. In full: by symmetry $|x|$ and $|y|$ are independent and $\\text{Uniform}[0, 1]$, so $P(Z \\le z) = P(|x| \\le z)\\,P(|y| \\le z) = z^2$ for $0 \\le z \\le 1$, which is density $2z$.\n\nThe square through such a point has area $(2Z)^2 = 4Z^2 = 4F(Z)$, where $F(z) = z^2$ is the CDF of $Z$. $F(Z)$ is $\\text{Uniform}[0, 1]$ for a continuous $Z$, and $F$ is increasing, so the $4$th smallest $Z$ maps to the $4$th smallest of $9$ independent uniforms, $U_{(4)}$.\n\nFact: $\\mathbb{E}\\left[U_{(k)}\\right] = \\tfrac{k}{n+1}$ for $n$ uniforms. The $n$ points cut $[0, 1]$ into $n + 1$ gaps whose distribution is symmetric, so each gap has expected length $\\tfrac{1}{n+1}$, and $U_{(k)}$ is the sum of the first $k$ gaps.\n\n$\\mathbb{E}[\\text{area}] = 4\\,\\mathbb{E}\\left[U_{(4)}\\right] = 4 \\cdot \\tfrac{4}{10} = \\tfrac{8}{5}$.\n(This works because the area is a linear function of $U_{(4)}$; for the side length, $2\\sqrt{U_{(4)}}$, you could $\\textbf{NOT}$ just plug in $\\tfrac{4}{10}$.)",
   "tags": [],
   "source": "Quantprof Medium Probability",
   "numericAnswer": 1.6
@@ -15059,7 +15059,7 @@
   "difficulty": 7,
   "question": "Alice and Bob are playing a dice game where both of them use a fair six-sided die, meaning that each face has equal probability. However, both players can choose the numbers on their own die, with two constraints. Each face must show a value between $1$ and $6$ (inclusive), and the sum of all six face values must be exactly $21$. After both roll their dice once, the player with the higher number wins. Ties occur when both roll the same number. What values should Alice choose for her die to maximize her chances of winning?",
   "answer": "$\\{1, 2, 3, 4, 5, 6\\}$",
-  "notes": "Recall from a previous problem that if someone goes with a (1, 2, 3, 4, 5, 6) strategy, no matter what their opponent does, the probability of winning is 5/12. \n\nWith this setup, Alice's probability of a tie is always 1/6 as well. \n\nSo this is a nash equilibrium. Bob cannot do anything to change his fate.",
+  "notes": "A die with faces between $1$ and $6$ summing to $21$ has mean $3.5$, so Bob’s die, whatever he picks, has mean $3.5$.\n\nAgainst any such die, the standard die $\\{1, 2, 3, 4, 5, 6\\}$ wins with probability exactly $\\tfrac{5}{12}$. This is [[iq-1010]], with the roles of the two dice swapped. In full: let Bob’s faces be $b_1, \\ldots, b_6$. A standard die beats a face showing $b$ with probability $\\tfrac{6 - b}{6}$ and ties it with probability $\\tfrac{1}{6}$. So\n$P(\\text{Alice wins}) = \\tfrac{1}{6}\\sum_{j=1}^{6} \\tfrac{6 - b_j}{6} = \\tfrac{36 - 21}{36} = \\tfrac{5}{12}$,\n$P(\\text{tie}) = \\tfrac{1}{6}$ and $P(\\text{Bob wins}) = \\tfrac{5}{12}$, whatever Bob does.\n\nAlice can’t guarantee more. If Bob uses the standard die, the same computation with the roles swapped says every die Alice can make wins with probability exactly $\\tfrac{5}{12}$.\n\nSo the standard die is optimal: it locks in $\\tfrac{5}{12}$, the most Alice can guarantee, and with both players on it neither can do better by switching, which makes it a Nash equilibrium.",
   "tags": [
    "Nash Equilibrium"
   ],
@@ -19619,5 +19619,93 @@
   ],
   "source": "Mathlingo",
   "numericAnswer": 48.529411764705884
+ },
+ {
+  "id": "iq-1232",
+  "title": "Leapfrogging Players Meet on a Die",
+  "section": "464-walds-identity",
+  "otherSections": [
+   "434-recursion-markov-chain"
+  ],
+  "family": "dice-rolls-till-criteria",
+  "difficulty": 6,
+  "question": "Two players start at positions $0$ and $1$ on a number line. At every step, the player who is behind rolls a fair six-sided die and moves forward by the value rolled. If this player moves ahead of the other player, the other player rolls the die in the next step. The process continues until both players occupy the same position. What is the expected position at which the two players meet?",
+  "answer": "$11$",
+  "notes": "Key insight: whatever the gap, the next roll ends the game with probability $\\tfrac{1}{6}$. The gap $g$ between the players is always between $1$ and $5$: it starts at $1$, a roll $r < g$ leaves gap $g - r$, and a roll $r > g$ leaves the roller ahead by $r - g \\le 5$. Exactly one face, $r = g$, lands the roller on the other player. So the number of rolls $N$ is $\\text{Geometric}\\left(\\tfrac{1}{6}\\right)$ and $\\mathbb{E}[N] = 6$.\n\nMethod $1$, Wald’s identity. Every roll moves someone forward by the amount rolled. When they meet at $M$, the two players have moved $M - 0$ and $M - 1$, so the rolls total $R_1 + \\cdots + R_N = 2M - 1$. $N$ is a stopping time with finite mean and the rolls are i.i.d. with mean $\\tfrac{7}{2}$, so by Wald’s identity\n$\\mathbb{E}[R_1 + \\cdots + R_N] = \\mathbb{E}[N] \\cdot \\tfrac{7}{2} = 6 \\cdot \\tfrac{7}{2} = 21$.\nSo $2\\,\\mathbb{E}[M] - 1 = 21$ and $\\mathbb{E}[M] = 11$.\n\nMethod $2$, a system of equations. Let $x_g$ be the expected further distance the front position moves before they meet, when the gap is $g$. On a roll $r$: if $r < g$ the front stays put and the gap becomes $g - r$; if $r = g$ they meet; if $r > g$ the roller becomes the front, which moves $r - g$, and the gap becomes $r - g$. So\n$x_g = \\tfrac{1}{6}\\left[\\sum_{r < g} x_{g - r} + \\sum_{r = g + 1}^{6}\\left(r - g + x_{r - g}\\right)\\right]$ for $g = 1, \\ldots, 5$.\nThe solution is $x_g = \\tfrac{21 - g}{2}$ (check: it satisfies all five equations), so starting with the front at $1$ and gap $1$, $\\mathbb{E}[M] = 1 + x_1 = 1 + 10 = 11$.\n\nTrap: Wald’s identity does $\\textbf{NOT}$ need $N$ to be independent of the rolls, only that $N$ is a stopping time (whether to stop depends only on rolls so far) with $\\mathbb{E}[N] < \\infty$.",
+  "hints": [
+   "Look at the gap between the two players. How likely is it that the next roll ends the game?",
+   "The gap is always between $1$ and $5$, so exactly one face lands the roller on the other player, and the number of rolls $N$ is $\\text{Geometric}\\left(\\tfrac{1}{6}\\right)$. Now relate the total of all the rolls to the meeting position $M$.",
+   "The rolls total $2M - 1$, and by Wald’s identity their expected total is $\\mathbb{E}[N] \\cdot \\mathbb{E}[\\text{roll}] = 6 \\cdot \\tfrac{7}{2}$."
+  ],
+  "tags": [
+   "Wald's Identity",
+   "Geometric Distribution",
+   "Stopping Time",
+   "Recursion"
+  ],
+  "lessons": [
+   "geometric-distribution",
+   "optional-stopping-theorem",
+   "absorbing-markov-chains"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 11
+ },
+ {
+  "id": "iq-1233",
+  "title": "Matching Cards to Win 9 of 10 Rounds",
+  "section": "234-reflection-principle",
+  "family": "lattice-walk",
+  "difficulty": 8,
+  "question": "$20$ cards numbered $1$ through $20$ are shuffled and randomly distributed between Alice and Bob, with each receiving $10$ cards. After observing both sets of cards, Alice is allowed to decide which of her cards is matched against each of Bob’s cards. Alice wins a round if her card has a larger number than Bob’s card. Every card must be used exactly once. What is the probability that Alice can win at least $9$ of the $10$ rounds?",
+  "answer": "$\\tfrac{7}{22}$",
+  "notes": "Key insight: read the cards from $1$ up to $20$ as a walk, stepping up for each of Alice’s cards and down for each of Bob’s. Let $D_k$ be the number of Alice’s cards among $1, \\ldots, k$ minus the number of Bob’s, with $D_0 = 0$, and let $h = \\max_k D_k \\ge 0$. Then the most rounds Alice can win is exactly $10 - h$.\n\nWhy at most $10 - h$: take $k$ with $D_k = h$. Alice’s cards among $1, \\ldots, k$ can only beat Bob’s cards among $1, \\ldots, k$, because all of Bob’s other cards are bigger than $k$. Alice has $h$ more cards in that range than Bob, so however she matches, at least $h$ of them lose.\n\nWhy $10 - h$ is achievable: go through the cards from $1$ up, keeping a pile of Bob’s cards not yet beaten. A card of Bob’s goes on the pile. A card of Alice’s beats any card on the pile (they are all smaller); if the pile is empty, it is set aside as a loser. By induction the pile holds $\\max_{j \\le k} D_j - D_k$ cards after step $k$, so a card is set aside exactly when $D$ reaches a new high. That happens $h$ times. The $h$ set-aside cards are matched with the $h$ cards of Bob’s left on the pile, and Alice wins the other $10 - h$ rounds.\n\nSo Alice wins at least $9$ rounds exactly when $h \\le 1$: the walk never reaches $+2$. In coordinates ($x$ = Bob’s cards so far, $y$ = Alice’s), the deal is a lattice path from $(0, 0)$ to $(10, 10)$, all $\\binom{20}{10}$ equally likely, and we need it never to touch the line $y = x + 2$.\n\nReflection: for a path that touches $y = x + 2$, reflect everything after the first touch across that line, $(x, y) \\mapsto (y - 2, x + 2)$. This is a bijection between the bad paths and all paths from $(0, 0)$ to $(8, 12)$, of which there are $\\binom{20}{8}$. So\n$P = 1 - \\dfrac{\\binom{20}{8}}{\\binom{20}{10}} = 1 - \\dfrac{10! \\cdot 10!}{8! \\cdot 12!} = 1 - \\tfrac{90}{132} = 1 - \\tfrac{15}{22} = \\tfrac{7}{22}$.\n\nCheck: winning all $10$ rounds needs $h = 0$, the walk never going above $0$. Reflecting across $y = x + 1$ gives $1 - \\tfrac{\\binom{20}{9}}{\\binom{20}{10}} = 1 - \\tfrac{10}{11} = \\tfrac{1}{11}$, the Catalan fraction.",
+  "hints": [
+   "Sort all $20$ cards and walk from $1$ upward. When is one of Alice’s cards forced to lose, no matter how she matches?",
+   "Let $D_k$ be Alice’s cards minus Bob’s cards among $1, \\ldots, k$. Show the most Alice can win is $10 - \\max_k D_k$, so you need the walk $D$ never to reach $2$.",
+   "By reflection across $y = x + 2$, the walks that do reach $2$ number $\\binom{20}{8}$. The answer is $1 - \\tfrac{\\binom{20}{8}}{\\binom{20}{10}}$."
+  ],
+  "tags": [
+   "Reflection Principle",
+   "Ballot Problem",
+   "Greedy",
+   "Lattice Path"
+  ],
+  "lessons": [
+   "ballot-theorem"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.3181818181818182
+ },
+ {
+  "id": "iq-1234",
+  "title": "Variance of XY for a Biased Ant",
+  "section": "473-linearity-of-expectation-indicators",
+  "otherSections": [
+   "516-binomial-rv"
+  ],
+  "family": "lattice-walk",
+  "difficulty": 6,
+  "question": "An ant starts at the origin $(0, 0)$. At every step, it moves one unit in the positive $x$-direction with probability $\\tfrac{1}{3}$ or one unit in the positive $y$-direction with probability $\\tfrac{2}{3}$, independently of all previous steps. Let $X$ and $Y$ be the coordinates of the ant after $20$ steps. Find $\\text{Var}(XY)$.",
+  "answer": "$\\tfrac{17480}{81}$",
+  "notes": "Key insight: write $XY$ as a sum over ordered pairs of steps. Let $A_i = 1$ if step $i$ goes in the $x$-direction and $B_i = 1 - A_i$, with $p = \\tfrac{1}{3}$ and $q = \\tfrac{2}{3}$. Then $X = \\sum_i A_i$, $Y = \\sum_j B_j$, and since $A_i B_i = 0$,\n$XY = \\sum_{i \\ne j} A_i B_j$, a sum of $20 \\cdot 19 = 380$ indicators.\n\nFirst moment: $\\mathbb{E}[XY] = 380\\,pq = 380 \\cdot \\tfrac{2}{9} = \\tfrac{760}{9}$. (This is the idea of [[iq-0480]], where $\\mathbb{E}[XY]$ splits into same-step and different-step pairs.)\n\nSecond moment: $(XY)^2 = \\sum A_i B_j A_k B_l$ over $i \\ne j$, $k \\ne l$. A term is $0$ unless $\\{i, k\\}$ and $\\{j, l\\}$ are disjoint (a step can’t go both ways). Sort the rest by which indices coincide:\n$i = k$, $j = l$: $20 \\cdot 19 = 380$ terms, each $pq = \\tfrac{2}{9}$.\n$i = k$, $j \\ne l$: $20 \\cdot 19 \\cdot 18 = 6840$ terms, each $pq^2 = \\tfrac{4}{27}$.\n$i \\ne k$, $j = l$: $6840$ terms, each $p^2 q = \\tfrac{2}{27}$.\nAll four different: $20 \\cdot 19 \\cdot 18 \\cdot 17 = 116280$ terms, each $p^2 q^2 = \\tfrac{4}{81}$.\nSo $\\mathbb{E}\\left[(XY)^2\\right] = \\tfrac{6840 + 82080 + 41040 + 465120}{81} = \\tfrac{595080}{81}$.\n\n$\\text{Var}(XY) = \\tfrac{595080}{81} - \\left(\\tfrac{760}{9}\\right)^2 = \\tfrac{595080 - 577600}{81} = \\tfrac{17480}{81} \\approx 215.80$.\n\nOther route: $Y = 20 - X$ with $X \\sim \\text{Binomial}\\left(20, \\tfrac{1}{3}\\right)$, so $XY = X(20 - X)$ and the variance needs $\\mathbb{E}[X^k]$ up to $k = 4$. The falling factorial moments $\\mathbb{E}[X(X-1)\\cdots(X-k+1)] = 20 \\cdot 19 \\cdots (20-k+1)\\,p^k$ give those, but the indicator count is shorter.\n\nTrap: $X$ and $Y$ are $\\textbf{NOT}$ independent (they sum to $20$), so $\\mathbb{E}[XY] \\ne \\mathbb{E}[X]\\,\\mathbb{E}[Y]$, and the variance of a product of independent variables formula doesn’t apply.",
+  "hints": [
+   "Write $X$ and $Y$ as sums of indicators, one per step. What does $XY$ look like as a sum over pairs of steps?",
+   "With $A_i = 1$ for an $x$-step and $B_j = 1 - A_j$, $XY = \\sum_{i \\ne j} A_i B_j$. For $\\mathbb{E}\\left[(XY)^2\\right]$, square this and sort the terms $A_i B_j A_k B_l$ by which indices coincide.",
+   "$\\mathbb{E}\\left[(XY)^2\\right] = 380\\,pq + 6840\\,pq^2 + 6840\\,p^2 q + 116280\\,p^2 q^2$ with $p = \\tfrac{1}{3}$, $q = \\tfrac{2}{3}$, and $\\mathbb{E}[XY] = 380\\,pq$."
+  ],
+  "tags": [
+   "Indicators",
+   "Linearity of Expectation",
+   "Variance",
+   "Binomial"
+  ],
+  "lessons": [
+   "bernoulli-binomial",
+   "expectation",
+   "variance"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 215.80246913580248
  }
 ]
