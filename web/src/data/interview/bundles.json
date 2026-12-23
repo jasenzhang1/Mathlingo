@@ -150,6 +150,7 @@
    "iq-0354",
    "iq-0362",
    "iq-0360",
+   "iq-1235",
    "iq-0357"
   ],
   "curated": false
@@ -1131,7 +1132,8 @@
    "iq-0449",
    "iq-0450",
    "iq-0451",
-   "iq-0452"
+   "iq-0452",
+   "iq-1237"
   ],
   "curated": false
  },
@@ -2609,6 +2611,61 @@
   "questions": [
    "iq-0785",
    "iq-1229"
+  ],
+  "curated": false
+ },
+ {
+  "id": "equations-1",
+  "title": "Equations 1",
+  "family": "equations",
+  "questions": [
+   "iq-0382",
+   "iq-1236"
+  ],
+  "curated": false
+ },
+ {
+  "id": "inequalities-2",
+  "title": "Largest of Three Boxes",
+  "family": "inequalities",
+  "questions": [
+   "iq-1238",
+   "iq-1239",
+   "iq-1237"
+  ],
+  "curated": false
+ },
+ {
+  "id": "matrix-attack-4",
+  "title": "Special Cells in a Grid",
+  "family": "matrix-attack",
+  "questions": [
+   "iq-1240",
+   "iq-1241"
+  ],
+  "curated": false
+ },
+ {
+  "id": "inequalities-3",
+  "title": "Threshold Questions on Two Boxes",
+  "family": "inequalities",
+  "questions": [
+   "iq-1242",
+   "iq-1243",
+   "iq-1244",
+   "iq-1245",
+   "iq-1246"
+  ],
+  "curated": false
+ },
+ {
+  "id": "sequences-3",
+  "title": "Merging Uniforms by Ratio",
+  "family": "sequences",
+  "questions": [
+   "iq-1247",
+   "iq-1248",
+   "iq-1249"
   ],
   "curated": false
  }

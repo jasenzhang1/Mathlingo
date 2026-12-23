@@ -113,6 +113,30 @@ All text fields follow the course formatting standard (CLAUDE.md and the
 | `hints` | Three hints, weakest first. (1) Point at the technique without naming the answer. (2) Set up the key quantity. (3) Give the expression that only needs evaluating. Each reveals a little more. |
 | Answer key | One number: `numericAnswer` as an **exact-form string** (`"C(10,5)/2^10"`, `"1/14"`, `"ln(2)/2"`). The script evaluates it, so the key is never a rounded copy. One formula in variables: `expressionAnswer` in plain text (`"n*(n-1)/2"`, `"p*(1-p)"`, with explicit `*` before `(`). Anything else (proofs, multi-part answers, "Alice"): neither, and the candidate self-grades. |
 
+### Pitfall follow-up
+
+Most questions should come with a **pitfall follow-up**: a second question that shows a
+plausible but wrong argument and asks the candidate to say why it fails. Write one
+whenever there is a tempting mistake: the user's own wrong attempt (always), a step that
+treats dependent events as independent, a symmetry that doesn't hold, a double count, a
+missed case, or a shortcut that only works in a special case. Skip it only when no
+believable wrong route exists.
+
+- **Question:** state the wrong argument in full, as a candidate would say it, with its
+  wrong result. Give the true value, and ask what is wrong and why the error points the
+  way it does (too big or too small). If each step is individually correct, say so, so
+  the flaw has to be in how the steps combine.
+- **Answer:** the flaw in one or two sentences. **Notes:** the precise reason, a
+  computation that shows it (for example the conditional version of each step), the
+  clean correct route, and the general lesson. **Hints:** three, as usual.
+- **Key:** none, so the candidate self-grades against the explanation.
+- **Tags:** include `Common Pitfall`. Use the section of the idea that is misused (for
+  example `360-independent-rv` for false independence) and the same family as the
+  main question.
+- **Placement:** add it right after the main question in the main question's chain
+  (`--bundle <id> --at <position after it>`), so it follows directly in a mock
+  interview. The main question's notes end with a one-line trap pointing to it.
+
 ## 7. Add it
 
 Write the draft JSON to the scratchpad (an InterviewQuestion without `id`). To create
@@ -155,6 +179,8 @@ Reply with:
   sequences agrees").
 - **Solution:** the worked solution, rendered readably.
 - **Bundle:** where the question was placed, and the chain shown with difficulties.
+- **Pitfall follow-up:** its id, the wrong argument, and the one-line reason it fails
+  (or why no follow-up was written).
 - **Adjacent questions:** the three groups from step 5.
 - **Open questions:** anything that needs the user's decision (a new section, a curated
   bundle, a draft left for review).

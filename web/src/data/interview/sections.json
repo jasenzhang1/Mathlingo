@@ -252,6 +252,12 @@
   "subtopic": "Stars and Bars"
  },
  {
+  "id": "216-stars-and-bars-inequality",
+  "number": 216,
+  "topic": "Counting Tricks",
+  "subtopic": "Stars and Bars (Inequality)"
+ },
+ {
   "id": "217-counting-sums",
   "number": 217,
   "topic": "Counting Tricks",
@@ -982,6 +988,12 @@
   "number": 851,
   "topic": "Graph Theory",
   "subtopic": "Degrees"
+ },
+ {
+  "id": "852-bipartite-graphs",
+  "number": 852,
+  "topic": "Graph Theory",
+  "subtopic": "Bipartite Graphs"
  },
  {
   "id": "860-information-theory",

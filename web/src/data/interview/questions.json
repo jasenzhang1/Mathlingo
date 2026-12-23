@@ -13176,12 +13176,15 @@
  {
   "id": "iq-0874",
   "title": "Solutions to x1 + x2 + x3 ≤ 12",
-  "section": "216-stars-and-bars",
+  "section": "216-stars-and-bars-inequality",
+  "otherSections": [
+   "216-stars-and-bars"
+  ],
   "family": null,
   "difficulty": null,
   "question": "Count the number of non-negative integer solutions to the inequality $x_1 + x_2 + x_3 \\le 12$.",
   "answer": "$455$",
-  "notes": "Equivalent to x1 + x2 + x3 + x4 + 12. This gives us 15c3 = 455",
+  "notes": "Add a slack variable $x_4 = 12 - (x_1 + x_2 + x_3) \\ge 0$. Solutions of the inequality match solutions of $x_1 + x_2 + x_3 + x_4 = 12$ in non-negative integers one-for-one, and stars and bars counts those: $\\binom{12 + 3}{3} = \\binom{15}{3} = 455$.",
   "tags": [],
   "source": "",
   "numericAnswer": 455
@@ -19707,5 +19710,433 @@
   ],
   "source": "Mathlingo",
   "numericAnswer": 215.80246913580248
+ },
+ {
+  "id": "iq-1235",
+  "title": "Four Two-Digit Numbers Summing to Three Digits",
+  "section": "216-stars-and-bars-inequality",
+  "otherSections": [
+   "311-complementary-counting"
+  ],
+  "family": "digits",
+  "difficulty": 4,
+  "question": "Four integers are chosen independently and uniformly at random from the two-digit positive integers, $10$ through $99$. The same integer may be chosen more than once. What is the probability that their sum is a three-digit number?",
+  "answer": "$1 - \\dfrac{\\binom{63}{4}}{90^4} = \\tfrac{1444763}{1458000} \\approx 0.99092$",
+  "notes": "Key insight: the sum is between $4 \\cdot 10 = 40$ and $4 \\cdot 99 = 396$, so it is a three-digit number exactly when it is at least $100$. Count the complement, sums of at most $99$.\n\nShift each number: $y_i = x_i - 10 \\in \\{0, 1, \\ldots, 89\\}$. Then $x_1 + x_2 + x_3 + x_4 \\le 99$ becomes $y_1 + y_2 + y_3 + y_4 \\le 59$. The upper limit $89$ never matters, since no $y_i$ can exceed $59$ anyway, so we are counting non-negative integer solutions of an inequality.\n\nSlack variable (as in [[iq-0874]]): set $y_5 = 59 - (y_1 + y_2 + y_3 + y_4) \\ge 0$. Solutions of the inequality match solutions of $y_1 + \\cdots + y_5 = 59$ in non-negative integers one-for-one. By stars and bars ($59$ stars, $4$ bars) there are $\\binom{59 + 4}{4} = \\binom{63}{4} = 595665$ of them.\n\nAll $90^4 = 65610000$ ordered choices are equally likely, so\n$P = 1 - \\dfrac{\\binom{63}{4}}{90^4} = 1 - \\dfrac{595665}{65610000} = \\tfrac{1444763}{1458000} \\approx 0.99092$.\n\nTrap: the choices are ordered (four independent picks), and stars and bars counts ordered tuples $(y_1, \\ldots, y_4)$, so the two match. Don’t divide by $4!$.",
+  "hints": [
+   "What is the smallest and largest possible sum? Which event is easier to count, the sum being three digits or $\\textbf{NOT}$?",
+   "Count sums of at most $99$. Substitute $y_i = x_i - 10$ to get $y_1 + y_2 + y_3 + y_4 \\le 59$ with $y_i \\ge 0$, and turn the inequality into an equation.",
+   "With a slack variable there are $\\binom{63}{4}$ solutions. The answer is $1 - \\tfrac{\\binom{63}{4}}{90^4}$."
+  ],
+  "tags": [
+   "Stars and Bars",
+   "Complementary Counting",
+   "Slack Variable"
+  ],
+  "lessons": [
+   "stars-and-bars",
+   "combinations"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.9909211248285322
+ },
+ {
+  "id": "iq-1236",
+  "title": "29 Pairwise Sums of 10 Numbers",
+  "section": "852-bipartite-graphs",
+  "otherSections": [
+   "162-system-of-equations"
+  ],
+  "family": "equations",
+  "difficulty": 8,
+  "question": "You are given $29$ distinct pairwise sums of $10$ unknown real numbers, and for each sum you know which two of the numbers it adds. What is the minimum number of the individual numbers that can be uniquely determined?",
+  "answer": "$8$",
+  "notes": "Key insight: draw a graph with the $10$ numbers as vertices and an edge $\\{i, j\\}$ for each known sum $x_i + x_j$. Then $x_i$ is determined exactly when the connected component of $i$ contains an odd cycle.\n\nWhy. If a component is bipartite, with sides $L$ and $R$, add $t$ to every number in $L$ and subtract $t$ from every number in $R$. Every known sum in that component joins $L$ to $R$, so all of them stay the same for every $t$, and $\\textbf{NOT}$ one number in the component is determined. If a component has an odd cycle $v_1 v_2 \\cdots v_{2m+1}$, the alternating sum of its edge sums is $(x_{v_1} + x_{v_2}) - (x_{v_2} + x_{v_3}) + \\cdots + (x_{v_{2m+1}} + x_{v_1}) = 2x_{v_1}$, so $x_{v_1}$ is determined. Then walking along edges, $x_j = s_{ij} - x_i$, determines every number in the component.\n\nSo the undetermined numbers are exactly those in bipartite components. Suppose $k$ numbers are undetermined. The bipartite components on those $k$ vertices have at most $\\left\\lfloor \\tfrac{k^2}{4} \\right\\rfloor$ edges, and the other $10 - k$ vertices have at most $\\binom{10 - k}{2}$ edges among themselves, with no edges between the two groups. So\n$29 \\le \\binom{10 - k}{2} + \\left\\lfloor \\tfrac{k^2}{4} \\right\\rfloor$.\nFor $k = 2$ the right side is $28 + 1 = 29$. For $k = 3$ it is $21 + 2 = 23$, and for every larger $k$ it stays below $29$ (the most is $25$, at $k = 10$). So $k \\le 2$: at least $8$ numbers are always determined.\n\nIt is attained: take all $28$ sums among $x_1, \\ldots, x_8$ (a complete graph, full of triangles) and the one sum $x_9 + x_{10}$. That is $29$ sums, the values can be chosen distinct, $x_1, \\ldots, x_8$ are determined, and $x_9, x_{10}$ are not.\n\nOther route: as a linear system, $x_i$ is determined exactly when the unit vector $\\mathbf{e}_i$ lies in the row space of the $29 \\times 10$ matrix of the sums. The graph picture is the quick way to see which rows span what.",
+  "hints": [
+   "Turn the sums into a graph: one vertex per number, one edge per known sum. When can you shift the numbers without changing any known sum?",
+   "A number is determined exactly when its connected component contains an odd cycle; a bipartite component can be shifted ($+t$ on one side, $-t$ on the other). So count how many vertices can sit in bipartite components.",
+   "With $k$ undetermined numbers there are at most $\\binom{10 - k}{2} + \\left\\lfloor \\tfrac{k^2}{4} \\right\\rfloor$ edges. Find the largest $k$ for which this is at least $29$."
+  ],
+  "tags": [
+   "Bipartite Graphs",
+   "Odd Cycles",
+   "Extremal Counting",
+   "System of Equations"
+  ],
+  "lessons": [
+   "graph-basics",
+   "graph-paths-connectivity",
+   "graph-coloring"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 8
+ },
+ {
+  "id": "iq-1237",
+  "title": "Pick the Largest of Three Boxes After One Comparison",
+  "section": "721-maximizing-single-player",
+  "otherSections": [
+   "351-law-of-total-probability"
+  ],
+  "family": "inequalities",
+  "difficulty": 8,
+  "question": "Three boxes contain numbers generated independently and uniformly between $0$ and $1$. The number in the first box is revealed to you. You are then allowed to choose any two of the three boxes and find out which of them contains the larger number, without learning any additional exact values. Finally, you must select one of the three boxes. You win if it contains the largest number. Assuming you play optimally, what is your probability of winning?",
+  "answer": "$\\dfrac{6 + \\sqrt{3}}{9} \\approx 0.85912$",
+  "notes": "Key insight: condition on the revealed number $x$ and compare just two moves. Comparing box $1$ with box $2$ is the same as comparing box $1$ with box $3$, so the only choices are “compare the two hidden numbers” or “compare $x$ with one hidden number $Y$”. Call the other hidden number $Z$.\n\nMove A, compare $Y$ and $Z$. You learn which hidden box holds $\\max(Y, Z)$, so pick either box $1$ or that box. Box $1$ wins when both hidden numbers are below $x$, probability $x^2$; the other box wins with probability $1 - x^2$. So $A(x) = \\max\\left(x^2, 1 - x^2\\right)$.\n\nMove B, compare $x$ and $Y$. If $Y > x$ (probability $1 - x$), $Y$ is uniform on $[x, 1]$ and beats $Z$ with probability $\\mathbb{E}[Y] = \\tfrac{1 + x}{2}$, so pick $Y$. If $Y < x$ (probability $x$), it is box $1$ against $Z$: box $1$ wins with probability $x$, $Z$ with $1 - x$. So $B(x) = \\tfrac{(1 - x)(1 + x)}{2} + x \\max(x, 1 - x)$, which is $\\tfrac{1 + 2x - 3x^2}{2}$ for $x < \\tfrac{1}{2}$ and $\\tfrac{1 + x^2}{2}$ for $x \\ge \\tfrac{1}{2}$.\n\nCompare. For $x < \\tfrac{1}{2}$: $A - B = \\tfrac{(1 - x)^2}{2} \\ge 0$, so A. For $\\tfrac{1}{2} \\le x < \\tfrac{1}{\\sqrt{2}}$: $1 - x^2 \\ge \\tfrac{1 + x^2}{2}$ exactly when $x^2 \\le \\tfrac{1}{3}$. For $x \\ge \\tfrac{1}{\\sqrt{2}}$: $\\tfrac{1 + x^2}{2} \\ge x^2$, so B. So the optimal play is: if $x \\le \\tfrac{1}{\\sqrt{3}} \\approx 0.577$, compare the two hidden boxes and take the winner, winning with probability $1 - x^2$; otherwise compare box $1$ with a hidden box, keep box $1$ if it wins, else take the hidden box, winning with probability $\\tfrac{1 + x^2}{2}$.\n\nAverage over $x \\sim \\text{Uniform}[0, 1]$ with $a = \\tfrac{1}{\\sqrt{3}}$:\n$P = \\int_0^a \\left(1 - x^2\\right) dx + \\int_a^1 \\tfrac{1 + x^2}{2}\\,dx = \\tfrac{2}{3} + \\tfrac{a - a^3}{2} = \\tfrac{2}{3} + \\tfrac{1}{2} \\cdot \\tfrac{1}{\\sqrt{3}} \\cdot \\tfrac{2}{3} = \\tfrac{2}{3} + \\tfrac{\\sqrt{3}}{9} = \\tfrac{6 + \\sqrt{3}}{9}$.\n\nIntuition for the threshold: a small $x$ is almost never the winner, so spend the comparison on the two hidden boxes. A large $x$ is a strong candidate, so test it directly against one rival and gamble only on the other.",
+  "hints": [
+   "Condition on the revealed value $x$. Up to relabeling there are only two comparisons worth considering. What are they?",
+   "Comparing the two hidden boxes gives $\\max\\left(x^2, 1 - x^2\\right)$. Comparing box $1$ with hidden box $Y$: if $Y > x$, pick $Y$, which wins with probability $\\tfrac{1 + x}{2}$; if $Y < x$, it is box $1$ against the last box.",
+   "The best play wins with probability $1 - x^2$ for $x \\le \\tfrac{1}{\\sqrt{3}}$ and $\\tfrac{1 + x^2}{2}$ above it. Integrate over $[0, 1]$."
+  ],
+  "tags": [
+   "Optimal Strategy",
+   "Conditional Probability",
+   "Uniform Distribution",
+   "Casework"
+  ],
+  "lessons": [
+   "conditional-probability",
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.8591167563965418
+ },
+ {
+  "id": "iq-1238",
+  "title": "Pick the Largest of Three Boxes, Nothing Revealed",
+  "section": "340-symmetry",
+  "family": "inequalities",
+  "difficulty": 2,
+  "question": "Three boxes each hold a number drawn independently and uniformly from $[0, 1]$. You see none of the numbers. You may pick any two boxes and be told which of the two holds the larger number. Then you choose one box, and you win if it holds the largest of the three numbers. With optimal play, what is your probability of winning?",
+  "answer": "$\\tfrac{2}{3}$",
+  "notes": "Key insight: with nothing revealed, the three boxes are interchangeable, so it doesn’t matter which pair you compare. Compare any two and choose the larger.\n\nThat box holds the overall largest unless the box you left out does. By symmetry each box is the largest with probability $\\tfrac{1}{3}$, so you win with probability $1 - \\tfrac{1}{3} = \\tfrac{2}{3}$.\n\nChoosing the box you left out instead wins only when it is the largest, $\\tfrac{1}{3}$, and choosing the loser of the comparison never wins. So $\\tfrac{2}{3}$ is optimal.\n\nTrap: $\\tfrac{1}{\\sqrt{2}}$ is $\\textbf{NOT}$ the answer here. It is the threshold that appears once one number is revealed.",
+  "hints": [
+   "Before anything is revealed, is any box different from the others?",
+   "After the comparison, the loser can’t be the largest. Which box should you take, and when does it lose?",
+   "You lose exactly when the box left out of the comparison is the largest, probability $\\tfrac{1}{3}$."
+  ],
+  "tags": [
+   "Symmetry",
+   "Optimal Strategy",
+   "Uniform Distribution"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.6666666666666666
+ },
+ {
+  "id": "iq-1239",
+  "title": "Largest of Three Boxes, One Revealed, Compare the Hidden Two",
+  "section": "351-law-of-total-probability",
+  "otherSections": [
+   "721-maximizing-single-player"
+  ],
+  "family": "inequalities",
+  "difficulty": 5,
+  "question": "Three boxes each hold a number drawn independently and uniformly from $[0, 1]$. You are shown the number $x$ in the first box. You are then told which of the other two boxes holds the larger number (you learn nothing else about them). Then you choose one box, and you win if it holds the largest of the three numbers. With optimal play, what is your probability of winning?",
+  "answer": "$\\dfrac{1 + \\sqrt{2}}{3} \\approx 0.80474$",
+  "notes": "Key insight: condition on $x$. Only two boxes can be the largest: box $1$, or the winner of the hidden comparison (the loser never is).\n\nBox $1$ is the largest when both hidden numbers are below $x$, probability $x^2$. Otherwise the hidden winner is, probability $1 - x^2$. So keep box $1$ when $x^2 > 1 - x^2$, that is $x > \\tfrac{1}{\\sqrt{2}}$, and take the hidden winner otherwise. Given $x$ you win with probability $\\max\\left(x^2, 1 - x^2\\right)$.\n\nAverage over $x \\sim \\text{Uniform}[0, 1]$, with $a = \\tfrac{1}{\\sqrt{2}}$:\n$P = \\int_0^a \\left(1 - x^2\\right) dx + \\int_a^1 x^2\\,dx = \\left(a - \\tfrac{a^3}{3}\\right) + \\tfrac{1 - a^3}{3} = \\tfrac{1}{3} + a - \\tfrac{2a^3}{3}$.\nSince $a^3 = \\tfrac{a}{2}$, this is $\\tfrac{1}{3} + \\tfrac{2a}{3} = \\tfrac{1 + \\sqrt{2}}{3} \\approx 0.805$.\n\nCompared with nothing revealed ($\\tfrac{2}{3}$), seeing $x$ lets you keep box $1$ when it is likely to win. If you may also choose which pair to compare, you can do better still, and the threshold drops to $\\tfrac{1}{\\sqrt{3}}$.",
+  "hints": [
+   "Condition on the revealed value $x$. After the comparison, which boxes can still be the largest?",
+   "Box $1$ is the largest with probability $x^2$, the hidden winner with probability $1 - x^2$. Pick whichever is bigger.",
+   "Integrate $\\max\\left(x^2, 1 - x^2\\right)$ over $[0, 1]$, splitting at $x = \\tfrac{1}{\\sqrt{2}}$."
+  ],
+  "tags": [
+   "Conditional Probability",
+   "Optimal Strategy",
+   "Uniform Distribution"
+  ],
+  "lessons": [
+   "conditional-probability",
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.8047378541243649
+ },
+ {
+  "id": "iq-1240",
+  "title": "Variance of Special Cells in a 6×6 Grid",
+  "section": "473-linearity-of-expectation-indicators",
+  "otherSections": [
+   "503-definition"
+  ],
+  "family": "matrix-attack",
+  "difficulty": 7,
+  "question": "A $6 \\times 6$ grid is filled with $36$ numbers generated independently and uniformly between $0$ and $1$. A cell is called special if its number is the largest number in both its row and its column. Let $X$ denote the number of special cells. Find $\\text{Var}(X)$.",
+  "answer": "$\\tfrac{90}{121}$",
+  "notes": "Key insight: write $X = \\sum I_{c}$ over the $36$ cells, with $I_c = 1$ if cell $c$ is special. Cell $c$ is special when it is the largest of the $11$ cells in its row and column, so $P(I_c = 1) = \\tfrac{1}{11}$ and $\\mathbb{E}[X] = \\tfrac{36}{11}$.\n\n$\\text{Var}(X) = \\sum_c \\text{Var}(I_c) + \\sum_{c \\ne d} \\text{Cov}(I_c, I_d)$, over ordered pairs. Split the pairs by position:\nSame cell: $36$ terms of $\\text{Var}(I_c) = \\tfrac{1}{11} \\cdot \\tfrac{10}{11} = \\tfrac{10}{121}$, total $\\tfrac{360}{121}$.\nSame row or same column: two cells in one row can’t both be the largest of that row, so $\\mathbb{E}[I_c I_d] = 0$ and $\\text{Cov} = -\\tfrac{1}{121}$. There are $36 \\cdot 10 = 360$ such ordered pairs ($5$ others in the row, $5$ in the column), total $-\\tfrac{360}{121}$.\nDifferent row and column: $36 \\cdot 25 = 900$ ordered pairs, each with $\\text{Cov} = \\mathbb{E}[I_c I_d] - \\tfrac{1}{121}$.\n\nThe hard part is $\\mathbb{E}[I_c I_d]$ for cells $x$ and $y$ in different rows and columns. Their rows and columns cover $11 + 11 - 2 = 20$ cells: $x$, $y$, $8$ cells only on $x$’s lines, $8$ only on $y$’s lines, and the $2$ cells where $x$’s row meets $y$’s column and vice versa. Every one of the $20$ is on a line of $x$ or of $y$, so if both are special, the largest of the $20$ must be $x$ or $y$, each with probability $\\tfrac{1}{20}$. Say it is $x$. Then $x$ is automatically special, and $y$ must be the largest of its own $11$ cells, none of which is $x$: probability $\\tfrac{1}{11}$. So\n$\\mathbb{E}[I_c I_d] = 2 \\cdot \\tfrac{1}{20} \\cdot \\tfrac{1}{11} = \\tfrac{1}{110}$ and $\\text{Cov} = \\tfrac{1}{110} - \\tfrac{1}{121} = \\tfrac{1}{1210}$.\n\nTotal: $\\text{Var}(X) = \\tfrac{360}{121} - \\tfrac{360}{121} + 900 \\cdot \\tfrac{1}{1210} = \\tfrac{90}{121} \\approx 0.744$.\n\nMethod $2$ is the same count: $\\mathbb{E}[X^2] = \\tfrac{36}{11} + 900 \\cdot \\tfrac{1}{110} = \\tfrac{126}{11}$, so $\\text{Var}(X) = \\tfrac{126}{11} - \\left(\\tfrac{36}{11}\\right)^2 = \\tfrac{1386 - 1296}{121} = \\tfrac{90}{121}$.\n\nTrap: $\\mathbb{E}[I_c I_d]$ is $\\textbf{NOT}$ $\\tfrac{1}{9} \\cdot \\tfrac{1}{9} \\cdot \\tfrac{1}{6}$. The follow-up question explains why.",
+  "hints": [
+   "Write $X$ as a sum of indicators, one per cell. What is the chance a given cell is special?",
+   "Split the covariance terms into pairs in the same row or column and pairs in different rows and columns. Two cells in the same row can’t both be special.",
+   "For two cells in different rows and columns, look at the $20$ cells on their lines: the largest of the $20$ must be one of the two cells. That gives $\\mathbb{E}[I_c I_d] = 2 \\cdot \\tfrac{1}{20} \\cdot \\tfrac{1}{11}$."
+  ],
+  "tags": [
+   "Indicators",
+   "Covariance",
+   "Variance",
+   "Symmetry"
+  ],
+  "lessons": [
+   "expectation",
+   "variance",
+   "covariance"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.743801652892562
+ },
+ {
+  "id": "iq-1241",
+  "title": "Why 1/9 · 1/9 · 1/6 Undercounts Two Special Cells",
+  "section": "360-independent-rv",
+  "otherSections": [
+   "350-conditional-probability"
+  ],
+  "family": "matrix-attack",
+  "difficulty": 7,
+  "question": "A $6 \\times 6$ grid is filled with $36$ independent $\\text{Uniform}[0, 1]$ numbers. A cell is special if it holds the largest number in both its row and its column. Take two cells $x$ and $y$ in different rows and different columns.\n\nA candidate argues: let $a$ be the $8$ cells on $x$’s row or column only, $b$ the $8$ cells on $y$’s row or column only, and $c$ the $2$ cells shared by both. $P(x \\text{ beats every } a) = \\tfrac{1}{9}$, $P(y \\text{ beats every } b) = \\tfrac{1}{9}$, and $P(x \\text{ and } y \\text{ both beat both } c) = \\tfrac{1}{6}$. So $P(\\text{both special}) = \\tfrac{1}{9} \\cdot \\tfrac{1}{9} \\cdot \\tfrac{1}{6} = \\tfrac{1}{486}$.\n\nThe true value is $\\tfrac{1}{110}$. Each of the three probabilities is correct. What is wrong with the argument, and why does it come out too small?",
+  "answer": "The three events are $\\textbf{NOT}$ independent, so their probabilities can’t be multiplied. They are positively correlated: each says $x$ or $y$ is large, and a large $x$ or $y$ makes the others more likely. Multiplying ignores that, so the product is too small.",
+  "notes": "Key insight: multiplying probabilities needs independence, and these three events all depend on the same two numbers $x$ and $y$.\n\nCondition on the values $x$ and $y$. Then the three events $\\textbf{are}$ independent, because they involve disjoint sets of other cells: $P(\\text{beats every } a \\mid x) = x^8$, $P(\\text{beats every } b \\mid y) = y^8$, and $P(\\text{both beat both } c \\mid x, y) = \\min(x, y)^2$. So the true probability is\n$\\mathbb{E}\\left[x^8 \\, y^8 \\min(x, y)^2\\right] = 2\\int_0^1 \\int_0^x x^8 y^{10}\\,dy\\,dx = 2\\int_0^1 \\tfrac{x^{19}}{11}\\,dx = \\tfrac{2}{220} = \\tfrac{1}{110}$.\n\nThe candidate computed $\\mathbb{E}[x^8] = \\tfrac{1}{9}$, $\\mathbb{E}[y^8] = \\tfrac{1}{9}$ and $\\mathbb{E}\\left[\\min(x, y)^2\\right] = \\tfrac{1}{6}$ and multiplied them. That is the expectation of each factor separately, $\\textbf{NOT}$ the expectation of the product. All three factors increase as $x$ and $y$ grow, so they are positively correlated, and for positively correlated quantities $\\mathbb{E}[UVW] > \\mathbb{E}[U]\\,\\mathbb{E}[V]\\,\\mathbb{E}[W]$. That is why $\\tfrac{1}{486}$ is too small.\n\nConcretely: once you know $x$ beats its $8$ cells in $a$, $x$ is distributed like the largest of $9$ uniforms, with mean $\\tfrac{9}{10}$. It then beats a given cell in $c$ with probability $\\tfrac{9}{10}$, $\\textbf{NOT}$ $\\tfrac{1}{2}$. Learning one event makes the others much more likely.\n\nThe clean count avoids conditioning altogether. Of the $20$ cells on the lines of $x$ and $y$, the largest must be $x$ or $y$ (probability $\\tfrac{2}{20}$). Then the other one must be the largest of its own $11$ cells (probability $\\tfrac{1}{11}$), giving $\\tfrac{1}{110}$.\n\nGeneral lesson: “multiply the probabilities” is only safe when the events are independent. Events about the same random quantity are usually dependent, and if they all push it the same way, multiplying undercounts.",
+  "hints": [
+   "When is it legitimate to multiply probabilities of events?",
+   "Condition on the values of $x$ and $y$. What are the three probabilities then, and are the events independent given $x$ and $y$?",
+   "Given $x$ and $y$, the probabilities are $x^8$, $y^8$ and $\\min(x, y)^2$. Compare $\\mathbb{E}\\left[x^8 y^8 \\min(x, y)^2\\right]$ with $\\mathbb{E}[x^8]\\,\\mathbb{E}[y^8]\\,\\mathbb{E}\\left[\\min(x, y)^2\\right]$."
+  ],
+  "tags": [
+   "Common Pitfall",
+   "Independence",
+   "Conditional Probability",
+   "Positive Correlation"
+  ],
+  "lessons": [
+   "conditional-probability",
+   "expectation"
+  ],
+  "source": "Mathlingo"
+ },
+ {
+  "id": "iq-1242",
+  "title": "One Threshold Question per Box, Pick the Larger",
+  "section": "721-maximizing-single-player",
+  "otherSections": [
+   "321-geometric-probability"
+  ],
+  "family": "inequalities",
+  "difficulty": 6,
+  "question": "Two boxes contain numbers $X$ and $Y$, each generated independently and uniformly between $0$ and $1$. You cannot see either number, but you are allowed to ask one yes-or-no question about each box. Each question must be of the form “Is the number greater than $t$?”, where you choose the threshold $t$. Both thresholds must be decided before receiving either answer. After receiving both answers, you must select the box containing the larger number. Under optimal play, what is the probability of selecting the correct box?",
+  "answer": "$\\tfrac{5}{6}$",
+  "notes": "Key insight: picture $(X, Y)$ as a uniform point in the unit square. The two questions cut it into four rectangles, and the diagonal $y = x$ splits the square into the region where $X$ wins and the region where $Y$ wins. In each rectangle you pick the box that wins on more of it, so you lose only where a rectangle straddles the diagonal on its smaller side.\n\nUse different thresholds, $s$ for $X$ and $t$ for $Y$ with $s \\le t$ (equal thresholds waste information). The four answers:\n$X \\le s$, $Y > t$: $Y$ is certainly larger. No error.\n$X > s$, $Y \\le t$: pick $X$. You lose only when $s < X < Y \\le t$, a triangle of area $\\tfrac{(t - s)^2}{2}$.\n$X \\le s$, $Y \\le t$: pick $Y$. You lose only when $Y < X \\le s$, area $\\tfrac{s^2}{2}$.\n$X > s$, $Y > t$: pick $Y$. You lose only when $t < Y < X$, area $\\tfrac{(1 - t)^2}{2}$.\n\nSo the losing area is $\\tfrac{1}{2}\\left[s^2 + (t - s)^2 + (1 - t)^2\\right]$: half the sum of squares of three gaps that add up to $1$. A sum of squares with a fixed total is smallest when the parts are equal, so $s = \\tfrac{1}{3}$, $t = \\tfrac{2}{3}$, and the losing area is $\\tfrac{1}{2} \\cdot 3 \\cdot \\tfrac{1}{9} = \\tfrac{1}{6}$.\n\n$P(\\text{correct}) = 1 - \\tfrac{1}{6} = \\tfrac{5}{6}$. The strategy: ask “$X > \\tfrac{1}{3}$?” and “$Y > \\tfrac{2}{3}$?”, and pick $X$ only if $X$ says yes and $Y$ says no.\n\nTrap: the symmetric choice $s = t = \\tfrac{1}{2}$ gives only $\\tfrac{3}{4}$. The follow-up question asks why symmetry misleads here.",
+  "hints": [
+   "Draw $(X, Y)$ as a point in the unit square, with the two threshold lines and the diagonal $y = x$. Where can you make a mistake?",
+   "With thresholds $s \\le t$, in each of the four answer rectangles pick the box that wins on more of it. The mistakes are three triangles on the diagonal.",
+   "The losing area is $\\tfrac{1}{2}\\left[s^2 + (t - s)^2 + (1 - t)^2\\right]$. Minimize it."
+  ],
+  "tags": [
+   "Optimal Strategy",
+   "Geometric Probability",
+   "Uniform Distribution"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.8333333333333334
+ },
+ {
+  "id": "iq-1243",
+  "title": "Why Equal Thresholds Fail for Two Boxes",
+  "section": "340-symmetry",
+  "otherSections": [
+   "721-maximizing-single-player"
+  ],
+  "family": "inequalities",
+  "difficulty": 5,
+  "question": "Two boxes hold independent $\\text{Uniform}[0, 1]$ numbers $X$ and $Y$. You may ask “Is the number greater than $t$?” once about each box, choosing both thresholds in advance, and then you must pick the box with the larger number.\n\nA candidate argues: the two boxes are identical, so by symmetry the optimal thresholds must be equal, and the best equal threshold is $t = \\tfrac{1}{2}$. If the answers differ you pick the “yes” box and are always right; if they agree you guess and are right half the time. So $P = \\tfrac{1}{2} + \\tfrac{1}{2} \\cdot \\tfrac{1}{2} = \\tfrac{3}{4}$.\n\nThe true optimum is $\\tfrac{5}{6}$. The computation of $\\tfrac{3}{4}$ for $t = \\tfrac{1}{2}$ is correct. What is wrong with the argument, and why does it come out too small?",
+  "answer": "A symmetric problem need $\\textbf{NOT}$ have a symmetric optimal strategy. Equal thresholds give the same information about both boxes, so when the answers agree they say nothing about which is larger. Different thresholds, $\\tfrac{1}{3}$ and $\\tfrac{2}{3}$, make every answer pair informative, so the symmetric guess is too small.",
+  "notes": "Key insight: symmetry of the problem only says that if $(s, t)$ is optimal, so is $(t, s)$. It does $\\textbf{NOT}$ say the optimum has $s = t$. Here the optimum breaks the symmetry, and the two mirror-image strategies are equally good.\n\nWhy equal thresholds waste information: with $s = t$, the answers “yes, yes” and “no, no” leave both numbers in the same interval, where each is equally likely to be larger, so half the time you guess wrong. That costs two triangles of area $\\tfrac{1}{8}$ each, a loss of $\\tfrac{1}{4}$.\n\nWith $s < t$, every answer pair tells you something. “$X$ yes, $Y$ no” puts $X$ in $(s, 1)$ and $Y$ in $(0, t)$, and $X$ wins on most of that; both “yes” means $Y$ cleared the higher bar; and so on. The losses shrink to three small triangles with total area $\\tfrac{1}{2}\\left[s^2 + (t - s)^2 + (1 - t)^2\\right]$, which is $\\tfrac{1}{6}$ at $s = \\tfrac{1}{3}$, $t = \\tfrac{2}{3}$.\n\nSo $\\tfrac{3}{4}$ is the best of the symmetric strategies, but the symmetric strategies are not the best strategies, and the best one reaches $\\tfrac{5}{6}$.\n\nGeneral lesson: when an optimum is found by symmetry, check that restricting to symmetric choices loses nothing. Symmetric problems often have asymmetric optima that come in mirror-image pairs.",
+  "hints": [
+   "What does the symmetry of the problem actually guarantee about the optimal thresholds?",
+   "With equal thresholds, what do the answers “yes, yes” and “no, no” tell you about which number is larger?",
+   "Compare the losing area for $s = t = \\tfrac{1}{2}$ with that for $s = \\tfrac{1}{3}$, $t = \\tfrac{2}{3}$."
+  ],
+  "tags": [
+   "Common Pitfall",
+   "Symmetry",
+   "Optimal Strategy"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo"
+ },
+ {
+  "id": "iq-1244",
+  "title": "Does Choosing the Second Threshold Later Help?",
+  "section": "721-maximizing-single-player",
+  "otherSections": [
+   "360-independent-rv"
+  ],
+  "family": "inequalities",
+  "difficulty": 4,
+  "question": "Two boxes contain numbers $X$ and $Y$, each generated independently and uniformly between $0$ and $1$. You cannot see either number, but you may ask one yes-or-no question about each box, of the form “Is the number greater than $t$?”, choosing the threshold $t$. Afterwards you must select the box containing the larger number.\n\nWhen both thresholds must be fixed in advance, the best you can do is $\\tfrac{5}{6}$. Now suppose the threshold for the second box may be chosen after hearing the answer about the first box. Before solving, will the optimal probability of picking the larger box be larger than, smaller than, or equal to $\\tfrac{5}{6}$? Explain why.",
+  "answer": "Larger. It can’t be smaller, since any fixed pair of thresholds is still allowed (just ignore the first answer). It is strictly larger, because after the first answer the best place to ask about $Y$ is different for the two answers.",
+  "notes": "Key insight: more freedom can only help. Every strategy with both thresholds fixed in advance is still available when you may wait, because you can choose the same second threshold whatever the first answer is. So the optimum is at least $\\tfrac{5}{6}$.\n\nWhy strictly larger: the first answer tells you which interval $X$ is in, $[0, s]$ or $(s, 1]$. To decide whether $Y$ beats $X$, the useful question about $Y$ splits $X$’s interval in the middle, and the two intervals have different middles. A fixed threshold can only sit in the middle of one of them. With $s = \\tfrac{1}{3}$ and $t = \\tfrac{2}{3}$, it serves the upper interval, and the lower interval $[0, \\tfrac{1}{3}]$ gets no useful split at all.\n\nTrap: “$X$ and $Y$ are independent, so the answer about $X$ tells you nothing about $Y$, and waiting can’t help.” Independence means the answer doesn’t change where $Y$ is likely to be. It still tells you where $X$ is, and that is exactly what decides which question about $Y$ is worth asking. The answer turns out to be $\\tfrac{7}{8}$.",
+  "hints": [
+   "Is every strategy from the fixed-threshold version still allowed when you may wait?",
+   "After the first answer you know which interval $X$ lies in. Where should the threshold for $Y$ go to best decide whether $Y > X$?",
+   "The best second threshold is the middle of $X$’s interval, and the two possible intervals have different middles. A fixed threshold can’t be in both."
+  ],
+  "tags": [
+   "Optimal Strategy",
+   "Adaptive Strategy",
+   "Independence"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo"
+ },
+ {
+  "id": "iq-1245",
+  "title": "Threshold Questions on Two Boxes, Second Chosen After the First",
+  "section": "721-maximizing-single-player",
+  "otherSections": [
+   "321-geometric-probability"
+  ],
+  "family": "inequalities",
+  "difficulty": 6,
+  "question": "Two boxes contain numbers $X$ and $Y$, each generated independently and uniformly between $0$ and $1$. You cannot see either number, but you are allowed to ask one yes-or-no question about each box. Each question must be of the form “Is the number greater than $t$?”, where you can choose the threshold $t$. The threshold for the second box can be decided after receiving the answer for the first box. After receiving both answers, you must select the box containing the larger number. Under optimal play, what is the probability of selecting the correct box?",
+  "answer": "$\\tfrac{7}{8}$",
+  "notes": "Key insight: picture $(X, Y)$ as a uniform point in the unit square, as in [[iq-1242]]: the question about $X$ cuts it into two vertical strips, the question about $Y$ cuts a strip horizontally, and in each piece you pick the box that wins on more of it. You lose only on the parts of a piece on the wrong side of the diagonal $y = x$. Now the cut for $Y$ can be different in each strip.\n\nOne strip. Say $X$ is known to lie in $[a, b]$, of width $L = b - a$, and you ask “$Y > t$?” with $a \\le t \\le b$. If yes, pick $Y$: you lose only when $t < Y < X$, a triangle of area $\\tfrac{(b - t)^2}{2}$. If no, pick $X$: you lose only when $X < Y \\le t$, area $\\tfrac{(t - a)^2}{2}$. The total $\\tfrac{(t - a)^2 + (b - t)^2}{2}$ is smallest at the midpoint, $t = \\tfrac{a + b}{2}$, where it is $\\tfrac{L^2}{4}$. (A threshold outside $[a, b]$ splits nothing useful and loses $\\tfrac{L^2}{2}$.)\n\nBoth strips. With first threshold $s$, the strips have widths $s$ and $1 - s$, so the losing area is $\\tfrac{s^2 + (1 - s)^2}{4}$, smallest at $s = \\tfrac{1}{2}$: $\\tfrac{1}{4} \\cdot \\tfrac{1}{2} = \\tfrac{1}{8}$. These are four right isosceles triangles with legs $\\tfrac{1}{4}$, each of area $\\tfrac{1}{32}$.\n\n$P(\\text{correct}) = 1 - \\tfrac{1}{8} = \\tfrac{7}{8}$. The strategy: ask “$X > \\tfrac{1}{2}$?”. If yes, ask “$Y > \\tfrac{3}{4}$?”; if no, ask “$Y > \\tfrac{1}{4}$?”. Pick $Y$ exactly when $Y$ says yes.\n\nCompared with fixing both thresholds in advance ($\\tfrac{5}{6}$), waiting gains $\\tfrac{1}{24}$. The next question asks where that area comes from.",
+  "hints": [
+   "Draw the unit square with the diagonal $y = x$. After the first answer, $X$ is in a known strip. Where should the threshold for $Y$ go within that strip?",
+   "If $X$ is in a strip of width $L$ and you put the threshold for $Y$ at the strip’s midpoint, you lose two triangles with total area $\\tfrac{L^2}{4}$.",
+   "The total loss is $\\tfrac{s^2 + (1 - s)^2}{4}$ for first threshold $s$. Minimize it."
+  ],
+  "tags": [
+   "Optimal Strategy",
+   "Adaptive Strategy",
+   "Geometric Probability"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.875
+ },
+ {
+  "id": "iq-1246",
+  "title": "Where Waiting on the Second Threshold Gains 1/24",
+  "section": "321-geometric-probability",
+  "otherSections": [
+   "721-maximizing-single-player"
+  ],
+  "family": "inequalities",
+  "difficulty": 6,
+  "question": "Two boxes contain numbers $X$ and $Y$, each generated independently and uniformly between $0$ and $1$. You cannot see either number, but you may ask one yes-or-no question about each box, of the form “Is the number greater than $t$?”, choosing the threshold $t$. Afterwards you must select the box containing the larger number.\n\nIf both thresholds are fixed in advance, the best probability of picking the larger box is $\\tfrac{5}{6}$. If the second threshold may be chosen after hearing the first answer, it is $\\tfrac{7}{8}$. By how much does waiting raise the probability, and where, in the picture of $(X, Y)$ in the unit square, does that extra area come from?",
+  "answer": "$\\tfrac{1}{24}$",
+  "notes": "Key insight: in both versions you lose on small triangles along the diagonal $y = x$. Fixed thresholds lose three triangles with legs $\\tfrac{1}{3}$; waiting loses four triangles with legs $\\tfrac{1}{4}$. The gain is $3 \\cdot \\tfrac{1}{18} - 4 \\cdot \\tfrac{1}{32} = \\tfrac{1}{6} - \\tfrac{1}{8} = \\tfrac{1}{24}$.\n\nWhere it comes from. If $X$ is known to lie in a strip of width $L$, the best question about $Y$ cuts at the strip’s midpoint and loses $\\tfrac{L^2}{4}$; a cut outside the strip loses $\\tfrac{L^2}{2}$.\n\nFixed thresholds ($s = \\tfrac{1}{3}$, $t = \\tfrac{2}{3}$): the one cut for $Y$ must serve both strips. It sits at the midpoint of the upper strip $\\left(\\tfrac{1}{3}, 1\\right]$, losing $\\tfrac{1}{4} \\cdot \\left(\\tfrac{2}{3}\\right)^2 = \\tfrac{1}{9}$, and lies above the lower strip $[0, \\tfrac{1}{3}]$, which loses $\\tfrac{1}{2} \\cdot \\left(\\tfrac{1}{3}\\right)^2 = \\tfrac{1}{18}$. Total $\\tfrac{1}{6}$.\n\nStep $1$, let the lower strip have its own cut at its midpoint $\\tfrac{1}{6}$: its loss halves from $\\tfrac{1}{18}$ to $\\tfrac{1}{36}$. Gain $\\tfrac{1}{36}$, giving $\\tfrac{31}{36}$.\nStep $2$, now that both strips are cut at their midpoints, the loss $\\tfrac{s^2 + (1 - s)^2}{4}$ is no longer best at $s = \\tfrac{1}{3}$. Moving the first cut to $s = \\tfrac{1}{2}$ takes it from $\\tfrac{5}{36}$ to $\\tfrac{1}{8}$. Gain $\\tfrac{1}{72}$.\n\nTotal gain: $\\tfrac{1}{36} + \\tfrac{1}{72} = \\tfrac{1}{24}$, from $\\tfrac{5}{6}$ to $\\tfrac{7}{8}$. Most of it is the lower strip finally getting a useful question about $Y$; the rest is rebalancing the first cut once both strips are treated alike.",
+  "hints": [
+   "Write the loss in each version as a sum of triangles along the diagonal. How many, and how big?",
+   "With fixed thresholds $\\tfrac{1}{3}$ and $\\tfrac{2}{3}$, which strip of $X$ does the cut for $Y$ actually help?",
+   "Compare three triangles of area $\\tfrac{1}{18}$ with four of area $\\tfrac{1}{32}$. Then split the gain into giving the lower strip its own cut, and moving the first cut from $\\tfrac{1}{3}$ to $\\tfrac{1}{2}$."
+  ],
+  "tags": [
+   "Geometric Probability",
+   "Adaptive Strategy",
+   "Optimal Strategy"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.041666666666666664
+ },
+ {
+  "id": "iq-1247",
+  "title": "Smaller Over Larger of Two Uniforms",
+  "section": "344-symmetry-continuous-rv",
+  "otherSections": [
+   "321-geometric-probability"
+  ],
+  "family": "sequences",
+  "difficulty": 3,
+  "question": "Two numbers $X$ and $Y$ are generated independently and uniformly between $0$ and $1$. Let $Z = \\dfrac{\\min(X, Y)}{\\max(X, Y)}$. What is $P(Z > 0.9)$?",
+  "answer": "$\\tfrac{1}{10}$",
+  "notes": "Key insight: $Z$ is itself $\\text{Uniform}[0, 1]$.\n\nFor $0 \\le z \\le 1$, $Z \\le z$ means $\\min(X, Y) \\le z \\max(X, Y)$. By symmetry between $X$ and $Y$, this is twice the probability of the case where $X$ is the smaller: $P(Z \\le z) = 2\\,P(X < Y,\\ X \\le zY)$. Since $z \\le 1$, the condition $X \\le zY$ already forces $X \\le Y$, so $P(Z \\le z) = 2\\,P(X \\le zY)$.\n\nCondition on $Y = y$: $P(X \\le zy) = zy$. So $P(Z \\le z) = 2\\int_0^1 zy\\,dy = 2 \\cdot \\tfrac{z}{2} = z$. That is the CDF of $\\text{Uniform}[0, 1]$.\n\nGeometrically: $X \\le zY$ is a triangle with vertices $(0, 0)$, $(0, 1)$, $(z, 1)$ and area $\\tfrac{z}{2}$; its mirror image across $y = x$ gives the other $\\tfrac{z}{2}$.\n\nSo $P(Z > 0.9) = 1 - 0.9 = \\tfrac{1}{10}$.",
+  "hints": [
+   "Find the whole distribution of $Z$, not just this one probability.",
+   "By symmetry, $P(Z \\le z) = 2\\,P(X \\le zY)$. Compute it by conditioning on $Y$.",
+   "$P(Z \\le z) = 2\\int_0^1 zy\\,dy$."
+  ],
+  "tags": [
+   "Symmetry",
+   "Uniform Distribution",
+   "Ratio"
+  ],
+  "lessons": [
+   "uniform-distribution",
+   "cdf"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.1
+ },
+ {
+  "id": "iq-1248",
+  "title": "Merging 100 Uniforms by Smaller Over Larger",
+  "section": "344-symmetry-continuous-rv",
+  "otherSections": [
+   "321-geometric-probability",
+   "141-simple-induction"
+  ],
+  "family": "sequences",
+  "difficulty": 8,
+  "question": "$100$ numbers are generated independently and uniformly between $0$ and $1$. At every step, two of the remaining numbers are selected uniformly at random. The smaller number is divided by the larger number, and the two numbers are replaced by this ratio. For example, if the selected numbers are $0.3$ and $0.6$, they are replaced by $0.5$. This process continues until only one number remains. What is the probability that the final number is greater than $0.9$?",
+  "answer": "$\\tfrac{1}{10}$",
+  "notes": "Key insight: one merge turns two independent $\\text{Uniform}[0, 1]$ numbers into a single $\\text{Uniform}[0, 1]$ number that is independent of everything else. So the remaining numbers are always independent uniforms, and the last one is $\\text{Uniform}[0, 1]$.\n\nStep 1: the ratio of two uniforms is uniform. This is [[iq-1247]]; here is the full proof. Let $X, Y$ be independent $\\text{Uniform}[0, 1]$ and $Z = \\tfrac{\\min(X, Y)}{\\max(X, Y)}$. For $0 \\le z \\le 1$, by symmetry between $X$ and $Y$, $P(Z \\le z) = 2\\,P(X < Y,\\ X \\le zY) = 2\\,P(X \\le zY)$, because $X \\le zY$ already forces $X \\le Y$. Conditioning on $Y = y$ gives $P(X \\le zy) = zy$, so $P(Z \\le z) = 2\\int_0^1 zy\\,dy = z$. That is the $\\text{Uniform}[0, 1]$ CDF.\n\nStep 2: independence survives. The new number is a function of the two removed numbers only, and those were independent of the numbers left behind. Which pair is chosen does not depend on the values. So after a merge the bag again holds independent $\\text{Uniform}[0, 1]$ numbers, one fewer than before.\n\nStep 3: induction. Start with $100$ independent uniforms. Each of the $99$ merges keeps the bag in that state, so the final number is $\\text{Uniform}[0, 1]$, and $P(\\text{final} > 0.9) = 1 - 0.9 = \\tfrac{1}{10}$.\n\nThe $100$, the random choice of pairs and the threshold are all red herrings: for any starting count and any $c \\in [0, 1]$, $P(\\text{final} > c) = 1 - c$.\n\nTrap: “each merge shrinks the numbers, so after $99$ merges the result is tiny” gives an answer near $0$. The follow-up question asks why that is wrong.",
+  "hints": [
+   "Forget the $100$ numbers for a moment. With just two independent uniforms, what is the distribution of smaller over larger?",
+   "$P\\left(\\tfrac{\\min}{\\max} \\le z\\right) = 2\\,P(X \\le zY)$ by symmetry. Compute it by conditioning on $Y$.",
+   "It equals $z$, so the ratio is again $\\text{Uniform}[0, 1]$, and it is independent of the numbers not chosen. What does that say about the bag after every step?"
+  ],
+  "tags": [
+   "Symmetry",
+   "Uniform Distribution",
+   "Induction"
+  ],
+  "lessons": [
+   "uniform-distribution",
+   "cdf"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.1
+ },
+ {
+  "id": "iq-1249",
+  "title": "Why Merging Uniforms Does Not Shrink Them",
+  "section": "520-uniform-distribution",
+  "otherSections": [
+   "344-symmetry-continuous-rv"
+  ],
+  "family": "sequences",
+  "difficulty": 5,
+  "question": "$100$ independent $\\text{Uniform}[0, 1]$ numbers are merged two at a time: each step replaces two of them by the smaller divided by the larger, until one number remains.\n\nA candidate argues: each merge produces a ratio that is at most $1$ and is $\\tfrac{1}{2}$ on average. The final number is built out of $99$ merges, like a product of many numbers below $1$, so it should be very small. Hence $P(\\text{final} > 0.9)$ is essentially $0$.\n\nThe true value is $\\tfrac{1}{10}$. What is wrong with the argument, and why does it come out too small?",
+  "answer": "A merge does $\\textbf{NOT}$ shrink anything: dividing by the larger number, which is at most $1$, makes the ratio at least as big as the smaller input, and for two uniforms the ratio is exactly $\\text{Uniform}[0, 1]$ again. The final number has the same distribution as each starting number, so the “compounding shrinkage” is imagined and the estimate of $0$ is far too small.",
+  "notes": "Key insight: the uniform distribution is a fixed point of the merge. Smaller over larger of two independent uniforms is again $\\text{Uniform}[0, 1]$, since $P(Z \\le z) = 2\\int_0^1 zy\\,dy = z$. Repeating a step that leaves the distribution unchanged cannot drift it anywhere.\n\nWhere the intuition fails: the final number is $\\textbf{NOT}$ a product of $99$ numbers below $1$. Each merge divides by the larger number, and since $\\max(X, Y) \\le 1$, the ratio $\\tfrac{\\min}{\\max}$ is at least $\\min(X, Y)$. The division undoes shrinkage instead of compounding it. And “$\\tfrac{1}{2}$ on average” is no evidence of shrinking: the inputs also average $\\tfrac{1}{2}$.\n\nContrast with an operation that really shrinks: replacing two numbers by their product. Then each merge multiplies means, and the final number is the product of all $100$ uniforms, with mean $2^{-100}$, so $P(\\text{final} > 0.9)$ is essentially $0$. The candidate’s argument is right for the product and wrong for the ratio.\n\nCorrect route: the ratio of two independent uniforms is uniform, and it is independent of the numbers not chosen, so by induction the bag always holds independent uniforms and the final number is $\\text{Uniform}[0, 1]$, giving $\\tfrac{1}{10}$.\n\nGeneral lesson: before assuming a repeated operation drifts toward $0$ or $1$, check what one application does to the distribution. If the output has the same distribution as the input, the answer after any number of steps is the answer after zero steps.",
+  "hints": [
+   "Compare $\\tfrac{\\min(X, Y)}{\\max(X, Y)}$ with $\\min(X, Y)$. Which is bigger?",
+   "What is the distribution of $\\tfrac{\\min(X, Y)}{\\max(X, Y)}$ for two independent uniforms?",
+   "Contrast with replacing the two numbers by their product $XY$. What happens to the mean after each merge there?"
+  ],
+  "tags": [
+   "Common Pitfall",
+   "Uniform Distribution",
+   "Symmetry"
+  ],
+  "lessons": [
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo"
  }
 ]
