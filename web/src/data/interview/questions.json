@@ -20138,5 +20138,1326 @@
    "uniform-distribution"
   ],
   "source": "Mathlingo"
+ },
+ {
+  "id": "iq-1250",
+  "title": "Estimating the Square Root of 101",
+  "section": "111-taylor-series",
+  "family": null,
+  "difficulty": 2,
+  "question": "Without a calculator, estimate $\\sqrt{101}$ to $4$ decimal places.",
+  "answer": "$\\sqrt{101} \\approx 10.0499$",
+  "notes": "Key insight: write $\\sqrt{101} = 10\\sqrt{1 + 0.01}$ and expand $\\sqrt{1 + x} = 1 + \\tfrac{x}{2} - \\tfrac{x^2}{8} + \\dots$ for small $x$.\n\n$10\\left(1 + 0.005 - 0.0000125\\right) = 10.049875$. The next term, $10 \\cdot \\tfrac{x^3}{16} = 6.25 \\times 10^{-7}$, cannot change the fourth decimal, so $\\sqrt{101} \\approx 10.0499$.\n\nTrap: stopping at the linear term gives $10.05$, which is off in the fourth decimal. Always ask how big the first dropped term is.",
+  "hints": [
+   "Factor out the nearest perfect square.",
+   "$\\sqrt{101} = 10\\sqrt{1 + x}$ with $x = 0.01$. Expand in powers of $x$.",
+   "$\\sqrt{1 + x} \\approx 1 + \\tfrac{x}{2} - \\tfrac{x^2}{8}$."
+  ],
+  "tags": [
+   "Taylor Series",
+   "Estimation"
+  ],
+  "lessons": [
+   "taylor-series",
+   "linear-approximation"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 10.04987562112089,
+  "numericPrecision": 4,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the exact value. Suggested placement: Taylor Series has no questions yet; could open a chain with the birthday estimate."
+ },
+ {
+  "id": "iq-1251",
+  "title": "Birthday Threshold by Exponential Approximation",
+  "section": "111-taylor-series",
+  "otherSections": [
+   "311-complementary-counting"
+  ],
+  "family": "birthday-problem",
+  "difficulty": 4,
+  "question": "What is the smallest number of people $n$ for which the probability that at least two share a birthday exceeds $\\tfrac{1}{2}$? Assume $365$ equally likely birthdays, and get there without a calculator.",
+  "answer": "$23$",
+  "notes": "Key insight: $P(\\text{all different}) = \\prod_{k=0}^{n-1}\\left(1 - \\tfrac{k}{365}\\right)$, and $1 - x \\approx e^{-x}$ for small $x$ turns the product into an exponential of a sum.\n\n$P(\\text{all different}) \\approx \\exp\\left(-\\sum_{k=0}^{n-1}\\tfrac{k}{365}\\right) = \\exp\\left(-\\tfrac{n(n-1)}{730}\\right)$. Setting this to $\\tfrac{1}{2}$ gives $n(n-1) \\approx 730 \\ln 2 \\approx 506$, so $n \\approx 23$ ($22 \\cdot 21 = 462$, $23 \\cdot 22 = 506$).\n\nExactly: with $22$ people $P(\\text{shared}) \\approx 0.476$, with $23$ people $\\approx 0.507$. So $n = 23$.\n\nWhy the approximation is safe: $1 - x \\le e^{-x}$ with an error of order $x^2$, and here $x \\le \\tfrac{22}{365}$, so the total error in the exponent is tiny.",
+  "hints": [
+   "Compute the complement: everyone has a different birthday.",
+   "Use $1 - x \\approx e^{-x}$ on each factor $1 - \\tfrac{k}{365}$.",
+   "Solve $\\tfrac{n(n-1)}{730} = \\ln 2$."
+  ],
+  "tags": [
+   "Birthday Problem",
+   "Taylor Series",
+   "Estimation"
+  ],
+  "lessons": [
+   "taylor-series",
+   "conditional-probability"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 23,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the exact product (22 people give 0.476, 23 give 0.507). Suggested placement: birthday-problem chain, after the expected-pairs question."
+ },
+ {
+  "id": "iq-1252",
+  "title": "Running Die Total Back to a Multiple of 7",
+  "section": "449-stationarity",
+  "family": "dice-rolls-till-criteria",
+  "difficulty": 6,
+  "question": "You roll a fair six-sided die repeatedly and keep a running total, starting from $0$. What is the expected number of rolls until the running total is again a multiple of $7$?",
+  "answer": "$7$",
+  "notes": "Key insight: the total modulo $7$ is a Markov chain on $\\{0, 1, \\dots, 6\\}$, and the question asks for the expected return time to state $0$. For an irreducible chain that equals $\\tfrac{1}{\\pi_0}$, where $\\pi$ is the stationary distribution.\n\nFrom any residue, a roll moves to each of the other six residues with probability $\\tfrac{1}{6}$ (rolls $1$ to $6$ hit every nonzero shift exactly once). So the transition matrix is doubly stochastic, and the uniform distribution $\\pi_i = \\tfrac{1}{7}$ is stationary.\n\nExpected return time $= \\tfrac{1}{\\pi_0} = 7$.\n\nAlternative: by symmetry the expected time to hit $0$ from any nonzero residue is the same value $m$, so $m = 1 + \\tfrac{5}{6}m$, giving $m = 6$, and the return time is $1 + m = 7$.",
+  "hints": [
+   "Only the total modulo $7$ matters.",
+   "From any residue, where can one roll take you, and with what probabilities?",
+   "Expected return time to a state is $\\tfrac{1}{\\pi}$ of that state. What is the stationary distribution?"
+  ],
+  "tags": [
+   "Markov Chain",
+   "Stationary Distribution",
+   "Modular Arithmetic"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 7,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (6.99). Suggested placement: dice-rolls-till-criteria; pairs with iq-0300 First to a Multiple of 7."
+ },
+ {
+  "id": "iq-1253",
+  "title": "Hedging a Best-of-7 Series One Game at a Time",
+  "section": "707-inductive-betting",
+  "family": "sports-betting",
+  "difficulty": 6,
+  "question": "Two evenly matched teams play a best-of-seven series. A friend wants to end up exactly $\\$100$ ahead if team $A$ wins the series and exactly $\\$100$ behind if team $B$ wins. The bookmaker only takes even-money bets on individual games. How much should the friend bet on team $A$ in game $1$?",
+  "answer": "$\\tfrac{125}{4} = \\$31.25$",
+  "notes": "Key insight: work backwards. Let $V(a, b)$ be the amount the friend must be up when $A$ has $a$ wins and $B$ has $b$ wins. Then $V(4, b) = 100$, $V(a, 4) = -100$, and an even-money bet of size $x$ on the next game must take $V$ to $V(a + 1, b)$ on a win and $V(a, b + 1)$ on a loss. So $V(a, b)$ is the average of the two, and the bet is half their difference.\n\nSince each game is a fair coin, $V(a, b) = 100\\left(2P_{a,b} - 1\\right)$, where $P_{a,b}$ is the probability that $A$ wins from that score. The bet in game $1$ is $\\tfrac{V(1, 0) - V(0, 1)}{2} = 100\\left(P_{1,0} - P_{0,1}\\right)$.\n\n$P_{1,0} - P_{0,1}$ is the probability that game $1$ decides the series, which happens exactly when the other six games split $3$–$3$: $\\binom{6}{3}\\tfrac{1}{2^6} = \\tfrac{20}{64}$. So the bet is $100 \\cdot \\tfrac{20}{64} = \\$31.25$.",
+  "hints": [
+   "Work backwards from the end of the series.",
+   "The bet on a game is half the difference between your required position after winning it and after losing it.",
+   "That difference is $100 \\cdot 2 \\cdot P(\\text{game 1 is pivotal})$. When is game $1$ pivotal?"
+  ],
+  "tags": [
+   "Dynamic Programming",
+   "Hedging",
+   "Replication"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 31.25,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by backward induction over all scores. Suggested placement: Inductive Betting has no questions yet; pairs with iq-0728 Red Sox vs Yankees Series."
+ },
+ {
+  "id": "iq-1254",
+  "title": "Gap Between the 3rd and 7th of 10 Uniforms",
+  "section": "381-order-statistics",
+  "family": "rv-exercises",
+  "difficulty": 3,
+  "question": "$10$ numbers are drawn independently and uniformly from $[0, 1]$. What is the expected distance between the $3$rd smallest and the $7$th smallest?",
+  "answer": "$\\tfrac{4}{11}$",
+  "notes": "Key insight: the $10$ points cut $[0, 1]$ into $11$ gaps, and by symmetry every gap has the same expected length, $\\tfrac{1}{11}$.\n\nThe distance from the $3$rd to the $7$th smallest is the sum of $4$ consecutive gaps, so its expectation is $\\tfrac{4}{11}$.\n\nCheck with order statistics: $\\mathbb{E}\\left[U_{(k)}\\right] = \\tfrac{k}{n + 1}$, so $\\tfrac{7}{11} - \\tfrac{3}{11} = \\tfrac{4}{11}$.",
+  "hints": [
+   "How many pieces do $10$ points cut the interval into?",
+   "Are those pieces exchangeable?",
+   "Count the gaps between the $3$rd and $7$th points."
+  ],
+  "tags": [
+   "Order Statistics",
+   "Symmetry",
+   "Uniform Distribution"
+  ],
+  "lessons": [
+   "order-statistics",
+   "uniform-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.36363636363636365,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.3637). Suggested placement: rv-exercises; easy lead-in to the stick-breaking middle-piece question."
+ },
+ {
+  "id": "iq-1255",
+  "title": "First of Three Bulbs to Burn Out",
+  "section": "517-exponential-rv",
+  "family": "waiting-times",
+  "difficulty": 3,
+  "question": "Three light bulbs have independent exponential lifetimes with means $1$, $2$ and $3$ years. What is the expected time until the first bulb burns out?",
+  "answer": "$\\tfrac{6}{11}$ years",
+  "notes": "Key insight: the minimum of independent exponentials is exponential with the rates added.\n\nThe rates are $1$, $\\tfrac{1}{2}$ and $\\tfrac{1}{3}$ per year, summing to $\\tfrac{11}{6}$. So the first failure is $\\text{Exp}\\left(\\tfrac{11}{6}\\right)$, with mean $\\tfrac{6}{11}$ years.\n\nWhy: $P(\\min > t) = e^{-t}e^{-t/2}e^{-t/3} = e^{-11t/6}$.\n\nTrap: averaging the means, or using the smallest mean ($1$ year), both overstate it. Rates add, means do not.",
+  "hints": [
+   "Write $P(\\text{all three still work at time } t)$.",
+   "Each factor is $e^{-\\lambda t}$.",
+   "Rates add: $1 + \\tfrac{1}{2} + \\tfrac{1}{3}$."
+  ],
+  "tags": [
+   "Exponential Distribution",
+   "Minimum"
+  ],
+  "lessons": [
+   "exponential-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.5454545454545454,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.545). Suggested placement: waiting-times; lead-in to the bank-teller question."
+ },
+ {
+  "id": "iq-1256",
+  "title": "Third in Line at Two Bank Tellers",
+  "section": "517-exponential-rv",
+  "otherSections": [
+   "341-symmetry-last-state"
+  ],
+  "family": "waiting-times",
+  "difficulty": 4,
+  "question": "You walk into a bank with two tellers, both busy with one customer each. You will be served by whichever teller frees up first. All service times are independent and exponential with the same mean. What is the probability that you are the last of the three customers to leave?",
+  "answer": "$\\tfrac{1}{2}$",
+  "notes": "Key insight: memorylessness. At the moment one teller frees up and you sit down, the other customer’s remaining service time is again exponential with the same mean as yours.\n\nFrom that moment, you and the other customer are in identical positions: two fresh, independent, identically distributed exponential clocks. By symmetry each is equally likely to finish last, so $P(\\text{you are last}) = \\tfrac{1}{2}$.\n\nTrap: “they had a head start, so I am more likely to be last” ignores memorylessness. Time already spent tells you nothing about the time remaining.",
+  "hints": [
+   "What happens at the moment you start being served?",
+   "How long does the other customer still need, given how long they have already been served?",
+   "Compare two fresh exponential clocks with the same rate."
+  ],
+  "tags": [
+   "Exponential Distribution",
+   "Memorylessness",
+   "Symmetry"
+  ],
+  "lessons": [
+   "exponential-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.5,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.4996). Suggested placement: waiting-times, after the light-bulb question."
+ },
+ {
+  "id": "iq-1257",
+  "title": "Splitting Six Poisson Arrivals Between Two Minutes",
+  "section": "514-poisson-rv",
+  "family": "arrivals",
+  "difficulty": 4,
+  "question": "Cars pass a point as a Poisson process with rate $3$ per minute. Given that exactly $6$ cars passed during the first $2$ minutes, what is the probability that exactly $2$ of them passed during the first minute?",
+  "answer": "$\\tfrac{15}{64}$",
+  "notes": "Key insight: given the number of arrivals in an interval, their times are independent and uniform on that interval. The rate drops out.\n\nEach of the $6$ cars falls in the first minute independently with probability $\\tfrac{1}{2}$, so the count is $\\text{Binomial}\\left(6, \\tfrac{1}{2}\\right)$: $\\binom{6}{2}\\tfrac{1}{2^6} = \\tfrac{15}{64}$.\n\nDirect check: $\\dfrac{P(N_1 = 2)\\,P(N_2 = 4)}{P(N_{0,2} = 6)} = \\dfrac{e^{-3}\\tfrac{3^2}{2!} \\cdot e^{-3}\\tfrac{3^4}{4!}}{e^{-6}\\tfrac{6^6}{6!}} = \\binom{6}{2}\\left(\\tfrac{3}{6}\\right)^6$.\n\nTrap: the rate $3$ is a red herring.",
+  "hints": [
+   "Condition on the total. What can you say about where the $6$ arrival times fall?",
+   "Each arrival lands in the first minute with what probability, independently?",
+   "$\\text{Binomial}\\left(6, \\tfrac{1}{2}\\right)$ at $2$."
+  ],
+  "tags": [
+   "Poisson Process",
+   "Conditioning",
+   "Binomial"
+  ],
+  "lessons": [
+   "poisson-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.234375,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.2342). Suggested placement: arrivals; first step of a Poisson chain with the spam question."
+ },
+ {
+  "id": "iq-1258",
+  "title": "Total Emails Given Four Spam",
+  "section": "514-poisson-rv",
+  "family": "arrivals",
+  "difficulty": 6,
+  "question": "Emails arrive as a Poisson process with rate $10$ per hour. Each email is spam with probability $0.3$, independently. Given that exactly $4$ spam emails arrived in a particular hour, what is the expected total number of emails that arrived in that hour?",
+  "answer": "$11$",
+  "notes": "Key insight: thinning. Splitting a Poisson process by independent coin flips gives two independent Poisson processes: spam with rate $3$ and non-spam with rate $7$.\n\nSince non-spam is independent of spam, knowing there were $4$ spam says nothing about the non-spam count, which still has mean $7$. So $\\mathbb{E}[\\text{total} \\mid 4 \\text{ spam}] = 4 + 7 = 11$.\n\nTrap: “$4$ spam is $30\\%$ of the total, so the total is about $\\tfrac{4}{0.3} \\approx 13.3$” treats the spam fraction as fixed. That reasoning would be right for a fixed total; here the total is random and the two streams are independent.",
+  "hints": [
+   "Split the stream into spam and non-spam. What kind of processes are they?",
+   "Are the spam and non-spam counts dependent?",
+   "$4 + \\mathbb{E}[\\text{non-spam}]$."
+  ],
+  "tags": [
+   "Poisson Process",
+   "Thinning",
+   "Conditional Expectation"
+  ],
+  "lessons": [
+   "poisson-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 11,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (10.996). Suggested placement: arrivals, after the two-minute split question. A pitfall follow-up on the 13.3 answer would fit."
+ },
+ {
+  "id": "iq-1259",
+  "title": "Heads Seen Before Two Heads in a Row",
+  "section": "464-walds-identity",
+  "otherSections": [
+   "434-recursion-markov-chain"
+  ],
+  "family": "coin-toss-till-criteria",
+  "difficulty": 5,
+  "question": "You flip a fair coin until you get two heads in a row. What is the expected total number of heads you see, counting the final two?",
+  "answer": "$3$",
+  "notes": "Key insight: Wald’s identity. The number of flips $N$ is a stopping time, so $\\mathbb{E}[\\text{heads}] = \\mathbb{E}[N] \\cdot \\tfrac{1}{2}$.\n\nExpected flips until $HH$: let $a$ be the expected remaining flips from scratch and $b$ after a single head. Then $a = 1 + \\tfrac{1}{2}b + \\tfrac{1}{2}a$ and $b = 1 + \\tfrac{1}{2} \\cdot 0 + \\tfrac{1}{2}a$. Solving, $a = 6$.\n\nSo $\\mathbb{E}[\\text{heads}] = \\tfrac{6}{2} = 3$.\n\nTrap: it is tempting to think that stopping on heads biases the count of heads upward. Wald’s identity says no: for a stopping time with finite mean, the average flip is still fair.",
+  "hints": [
+   "The count of heads is a sum of indicators over a random number of flips. Is that number a stopping time?",
+   "Wald: $\\mathbb{E}[\\text{heads}] = \\mathbb{E}[N]\\,\\mathbb{E}[\\text{indicator}]$.",
+   "Find $\\mathbb{E}[N]$ for $HH$ by first-step analysis."
+  ],
+  "tags": [
+   "Wald's Identity",
+   "Stopping Time",
+   "Coin Flips"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 3,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (3.004). Suggested placement: Wald's Identity (only iq-1232 there); natural lead-in to iq-1232."
+ },
+ {
+  "id": "iq-1260",
+  "title": "Rolling Up to Three Times When Rerolls Cost $1",
+  "section": "704-optimal-stopping",
+  "family": "dice-value-game",
+  "difficulty": 5,
+  "question": "You roll a fair die and may keep the result as your payout, or pay $\\$1$ to roll again. You can roll at most $3$ times in total, and you must keep the last roll. Under optimal play, what is your expected net payout?",
+  "answer": "$\\tfrac{71}{18} \\approx \\$3.94$",
+  "notes": "Key insight: backward induction. Keep a roll if it beats the expected value of continuing, net of the $\\$1$ cost.\n\nThird roll: worth $3.5$. Second roll: continuing is worth $3.5 - 1 = 2.5$, so keep $3$ or more: $E_2 = \\tfrac{3 + 4 + 5 + 6}{6} + \\tfrac{2}{6} \\cdot 2.5 = \\tfrac{23}{6}$.\n\nFirst roll: continuing is worth $\\tfrac{23}{6} - 1 = \\tfrac{17}{6}$, so again keep $3$ or more: $E_1 = 3 + \\tfrac{2}{6} \\cdot \\tfrac{17}{6} = \\tfrac{71}{18}$.\n\nWithout the fee the familiar answer is $\\tfrac{14}{3}$; the fee lowers both keep thresholds (from $5$ and $4$) to $3$.",
+  "hints": [
+   "Start from the last roll and work backwards.",
+   "On the second roll, continuing is worth $3.5 - 1$. Which faces beat that?",
+   "$E_2 = \\tfrac{23}{6}$; repeat once more with continuation value $E_2 - 1$."
+  ],
+  "tags": [
+   "Optimal Stopping",
+   "Backward Induction",
+   "Dice"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 3.9444444444444446,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact backward induction. Suggested placement: dice-value-game; follow-up to the free-reroll version."
+ },
+ {
+  "id": "iq-1261",
+  "title": "Fewest Comparisons to Find the Second Largest of 8",
+  "section": "723-bound",
+  "family": "tournament",
+  "difficulty": 7,
+  "question": "You have $8$ distinct numbers and may only compare two at a time. What is the minimum number of comparisons that guarantees you find the second largest?",
+  "answer": "$9$",
+  "notes": "Key insight: run a knockout tournament for the largest ($7$ comparisons). The second largest lost only to the champion, so it is among the $3$ numbers the champion beat. A second knockout among those $3$ takes $2$ comparisons: $9$ in total.\n\nWhy you cannot do better: every number other than the largest must lose at least once ($7$ losses). Every number that lost directly to the champion, except the second largest, must also lose to someone else. An adversary can answer so that the champion beats at least $\\lceil \\log_2 8 \\rceil = 3$ distinct numbers, forcing $3 - 1 = 2$ extra losses. So at least $7 + 2 = 9$.\n\nGeneral formula: $n + \\lceil \\log_2 n \\rceil - 2$.\n\nTrap: “find the max, remove it, find the max again” takes $7 + 6 = 13$ and throws away what the first pass learned.",
+  "hints": [
+   "Find the largest first. Which numbers could still be second largest?",
+   "In a knockout bracket of $8$, how many opponents did the champion beat?",
+   "$7$ comparisons for the champion, then a mini-tournament among the numbers it beat."
+  ],
+  "tags": [
+   "Tournament",
+   "Lower Bound",
+   "Algorithms"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 9,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a simulated bracket (9 comparisons); the lower bound is the classical adversary argument. Suggested placement: tournament family."
+ },
+ {
+  "id": "iq-1262",
+  "title": "Closed Knight’s Tour on a 5×5 Board",
+  "section": "852-bipartite-graphs",
+  "family": "chess-knights",
+  "difficulty": 5,
+  "question": "Is there a closed knight’s tour on a $5 \\times 5$ board: a sequence of knight moves that visits every square exactly once and ends a knight’s move away from the starting square?",
+  "answer": "No.",
+  "notes": "Key insight: a knight always moves between squares of opposite colors, so the knight-move graph is bipartite with the light and dark squares as its two sides.\n\nA closed tour is a cycle through all $25$ squares. A cycle in a bipartite graph alternates sides, so it has even length. $25$ is odd, so no closed tour exists.\n\nEquivalently: the board has $13$ squares of one color and $12$ of the other, but a closed tour alternates colors and so uses equally many of each.\n\nAn open tour does exist on $5 \\times 5$; only the closed version is impossible.",
+  "hints": [
+   "Color the board like a chessboard. What does a knight move do to the color?",
+   "A closed tour is a cycle. What must be true of the length of a cycle that alternates colors?",
+   "How many squares does the board have?"
+  ],
+  "tags": [
+   "Bipartite Graphs",
+   "Parity",
+   "Chess"
+  ],
+  "lessons": [
+   "graph-basics",
+   "eulerian-hamiltonian-paths"
+  ],
+  "source": "Mathlingo",
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the parity argument. Suggested placement: Bipartite Graphs (only iq-1236 there); chess-knights family."
+ },
+ {
+  "id": "iq-1263",
+  "title": "Strokes Needed to Draw a Cube’s Edges",
+  "section": "850-eulerian-tour",
+  "family": "polyhedra",
+  "difficulty": 4,
+  "question": "You want to trace all $12$ edges of a wire-frame cube with a pen. Each stroke is a continuous path along edges, and no edge may be traced twice. What is the minimum number of strokes?",
+  "answer": "$4$",
+  "notes": "Key insight: in any stroke, a vertex in the middle of the path uses its edges in pairs. Only the two endpoints of a stroke can meet it an odd number of times. So every vertex of odd degree must be an endpoint of some stroke.\n\nEvery vertex of a cube has degree $3$, so all $8$ are odd. Each stroke has $2$ endpoints, so at least $\\tfrac{8}{2} = 4$ strokes are needed.\n\nFour suffice: add $4$ imaginary edges pairing up the $8$ vertices (say, a second copy of each vertical edge). Now every degree is even, so there is an Euler circuit; cutting it at the $4$ imaginary edges leaves $4$ strokes.\n\nIn general, a connected graph with $2k$ odd-degree vertices needs exactly $k$ strokes.",
+  "hints": [
+   "Where can a stroke start and end? What about the vertices it passes through?",
+   "What is the degree of each vertex of a cube?",
+   "Each stroke can “absorb” two odd vertices."
+  ],
+  "tags": [
+   "Euler Path",
+   "Degrees",
+   "Graph Theory"
+  ],
+  "lessons": [
+   "eulerian-hamiltonian-paths",
+   "graph-basics"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 4,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the degree count plus a construction. Suggested placement: Eulerian Tour (1 question); polyhedra family."
+ },
+ {
+  "id": "iq-1264",
+  "title": "Poisoned Bottle With Two Rounds of Tasting",
+  "section": "860-information-theory",
+  "family": null,
+  "difficulty": 6,
+  "question": "One of $1000$ bottles is poisoned. A taster who drinks from the poisoned bottle dies exactly $24$ hours later; otherwise they are unaffected. Tasters can drink from many bottles at once. You have $48$ hours, so you can run two rounds and see who died in round $1$ before choosing round $2$. What is the minimum number of tasters needed to identify the poisoned bottle?",
+  "answer": "$7$",
+  "notes": "Key insight: each taster now has three possible outcomes: dies after round $1$, dies after round $2$, or survives. That is a base-$3$ digit, not a base-$2$ one.\n\nLabel the bottles in base $3$ with $k$ digits. In round $1$, taster $i$ drinks from every bottle whose $i$-th digit is $1$. In round $2$, each surviving taster $i$ drinks from every bottle whose $i$-th digit is $2$. A taster who dies in round $1$ reads $1$, one who dies in round $2$ reads $2$, and a survivor reads $0$. This identifies the bottle if $3^k \\ge 1000$.\n\n$3^6 = 729 < 1000 \\le 2187 = 3^7$, and no scheme can separate more than $3^k$ bottles with $k$ tasters, since there are only $3^k$ outcome patterns. So $7$ tasters.\n\nContrast: with one round each taster gives one bit, so you need $\\lceil \\log_2 1000 \\rceil = 10$.",
+  "hints": [
+   "With one round you would use binary labels. What changes with two rounds?",
+   "How many distinguishable outcomes does a single taster have now?",
+   "Find the smallest $k$ with $3^k \\ge 1000$."
+  ],
+  "tags": [
+   "Information Theory",
+   "Base 3",
+   "Encoding"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 7,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the counting argument. Suggested placement: follow-up to iq-0787 Poisoned Wine with 10 Servants."
+ },
+ {
+  "id": "iq-1265",
+  "title": "Monic Quartic Through Four Points",
+  "section": "161-polynomials",
+  "family": null,
+  "difficulty": 4,
+  "question": "$p(x)$ is a polynomial of degree $4$ with leading coefficient $1$, and $p(1) = 1$, $p(2) = 2$, $p(3) = 3$, $p(4) = 4$. What is $p(5)$?",
+  "answer": "$29$",
+  "notes": "Key insight: $q(x) = p(x) - x$ is a degree-$4$ polynomial with leading coefficient $1$ and roots $1, 2, 3, 4$, so $q(x) = (x - 1)(x - 2)(x - 3)(x - 4)$.\n\n$p(5) = 5 + 4 \\cdot 3 \\cdot 2 \\cdot 1 = 29$.\n\nTrap: guessing $p(x) = x$, so $p(5) = 5$. Four points do not pin down a quartic; the leading coefficient does the rest.",
+  "hints": [
+   "What polynomial vanishes at $1, 2, 3, 4$?",
+   "Look at $p(x) - x$.",
+   "$p(x) = x + (x - 1)(x - 2)(x - 3)(x - 4)$."
+  ],
+  "tags": [
+   "Polynomials",
+   "Roots"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 29,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by direct evaluation. Suggested placement: Polynomials (1 question)."
+ },
+ {
+  "id": "iq-1266",
+  "title": "Fixed Points of a Permutation Applied Twice",
+  "section": "474-linearity-of-expectation-permutations",
+  "family": "permutations",
+  "difficulty": 5,
+  "question": "$\\pi$ is a uniformly random permutation of $\\{1, 2, \\dots, 10\\}$. What is the expected number of $i$ with $\\pi(\\pi(i)) = i$?",
+  "answer": "$2$",
+  "notes": "Key insight: $\\pi(\\pi(i)) = i$ exactly when $i$ is a fixed point of $\\pi$ or lies in a $2$-cycle. So the count is (fixed points) $+ \\, 2 \\times$ ($2$-cycles), and linearity handles each.\n\nFixed points: each $i$ is fixed with probability $\\tfrac{1}{10}$, so $\\mathbb{E} = 1$.\n\n$2$-cycles: this is [[iq-0959]]; here is the full argument. A pair $\\{i, j\\}$ is a $2$-cycle when $\\pi(i) = j$ and $\\pi(j) = i$, with probability $\\tfrac{1}{10} \\cdot \\tfrac{1}{9}$. There are $\\binom{10}{2} = 45$ pairs, so $\\mathbb{E}[\\text{2-cycles}] = \\tfrac{45}{90} = \\tfrac{1}{2}$.\n\nTotal: $1 + 2 \\cdot \\tfrac{1}{2} = 2$. The answer is $2$ for every $n \\ge 2$.",
+  "hints": [
+   "When is $\\pi(\\pi(i)) = i$? Think in terms of the cycles of $\\pi$.",
+   "Count fixed points and $2$-cycles separately with indicators.",
+   "$\\mathbb{E}[\\text{fixed}] = 1$ and $\\mathbb{E}[\\text{2-cycles}] = \\tfrac{1}{2}$."
+  ],
+  "tags": [
+   "Linearity of Expectation",
+   "Permutations",
+   "Cycles"
+  ],
+  "lessons": [
+   "permutations",
+   "expectation"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 2,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (2.000). Suggested placement: permutations; follow-up to iq-0959 Expected 2-Cycles."
+ },
+ {
+  "id": "iq-1267",
+  "title": "Product of Three Uniforms Above e^-2",
+  "section": "528-change-of-variables",
+  "family": "rv-exercises",
+  "difficulty": 6,
+  "question": "$U_1, U_2, U_3$ are independent and uniform on $[0, 1]$. What is $P\\left(U_1 U_2 U_3 > e^{-2}\\right)$?",
+  "answer": "$1 - 5e^{-2} \\approx 0.3233$",
+  "notes": "Key insight: $-\\ln U \\sim \\text{Exp}(1)$, so taking logs turns the product into a sum of exponentials.\n\n$U_1U_2U_3 > e^{-2}$ means $E_1 + E_2 + E_3 < 2$ with $E_i = -\\ln U_i \\sim \\text{Exp}(1)$. A sum of $3$ independent $\\text{Exp}(1)$ variables is below $t$ exactly when a rate-$1$ Poisson process has at least $3$ arrivals by time $t$.\n\n$P(S < 2) = 1 - e^{-2}\\left(1 + 2 + \\tfrac{2^2}{2}\\right) = 1 - 5e^{-2} \\approx 0.3233$.\n\nWhy $-\\ln U$ is exponential: $P(-\\ln U > t) = P(U < e^{-t}) = e^{-t}$.",
+  "hints": [
+   "Take logarithms.",
+   "What is the distribution of $-\\ln U$ for $U$ uniform?",
+   "Find $P(E_1 + E_2 + E_3 < 2)$ via the Poisson process: at least $3$ arrivals by time $2$."
+  ],
+  "tags": [
+   "Change of Variables",
+   "Exponential Distribution",
+   "Gamma Distribution"
+  ],
+  "lessons": [
+   "distribution-transformations",
+   "exponential-distribution",
+   "gamma-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.3233235838169365,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.3227). Suggested placement: rv-exercises; lead-in to the product-merge question."
+ },
+ {
+  "id": "iq-1268",
+  "title": "Covariance of the Max and Min of Two Dice",
+  "section": "570-covariance",
+  "family": "dice-rolls-fixed-rolls",
+  "difficulty": 5,
+  "question": "Two fair dice are rolled. Let $M$ be the larger value and $m$ the smaller. What is $\\text{Cov}(M, m)$?",
+  "answer": "$\\tfrac{1225}{1296} = \\left(\\tfrac{35}{36}\\right)^2$",
+  "notes": "Key insight: $Mm = XY$ and $M + m = X + Y$, where $X, Y$ are the two dice. That gives $\\mathbb{E}[Mm]$ for free.\n\n$\\mathbb{E}[Mm] = \\mathbb{E}[X]\\,\\mathbb{E}[Y] = \\tfrac{49}{4}$. $\\mathbb{E}[M] = \\sum_{k=1}^{6}P(M \\ge k) = \\sum_{k=1}^{6}\\left(1 - \\tfrac{(k-1)^2}{36}\\right) = \\tfrac{161}{36}$, and $\\mathbb{E}[m] = 7 - \\tfrac{161}{36} = \\tfrac{91}{36}$.\n\n$\\text{Cov}(M, m) = \\tfrac{49}{4} - \\tfrac{161 \\cdot 91}{1296} = \\tfrac{15876 - 14651}{1296} = \\tfrac{1225}{1296}$.\n\nThe neat form: because $\\mathbb{E}[Mm] = \\left(\\tfrac{7}{2}\\right)^2$ and $\\mathbb{E}[M] + \\mathbb{E}[m] = 7$, $\\text{Cov}(M, m) = \\left(\\mathbb{E}[M] - \\tfrac{7}{2}\\right)^2 = \\left(\\tfrac{35}{36}\\right)^2$.",
+  "hints": [
+   "What are $Mm$ and $M + m$ in terms of the two dice?",
+   "$\\mathbb{E}[Mm] = \\mathbb{E}[XY]$. Find $\\mathbb{E}[M]$ by a tail sum.",
+   "$\\text{Cov} = \\tfrac{49}{4} - \\mathbb{E}[M]\\left(7 - \\mathbb{E}[M]\\right)$."
+  ],
+  "tags": [
+   "Covariance",
+   "Dice",
+   "Max and Min"
+  ],
+  "lessons": [
+   "covariance"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.9452160493827161,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact enumeration of the 36 outcomes. Suggested placement: Covariance (1 question)."
+ },
+ {
+  "id": "iq-1269",
+  "title": "Largest of 100 Numbers With Fixed Mean and Spread",
+  "section": "160-algebraic-inequalities",
+  "family": null,
+  "difficulty": 6,
+  "question": "$100$ real numbers have sum $0$ and sum of squares $100$. What is the largest possible value of the largest number?",
+  "answer": "$\\sqrt{99} \\approx 9.95$",
+  "notes": "Key insight: to make one number $a$ as large as possible, the other $99$ must sum to $-a$ while using as little of the sum of squares as possible. By Cauchy–Schwarz, $99$ numbers with sum $-a$ have sum of squares at least $\\tfrac{a^2}{99}$, with equality when all equal $-\\tfrac{a}{99}$.\n\nSo $a^2 + \\tfrac{a^2}{99} \\le 100$, giving $a^2 \\le 99$ and $a \\le \\sqrt{99}$. Equality holds with one number $\\sqrt{99}$ and $99$ numbers $-\\tfrac{1}{\\sqrt{99}}$.\n\nInterpretation: in a data set with mean $0$ and (population) standard deviation $1$, no point can be more than $\\sqrt{n - 1}$ standard deviations from the mean.",
+  "hints": [
+   "Fix the largest number $a$. What is the cheapest way, in sum of squares, for the others to cancel it?",
+   "Among $99$ numbers with a fixed sum, which choice minimizes the sum of squares?",
+   "Solve $a^2 + \\tfrac{a^2}{99} = 100$."
+  ],
+  "tags": [
+   "Cauchy-Schwarz",
+   "Inequalities",
+   "Optimization"
+  ],
+  "lessons": [
+   "cauchy-schwarz"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 9.9498743710662,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the equality case. Suggested placement: Algebraic Inequalities (2 questions)."
+ },
+ {
+  "id": "iq-1270",
+  "title": "Rock Paper Scissors With a Bonus for Rock",
+  "section": "716-nash-equilibrium",
+  "family": "game-theory",
+  "difficulty": 6,
+  "question": "In a game of rock paper scissors, the loser pays the winner $\\$1$, except that a win with rock pays $\\$2$. Ties pay nothing. In the Nash equilibrium, with what probability does each player play rock?",
+  "answer": "$\\tfrac{1}{4}$",
+  "notes": "Key insight: in a mixed equilibrium, your opponent’s mix must make you indifferent between your three moves. The game is symmetric and zero-sum, so its value is $0$.\n\nLet the opponent play rock, paper, scissors with probabilities $r, p, s$. Your payoffs: rock $= -p + 2s$, paper $= r - s$, scissors $= -2r + p$. Setting each to $0$: $p = 2s$, $r = s$, $p = 2r$. With $r + p + s = 1$: $r = s = \\tfrac{1}{4}$, $p = \\tfrac{1}{2}$.\n\nSo rock is played $\\tfrac{1}{4}$ of the time, less than the $\\tfrac{1}{3}$ of the ordinary game.\n\nWhy the bonus makes rock rarer: the bonus is earned against scissors, so to neutralize it the opponent must play scissors less and paper (which beats rock) more. Paper at $\\tfrac{1}{2}$ is what makes rock unattractive, and by symmetry both players use the same mix.",
+  "hints": [
+   "In a mixed equilibrium, every move you use must have the same expected payoff.",
+   "Write your payoff from each move against an opponent mix $(r, p, s)$.",
+   "Set all three to the game’s value, $0$."
+  ],
+  "tags": [
+   "Nash Equilibrium",
+   "Mixed Strategy",
+   "Rock Paper Scissors"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.25,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the indifference conditions, verified numerically. Suggested placement: game-theory; pairs with iq-0411 Rock Paper Scissors Without Rock."
+ },
+ {
+  "id": "iq-1271",
+  "title": "Kurtosis of a Two-Normal Mixture",
+  "section": "512-mixture-normal-distribution",
+  "family": "normal-distribution",
+  "difficulty": 5,
+  "question": "$X$ is drawn from $\\mathcal{N}(0, 1)$ with probability $\\tfrac{1}{2}$ and from $\\mathcal{N}(0, 9)$ with probability $\\tfrac{1}{2}$. What is the kurtosis $\\dfrac{\\mathbb{E}\\left[X^4\\right]}{\\left(\\mathbb{E}\\left[X^2\\right]\\right)^2}$?",
+  "answer": "$\\tfrac{123}{25} = 4.92$",
+  "notes": "Key insight: moments of a mixture are mixtures of moments. For $\\mathcal{N}(0, \\sigma^2)$, $\\mathbb{E}\\left[X^2\\right] = \\sigma^2$ and $\\mathbb{E}\\left[X^4\\right] = 3\\sigma^4$.\n\n$\\mathbb{E}\\left[X^2\\right] = \\tfrac{1 + 9}{2} = 5$ and $\\mathbb{E}\\left[X^4\\right] = \\tfrac{3 \\cdot 1 + 3 \\cdot 81}{2} = 123$. Kurtosis $= \\tfrac{123}{25} = 4.92$.\n\nIt exceeds $3$ because a scale mixture of normals has fat tails: kurtosis $= 3\\dfrac{\\mathbb{E}\\left[\\sigma^4\\right]}{\\left(\\mathbb{E}\\left[\\sigma^2\\right]\\right)^2} > 3$ by Jensen. This is the standard reason returns with changing volatility look fat-tailed.",
+  "hints": [
+   "Moments of a mixture average the components’ moments.",
+   "For $\\mathcal{N}(0, \\sigma^2)$, what are $\\mathbb{E}[X^2]$ and $\\mathbb{E}[X^4]$?",
+   "$\\dfrac{(3 + 243)/2}{\\left((1 + 9)/2\\right)^2}$."
+  ],
+  "tags": [
+   "Mixture Distribution",
+   "Kurtosis",
+   "Normal Distribution"
+  ],
+  "lessons": [
+   "normal-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 4.92,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact moments (Monte Carlo gives 4.91 with a heavy-tailed estimator). Suggested placement: Mixture Normal (1 question)."
+ },
+ {
+  "id": "iq-1272",
+  "title": "Expected Max of Correlated Standard Normals",
+  "section": "513-bivariate-normal",
+  "family": "bivariate-normal",
+  "difficulty": 6,
+  "question": "$X$ and $Y$ are jointly normal, each standard normal, with correlation $\\rho = \\tfrac{1}{2}$. What is $\\mathbb{E}[\\max(X, Y)]$?",
+  "answer": "$\\tfrac{1}{\\sqrt{2\\pi}} \\approx 0.3989$",
+  "notes": "Key insight: $\\max(X, Y) = \\tfrac{X + Y}{2} + \\tfrac{|X - Y|}{2}$.\n\n$\\mathbb{E}\\left[\\tfrac{X + Y}{2}\\right] = 0$. $X - Y$ is normal with mean $0$ and variance $2 - 2\\rho = 1$, and $\\mathbb{E}|Z| = \\sqrt{\\tfrac{2}{\\pi}}$ for $Z \\sim \\mathcal{N}(0, 1)$. So $\\mathbb{E}[\\max] = \\tfrac{1}{2}\\sqrt{\\tfrac{2}{\\pi}} = \\tfrac{1}{\\sqrt{2\\pi}}$.\n\nIn general $\\mathbb{E}[\\max(X, Y)] = \\sqrt{\\tfrac{1 - \\rho}{\\pi}}$: perfectly correlated normals give $0$, independent ones give $\\tfrac{1}{\\sqrt{\\pi}}$.",
+  "hints": [
+   "Write the max using the sum and the absolute difference.",
+   "What is the distribution of $X - Y$?",
+   "$\\mathbb{E}|Z| = \\sqrt{2/\\pi}$ for a standard normal."
+  ],
+  "tags": [
+   "Bivariate Normal",
+   "Max",
+   "Correlation"
+  ],
+  "lessons": [
+   "bivariate-normal"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.3989422804014327,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.3997). Suggested placement: bivariate-normal family."
+ },
+ {
+  "id": "iq-1273",
+  "title": "Even Number of Heads With a Biased Coin",
+  "section": "516-binomial-rv",
+  "otherSections": [
+   "209-binomial-theorem"
+  ],
+  "family": "biased-coin-toss",
+  "difficulty": 5,
+  "question": "A coin lands heads with probability $\\tfrac{1}{3}$. It is flipped $10$ times. What is the probability of an even number of heads?",
+  "answer": "$\\tfrac{1}{2}\\left(1 + \\tfrac{1}{3^{10}}\\right)$",
+  "notes": "Key insight: $(q + p)^n + (q - p)^n$ keeps exactly the even-$k$ terms of the binomial expansion, twice.\n\nWith $p = \\tfrac{1}{3}$, $q = \\tfrac{2}{3}$: $P(\\text{even}) = \\dfrac{(q + p)^{10} + (q - p)^{10}}{2} = \\dfrac{1 + \\left(\\tfrac{1}{3}\\right)^{10}}{2}$.\n\nAlternative: let $e_n = P(\\text{even after } n \\text{ flips})$. Then $e_n = \\tfrac{2}{3}e_{n-1} + \\tfrac{1}{3}(1 - e_{n-1})$, so $e_n - \\tfrac{1}{2} = \\tfrac{1}{3}\\left(e_{n-1} - \\tfrac{1}{2}\\right)$, which gives the same answer.",
+  "hints": [
+   "Write $P(\\text{even}) - P(\\text{odd})$ as a single expression.",
+   "$\\sum_k \\binom{n}{k}(-p)^k q^{n-k} = (q - p)^n$.",
+   "$P(\\text{even}) = \\tfrac{1 + (q - p)^{10}}{2}$."
+  ],
+  "tags": [
+   "Binomial",
+   "Parity",
+   "Generating Function"
+  ],
+  "lessons": [
+   "bernoulli-binomial",
+   "binomial-theorem"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.5000084675439043,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the exact sum over even counts. Suggested placement: biased-coin-toss family."
+ },
+ {
+  "id": "iq-1274",
+  "title": "Expected Middle Piece of a Twice-Broken Stick",
+  "section": "480-random-points-on-a-segment",
+  "family": "stick-breaking",
+  "difficulty": 7,
+  "question": "A stick of length $1$ is broken at two points chosen independently and uniformly. What is the expected length of the middle-sized piece?",
+  "answer": "$\\tfrac{5}{18}$",
+  "notes": "Key insight: find the smallest and largest pieces, then use that the three pieces sum to $1$.\n\nSmallest: all three pieces exceed $x$ with probability $(1 - 3x)^2$ for $x \\le \\tfrac{1}{3}$, so $\\mathbb{E}[\\min] = \\int_0^{1/3}(1 - 3x)^2\\,dx = \\tfrac{1}{9}$.\n\nLargest: by inclusion–exclusion, $P(\\max > x) = 3(1 - x)^2 - 3(1 - 2x)^2$ for $\\tfrac{1}{3} \\le x \\le \\tfrac{1}{2}$ and $3(1 - x)^2$ for $x \\ge \\tfrac{1}{2}$; integrating gives $\\mathbb{E}[\\max] = \\tfrac{11}{18}$. (In general the $k$-th largest of $n$ pieces has mean $\\tfrac{1}{n}\\sum_{j=k}^{n}\\tfrac{1}{j}$: here $\\tfrac{1}{3}\\left(1 + \\tfrac{1}{2} + \\tfrac{1}{3}\\right)$.)\n\nMiddle $= 1 - \\tfrac{1}{9} - \\tfrac{11}{18} = \\tfrac{5}{18}$.",
+  "hints": [
+   "It may be easier to find the smallest and largest, then use that the pieces sum to $1$.",
+   "$P(\\text{all three pieces} > x) = (1 - 3x)^2$.",
+   "$\\mathbb{E}[\\min] = \\tfrac{1}{9}$, $\\mathbb{E}[\\max] = \\tfrac{11}{18}$."
+  ],
+  "tags": [
+   "Stick Breaking",
+   "Order Statistics",
+   "Tail Integral"
+  ],
+  "lessons": [
+   "order-statistics"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.2777777777777778,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.2777). Suggested placement: stick-breaking family."
+ },
+ {
+  "id": "iq-1275",
+  "title": "Pólya Urn After 98 Draws",
+  "section": "141-simple-induction",
+  "otherSections": [
+   "340-symmetry"
+  ],
+  "family": "polya-urn",
+  "difficulty": 6,
+  "question": "An urn starts with $1$ red and $1$ blue ball. Repeatedly, you draw a ball uniformly at random, then return it together with another ball of the same color. After $98$ draws there are $100$ balls. What is the probability that exactly $50$ of them are red?",
+  "answer": "$\\tfrac{1}{99}$",
+  "notes": "Key insight: after $n$ draws, the number of red draws is uniform on $\\{0, 1, \\dots, n\\}$.\n\nAny particular sequence with $k$ red and $n - k$ blue draws has probability $\\dfrac{k!\\,(n - k)!}{(n + 1)!}$, whatever the order: the red numerators run through $1, \\dots, k$, the blue ones through $1, \\dots, n - k$, and the denominators are always $2, 3, \\dots, n + 1$. There are $\\binom{n}{k}$ such sequences, so $P(k \\text{ red draws}) = \\tfrac{1}{n + 1}$.\n\n$50$ red balls means $49$ red draws out of $98$, with probability $\\tfrac{1}{99}$.\n\nInduction version: if after $n$ draws each red count $j \\in \\{1, \\dots, n + 1\\}$ has probability $\\tfrac{1}{n + 1}$, then count $j$ after $n + 1$ draws comes from $j - 1$ (red drawn, probability $\\tfrac{j - 1}{n + 2}$) or from $j$ (blue drawn, probability $\\tfrac{n + 2 - j}{n + 2}$), totalling $\\tfrac{1}{n + 1} \\cdot \\tfrac{n + 1}{n + 2} = \\tfrac{1}{n + 2}$.",
+  "hints": [
+   "Try small cases: after $1$ draw, after $2$ draws. What pattern do you see?",
+   "Compute the probability of one specific sequence of colors. Does it depend on the order?",
+   "Each count of red draws $0, 1, \\dots, 98$ is equally likely."
+  ],
+  "tags": [
+   "Polya Urn",
+   "Induction",
+   "Exchangeability"
+  ],
+  "lessons": [
+   "mathematical-induction"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.010101010101010102,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.0100). Suggested placement: polya-urn (2 questions)."
+ },
+ {
+  "id": "iq-1276",
+  "title": "Expected Shared-Birthday Pairs Among 30 People",
+  "section": "473-linearity-of-expectation-indicators",
+  "family": "birthday-problem",
+  "difficulty": 2,
+  "question": "In a group of $30$ people with independent, uniformly random birthdays among $365$ days, what is the expected number of pairs of people who share a birthday?",
+  "answer": "$\\tfrac{435}{365} = \\tfrac{87}{73} \\approx 1.19$",
+  "notes": "Key insight: one indicator per pair.\n\nEach of the $\\binom{30}{2} = 435$ pairs shares a birthday with probability $\\tfrac{1}{365}$. By linearity, $\\mathbb{E} = \\tfrac{435}{365} \\approx 1.19$.\n\nCompare: $P(\\text{at least one shared pair}) \\approx 0.71$. The expected count exceeds $1$ while the probability is below $1$ because some groups have several pairs.",
+  "hints": [
+   "Use an indicator for each pair.",
+   "How many pairs are there?",
+   "$\\binom{30}{2} \\cdot \\tfrac{1}{365}$."
+  ],
+  "tags": [
+   "Linearity of Expectation",
+   "Birthday Problem"
+  ],
+  "lessons": [
+   "expectation"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 1.1917808219178083,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact computation. Suggested placement: birthday-problem; easy warm-up for the threshold question."
+ },
+ {
+  "id": "iq-1277",
+  "title": "Three Eggs and 100 Floors",
+  "section": "230-recursion",
+  "family": "egg-drop",
+  "difficulty": 6,
+  "question": "You have $3$ identical eggs and a $100$-floor building. An egg breaks if dropped from floor $X$ or higher and survives below it; $X$ is unknown. What is the minimum number of drops that guarantees you find $X$?",
+  "answer": "$9$",
+  "notes": "Key insight: flip the question. Let $f(d, e)$ be the largest number of floors you can handle with $d$ drops and $e$ eggs. Drop once: if it breaks you have $f(d - 1, e - 1)$ floors below to search; if not, $f(d - 1, e)$ above. So $f(d, e) = f(d - 1, e - 1) + 1 + f(d - 1, e)$.\n\nThis is the recursion of [[iq-1007]], which asks for $f(10, 3)$. It solves to $f(d, e) = \\sum_{i=1}^{e}\\binom{d}{i}$: this holds for $d = 0$, and Pascal’s rule $\\binom{d-1}{i-1} + \\binom{d-1}{i} = \\binom{d}{i}$ turns the right side of the recursion into the same sum.\n\nWith $e = 3$: $f(8, 3) = 8 + 28 + 56 = 92 < 100$ and $f(9, 3) = 9 + 36 + 84 = 129 \\ge 100$. So $9$ drops.\n\nFor comparison, $2$ eggs need $14$ drops ($14 + 91 = 105$), so the third egg saves $5$.",
+  "hints": [
+   "Instead of floors $\\to$ drops, ask: with $d$ drops and $e$ eggs, how many floors can you cover?",
+   "One drop splits the problem into “broke” and “survived”. Write the recursion.",
+   "$f(d, 3) = \\binom{d}{1} + \\binom{d}{2} + \\binom{d}{3}$. Find the smallest $d$ with $f \\ge 100$."
+  ],
+  "tags": [
+   "Recursion",
+   "Egg Drop",
+   "Binomial Coefficients"
+  ],
+  "lessons": [
+   "recursion"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 9,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by evaluating the recursion. Suggested placement: egg-drop; between iq-0381 Two Eggs, 100 Floors and iq-1007 Three Eggs, 10 Drops."
+ },
+ {
+  "id": "iq-1278",
+  "title": "Secretary Problem With Three Candidates",
+  "section": "704-optimal-stopping",
+  "family": "secretary-problem",
+  "difficulty": 3,
+  "question": "Three candidates are interviewed in random order. After each interview you learn how the candidate ranks against those seen so far, and must hire or reject on the spot. What is the highest probability of hiring the best candidate?",
+  "answer": "$\\tfrac{1}{2}$",
+  "notes": "Key insight: reject the first candidate, then hire the next one who is better than everyone seen so far (or the last one).\n\nList the $6$ orders by rank ($3$ = best): $123$, $132$, $213$, $231$, $312$, $321$. The strategy hires the best in $132$, $213$, $231$: $3$ of $6$, so $\\tfrac{1}{2}$.\n\nHiring the first candidate gives $\\tfrac{1}{3}$, and always waiting for the last also gives $\\tfrac{1}{3}$, so skipping exactly one is optimal.\n\nFor large $n$ the same rule, skipping about $\\tfrac{n}{e}$ candidates, wins with probability about $\\tfrac{1}{e}$.",
+  "hints": [
+   "Hiring the first candidate wins $\\tfrac{1}{3}$ of the time. Can you do better?",
+   "Consider: reject the first, then take the next who beats everyone so far.",
+   "List all $6$ orders."
+  ],
+  "tags": [
+   "Secretary Problem",
+   "Optimal Stopping"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.5,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by enumerating all 6 orders. Suggested placement: secretary-problem; lead-in to iq-0644 Secretary Problem with 6 Candidates."
+ },
+ {
+  "id": "iq-1279",
+  "title": "Rolls Until Both a 1 and a 6 Appear",
+  "section": "471-linearity-of-expectation-coupon-collector",
+  "family": "coupon-collector",
+  "difficulty": 3,
+  "question": "You roll a fair die until you have seen both a $1$ and a $6$. What is the expected number of rolls?",
+  "answer": "$9$",
+  "notes": "Key insight: split the wait into stages, as in the coupon collector.\n\nStage $1$: wait for either a $1$ or a $6$, probability $\\tfrac{2}{6}$ per roll, so $3$ rolls on average. Stage $2$: wait for the other one, probability $\\tfrac{1}{6}$, so $6$ rolls. Total $3 + 6 = 9$.\n\nTrap: “$6$ rolls for each, so $12$” double counts, because the two waits overlap.",
+  "hints": [
+   "Split into the wait for the first of the two faces and then the wait for the second.",
+   "Each stage is geometric. What are the success probabilities?",
+   "$\\tfrac{6}{2} + \\tfrac{6}{1}$."
+  ],
+  "tags": [
+   "Coupon Collector",
+   "Geometric Distribution"
+  ],
+  "lessons": [
+   "geometric-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 9,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (9.008). Suggested placement: coupon-collector family."
+ },
+ {
+  "id": "iq-1280",
+  "title": "Waiting for HH Versus TH",
+  "section": "322-casework",
+  "otherSections": [
+   "340-symmetry"
+  ],
+  "family": "coin-toss-competing-interests",
+  "difficulty": 3,
+  "question": "A fair coin is flipped repeatedly. Alice wins as soon as two heads in a row appear; Bob wins as soon as a tail followed by a head appears. What is the probability that Bob wins?",
+  "answer": "$\\tfrac{3}{4}$",
+  "notes": "Key insight: once a tail appears, Bob must win, because the next head completes $TH$ before any $HH$ can form.\n\nSo Alice wins only if no tail comes before her $HH$, which means the first two flips are $HH$: probability $\\tfrac{1}{4}$. Bob wins with probability $\\tfrac{3}{4}$.\n\nTrap: comparing expected waiting times ($6$ flips for $HH$, $4$ for $TH$) does not give the probability of winning the race. What decides it is how the patterns overlap with each other.",
+  "hints": [
+   "What happens the first time a tail appears?",
+   "For Alice to win, what must the sequence look like before her first $HH$?",
+   "Alice needs the first two flips to be heads."
+  ],
+  "tags": [
+   "Pattern Matching",
+   "Casework",
+   "Coin Flips"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.75,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.7495). Suggested placement: coin-toss-competing-interests has no questions yet; could open its first chain."
+ },
+ {
+  "id": "iq-1281",
+  "title": "Inspection Paradox at the Bus Stop",
+  "section": "517-exponential-rv",
+  "family": "arrivals",
+  "difficulty": 5,
+  "question": "Buses arrive as a Poisson process with an average of one every $10$ minutes. You arrive at a random time. What is the expected length of time between the last bus before your arrival and the first bus after it?",
+  "answer": "$20$ minutes",
+  "notes": "Key insight: memorylessness in both directions. The time until the next bus is exponential with mean $10$, and, looking backwards, the time since the last bus is also exponential with mean $10$, independent of it.\n\nSo the gap containing your arrival has expected length $10 + 10 = 20$ minutes, twice the average gap.\n\nWhy it is not $10$: you are more likely to land in a long gap than a short one (length-biased sampling). A gap of length $L$ is hit with probability proportional to $L$, and $\\tfrac{\\mathbb{E}[L^2]}{\\mathbb{E}[L]} = \\tfrac{2 \\cdot 100}{10} = 20$.",
+  "hints": [
+   "How long do you wait for the next bus, on average?",
+   "Run time backwards: how long ago was the last bus?",
+   "Long gaps are more likely to contain your arrival."
+  ],
+  "tags": [
+   "Inspection Paradox",
+   "Poisson Process",
+   "Memorylessness"
+  ],
+  "lessons": [
+   "exponential-distribution",
+   "poisson-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 20,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (20.06). Suggested placement: arrivals; pairs with iq-0241 Waiting for the 10-Minute Bus."
+ },
+ {
+  "id": "iq-1282",
+  "title": "MISSISSIPPI With All S’s Together",
+  "section": "212-block-rule",
+  "family": "anagram",
+  "difficulty": 2,
+  "question": "How many arrangements of the letters of MISSISSIPPI have all four $S$’s next to each other?",
+  "answer": "$840$",
+  "notes": "Key insight: glue the four $S$’s into one block.\n\nThat leaves $8$ items: the block, $M$, four $I$’s and two $P$’s. Arrangements: $\\tfrac{8!}{4!\\,2!} = \\tfrac{40320}{48} = 840$.\n\nTrap: multiplying by $4!$ for orders inside the block. The $S$’s are identical, so the block has only one internal order.",
+  "hints": [
+   "Treat the four $S$’s as a single letter.",
+   "How many items remain, and which repeat?",
+   "$\\tfrac{8!}{4!\\,2!}$."
+  ],
+  "tags": [
+   "Block Rule",
+   "Anagrams"
+  ],
+  "lessons": [
+   "permutations"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 840,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact computation. Suggested placement: Block Rule (1 question); anagram family."
+ },
+ {
+  "id": "iq-1283",
+  "title": "Five Boys and Four Girls With No Girls Adjacent",
+  "section": "213-gap-rule",
+  "family": "arrangements",
+  "difficulty": 2,
+  "question": "In how many ways can $5$ boys and $4$ girls (all distinct) sit in a row of $9$ chairs so that no two girls sit next to each other?",
+  "answer": "$43200$",
+  "notes": "Key insight: seat the boys first, then place the girls in the gaps.\n\nThe boys can be arranged in $5! = 120$ ways, creating $6$ gaps (including the two ends). Choose $4$ gaps and arrange the girls in them: $\\binom{6}{4} \\cdot 4! = 360$. Total $120 \\cdot 360 = 43200$.",
+  "hints": [
+   "Place the boys first.",
+   "How many gaps do $5$ boys create?",
+   "$5! \\cdot \\binom{6}{4} \\cdot 4!$."
+  ],
+  "tags": [
+   "Gap Rule",
+   "Arrangements"
+  ],
+  "lessons": [
+   "permutations",
+   "combinations"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 43200,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by brute force over seat patterns. Suggested placement: Gap Rule; pair with the no-consecutive-numbers question."
+ },
+ {
+  "id": "iq-1284",
+  "title": "Tiling a 10×10 Board With T-Tetrominoes",
+  "section": "131-checkerboard-parity",
+  "family": "tiling",
+  "difficulty": 6,
+  "question": "Can a $10 \\times 10$ board be tiled exactly by $25$ T-shaped tetrominoes (each covers $4$ squares: three in a row plus one attached to the middle)?",
+  "answer": "No.",
+  "notes": "Key insight: checkerboard coloring. Any placement of a T-tetromino covers $3$ squares of one color and $1$ of the other.\n\nSay $k$ tiles cover $3$ black and $1$ white, and $25 - k$ cover $1$ black and $3$ white. Black squares covered: $3k + (25 - k) = 2k + 25$. The board has $50$ black squares, so $2k + 25 = 50$, which needs $k = 12.5$. Impossible.\n\nMore generally, the tiles must split evenly between the two kinds, so the number of tiles must be even and $8$ must divide the area; $100$ is not divisible by $8$.",
+  "hints": [
+   "Color the board like a chessboard.",
+   "How many squares of each color does a single T cover?",
+   "Count the black squares covered in terms of the number of tiles of each kind."
+  ],
+  "tags": [
+   "Checkerboard Coloring",
+   "Tiling",
+   "Parity"
+  ],
+  "source": "Mathlingo",
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the coloring argument. Suggested placement: Checkerboard Parity (2 questions); tiling family."
+ },
+ {
+  "id": "iq-1285",
+  "title": "Every Amount From 5 and 7 Cent Stamps",
+  "section": "142-strong-induction",
+  "family": "number-theory",
+  "difficulty": 3,
+  "question": "Stamps come in $5$ and $7$ cent values. What is the smallest $n$ such that every amount of $n$ cents or more can be made exactly?",
+  "answer": "$24$",
+  "notes": "Key insight: if five consecutive amounts can be made, every larger amount can, by adding $5$-cent stamps (strong induction with step $5$).\n\n$24 = 7 + 7 + 5 + 5$, $25 = 5 \\cdot 5$, $26 = 7 + 7 + 7 + 5$, $27 = 7 + 5 \\cdot 4$, $28 = 7 \\cdot 4$. So every amount from $24$ on works.\n\n$23$ cannot be made: $23 - 7k$ for $k = 0, 1, 2, 3$ gives $23, 16, 9, 2$, none divisible by $5$. So the answer is $24$.\n\nIn general, for coprime $a, b$ the largest amount that cannot be made is $ab - a - b$ (here $35 - 12 = 23$).",
+  "hints": [
+   "If you can make $n$, you can make $n + 5$.",
+   "Find five consecutive amounts that all work.",
+   "Check that $23$ fails."
+  ],
+  "tags": [
+   "Strong Induction",
+   "Frobenius Number"
+  ],
+  "lessons": [
+   "strong-induction"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 24,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by brute force over all amounts below 200. Suggested placement: Strong Induction (2 questions)."
+ },
+ {
+  "id": "iq-1286",
+  "title": "Returns to the Origin in 10 Steps",
+  "section": "473-linearity-of-expectation-indicators",
+  "otherSections": [
+   "336-random-walk"
+  ],
+  "family": "random-walk",
+  "difficulty": 5,
+  "question": "A simple symmetric random walk starts at $0$ and takes $10$ steps of $\\pm 1$. What is the expected number of times it is at $0$ after a step (not counting the start)?",
+  "answer": "$\\tfrac{437}{256} \\approx 1.71$",
+  "notes": "Key insight: one indicator per even time. The walk can be at $0$ only after an even number of steps.\n\n$P(S_{2k} = 0) = \\binom{2k}{k}\\tfrac{1}{4^k}$. So $\\mathbb{E} = \\tfrac{2}{4} + \\tfrac{6}{16} + \\tfrac{20}{64} + \\tfrac{70}{256} + \\tfrac{252}{1024} = \\tfrac{128 + 96 + 80 + 70 + 63}{256} = \\tfrac{437}{256}$.\n\nFor large $n$ this grows like $\\sqrt{\\tfrac{2n}{\\pi}}$: returns keep happening, but more and more rarely.",
+  "hints": [
+   "At which times can the walk be at $0$?",
+   "Use an indicator for each of those times.",
+   "$P(S_{2k} = 0) = \\binom{2k}{k}4^{-k}$ for $k = 1, \\dots, 5$."
+  ],
+  "tags": [
+   "Random Walk",
+   "Linearity of Expectation"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 1.70703125,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact enumeration of all 1024 walks. Suggested placement: random-walk family."
+ },
+ {
+  "id": "iq-1287",
+  "title": "Trailing Zeros of 100! in Base 12",
+  "section": "104-bases",
+  "family": "bases",
+  "difficulty": 4,
+  "question": "How many trailing zeros does $100!$ have when written in base $12$?",
+  "answer": "$48$",
+  "notes": "Key insight: trailing zeros in base $12$ count how many times $12 = 2^2 \\cdot 3$ divides $100!$, which is $\\min\\left(\\left\\lfloor \\tfrac{v_2}{2} \\right\\rfloor, v_3\\right)$, where $v_p$ is the exponent of $p$ in $100!$.\n\nLegendre’s formula, as in [[iq-0353]]: $v_p(n!) = \\sum_{j \\ge 1}\\left\\lfloor \\tfrac{n}{p^j} \\right\\rfloor$, because $\\left\\lfloor \\tfrac{n}{p^j} \\right\\rfloor$ counts the multiples of $p^j$ up to $n$, and a number divisible by exactly $p^m$ is counted once for each $j \\le m$.\n\n$v_2(100!) = 50 + 25 + 12 + 6 + 3 + 1 = 97$, so there are $48$ factors of $4$. $v_3(100!) = 33 + 11 + 3 + 1 = 48$. The answer is $\\min(48, 48) = 48$.\n\nTrap: counting only factors of $2$, or only of $3$. Here both limits happen to be $48$.",
+  "hints": [
+   "Trailing zeros in base $b$ count the factors of $b$.",
+   "Factor $12$, then count powers of $2$ and $3$ in $100!$ with Legendre’s formula.",
+   "$\\min\\left(\\left\\lfloor \\tfrac{97}{2} \\right\\rfloor, 48\\right)$."
+  ],
+  "tags": [
+   "Bases",
+   "Legendre's Formula",
+   "Factorials"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 48,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by computing both exponents. Suggested placement: bases; follow-up to iq-0353 Trailing Zeros of 142!."
+ },
+ {
+  "id": "iq-1288",
+  "title": "Numbers Up to 100 With Three 1s in Binary",
+  "section": "103-binary-representation",
+  "family": "bases",
+  "difficulty": 3,
+  "question": "How many integers from $1$ to $100$ have exactly three $1$s in their binary representation?",
+  "answer": "$33$",
+  "notes": "Key insight: count all numbers below $128 = 2^7$ first, then remove those above $100$.\n\nNumbers below $128$ with three $1$s among $7$ bits: $\\binom{7}{3} = 35$.\n\nThose above $100 = 1100100_2$ must start with $11$ (otherwise they are at most $95$), with one more $1$ among the last five bits, giving $97, 98, 100, 104, 112$. Only $104$ and $112$ exceed $100$.\n\nSo $35 - 2 = 33$.",
+  "hints": [
+   "How many $7$-bit numbers have exactly three $1$s?",
+   "Write $100$ in binary.",
+   "Which of those numbers exceed $1100100_2$?"
+  ],
+  "tags": [
+   "Binary",
+   "Counting"
+  ],
+  "lessons": [
+   "combinations"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 33,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by brute force from 1 to 100. Suggested placement: Binary Representation (2 questions)."
+ },
+ {
+  "id": "iq-1289",
+  "title": "Length of a Strictly Increasing Run of Die Rolls",
+  "section": "462-tail-sum",
+  "family": "dice-rolls-till-criteria",
+  "difficulty": 7,
+  "question": "You roll a fair die repeatedly and stop as soon as a roll is less than or equal to the previous roll. What is the expected number of rolls, including the last one?",
+  "answer": "$\\left(\\tfrac{7}{6}\\right)^6 \\approx 2.52$",
+  "notes": "Key insight: tail sum. $N > k$ means the first $k$ rolls are strictly increasing.\n\n$k$ rolls are strictly increasing exactly when they are $k$ distinct values in increasing order: $P(N > k) = \\dfrac{\\binom{6}{k}}{6^k}$ (and $0$ for $k > 6$).\n\n$\\mathbb{E}[N] = \\sum_{k \\ge 0}P(N > k) = \\sum_{k=0}^{6}\\binom{6}{k}\\left(\\tfrac{1}{6}\\right)^k = \\left(1 + \\tfrac{1}{6}\\right)^6 = \\left(\\tfrac{7}{6}\\right)^6 \\approx 2.52$.\n\nThe continuous version (uniforms, stop at the first descent) gives $e$, the limit of $\\left(1 + \\tfrac{1}{n}\\right)^n$.",
+  "hints": [
+   "Use $\\mathbb{E}[N] = \\sum_k P(N > k)$.",
+   "What does $N > k$ say about the first $k$ rolls?",
+   "$P(N > k) = \\binom{6}{k}6^{-k}$. Sum with the binomial theorem."
+  ],
+  "tags": [
+   "Tail Sum",
+   "Binomial Theorem",
+   "Dice"
+  ],
+  "lessons": [
+   "expectation",
+   "binomial-theorem"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 2.5216263717421135,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (2.523). Suggested placement: dice-rolls-till-criteria; complements iq-0650 First Non-Record Uniform."
+ },
+ {
+  "id": "iq-1290",
+  "title": "Variance of Heads When a Die Picks the Number of Flips",
+  "section": "551-law-of-total-variance-discrete",
+  "family": "dice-roll",
+  "difficulty": 5,
+  "question": "You roll a fair die, then flip a fair coin as many times as the die shows. Let $H$ be the number of heads. What is $\\text{Var}(H)$?",
+  "answer": "$\\tfrac{77}{48} \\approx 1.60$",
+  "notes": "Key insight: law of total variance, conditioning on the die roll $N$: $\\text{Var}(H) = \\mathbb{E}[\\text{Var}(H \\mid N)] + \\text{Var}(\\mathbb{E}[H \\mid N])$.\n\nGiven $N$, $H \\sim \\text{Binomial}\\left(N, \\tfrac{1}{2}\\right)$: $\\mathbb{E}[H \\mid N] = \\tfrac{N}{2}$ and $\\text{Var}(H \\mid N) = \\tfrac{N}{4}$.\n\n$\\mathbb{E}\\left[\\tfrac{N}{4}\\right] = \\tfrac{7}{8}$ and $\\text{Var}\\left(\\tfrac{N}{2}\\right) = \\tfrac{1}{4} \\cdot \\tfrac{35}{12} = \\tfrac{35}{48}$. Total $\\tfrac{42}{48} + \\tfrac{35}{48} = \\tfrac{77}{48}$.",
+  "hints": [
+   "Condition on the die roll.",
+   "What are the conditional mean and variance of $H$ given $N$?",
+   "$\\mathbb{E}\\left[\\tfrac{N}{4}\\right] + \\text{Var}\\left(\\tfrac{N}{2}\\right)$, with $\\text{Var}(N) = \\tfrac{35}{12}$."
+  ],
+  "tags": [
+   "Law of Total Variance",
+   "Binomial",
+   "Dice"
+  ],
+  "lessons": [
+   "law-of-total-variance"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 1.6041666666666667,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by exact enumeration. Suggested placement: Law of Total Variance (5 questions)."
+ },
+ {
+  "id": "iq-1291",
+  "title": "Fair Value of Heads Squared",
+  "section": "701-fair-value",
+  "family": "fair-value",
+  "difficulty": 3,
+  "question": "You flip a fair coin until the first tail. You are paid $H^2$ dollars, where $H$ is the number of heads before that tail. What is the fair value of this game?",
+  "answer": "$\\$3$",
+  "notes": "Key insight: $H$ is geometric (the number of heads before the first tail, with $p = \\tfrac{1}{2}$), so $\\mathbb{E}\\left[H^2\\right] = \\text{Var}(H) + \\left(\\mathbb{E}[H]\\right)^2$.\n\n$\\mathbb{E}[H] = \\tfrac{1 - p}{p} = 1$ and $\\text{Var}(H) = \\tfrac{1 - p}{p^2} = 2$, so $\\mathbb{E}\\left[H^2\\right] = 2 + 1 = 3$.\n\nFirst-step check: with $m = \\mathbb{E}\\left[H^2\\right]$, $m = \\tfrac{1}{2} \\cdot 0 + \\tfrac{1}{2}\\mathbb{E}\\left[(1 + H)^2\\right] = \\tfrac{1}{2}(1 + 2 + m)$, so $m = 3$.",
+  "hints": [
+   "What is the distribution of $H$?",
+   "$\\mathbb{E}[H^2] = \\text{Var}(H) + \\mathbb{E}[H]^2$.",
+   "For this geometric variable, the mean is $1$ and the variance is $2$."
+  ],
+  "tags": [
+   "Fair Value",
+   "Geometric Distribution"
+  ],
+  "lessons": [
+   "geometric-distribution",
+   "variance"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 3,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (2.994). Suggested placement: fair-value family."
+ },
+ {
+  "id": "iq-1292",
+  "title": "Choosing Numbers So One Divides Another",
+  "section": "150-regular",
+  "family": "divisibility",
+  "difficulty": 5,
+  "question": "What is the smallest $k$ such that any $k$ distinct numbers chosen from $\\{1, 2, \\dots, 100\\}$ must include two where one divides the other?",
+  "answer": "$51$",
+  "notes": "Key insight: write each number as $2^a \\cdot m$ with $m$ odd. Numbers with the same odd part $m$ form a chain under divisibility, for example $3, 6, 12, 24, 48, 96$.\n\nThere are $50$ odd parts $1, 3, \\dots, 99$, so $50$ chains. Among $51$ numbers, two share a chain by pigeonhole, and the smaller divides the larger.\n\n$50$ is not enough: in $\\{51, 52, \\dots, 100\\}$ no number divides another, since any proper multiple of a number above $50$ exceeds $100$. So $k = 51$.",
+  "hints": [
+   "Group the numbers so that within a group, any two have one dividing the other.",
+   "Write each number as a power of $2$ times an odd number.",
+   "How many odd parts are there? And can you find $50$ numbers with no divisibility?"
+  ],
+  "tags": [
+   "Pigeonhole Principle",
+   "Divisibility"
+  ],
+  "lessons": [
+   "pigeonhole-principle"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 51,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the classical argument plus an explicit 50-element example. Suggested placement: Pigeonhole (regular); divisibility family."
+ },
+ {
+  "id": "iq-1293",
+  "title": "Who Wins Chomp on Any Rectangle",
+  "section": "732-stealing-strategies",
+  "family": null,
+  "difficulty": 5,
+  "question": "In Chomp, players alternately pick a square of an $m \\times n$ chocolate bar and remove it together with every square above and to its right. Whoever takes the bottom-left square loses. Show that for any bar with more than one square the first player has a winning strategy, without finding the strategy.",
+  "answer": "Strategy stealing: if the second player had a winning strategy, the first player could steal it, which is a contradiction. So the first player wins.",
+  "notes": "Key insight: strategy stealing. Suppose the second player has a winning strategy.\n\nLet the first player take only the top-right square. The second player now has a winning reply, some move that removes a set of squares. That move also removes the top-right square, so the first player could have made it on turn $1$ and then followed the second player’s winning strategy. That gives the first player a winning strategy, a contradiction.\n\nA finite game without draws always has a player with a winning strategy (Zermelo), so it must be the first player.\n\nThe argument is non-constructive: for most boards the winning first move is unknown. Compare [[iq-1021]], which works out a $4 \\times 5$ board.",
+  "hints": [
+   "Suppose the second player has a winning strategy. Look for a contradiction.",
+   "What happens if the first player takes only the top-right square?",
+   "Any reply to that move also removes the top-right square."
+  ],
+  "tags": [
+   "Strategy Stealing",
+   "Combinatorial Games"
+  ],
+  "source": "Mathlingo",
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by the standard proof. Suggested placement: follow-up to iq-1021 Chomp on 4×5."
+ },
+ {
+  "id": "iq-1294",
+  "title": "Taking 1, 3 or 4 Stones From a Pile of 100",
+  "section": "733-winning-losing-states",
+  "family": "nim-like",
+  "difficulty": 4,
+  "question": "A pile has $100$ stones. Two players alternate removing $1$, $3$ or $4$ stones. The player who takes the last stone wins. Who wins with optimal play, the first player or the second?",
+  "answer": "The second player. The losing piles are exactly those $\\equiv 0$ or $2 \\pmod{7}$, and $100 \\equiv 2$.",
+  "notes": "Key insight: label piles as winning (W) or losing (L) for the player to move. A pile is L if every move leads to W, and W if some move leads to L.\n\n$0$: L. $1$: W (take $1$). $2$: L (the only move goes to $1$). $3$: W ($\\to 0$). $4$: W ($\\to 0$). $5$: W ($\\to 2$). $6$: W ($\\to 2$). $7$: L (moves go to $6, 4, 3$, all W). $8$: W ($\\to 7$). $9$: L (moves go to $8, 6, 5$). From here the pattern repeats with period $7$: L exactly when $n \\equiv 0, 2 \\pmod{7}$.\n\n$100 = 14 \\cdot 7 + 2$, so $100$ is L: the second player wins.\n\nStrategy: always move to a pile $\\equiv 0$ or $2 \\pmod{7}$. From $0$ the opponent can reach residues $6, 4, 3$; from $2$ they reach $1, 6, 5$; each of those has a reply back to $0$ or $2$.",
+  "hints": [
+   "Work out who wins for small piles.",
+   "Mark each pile winning or losing for the player to move. Look for a period.",
+   "The losing piles are $0, 2, 7, 9, 14, 16, \\dots$"
+  ],
+  "tags": [
+   "Winning and Losing Positions",
+   "Combinatorial Games",
+   "Periodicity"
+  ],
+  "source": "Mathlingo",
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by computing W/L for every pile up to 100. Suggested placement: nim-like family."
+ },
+ {
+  "id": "iq-1295",
+  "title": "Consecutive Numbers Adjacent in a Shuffle",
+  "section": "473-linearity-of-expectation-indicators",
+  "family": "adjacencies",
+  "difficulty": 4,
+  "question": "The numbers $1, 2, \\dots, 10$ are placed in a row in random order. What is the expected number of $i \\in \\{1, \\dots, 9\\}$ for which $i$ and $i + 1$ are next to each other, in either order?",
+  "answer": "$\\tfrac{9}{5}$",
+  "notes": "Key insight: one indicator per pair $(i, i + 1)$.\n\nTwo specific numbers are adjacent in a random arrangement of $10$ with probability $\\dfrac{9 \\cdot 2 \\cdot 8!}{10!} = \\tfrac{2}{10}$: there are $9$ adjacent position pairs and $2$ orders.\n\nBy linearity, $\\mathbb{E} = 9 \\cdot \\tfrac{1}{5} = \\tfrac{9}{5}$.",
+  "hints": [
+   "Use an indicator for each $i$.",
+   "What is the probability that two given numbers end up next to each other?",
+   "$9 \\cdot \\tfrac{2}{10}$."
+  ],
+  "tags": [
+   "Linearity of Expectation",
+   "Adjacency",
+   "Permutations"
+  ],
+  "lessons": [
+   "expectation"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 1.8,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (1.801). Suggested placement: adjacencies family."
+ },
+ {
+  "id": "iq-1296",
+  "title": "Merging Three Uniforms by Product",
+  "section": "528-change-of-variables",
+  "family": "sequences",
+  "difficulty": 6,
+  "question": "Three numbers are generated independently and uniformly between $0$ and $1$. Repeatedly, two of the remaining numbers are replaced by their product, until one number remains. What is the probability that the final number is greater than $\\tfrac{1}{2}$?",
+  "answer": "$1 - \\tfrac{1}{2}\\left(1 + \\ln 2 + \\tfrac{(\\ln 2)^2}{2}\\right) \\approx 0.0333$",
+  "notes": "Key insight: whatever the order, the final number is the product $U_1U_2U_3$. Unlike the smaller-over-larger merge of [[iq-1248]], which keeps every number uniform (see the pitfall [[iq-1249]]), a product really does shrink.\n\nTake logs: $-\\ln U_i \\sim \\text{Exp}(1)$, since $P(-\\ln U > t) = P(U < e^{-t}) = e^{-t}$. So $U_1U_2U_3 > \\tfrac{1}{2}$ means $E_1 + E_2 + E_3 < \\ln 2$.\n\nA sum of $3$ independent $\\text{Exp}(1)$ variables is below $t$ exactly when a rate-$1$ Poisson process has at least $3$ arrivals by time $t$: $1 - e^{-t}\\left(1 + t + \\tfrac{t^2}{2}\\right)$. With $t = \\ln 2$, $e^{-t} = \\tfrac{1}{2}$, giving $1 - \\tfrac{1}{2}\\left(1 + \\ln 2 + \\tfrac{(\\ln 2)^2}{2}\\right) \\approx 0.0333$.",
+  "hints": [
+   "Does the order of merging matter?",
+   "Take logarithms. What is the distribution of $-\\ln U$?",
+   "$P(E_1 + E_2 + E_3 < \\ln 2)$ is the probability of at least $3$ Poisson arrivals by time $\\ln 2$."
+  ],
+  "tags": [
+   "Change of Variables",
+   "Exponential Distribution",
+   "Product"
+  ],
+  "lessons": [
+   "distribution-transformations",
+   "exponential-distribution"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.03331315624047693,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.03331). Suggested placement: sequences-3 Merging Uniforms by Ratio, as a contrast after the pitfall iq-1249."
+ },
+ {
+  "id": "iq-1297",
+  "title": "Solutions to x1 + x2 + x3 + x4 ≤ 10 With x1 ≥ 2",
+  "section": "216-stars-and-bars-inequality",
+  "family": null,
+  "difficulty": 2,
+  "question": "How many solutions in non-negative integers does $x_1 + x_2 + x_3 + x_4 \\le 10$ have with $x_1 \\ge 2$?",
+  "answer": "$\\binom{12}{4} = 495$",
+  "notes": "Key insight: shift away the lower bound, then add a slack variable to turn the inequality into an equation.\n\nLet $y_1 = x_1 - 2 \\ge 0$. Then $y_1 + x_2 + x_3 + x_4 \\le 8$. Add $s = 8 - (y_1 + x_2 + x_3 + x_4) \\ge 0$: now $y_1 + x_2 + x_3 + x_4 + s = 8$ with $5$ non-negative variables, which has $\\binom{8 + 4}{4} = \\binom{12}{4} = 495$ solutions by stars and bars.\n\nThis is the same slack trick as [[iq-0874]].",
+  "hints": [
+   "Remove the lower bound on $x_1$ first.",
+   "Turn “$\\le 8$” into “$= 8$” with one extra variable.",
+   "Stars and bars with $5$ variables summing to $8$."
+  ],
+  "tags": [
+   "Stars and Bars",
+   "Slack Variable"
+  ],
+  "lessons": [
+   "stars-and-bars"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 495,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by brute-force enumeration. Suggested placement: 216 Stars and Bars (Inequality); between iq-0874 and iq-1235."
+ },
+ {
+  "id": "iq-1298",
+  "title": "Three Numbers From 1 to 20 With No Two Consecutive",
+  "section": "213-gap-rule",
+  "family": "sets",
+  "difficulty": 3,
+  "question": "How many ways are there to choose $3$ numbers from $\\{1, 2, \\dots, 20\\}$ so that no two of them are consecutive?",
+  "answer": "$\\binom{18}{3} = 816$",
+  "notes": "Key insight: squeeze out the forced gaps. If $a < b < c$ have no two consecutive, then $a < b - 1 < c - 2$ are any $3$ distinct numbers from $\\{1, \\dots, 18\\}$, and the map is reversible.\n\nSo the count is $\\binom{18}{3} = 816$.\n\nGap-rule view: line up the $17$ unchosen numbers; they create $18$ gaps, and choosing $3$ of the gaps places the chosen numbers with at least one unchosen number between any two.",
+  "hints": [
+   "Write the chosen numbers as $a < b < c$. What does “no two consecutive” say about them?",
+   "Shift: consider $a$, $b - 1$, $c - 2$.",
+   "$\\binom{18}{3}$."
+  ],
+  "tags": [
+   "Gap Rule",
+   "Bijection"
+  ],
+  "lessons": [
+   "combinations"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 816,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by brute-force enumeration. Suggested placement: sets; pair with the boys-and-girls gap question."
+ },
+ {
+  "id": "iq-1299",
+  "title": "Expected Minimum of an Exponential and a Cap",
+  "section": "463-tail-integral",
+  "family": "waiting-times",
+  "difficulty": 3,
+  "question": "$X \\sim \\text{Exp}(1)$. What is $\\mathbb{E}[\\min(X, 2)]$?",
+  "answer": "$1 - e^{-2} \\approx 0.8647$",
+  "notes": "Key insight: tail integral. For a non-negative variable, $\\mathbb{E}[Y] = \\int_0^\\infty P(Y > t)\\,dt$.\n\n$P(\\min(X, 2) > t) = P(X > t) = e^{-t}$ for $t < 2$, and $0$ for $t \\ge 2$. So $\\mathbb{E} = \\int_0^2 e^{-t}\\,dt = 1 - e^{-2}$.\n\nInterpretation: a lamp with an $\\text{Exp}(1)$ lifetime, replaced after $2$ years regardless, is in service $1 - e^{-2}$ years on average.",
+  "hints": [
+   "Use the tail-integral formula for the expectation.",
+   "What is $P(\\min(X, 2) > t)$ for $t < 2$ and for $t \\ge 2$?",
+   "$\\int_0^2 e^{-t}\\,dt$."
+  ],
+  "tags": [
+   "Tail Integral",
+   "Exponential Distribution"
+  ],
+  "lessons": [
+   "exponential-distribution",
+   "expectation"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.8646647167633873,
+  "status": "draft",
+  "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.8647). Suggested placement: Tail Integral; waiting-times family."
  }
 ]
