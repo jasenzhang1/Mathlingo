@@ -21459,5 +21459,66 @@
   "numericAnswer": 0.8646647167633873,
   "status": "draft",
   "reviewNote": "AI-proposed draft (2026-12-22), awaiting your vetting. Answer checked by a Monte Carlo run of at least $10^6$ trials (0.8647). Suggested placement: Tail Integral; waiting-times family."
+ },
+ {
+  "id": "iq-1300",
+  "title": "Seven Envelopes, Removed from the Ends",
+  "section": "731-mirror-strategies",
+  "otherSections": [
+   "463-tail-integral"
+  ],
+  "family": "piles",
+  "difficulty": 7,
+  "question": "Seven envelopes are arranged in a row. Each contains an independent random amount of money, uniformly distributed on $[0, 1]$. All seven amounts are revealed to Alice and Bob before the game begins.\n\nAlice and Bob take turns removing one envelope from either end of the row. Alice moves first, and the process continues until only one envelope remains. Alice receives the money in the final envelope. She wants to maximize her payoff, while Bob wants to minimize it. What is Alice’s expected payoff if both players play optimally?",
+  "answer": "$\\tfrac{5}{12}$",
+  "notes": "Key insight: mirroring. Whoever answers the other’s moves at the opposite end controls which envelopes in the middle survive. Call the amounts $x_1, \\ldots, x_7$. We show that the value of the game is exactly $V = \\max\\left(\\min(x_3, x_4), \\min(x_4, x_5)\\right)$, by giving each player a strategy that guarantees it.\n\nAlice can get at least $V$. Suppose she first removes $x_7$. The row $x_1, \\ldots, x_6$ has middle pair $x_3, x_4$, and it is Bob’s turn. Whenever Bob removes one end, Alice removes the other end. After two such rounds only $x_3, x_4$ remain and Bob must remove one, so Alice gets at least $\\min(x_3, x_4)$. If she first removes $x_1$ instead, the middle pair is $x_4, x_5$ and the same play gives her at least $\\min(x_4, x_5)$. She sees all the amounts, so she picks the better option and gets at least $V$.\n\nBob can hold her to at most $V$. Suppose Alice first removes $x_7$, leaving $x_1, \\ldots, x_6$. Bob can make either middle envelope the exact center of a row of five: removing $x_1$ centers $x_4$, and removing $x_6$ centers $x_3$. It is then Alice’s turn, and Bob mirrors each of her moves at the opposite end, so after two rounds the center is all that remains. He centers the smaller one, so Alice gets at most $\\min(x_3, x_4)$. By the same argument, if she first removes $x_1$ she gets at most $\\min(x_4, x_5)$. Either way she gets at most $V$.\n\nThe two bounds agree, so the payoff under optimal play is $V$.\n\nExpectation. Factor out the shared envelope: $V = \\min\\left(x_4, \\max(x_3, x_5)\\right)$. So $V > t$ exactly when $x_4 > t$ and $\\max(x_3, x_5) > t$. These involve different envelopes, so they are independent. Taking the complement for the maximum,\n$P(V > t) = (1 - t)\\left(1 - t^2\\right)$.\nBy the tail integral,\n$\\mathbb{E}[V] = \\int_0^1 (1 - t)\\left(1 - t^2\\right) dt = \\int_0^1 \\left(1 - t - t^2 + t^3\\right) dt = 1 - \\tfrac{1}{2} - \\tfrac{1}{3} + \\tfrac{1}{4} = \\tfrac{5}{12}$.\n\nThe same proof works for any odd number of envelopes from $3$ up: only the middle three matter, so the answer is always $\\tfrac{5}{12}$.\n\nTrap: $\\min(x_3, x_4)$ and $\\min(x_4, x_5)$ share $x_4$, so they are $\\textbf{NOT}$ independent. Treating them as independent gives $\\tfrac{7}{15}$, which is too large.",
+  "hints": [
+   "Suppose one player always answers the other’s move by removing the envelope at the opposite end. Which envelopes survive?",
+   "After Alice’s first move, six envelopes remain and it is Bob’s turn. Show that Alice can guarantee the smaller of the middle two, and that Bob can hold her to it. What are her two choices of middle pair?",
+   "The payoff is $\\max\\left(\\min(x_3, x_4), \\min(x_4, x_5)\\right) = \\min\\left(x_4, \\max(x_3, x_5)\\right)$. Evaluate $\\int_0^1 (1 - t)\\left(1 - t^2\\right) dt$."
+  ],
+  "tags": [
+   "Mirror Strategies",
+   "Minimax",
+   "Tail Integral",
+   "Uniform Distribution"
+  ],
+  "lessons": [
+   "uniform-distribution",
+   "expectation",
+   "order-statistics"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.4166666666666667
+ },
+ {
+  "id": "iq-1301",
+  "title": "Why Two Overlapping Minima Do Not Give 7/15",
+  "section": "360-independent-rv",
+  "otherSections": [
+   "463-tail-integral"
+  ],
+  "family": "piles",
+  "difficulty": 5,
+  "question": "Seven envelopes in a row hold independent $\\text{Uniform}[0, 1]$ amounts $x_1, \\ldots, x_7$, visible to both players. Alice and Bob alternately remove an envelope from either end, Alice first, until one remains. Alice receives it and wants it large, while Bob wants it small. With optimal play the payoff is $\\max(A, B)$, where $A = \\min(x_3, x_4)$ and $B = \\min(x_4, x_5)$.\n\nA candidate argues: $P(A > t) = P(B > t) = (1 - t)^2$. The maximum is at most $t$ when both $A$ and $B$ are, so $P\\left(\\max(A, B) \\le t\\right) = \\left(1 - (1 - t)^2\\right)^2$. Then the expected payoff is $\\int_0^1 \\left[1 - \\left(1 - (1 - t)^2\\right)^2\\right] dt = \\tfrac{7}{15}$.\n\nThe true value is $\\tfrac{5}{12}$. The formula for $\\max(A, B)$, the tails of $A$ and $B$, and the integral are all correct. What is wrong with the argument, and why does it come out too large?",
+  "answer": "$A$ and $B$ are $\\textbf{NOT}$ independent, because both contain $x_4$, so $P(A \\le t, B \\le t)$ is not the product of the two probabilities. They are positively correlated: a small $x_4$ makes both small at once. Independence would give Alice two separate chances at a good amount, so it overstates the maximum.",
+  "notes": "Key insight: squaring $P(A \\le t)$ needs $A$ and $B$ to be independent, but they share the envelope $x_4$.\n\nCompare the joint tails. $A > t$ and $B > t$ together need only three envelopes above $t$, so\n$P(A > t, B > t) = P(x_3 > t, x_4 > t, x_5 > t) = (1 - t)^3$.\nThe candidate’s argument uses $(1 - t)^2 (1 - t)^2 = (1 - t)^4$, which counts $x_4$ twice and is smaller.\n\nBy inclusion–exclusion, $P\\left(\\max(A, B) > t\\right) = P(A > t) + P(B > t) - P(A > t, B > t)$. The true value is $2(1 - t)^2 - (1 - t)^3$, which integrates to $\\tfrac{2}{3} - \\tfrac{1}{4} = \\tfrac{5}{12}$. The candidate’s value is $2(1 - t)^2 - (1 - t)^4$, which integrates to $\\tfrac{2}{3} - \\tfrac{1}{5} = \\tfrac{7}{15}$. Subtracting too small an overlap leaves too large an answer.\n\nConditioning shows the dependence directly. Given $x_4 \\le t$, both $A \\le t$ and $B \\le t$ are certain. Given $x_4 > t$, each happens with probability only $t$. So learning that $A$ is small makes it more likely that $x_4$ is small, and hence that $B$ is small.\n\nThe clean route is to factor out the shared envelope first: $\\max(A, B) = \\min\\left(x_4, \\max(x_3, x_5)\\right)$. Now the two pieces use different envelopes and really are independent, so $P\\left(\\max(A, B) > t\\right) = (1 - t)\\left(1 - t^2\\right)$ and the integral is $\\tfrac{5}{12}$.\n\nGeneral lesson: before multiplying probabilities, check whether the quantities share a variable. The maximum of positively correlated quantities is smaller on average than the maximum of independent ones with the same distributions.",
+  "hints": [
+   "Which step needs $A$ and $B$ to be independent?",
+   "Which envelopes does the event $\\{A > t \\text{ and } B > t\\}$ involve, and how many of them are there?",
+   "Compare the true $P(A > t, B > t) = (1 - t)^3$ with the $(1 - t)^4$ that independence would give, using $P\\left(\\max(A, B) > t\\right) = P(A > t) + P(B > t) - P(A > t, B > t)$."
+  ],
+  "tags": [
+   "Common Pitfall",
+   "Independence",
+   "Positive Correlation",
+   "Tail Integral"
+  ],
+  "lessons": [
+   "mutual-independence",
+   "uniform-distribution",
+   "expectation"
+  ],
+  "source": "Mathlingo"
  }
 ]
