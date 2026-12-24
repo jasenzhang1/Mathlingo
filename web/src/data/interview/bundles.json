@@ -2679,5 +2679,16 @@
    "iq-1301"
   ],
   "curated": false
+ },
+ {
+  "id": "tournament-4",
+  "title": "Strongest Survivors",
+  "family": "tournament",
+  "questions": [
+   "iq-0723",
+   "iq-1302",
+   "iq-1303"
+  ],
+  "curated": false
  }
 ]

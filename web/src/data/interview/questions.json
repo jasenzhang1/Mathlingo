@@ -21520,5 +21520,59 @@
    "expectation"
   ],
   "source": "Mathlingo"
+ },
+ {
+  "id": "iq-1302",
+  "title": "Three Strongest of 20 Are the Last Three",
+  "section": "300-multiplication-rule",
+  "family": "tournament",
+  "difficulty": 5,
+  "question": "Twenty contestants have distinct skill levels $1, 2, \\ldots, 20$. At every step, two of the remaining contestants are selected uniformly at random to compete. The contestant with the lower skill level is eliminated, while the stronger contestant remains. The process continues until only one contestant remains.\n\nWhat is the probability that, when exactly three contestants remain, they are the three strongest contestants, with skill levels $18$, $19$ and $20$?",
+  "answer": "$\\tfrac{77}{570}$",
+  "notes": "Key insight: one of the top three can only be eliminated by another of the top three. So all three survive a step exactly when the chosen pair is $\\textbf{NOT}$ two of them.\n\nSuppose $m$ contestants remain and the top three are all still in. There are $\\binom{m}{2}$ equally likely pairs, and $\\binom{3}{2} = 3$ of them lie inside the top three. So\n$P(\\text{top three all survive the step}) = 1 - \\dfrac{3}{\\binom{m}{2}} = 1 - \\dfrac{6}{m(m-1)} = \\dfrac{m^2 - m - 6}{m(m-1)} = \\dfrac{(m-3)(m+2)}{m(m-1)}$.\n\nWe need this at every step from $m = 20$ down to $m = 4$. By the multiplication rule,\n$P = \\displaystyle\\prod_{m=4}^{20} \\frac{(m-3)(m+2)}{m(m-1)} = \\left(\\prod_{m=4}^{20} \\frac{m-3}{m}\\right)\\left(\\prod_{m=4}^{20} \\frac{m+2}{m-1}\\right)$.\n\nBoth products telescope, because the numerator and denominator are the same list of integers shifted by $3$:\n$\\displaystyle\\prod_{m=4}^{20} \\frac{m-3}{m} = \\frac{1 \\cdot 2 \\cdot 3}{18 \\cdot 19 \\cdot 20} = \\frac{1}{1140}$ and $\\displaystyle\\prod_{m=4}^{20} \\frac{m+2}{m-1} = \\frac{20 \\cdot 21 \\cdot 22}{3 \\cdot 4 \\cdot 5} = 154$.\n\nSo $P = \\dfrac{154}{1140} = \\dfrac{77}{570} \\approx 0.1351$.\n\nFor $n$ contestants the same product gives $\\dfrac{(n+1)(n+2)}{10(n-1)(n-2)}$, which falls to $\\tfrac{1}{10}$ as $n \\to \\infty$, $\\textbf{NOT}$ to $0$.\n\nTrap: the last three are $\\textbf{NOT}$ a uniformly random set of three, so the answer is not $1/\\binom{20}{3} = \\tfrac{1}{1140}$.",
+  "hints": [
+   "Who can eliminate one of the three strongest contestants?",
+   "With $m$ contestants left, including all of the top three, what is the probability that the chosen pair is not two of the top three? Multiply over every step until three remain.",
+   "Evaluate $\\displaystyle\\prod_{m=4}^{20}\\left(1 - \\frac{6}{m(m-1)}\\right) = \\prod_{m=4}^{20} \\frac{(m-3)(m+2)}{m(m-1)}$ by splitting it into two telescoping products."
+  ],
+  "tags": [
+   "Multiplication Rule",
+   "Telescoping Product",
+   "Combinations"
+  ],
+  "lessons": [
+   "conditional-probability",
+   "combinations"
+  ],
+  "source": "Mathlingo",
+  "numericAnswer": 0.13508771929824562
+ },
+ {
+  "id": "iq-1303",
+  "title": "Why the Last Three Are Not a Random Trio",
+  "section": "340-symmetry",
+  "otherSections": [
+   "300-multiplication-rule"
+  ],
+  "family": "tournament",
+  "difficulty": 4,
+  "question": "Twenty contestants have distinct skill levels $1, 2, \\ldots, 20$. At every step, two of the remaining contestants are selected uniformly at random to compete, and the one with the lower skill level is eliminated.\n\nA candidate argues: the pairs are chosen uniformly at random, so no contestant is treated differently from any other. By symmetry, the last three contestants are equally likely to be any of the $\\binom{20}{3} = 1140$ sets of three. So the probability that they are the three strongest is $\\tfrac{1}{1140}$.\n\nThe true value is $\\tfrac{77}{570}$, which is $154$ times larger. What is wrong with the argument, and why does it come out too small?",
+  "answer": "Being selected to compete is symmetric, but being eliminated is $\\textbf{NOT}$: the weaker of the pair always goes out. So sets of survivors are not equally likely, and they lean heavily toward strong contestants. The uniform count ignores this, so it is far too small for the strongest trio.",
+  "notes": "Key insight: symmetry of the pairing is not symmetry of the outcome. Swapping two contestants’ skill levels leaves the chance of being picked unchanged but changes who loses.\n\nLook at single contestants. If the last three were a random trio, everyone would be among them with probability $\\tfrac{3}{20}$. In fact contestant $20$ never loses, so is there with probability $1$. Contestant $1$ loses every match, so must avoid being picked at every step: $\\displaystyle\\prod_{m=4}^{20} \\frac{m-2}{m} = \\frac{2 \\cdot 3}{19 \\cdot 20} = \\frac{3}{190}$.\n\nCompare one step. Suppose $m$ contestants remain, including the top three. If the eliminated contestant were uniformly random, the top three would all survive with probability $\\tfrac{m-3}{m}$, and $\\displaystyle\\prod_{m=4}^{20} \\frac{m-3}{m} = \\frac{1}{1140}$, the candidate’s answer. In the real process one of them goes out only if the pair is two of the top three, so they all survive with probability\n$1 - \\dfrac{3}{\\binom{m}{2}} = \\dfrac{(m-3)(m+2)}{m(m-1)} = \\dfrac{m-3}{m} \\cdot \\dfrac{m+2}{m-1}$.\n\nThe extra factor $\\tfrac{m+2}{m-1}$ is greater than $1$ at every step, so the uniform answer is too small each time. For example, at $m = 4$ the true probability is $\\tfrac{1}{2}$, against $\\tfrac{1}{4}$. Over all the steps the extra factors multiply to $\\displaystyle\\prod_{m=4}^{20} \\frac{m+2}{m-1} = \\frac{20 \\cdot 21 \\cdot 22}{3 \\cdot 4 \\cdot 5} = 154$, and $\\tfrac{154}{1140} = \\tfrac{77}{570}$.\n\nGeneral lesson: a symmetry argument needs the whole process, including its rule for who wins, to be unchanged when you relabel the contestants. Random selection alone is not enough.",
+  "hints": [
+   "Test the claim on one person. How likely is contestant $20$ to be among the last three?",
+   "Being picked for a match is symmetric. Is being eliminated?",
+   "With $m$ left, compare the chance that the top three all survive a step in the real process, $1 - \\tfrac{3}{\\binom{m}{2}}$, with $\\tfrac{m-3}{m}$ for a uniformly random elimination."
+  ],
+  "tags": [
+   "Common Pitfall",
+   "Symmetry",
+   "Multiplication Rule"
+  ],
+  "lessons": [
+   "conditional-probability",
+   "combinations"
+  ],
+  "source": "Mathlingo"
  }
 ]
