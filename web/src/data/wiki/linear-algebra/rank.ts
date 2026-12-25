@@ -77,7 +77,7 @@ export const rank: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Numerical rank is a threshold, not a count",
-          text: "In floating point, singular values that should be zero come out around $10^{-16}$, so counting non-zero ones gives full rank for every matrix. The practical definition is the number of singular values above a tolerance — and matrices with a gradual decay have no clean answer. This is why “the rank” of a real data matrix is a modelling choice, and why scree plots and explained-variance thresholds exist in PCA.",
+          text: "In floating point, singular values that should be zero come out around $10^{-16}$, so counting non-zero ones reports full rank for almost any matrix, even a rank-deficient one. The practical definition is the number of singular values above a tolerance — and matrices with a gradual decay have no clean answer. This is why “the rank” of a real data matrix is a modelling choice, and why scree plots and explained-variance thresholds exist in PCA.",
         },
         {
           kind: "example",
@@ -101,9 +101,9 @@ export const rank: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "$\\operatorname{rank}(AB) \\le \\min\\{\\operatorname{rank}(\\mathbf{A}),\\ \\operatorname{rank}(B)\\}$ — multiplying can never create new independent directions.",
-            "$\\operatorname{rank}(\\mathbf{A}+B) \\le \\operatorname{rank}(\\mathbf{A}) + \\operatorname{rank}(B)$.",
-            "$\\operatorname{rank}(\\mathbf{A}^{\\top}\\mathbf{A}) = \\operatorname{rank}(\\mathbf{A})$ — which is why the normal equations are solvable exactly when the columns are independent.",
+            "$\\operatorname{rank}(\\mathbf{A}\\mathbf{B}) \\le \\min\\{\\operatorname{rank}(\\mathbf{A}),\\ \\operatorname{rank}(\\mathbf{B})\\}$ — multiplying can never create new independent directions.",
+            "$\\operatorname{rank}(\\mathbf{A}+\\mathbf{B}) \\le \\operatorname{rank}(\\mathbf{A}) + \\operatorname{rank}(\\mathbf{B})$.",
+            "$\\operatorname{rank}(\\mathbf{A}^{\\top}\\mathbf{A}) = \\operatorname{rank}(\\mathbf{A})$ — which is why the normal equations $\\mathbf{A}^{\\top}\\mathbf{A}\\mathbf{x} = \\mathbf{A}^{\\top}\\mathbf{b}$, which always have a solution, have a unique one exactly when the columns of $\\mathbf{A}$ are independent.",
             "A rank-one matrix is precisely an outer product $\\mathbf{u}\\mathbf{v}^{\\top}$.",
           ],
         },
@@ -117,6 +117,5 @@ export const rank: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.3, §7.1" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 4–5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-05-rank-and-orthogonalization.md" },
   ],
 };

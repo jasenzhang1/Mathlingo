@@ -20,7 +20,7 @@ export const matrixStability: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Writing $\\mathbf{A} = PDP^{-1}$ (when $\\mathbf{A}$ is diagonalizable) gives $\\mathbf{A}^k\\mathbf{x}_0 = PD^kP^{-1}\\mathbf{x}_0$. Raising a diagonal matrix to the $k$-th power just raises each entry to the $k$-th power, so whichever eigenvalue has the largest magnitude eventually dominates every other term as $k$ grows — regardless of the initial mixture, unless the starting vector happens to have exactly zero component in that direction.",
+          text: "Writing $\\mathbf{A} = \\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$ (when $\\mathbf{A}$ is diagonalizable) gives $\\mathbf{A}^k\\mathbf{x}_0 = \\mathbf{P}\\mathbf{D}^k\\mathbf{P}^{-1}\\mathbf{x}_0$. Raising a diagonal matrix to the $k$-th power just raises each entry to the $k$-th power, so whichever eigenvalue has the largest magnitude eventually dominates every other term as $k$ grows — regardless of the initial mixture, unless the starting vector happens to have exactly zero component in that direction.",
         },
         {
           kind: "table",
@@ -65,7 +65,7 @@ export const matrixStability: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\kappa(\\mathbf{A}) = \\|\\mathbf{A}\\|\\,\\|\\mathbf{A}^{-1}\\| = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}}",
+          latex: "\\kappa(\\mathbf{A}) = \\|\\mathbf{A}\\|\\,\\|\\mathbf{A}^{-1}\\|, \\qquad \\kappa_2(\\mathbf{A}) = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}}",
           caption: "How much a relative error in $b$ (or in $\\mathbf{A}$ itself) can be amplified in the solution $x$",
         },
         {
@@ -101,13 +101,13 @@ export const matrixStability: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "If $\\mathbf{A}\\mathbf{v}=\\lambda\\mathbf{v}$ for the largest-magnitude eigenvalue, then $\\|\\mathbf{A}\\mathbf{v}\\| = |\\lambda|\\,\\|\\mathbf{v}\\| = \\rho(\\mathbf{A})\\|\\mathbf{v}\\|$; but the operator norm satisfies $\\|\\mathbf{A}\\mathbf{v}\\| \\le \\|\\mathbf{A}\\|\\,\\|\\mathbf{v}\\|$ by its very definition, so $\\rho(\\mathbf{A}) \\le \\|\\mathbf{A}\\|$ follows immediately. For a symmetric matrix the spectral theorem makes this an equality: $\\mathbf{A} = \\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$ with $\\mathbf{Q}$ orthogonal, so $\\|\\mathbf{A}\\|_2 = \\max_{\\|\\mathbf{x}\\|=1}\\|\\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}\\mathbf{x}\\| = \\max_{\\|\\mathbf{y}\\|=1}\\|\\boldsymbol{\\Lambda}\\mathbf{y}\\| = \\max_i|\\lambda_i| = \\rho(\\mathbf{A})$, since $\\mathbf{Q}^{\\top}$ preserves length.",
+          text: "If $\\mathbf{A}\\mathbf{v}=\\lambda\\mathbf{v}$ for the largest-magnitude eigenvalue, then $\\|\\mathbf{A}\\mathbf{v}\\| = |\\lambda|\\,\\|\\mathbf{v}\\| = \\rho(\\mathbf{A})\\|\\mathbf{v}\\|$; but the operator norm satisfies $\\|\\mathbf{A}\\mathbf{v}\\| \\le \\|\\mathbf{A}\\|\\,\\|\\mathbf{v}\\|$ by its very definition, so $\\rho(\\mathbf{A}) \\le \\|\\mathbf{A}\\|$ follows when $\\lambda$ is real. If $\\lambda$ is complex, take any $c > \\|\\mathbf{A}\\|$: then $\\|(\\mathbf{A}/c)^k\\| \\le (\\|\\mathbf{A}\\|/c)^k \\to 0$, so $|\\lambda/c| < 1$, and the same bound holds. For a symmetric matrix the spectral theorem makes this an equality: $\\mathbf{A} = \\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$ with $\\mathbf{Q}$ orthogonal, so $\\|\\mathbf{A}\\|_2 = \\max_{\\|\\mathbf{x}\\|=1}\\|\\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}\\mathbf{x}\\| = \\max_{\\|\\mathbf{y}\\|=1}\\|\\boldsymbol{\\Lambda}\\mathbf{y}\\| = \\max_i|\\lambda_i| = \\rho(\\mathbf{A})$, since $\\mathbf{Q}^{\\top}$ preserves length.",
         },
         {
           kind: "callout",
           tone: "insight",
           title: "Why this matters practically",
-          text: "The spectral radius is often expensive or numerically delicate to compute exactly, especially for large or non-symmetric matrices, while operator norms (particularly the Frobenius norm, which upper-bounds $\\|\\mathbf{A}\\|_2$ and is trivial to compute) are cheap. Checking $\\|\\mathbf{A}\\| < 1$ gives an easy, if sometimes loose, sufficient condition for stability without ever finding an eigenvalue.",
+          text: "The spectral radius is often expensive or numerically delicate to compute exactly, especially for large or non-symmetric matrices, while norms such as the Frobenius norm (not an operator norm, but it upper-bounds $\\|\\mathbf{A}\\|_2$) are cheap. Checking $\\|\\mathbf{A}\\| < 1$ gives an easy, if sometimes loose, sufficient condition for stability without ever finding an eigenvalue.",
         },
       ],
     },
@@ -119,8 +119,8 @@ export const matrixStability: WikiArticle = {
           ordered: false,
           items: [
             "**Markov chains.** A reversible chain's transition matrix is similar to a symmetric matrix; after the trivial eigenvalue-$1$ stationary direction is removed, the second-largest eigenvalue magnitude controls exactly how fast the chain converges to its stationary distribution — a smaller value means faster mixing.",
-            "**Deep learning.** Backpropagating a gradient through many layers multiplies by many Jacobian matrices in sequence, structurally identical to $\\mathbf{x}_{k+1}=\\mathbf{A}\\mathbf{x}_k$. If the dominant singular value of these Jacobians is consistently above $1$, gradients explode roughly like $\\rho^L$ over $L$ layers; if consistently below $1$, they vanish — which is why orthogonal or careful weight initialization (singular values near $1$) is standard practice.",
-            "**Numerical ODE solvers.** A discretized linear dynamical system is stable exactly when its update matrix's spectral radius is at most $1$; explicit time-stepping schemes are typically only stable for a limited range of step sizes for precisely this reason.",
+            "**Deep learning.** Backpropagating a gradient through many layers multiplies by many Jacobian matrices in sequence, structurally identical to $\\mathbf{x}_{k+1}=\\mathbf{A}\\mathbf{x}_k$. If every singular value of these Jacobians is at least some $c > 1$, gradients grow at least like $c^L$ over $L$ layers and explode; if every singular value is at most some $c < 1$, they shrink at least as fast as $c^L$ and vanish — which is why orthogonal or careful weight initialization (singular values near $1$) is standard practice.",
+            "**Numerical ODE solvers.** A discretized linear dynamical system stays bounded exactly when its update matrix's spectral radius is below $1$, or equals $1$ with no eigenvalue of size $1$ short of independent eigenvectors; explicit time-stepping schemes are typically only stable for a limited range of step sizes for precisely this reason.",
             "**Control theory.** Whether a feedback-controlled system settles down or oscillates out of control is a spectral radius question on the closed-loop system matrix, with condition-number and transient-growth analysis added for the difference between technically stable and practically robust.",
           ],
         },
@@ -137,6 +137,5 @@ export const matrixStability: WikiArticle = {
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 12, 24, 25" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.4, §9.3" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "Ch. 5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };

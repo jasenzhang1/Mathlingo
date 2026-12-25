@@ -30,7 +30,7 @@ export const spectralTheorem: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "$\\mathbf{Q}^{\\top}$ rotates into the eigenbasis, $\\boldsymbol{\\Lambda}$ scales each axis independently, and $\\mathbf{Q}$ rotates back. So a symmetric transformation is a pure stretch along $n$ perpendicular axes — no shearing, no rotation. That is why the level sets of $\\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}$ are ellipsoids with axes along the eigenvectors and lengths set by the eigenvalues.",
+          text: "$\\mathbf{Q}^{\\top}$ rotates into the eigenbasis, $\\boldsymbol{\\Lambda}$ scales each axis independently, and $\\mathbf{Q}$ rotates back. So a symmetric transformation is a pure stretch along $n$ perpendicular axes — no shearing, no rotation. That is why the level sets of $\\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}$ have their axes along the eigenvectors. When every $\\lambda_i > 0$ they are ellipsoids, with semi-axis lengths proportional to $1/\\sqrt{\\lambda_i}$; when the eigenvalues have mixed signs they are hyperbola-like and the origin is a saddle.",
         },
         {
           kind: "formula",
@@ -86,9 +86,9 @@ export const spectralTheorem: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Non-symmetric matrices** need Schur decomposition ($\\mathbf{A} = QTQ^{\\top}$ with $T$ upper triangular) or the Jordan form — both weaker, and the latter numerically unusable.",
+            "**Non-symmetric matrices** need Schur decomposition ($\\mathbf{A} = \\mathbf{Q}\\mathbf{T}\\mathbf{Q}^{\\top}$ with $\\mathbf{T}$ upper triangular, apart from a $2 \\times 2$ diagonal block for each pair of complex eigenvalues) or the Jordan form — both weaker, and the latter numerically unusable.",
             "**Complex matrices** use the Hermitian condition $\\mathbf{A}^{*} = \\mathbf{A}$ instead, with $\\mathbf{Q}$ unitary. The theorem and its proof carry over unchanged.",
-            "**Infinite dimensions** require compactness or boundedness assumptions; the spectral theorem for self-adjoint operators is the foundation of quantum mechanics and of kernel methods via Mercer's theorem.",
+            "**Infinite dimensions** replace symmetry with self-adjointness. Compact self-adjoint operators still have an orthonormal basis of eigenvectors, which is what kernel methods use via Mercer's theorem; general self-adjoint operators, including the unbounded ones of quantum mechanics, may have no eigenvectors and need a more general form of the theorem.",
             "**Repeated eigenvalues** do not break it — an orthonormal basis for each eigenspace can always be chosen, though the individual eigenvectors are then not unique.",
           ],
         },
@@ -105,6 +105,5 @@ export const spectralTheorem: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 7B, Thm 7.29" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "§4.1" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };

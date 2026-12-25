@@ -27,8 +27,8 @@ export const changeOfBasis: WikiArticle = {
           steps: [
             "$\\mathbf{P} = \\begin{bmatrix}1 & 1\\\\ 1 & -1\\end{bmatrix}$, with $\\det \\mathbf{P} = -2$.",
             "$\\mathbf{P}^{-1} = \\tfrac{1}{2}\\begin{bmatrix}1 & 1\\\\ 1 & -1\\end{bmatrix}$.",
-            "$[\\mathbf{v}]_B = \\mathbf{P}^{-1}(3,1)^{\\top} = \\tfrac{1}{2}(4, 2)^{\\top} = [2, 1]$.",
-            "Check: $2(1,1) + 1(1,-1) = [3, 1]$. ✓",
+            "$[\\mathbf{v}]_B = \\mathbf{P}^{-1}[3, 1]^{\\top} = \\tfrac{1}{2}[4, 2]^{\\top} = [2, 1]^{\\top}$.",
+            "Check: $2[1, 1] + 1[1, -1] = [3, 1]$. ✓",
           ],
           answer:
             "$[2, 1]$ in the new basis, $[3, 1]$ in the standard one — one arrow, two descriptions.",
@@ -71,7 +71,7 @@ export const changeOfBasis: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "Every major decomposition is a change of basis chosen to simplify. Diagonalisation picks the eigenvector basis, in which the matrix acts by independent scaling. The spectral theorem does the same with an *orthogonal* $\\mathbf{P}$, so the change of basis is a rotation and nothing is distorted. The SVD uses two different bases — one for the input space, one for the output — which is exactly the extra freedom that makes it universal.",
+          text: "Several major decompositions are changes of basis chosen to simplify. Diagonalisation picks the eigenvector basis, in which the matrix acts by independent scaling. The spectral theorem does the same with an *orthogonal* $\\mathbf{P}$, so the change of basis is a rotation or a reflection and nothing is distorted. The SVD uses two different bases — one for the input space, one for the output — which is exactly the extra freedom that makes it universal.",
         },
         {
           kind: "table",
@@ -80,14 +80,14 @@ export const changeOfBasis: WikiArticle = {
             ["Diagonalisation $V\\boldsymbol{\\Lambda} V^{-1}$", "eigenvectors", "diagonal"],
             ["Spectral $Q\\boldsymbol{\\Lambda} Q^{\\top}$", "orthonormal eigenvectors", "diagonal, with $\\mathbf{P}^{-1} = \\mathbf{P}^{\\top}$"],
             ["SVD $U\\boldsymbol{\\Sigma} V^{\\top}$", "two bases", "diagonal, non-square allowed"],
-            ["Schur $QTQ^{\\top}$", "orthonormal", "triangular — always exists"],
+            ["Schur $QTQ^{\\top}$", "orthonormal", "triangular — always exists if complex entries are allowed"],
           ],
         },
         {
           kind: "callout",
           tone: "warning",
           title: "An orthogonal change of basis is the safe one",
-          text: "When $\\mathbf{P}$ is orthogonal, $\\mathbf{P}^{-1} = \\mathbf{P}^{\\top}$ and the transformation is a rotation — lengths, angles, and conditioning are all preserved. A general $\\mathbf{P}$ can be badly conditioned, in which case $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$ is computed with large error even though it is mathematically exact. This is why symmetric problems, which admit orthogonal $\\mathbf{P}$, are numerically comfortable and general eigendecompositions are not.",
+          text: "When $\\mathbf{P}$ is orthogonal, $\\mathbf{P}^{-1} = \\mathbf{P}^{\\top}$ and the transformation is a rotation or a reflection — lengths, angles, and conditioning are all preserved. A general $\\mathbf{P}$ can be badly conditioned, in which case $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$ is computed with large error even though it is mathematically exact. This is why symmetric problems, which admit orthogonal $\\mathbf{P}$, are numerically comfortable and general eigendecompositions are not.",
         },
       ],
     },
@@ -95,6 +95,5 @@ export const changeOfBasis: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§8.2" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 3C, 5C" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-03-vector-spaces-and-bases.md" },
   ],
 };

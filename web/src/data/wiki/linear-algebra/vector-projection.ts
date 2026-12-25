@@ -11,11 +11,11 @@ export const vectorProjection: WikiArticle = {
         {
           kind: "formula",
           latex: "\\operatorname{proj}_{\\mathbf{a}}\\mathbf{b} = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\mathbf{a}\\cdot\\mathbf{a}}\\,\\mathbf{a} = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|^{2}}\\,\\mathbf{a}",
-          caption: "The component of $\\mathbf{b}$ along $\\mathbf{a}$",
+          caption: "The vector projection of $\\mathbf{b}$ onto $\\mathbf{a}$. The scalar projection is its signed length, $\\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|}$",
         },
         {
           kind: "prose",
-          text: "The derivation is short and worth doing once. Write the projection as $\\hat{x}\\mathbf{a}$ for an unknown scalar. The error $\\mathbf{b} - \\hat{x}\\mathbf{a}$ must be orthogonal to $\\mathbf{a}$, so $\\mathbf{a}\\cdot(\\mathbf{b} - \\hat{x}\\mathbf{a}) = 0$, giving $\\hat{x} = (\\mathbf{a}\\cdot\\mathbf{b})/(\\mathbf{a}\\cdot\\mathbf{a})$.",
+          text: "The questions often write $\\operatorname{proj}_{\\mathbf{v}}\\mathbf{u}$: there $\\mathbf{v}$ plays the role of $\\mathbf{a}$ (the direction) and $\\mathbf{u}$ the role of $\\mathbf{b}$. The derivation is short and worth doing once. Write the projection as $\\hat{x}\\mathbf{a}$ for an unknown scalar. The error $\\mathbf{b} - \\hat{x}\\mathbf{a}$ must be orthogonal to $\\mathbf{a}$, so $\\mathbf{a}\\cdot(\\mathbf{b} - \\hat{x}\\mathbf{a}) = 0$, giving $\\hat{x} = (\\mathbf{a}\\cdot\\mathbf{b})/(\\mathbf{a}\\cdot\\mathbf{a})$. This $\\hat{x}$ is the number that multiplies $\\mathbf{a}$; it equals the scalar projection when $\\|\\mathbf{a}\\| = 1$, but not in general.",
         },
         {
           kind: "callout",
@@ -81,7 +81,7 @@ export const vectorProjection: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "$(\\mathbf{A}^{\\top}\\mathbf{A})^{-1}$ needs independent columns",
-          text: "If the columns of $\\mathbf{A}$ are linearly dependent — perfectly collinear predictors — then $\\mathbf{A}^{\\top}\\mathbf{A}$ is singular and the formula fails. The projection itself still exists and is unique; it is the *coefficients* that are not. Near-collinearity is worse in practice than exact collinearity: the inverse exists but is enormous, so coefficients become wildly unstable while the fitted values stay fine. This is what ridge regression and the pseudoinverse address.",
+          text: "If the columns of $\\mathbf{A}$ are linearly dependent — perfectly collinear predictors — then $\\mathbf{A}^{\\top}\\mathbf{A}$ is singular and the formula fails. The projection itself still exists and is unique; it is the *coefficients* that are not. Near-collinearity is worse in practice than exact collinearity: the inverse exists but is enormous, so coefficients become wildly unstable while the fitted values change little, provided they are computed stably (for example from a QR factorisation, not from an explicit inverse). This is what ridge regression and the pseudoinverse address.",
         },
       ],
     },
@@ -90,6 +90,5 @@ export const vectorProjection: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.2–4.3" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 6C" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 15–16" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
   ],
 };

@@ -39,13 +39,13 @@ export const orthonormalBasis: WikiArticle = {
           rows: [
             ["Gram–Schmidt", "any independent set", "constructive; use the modified variant"],
             ["Householder QR", "any matrix", "the numerically preferred route"],
-            ["Spectral theorem", "a symmetric matrix", "eigenvectors are orthogonal automatically"],
+            ["Spectral theorem", "a symmetric matrix", "eigenvectors for different eigenvalues are orthogonal automatically"],
             ["SVD", "any matrix", "gives orthonormal bases for all four subspaces at once"],
           ],
         },
         {
           kind: "prose",
-          text: "A square matrix $\\mathbf{Q}$ with orthonormal columns is an orthogonal matrix, so $\\mathbf{Q}^{-1} = \\mathbf{Q}^{\\top}$. Change of basis then costs a transpose instead of an inversion — and because orthogonal matrices have condition number 1, that change introduces no numerical error at all.",
+          text: "A square matrix $\\mathbf{Q}$ with orthonormal columns is an orthogonal matrix, so $\\mathbf{Q}^{-1} = \\mathbf{Q}^{\\top}$. Change of basis then costs a transpose instead of an inversion — and because orthogonal matrices have condition number 1, that change does not amplify errors already in the data.",
         },
       ],
     },
@@ -73,7 +73,7 @@ export const orthonormalBasis: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "The idea transfers to any inner product space. Under $\\langle f,g\\rangle = \\int fg$, the functions $\\{1, \\cos x, \\sin x, \\cos 2x, \\ldots\\}$ are orthogonal on $[-\\pi,\\pi]$, and Fourier coefficients are exactly the projections $\\langle f, \\mathbf{q}_i\\rangle$. Legendre, Hermite, and Chebyshev polynomials are Gram–Schmidt applied to $1, x, x^{2},\\ldots$ under different weights.",
+          text: "The idea transfers to any inner product space. Under $\\langle f,g\\rangle = \\int fg$, the functions $\\{1, \\cos x, \\sin x, \\cos 2x, \\ldots\\}$ are orthogonal on $[-\\pi,\\pi]$, and once each is divided by its norm to give $\\mathbf{q}_i$, Fourier coefficients are exactly the projections $\\langle f, \\mathbf{q}_i\\rangle$. Legendre, Hermite, and Chebyshev polynomials are Gram–Schmidt applied to $1, x, x^{2},\\ldots$ under different weights.",
         },
         {
           kind: "callout",
@@ -87,6 +87,5 @@ export const orthonormalBasis: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 6B" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-05-rank-and-orthogonalization.md" },
   ],
 };

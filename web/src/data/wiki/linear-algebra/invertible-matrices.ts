@@ -15,7 +15,7 @@ export const invertibleMatrices: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Only square matrices can be invertible. A non-square matrix changes the dimension, so it either crushes something (if $n > m$) or cannot reach everything (if $m > n$) — one-sided inverses may exist, but not a genuine two-sided one.",
+          text: "Only square matrices can be invertible. A non-square $m \\times n$ matrix changes the dimension, so it either crushes something (if $n > m$) or cannot reach everything (if $m > n$) — one-sided inverses may exist, but not a genuine two-sided one.",
         },
       ],
     },
@@ -62,7 +62,7 @@ export const invertibleMatrices: WikiArticle = {
             ["Transpose", "$(\\mathbf{A}^{\\top})^{-1} = (\\mathbf{A}^{-1})^{\\top}$"],
             ["Determinant", "$\\det(\\mathbf{A}^{-1}) = 1/\\det \\mathbf{A}$"],
             ["Eigenvalues", "those of $\\mathbf{A}^{-1}$ are $1/\\lambda_i$, with the same eigenvectors"],
-            ["Orthogonal", "$Q^{-1} = Q^{\\top}$ — inversion is free"],
+            ["Orthogonal", "$\\mathbf{Q}^{-1} = \\mathbf{Q}^{\\top}$ — inversion is free"],
             ["Diagonal", "invert each diagonal entry"],
           ],
         },
@@ -79,7 +79,7 @@ export const invertibleMatrices: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Invertibility is binary; conditioning is a matter of degree, and in practice it is the one that matters. A matrix with $\\kappa = 10^{10}$ is invertible and effectively useless: relative errors in $\\mathbf{b}$ are magnified tenfold-billion in $\\mathbf{x}$, so roughly ten of the sixteen digits of double precision are destroyed.",
+          text: "Invertibility is binary; conditioning is a matter of degree, and in practice it is the one that matters. A matrix with $\\kappa = 10^{10}$ is invertible and effectively useless: relative errors in $\\mathbf{b}$ can be magnified up to ten billion times in $\\mathbf{x}$, so as many as ten of the sixteen digits of double precision can be lost.",
         },
       ],
     },
@@ -110,6 +110,5 @@ export const invertibleMatrices: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§2.5, §3.3" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 12, 20–22" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-05-rank-and-orthogonalization.md" },
   ],
 };

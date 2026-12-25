@@ -87,7 +87,7 @@ export const vectorAngles: WikiArticle = {
           items: [
             "**Cosine similarity** in search, recommendation, and NLP is $\\cos\\theta$ between two feature vectors — dividing out the norms so that a long document isn't automatically judged “more similar” to everything just because its word counts are larger.",
             "**Physical work** $W = \\mathbf{F}\\cdot\\mathbf{d} = \\|\\mathbf{F}\\|\\|\\mathbf{d}\\|\\cos\\theta$ vanishes at $\\theta = 90°$ regardless of how large the force or displacement are — carrying a heavy box at constant height does zero work because gravity is perpendicular to the motion.",
-            "**PCA** chooses directions to minimize the angle between data points and the retained axes, equivalently maximizing $\\cos^2\\theta$ summed over the data.",
+            "**PCA** chooses the direction that maximizes the sum of squared projections of the centered data, $\\sum_i \\|\\mathbf{x}_i\\|^2\\cos^2\\theta_i$, where $\\theta_i$ is the angle between $\\mathbf{x}_i$ and that direction — so points far from the mean count for more than points near it.",
             "**Correlation and regression**: the angle between a predictor and the response vector, after centering, determines $R^2$ in simple linear regression — $R^2 = \\rho^2 = \\cos^2\\theta$.",
           ],
         },
@@ -103,6 +103,5 @@ export const vectorAngles: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§1.2" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 6A" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
   ],
 };

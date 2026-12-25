@@ -31,7 +31,7 @@ export const matrixCalculus: WikiArticle = {
             ["$\\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}$", "$(\\mathbf{A} + \\mathbf{A}^{\\top})\\mathbf{x}$", "$= 2\\mathbf{A}\\mathbf{x}$ when $\\mathbf{A}$ is symmetric"],
             ["$\\|\\mathbf{x}\\|^{2}$", "$2\\mathbf{x}$", "the case $\\mathbf{A} = I$"],
             ["$\\|\\mathbf{A}\\mathbf{x}-\\mathbf{b}\\|^{2}$", "$2\\mathbf{A}^{\\top}(\\mathbf{A}\\mathbf{x}-\\mathbf{b})$", "least squares"],
-            ["$\\operatorname{tr}(AB)$ w.r.t. $\\mathbf{A}$", "$B^{\\top}$", "trace form"],
+            ["$\\operatorname{tr}(\\mathbf{A}\\mathbf{B})$ w.r.t. $\\mathbf{A}$", "$\\mathbf{B}^{\\top}$", "trace form"],
             ["$\\log\\det \\mathbf{A}$ w.r.t. $\\mathbf{A}$", "$\\mathbf{A}^{-\\top}$", "appears in Gaussian likelihoods"],
           ],
         },
@@ -93,6 +93,5 @@ export const matrixCalculus: WikiArticle = {
     { source: "Petersen & Pedersen, The Matrix Cookbook", locator: "§2" },
     { source: "Boyd & Vandenberghe, Convex Optimization", locator: "§A.4" },
     { source: "Goodfellow, Bengio & Courville, Deep Learning", locator: "§6.5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-02-matrices-and-structure.md" },
   ],
 };

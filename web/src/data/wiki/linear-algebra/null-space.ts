@@ -15,13 +15,13 @@ export const nullSpace: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "It is always a subspace: it contains $\\mathbf{0}$, and if $\\mathbf{A}\\mathbf{x} = \\mathbf{A}\\mathbf{y} = \\mathbf{0}$ then $A(c\\mathbf{x}+d\\mathbf{y}) = \\mathbf{0}$ too. Note it lives in $\\mathbb{R}^{n}$ while the column space lives in $\\mathbb{R}^{m}$ — they are subspaces of different spaces and cannot be compared directly.",
+          text: "It is always a subspace: it contains $\\mathbf{0}$, and if $\\mathbf{A}\\mathbf{x} = \\mathbf{A}\\mathbf{y} = \\mathbf{0}$ then $\\mathbf{A}(c\\mathbf{x}+d\\mathbf{y}) = \\mathbf{0}$ too. Note it lives in $\\mathbb{R}^{n}$ while the column space lives in $\\mathbb{R}^{m}$ — they are subspaces of different spaces and cannot be compared directly.",
         },
         {
           kind: "callout",
           tone: "insight",
           title: "The null space is exactly the ambiguity in a solution",
-          text: "If $\\mathbf{A}\\mathbf{x}_0 = \\mathbf{b}$ and $\\mathbf{n} \\in N(\\mathbf{A})$, then $A(\\mathbf{x}_0 + \\mathbf{n}) = \\mathbf{b}$ as well. So the full solution set is $\\mathbf{x}_0 + N(\\mathbf{A})$ — one particular solution plus the entire null space. Solutions are unique precisely when $N(\\mathbf{A}) = \\{\\mathbf{0}\\}$, and otherwise there are infinitely many.",
+          text: "If $\\mathbf{A}\\mathbf{x}_0 = \\mathbf{b}$ and $\\mathbf{n} \\in N(\\mathbf{A})$, then $\\mathbf{A}(\\mathbf{x}_0 + \\mathbf{n}) = \\mathbf{b}$ as well. So the full solution set is $\\mathbf{x}_0 + N(\\mathbf{A})$ — one particular solution plus the entire null space. Solutions are unique precisely when $N(\\mathbf{A}) = \\{\\mathbf{0}\\}$, and otherwise there are infinitely many.",
         },
       ],
     },
@@ -40,7 +40,7 @@ export const nullSpace: WikiArticle = {
             "One free variable, so the null space is one-dimensional.",
           ],
           answer:
-            "$N(\\mathbf{A}) = \\operatorname{span}\\{[-2, 1, 0]\\}$. Check: $A(-2,1,0)^{\\top} = (-2+2+0,\\ -4+4+0) = [0, 0]$. ✓",
+            "$N(\\mathbf{A}) = \\operatorname{span}\\{[-2, 1, 0]\\}$. Check: $\\mathbf{A}[-2, 1, 0]^{\\top} = [-2+2+0,\\ -4+4+0] = [0, 0]$. ✓",
         },
         {
           kind: "prose",
@@ -65,7 +65,7 @@ export const nullSpace: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Collinearity is a null space",
-          text: "If a design matrix has height in centimetres and in inches as two columns, then $2.54\\,\\mathbf{x}_{\\text{in}} - \\mathbf{x}_{\\text{cm}}$ is in the null space. Adding any multiple of that vector to $\\boldsymbol{\\beta}$ leaves every fitted value unchanged, so the coefficients are not identifiable while the *predictions* are perfectly well determined. This is the precise sense in which collinearity harms interpretation but not prediction — and why the pseudoinverse picks the minimum-norm solution to make a choice.",
+          text: "If a design matrix has height in centimetres and in inches as two columns, in that order, then $2.54\\,\\mathbf{x}_{\\text{in}} - \\mathbf{x}_{\\text{cm}} = \\mathbf{0}$, so the coefficient vector $[-1, 2.54]$ (extended by zeros for any other columns) is in the null space. Adding any multiple of that vector to $\\boldsymbol{\\beta}$ leaves every fitted value unchanged, so the coefficients are not identifiable while the *predictions* are perfectly well determined. This is the precise sense in which collinearity harms interpretation but not prediction — and why the pseudoinverse picks the minimum-norm solution to make a choice.",
         },
         {
           kind: "table",
@@ -87,6 +87,5 @@ export const nullSpace: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.2–3.3" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 6–8" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

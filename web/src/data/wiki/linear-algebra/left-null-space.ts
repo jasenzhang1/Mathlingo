@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const leftNullSpace: WikiArticle = {
   conceptId: "left-null-space",
   summary:
-    "The left null space is everything the matrix cannot reach — the orthogonal complement of the column space. It is where least-squares residuals live, and its dimension counts the redundant equations in a system.",
+    "The left null space is the set of vectors orthogonal to everything the matrix can reach — the orthogonal complement of the column space. It is where least-squares residuals live, and its dimension counts the redundant equations in a system.",
   sections: [
     {
       heading: "Definition",
@@ -29,14 +29,14 @@ export const leftNullSpace: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\mathbf{y} - \\hat{\\mathbf{y}} \\in N(\\mathbf{X}^{\\top}) \\iff \\mathbf{X}^{\\top}(\\mathbf{y} - \\mathbf{X}\\boldsymbol{\\beta}) = \\mathbf{0}",
+          latex: "\\mathbf{y} - \\hat{\\mathbf{y}} \\in N(\\mathbf{X}^{\\top}) \\iff \\mathbf{X}^{\\top}(\\mathbf{y} - \\mathbf{X}\\hat{\\boldsymbol{\\beta}}) = \\mathbf{0}",
           caption: "The normal equations, read as a statement about the left null space",
         },
         {
           kind: "callout",
           tone: "insight",
           title: "Least squares splits $\\mathbf{y}$ across the two output subspaces",
-          text: "$\\mathbb{R}^{m}$ decomposes into $C(\\mathbf{X})$, everything the model can produce, and $N(\\mathbf{X}^{\\top})$, everything it cannot. The observed $\\mathbf{y}$ splits uniquely into a fitted part in the first and a residual in the second. “Residuals are orthogonal to the predictors” is not an extra condition imposed on the fit — it is the definition of that decomposition, and it is why residual plots showing structure indicate a mis-specified model rather than a computational error.",
+          text: "$\\mathbb{R}^{m}$ decomposes into $C(\\mathbf{X})$, everything the model can produce, and $N(\\mathbf{X}^{\\top})$, everything orthogonal to that. The observed $\\mathbf{y}$ splits uniquely into a fitted part in the first and a residual in the second. “Residuals are orthogonal to the predictors” is not an extra condition imposed on the fit — it is the definition of that decomposition, and it is why residual plots showing structure indicate a mis-specified model rather than a computational error.",
         },
         {
           kind: "prose",
@@ -49,7 +49,7 @@ export const leftNullSpace: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "A vector in the left null space is a linear combination of the *equations* that produces $0 = 0$. If such a combination applied to $\\mathbf{b}$ gives something non-zero, the system is inconsistent — the equations contradict each other.",
+          text: "A vector in the left null space gives a linear combination of the *equations* whose left side is $0$. If such a combination applied to $\\mathbf{b}$ gives something non-zero, the system is inconsistent — the equations contradict each other.",
         },
         {
           kind: "example",
@@ -77,6 +77,5 @@ export const leftNullSpace: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.1" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 10, 14–15" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

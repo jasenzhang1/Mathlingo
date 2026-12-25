@@ -44,7 +44,7 @@ export const vectorOperations: WikiArticle = {
           steps: [
             "$2\\mathbf{u} = [4, -2, 6]$.",
             "$3\\mathbf{v} = [0, 12, -6]$.",
-            "Subtract: $(4-0,\\ -2-12,\\ 6+6)$.",
+            "Subtract: $[4-0,\\ -2-12,\\ 6+6]$.",
           ],
           answer: "$[4, -14, 12]$.",
         },
@@ -94,6 +94,5 @@ export const vectorOperations: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§1.1" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 1B" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
   ],
 };

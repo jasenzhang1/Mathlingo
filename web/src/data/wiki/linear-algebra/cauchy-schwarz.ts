@@ -56,7 +56,7 @@ export const cauchySchwarz: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The correlation row is worth dwelling on. Applying Cauchy–Schwarz to the centred variables $X - \\mu_X$ and $Y - \\mu_Y$ under the inner product $\\langle \\mathbf{A},\\mathbf{B}\\rangle = \\mathbb{E}[\\mathbf{A}\\mathbf{B}]$ gives $|\\text{Cov}(X,Y)| \\le \\sigma_X\\sigma_Y$ — which is precisely the statement that $|\\rho| \\le 1$. The bound on correlation is not a separate fact about statistics; it is this inequality in a different inner product space.",
+          text: "The correlation row is worth dwelling on. Applying Cauchy–Schwarz to the centred variables $X - \\mu_X$ and $Y - \\mu_Y$ under the inner product $\\langle U, V\\rangle = \\mathbb{E}[UV]$ gives $|\\text{Cov}(X,Y)| \\le \\sigma_X\\sigma_Y$ — which is precisely the statement that $|\\rho| \\le 1$. The bound on correlation is not a separate fact about statistics; it is this inequality in a different inner product space.",
         },
       ],
     },
@@ -114,6 +114,5 @@ export const cauchySchwarz: WikiArticle = {
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 6A, Thm 6.15" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§1.2" },
     { source: "Steele, The Cauchy–Schwarz Master Class", locator: "Ch. 1" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
   ],
 };

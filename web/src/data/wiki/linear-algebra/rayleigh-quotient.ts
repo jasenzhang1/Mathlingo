@@ -66,9 +66,9 @@ export const rayleighQuotient: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Power iteration.** Repeatedly applying $\\mathbf{A}$ and normalising converges to the dominant eigenvector; the Rayleigh quotient of each iterate gives a sharp running estimate of $\\lambda_{\\max}$.",
+            "**Power iteration.** Repeatedly applying $\\mathbf{A}$ and normalising converges in direction to the eigenvector whose eigenvalue is largest in absolute value, provided that eigenvalue is strictly dominant and the starting vector is not orthogonal to its eigenvector. The Rayleigh quotient of each iterate gives a sharp running estimate of that eigenvalue. It is $\\lambda_{\\min}$, not $\\lambda_{\\max}$, when the dominant eigenvalue is negative, as for $\\operatorname{diag}(-5, 1)$.",
             "**Spectral clustering.** Minimising the graph cut is a Rayleigh quotient over the Laplacian; the relaxation from binary to real vectors is what turns an NP-hard problem into an eigenvector computation.",
-            "**Generalised eigenproblems.** $R(\\mathbf{x}) = \\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}/\\mathbf{x}^{\\top}B\\mathbf{x}$ solves $\\mathbf{A}\\mathbf{x} = \\lambda B\\mathbf{x}$ — the form behind linear discriminant analysis, maximising between-class over within-class scatter.",
+            "**Generalised eigenproblems.** For symmetric positive definite $\\mathbf{B}$, maximising $\\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}/\\mathbf{x}^{\\top}\\mathbf{B}\\mathbf{x}$ gives the largest $\\lambda$ with $\\mathbf{A}\\mathbf{x} = \\lambda\\mathbf{B}\\mathbf{x}$ — the form behind linear discriminant analysis, maximising between-class over within-class scatter.",
             "**Bounds without computation.** Evaluating $R$ at any convenient vector gives an immediate lower bound on $\\lambda_{\\max}$; a standard basis vector gives $a_{ii}$, so $\\lambda_{\\max} \\ge \\max_i a_{ii}$.",
           ],
         },
@@ -85,6 +85,5 @@ export const rayleighQuotient: WikiArticle = {
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 27, 31" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "§4.2 (Courant–Fischer)" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

@@ -65,6 +65,11 @@ Integers or short decimals need no rounding instruction; anything with more than
 
 ## Short answer (rubric-graded)
 
+**A rubric marks only what the stem asks for, and accepts any correct argument.** If an element needs
+a reason, a second example or a special case, the stem must ask for it. For a proof, describe what must
+be shown and say that other valid proofs earn full marks. This was the most common fault students
+reported in the linear algebra review.
+
 ```ts
 short(m(XX, "explain-why", "explain", 6, 120, "Why does … ?"),
   [

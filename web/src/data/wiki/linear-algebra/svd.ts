@@ -15,7 +15,7 @@ export const svd: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Read right to left as a sequence of geometric steps: $\\mathbf{V}^{\\top}$ rotates the input into a preferred coordinate system, $\\boldsymbol{\\Sigma}$ stretches each axis by a singular value, and $\\mathbf{U}$ rotates the result into the output space. Every linear map, however irregular, is exactly this — rotate, stretch, rotate.",
+          text: "Read right to left as a sequence of geometric steps: $\\mathbf{V}^{\\top}$ rotates the input into a preferred coordinate system, $\\boldsymbol{\\Sigma}$ stretches each axis by a singular value, and $\\mathbf{U}$ rotates the result into the output space. Every linear map, however irregular, is exactly this — rotate, stretch, rotate — where either “rotation” may also be a reflection.",
         },
         {
           kind: "callout",
@@ -26,7 +26,7 @@ export const svd: WikiArticle = {
         {
           kind: "formula",
           latex: "\\mathbf{A} = \\sum_{k=1}^{r} \\sigma_k\\,\\mathbf{u}_k\\mathbf{v}_k^{\\top}",
-          caption: "Equivalently, a sum of $r$ rank-one pieces ordered by importance",
+          caption: "Equivalently, with $r = \\operatorname{rank}(\\mathbf{A})$, a sum of $r$ rank-one pieces ordered by importance",
         },
       ],
     },
@@ -35,7 +35,7 @@ export const svd: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\mathbf{A}^{\\top}\\mathbf{A} = \\mathbf{V}\\boldsymbol{\\Sigma}^{2}\\mathbf{V}^{\\top}, \\qquad \\mathbf{A}\\mathbf{A}^{\\top} = \\mathbf{U}\\boldsymbol{\\Sigma}^{2}\\mathbf{U}^{\\top}",
+          latex: "\\mathbf{A}^{\\top}\\mathbf{A} = \\mathbf{V}(\\boldsymbol{\\Sigma}^{\\top}\\boldsymbol{\\Sigma})\\mathbf{V}^{\\top}, \\qquad \\mathbf{A}\\mathbf{A}^{\\top} = \\mathbf{U}(\\boldsymbol{\\Sigma}\\boldsymbol{\\Sigma}^{\\top})\\mathbf{U}^{\\top}",
           caption: "Singular values are the square roots of the eigenvalues of $\\mathbf{A}^{\\top}\\mathbf{A}$",
         },
         {
@@ -124,6 +124,5 @@ export const svd: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.1–7.4" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 4–5, 31" },
     { source: "Eckart & Young, 'The approximation of one matrix by another of lower rank'", locator: "Psychometrika 1(3), 1936" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

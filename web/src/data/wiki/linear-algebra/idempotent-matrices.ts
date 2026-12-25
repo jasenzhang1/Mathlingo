@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const idempotentMatrices: WikiArticle = {
   conceptId: "idempotent-matrices",
   summary:
-    "An idempotent matrix does nothing new the second time it acts: $\\mathbf{P}^2 = \\mathbf{P}$. Applying $\\mathbf{P}$ once moves a vector somewhere; applying it again leaves that result exactly where it was. That single algebraic condition forces every eigenvalue to be $0$ or $1$, forces the trace to equal the rank, and — when $\\mathbf{P}$ is also symmetric — forces $\\mathbf{P}$ to be an orthogonal projection onto its own column space. The hat matrix of a linear model, $\\mathbf{H} = X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}$, is exactly such a matrix, and its idempotence is the single fact underneath degrees of freedom, the geometry of residuals, and the exact distribution of the residual sum of squares.",
+    "An idempotent matrix does nothing new the second time it acts: $\\mathbf{P}^2 = \\mathbf{P}$. Applying $\\mathbf{P}$ once moves a vector somewhere; applying it again leaves that result exactly where it was. That single algebraic condition forces every eigenvalue to be $0$ or $1$, forces the trace to equal the rank, and — when $\\mathbf{P}$ is also symmetric — forces $\\mathbf{P}$ to be an orthogonal projection onto its own column space. The hat matrix of a linear model, $\\mathbf{H} = \\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}$, is exactly such a matrix, and its idempotence is the single fact underneath degrees of freedom, the geometry of residuals, and the exact distribution of the residual sum of squares.",
   sections: [
     {
       heading: "Definition",
@@ -21,7 +21,7 @@ export const idempotentMatrices: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Idempotent = “already at a fixed point”",
-          text: "For any vector $\\mathbf{v}$, $\\mathbf{P}\\mathbf{v}$ is a fixed point of $\\mathbf{P}$: $P(\\mathbf{P}\\mathbf{v}) = \\mathbf{P}\\mathbf{v}$. So the range of $\\mathbf{P}$ is exactly its set of fixed points. This is the algebraic signature of a *projection* onto that range — geometrically, projecting something that is already in the target subspace should leave it untouched, and idempotence is precisely that requirement written as an equation.",
+          text: "For any vector $\\mathbf{v}$, $\\mathbf{P}\\mathbf{v}$ is a fixed point of $\\mathbf{P}$: $\\mathbf{P}(\\mathbf{P}\\mathbf{v}) = \\mathbf{P}\\mathbf{v}$. So the range of $\\mathbf{P}$ is exactly its set of fixed points. This is the algebraic signature of a *projection* onto that range — geometrically, projecting something that is already in the target subspace should leave it untouched, and idempotence is precisely that requirement written as an equation.",
         },
       ],
     },
@@ -41,7 +41,7 @@ export const idempotentMatrices: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Trace equals rank",
-          text: "The trace of any square matrix is the sum of its eigenvalues. For an idempotent matrix that sum only ever adds $0$s and $1$s, so $\\operatorname{tr}(\\mathbf{P})$ is exactly the *count* of unit eigenvalues — which is the dimension of the range, i.e. $\\operatorname{rank}(\\mathbf{P})$. So $\\operatorname{tr}(\\mathbf{P}) = \\operatorname{rank}(\\mathbf{P})$ for every idempotent matrix, and this integer is computable by simply summing the diagonal — no eigendecomposition required.",
+          text: "The trace of any square matrix is the sum of its eigenvalues. For an idempotent matrix that sum only ever adds $0$s and $1$s, so $\\operatorname{tr}(\\mathbf{P})$ is exactly the *count* of unit eigenvalues. Every $\\mathbf{v} = \\mathbf{P}\\mathbf{v} + (\\mathbf{v}-\\mathbf{P}\\mathbf{v})$ is a sum of eigenvectors, so $\\mathbf{P}$ is diagonalisable and that count is the dimension of the range, i.e. $\\operatorname{rank}(\\mathbf{P})$. So $\\operatorname{tr}(\\mathbf{P}) = \\operatorname{rank}(\\mathbf{P})$ for every idempotent matrix, and this integer is computable by simply summing the diagonal — no eigendecomposition required.",
         },
       ],
     },
@@ -54,7 +54,7 @@ export const idempotentMatrices: WikiArticle = {
         },
         {
           kind: "formula",
-          latex: "\\mathbf{u}^{\\top}(\\mathbf{v}-\\mathbf{P}\\mathbf{v}) = (\\mathbf{P}\\mathbf{w})^{\\top}(\\mathbf{v}-\\mathbf{P}\\mathbf{v}) = \\mathbf{w}^{\\top}\\mathbf{P}^{\\top}(\\mathbf{I}-\\mathbf{P})\\mathbf{v} = \\mathbf{w}^{\\top}P(\\mathbf{I}-\\mathbf{P})\\mathbf{v} = \\mathbf{w}^{\\top}(\\mathbf{P}-\\mathbf{P}^2)\\mathbf{v} = 0",
+          latex: "\\mathbf{u}^{\\top}(\\mathbf{v}-\\mathbf{P}\\mathbf{v}) = (\\mathbf{P}\\mathbf{w})^{\\top}(\\mathbf{v}-\\mathbf{P}\\mathbf{v}) = \\mathbf{w}^{\\top}\\mathbf{P}^{\\top}(\\mathbf{I}-\\mathbf{P})\\mathbf{v} = \\mathbf{w}^{\\top}\\mathbf{P}(\\mathbf{I}-\\mathbf{P})\\mathbf{v} = \\mathbf{w}^{\\top}(\\mathbf{P}-\\mathbf{P}^2)\\mathbf{v} = 0",
           caption: "Symmetry ($\\mathbf{P}^{\\top}=\\mathbf{P}$) plus idempotence ($\\mathbf{P}^2=\\mathbf{P}$) forces $\\mathbf{P} - \\mathbf{P}^2 = 0$ in exactly this spot",
         },
         {
@@ -65,7 +65,7 @@ export const idempotentMatrices: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "$\\mathbf{I} - \\mathbf{P}$ is idempotent too, and orthogonal to $\\mathbf{P}$",
-          text: "If $\\mathbf{P}$ is symmetric idempotent, so is $\\mathbf{I} - \\mathbf{P}$: $(\\mathbf{I}-\\mathbf{P})^2 = \\mathbf{I} - 2\\mathbf{P} + \\mathbf{P}^2 = \\mathbf{I} - 2\\mathbf{P} + \\mathbf{P} = \\mathbf{I} - \\mathbf{P}$. And $P(\\mathbf{I}-\\mathbf{P}) = \\mathbf{P} - \\mathbf{P}^2 = 0$ — the two projections annihilate each other, because they project onto orthogonal complementary subspaces. Their ranks add to $n$: $\\operatorname{rank}(\\mathbf{P}) + \\operatorname{rank}(\\mathbf{I}-\\mathbf{P}) = \\operatorname{tr}(\\mathbf{P}) + \\operatorname{tr}(\\mathbf{I}-\\mathbf{P}) = \\operatorname{tr}(\\mathbf{I}) = n$.",
+          text: "If $\\mathbf{P}$ is symmetric idempotent, so is $\\mathbf{I} - \\mathbf{P}$: $(\\mathbf{I}-\\mathbf{P})^2 = \\mathbf{I} - 2\\mathbf{P} + \\mathbf{P}^2 = \\mathbf{I} - 2\\mathbf{P} + \\mathbf{P} = \\mathbf{I} - \\mathbf{P}$. And $\\mathbf{P}(\\mathbf{I}-\\mathbf{P}) = \\mathbf{P} - \\mathbf{P}^2 = 0$ — the two projections annihilate each other, because they project onto orthogonal complementary subspaces. Their ranks add to $n$: $\\operatorname{rank}(\\mathbf{P}) + \\operatorname{rank}(\\mathbf{I}-\\mathbf{P}) = \\operatorname{tr}(\\mathbf{P}) + \\operatorname{tr}(\\mathbf{I}-\\mathbf{P}) = \\operatorname{tr}(\\mathbf{I}) = n$.",
         },
       ],
     },
@@ -74,18 +74,18 @@ export const idempotentMatrices: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\mathbf{H} = X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}, \\qquad \\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}, \\qquad \\mathbf{I} - \\mathbf{H} \\text{ produces the residuals}",
+          latex: "\\mathbf{H} = \\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}, \\qquad \\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}, \\qquad \\mathbf{I} - \\mathbf{H} \\text{ produces the residuals}",
           caption: "$\\mathbf{X}$ is $n\\times p$ of full column rank; $\\mathbf{H}$ is the orthogonal projector onto $C(\\mathbf{X})$",
         },
         {
           kind: "example",
           title: "Verifying $\\mathbf{H}$ is symmetric and idempotent",
-          problem: "Show $\\mathbf{H} = X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}$ satisfies $\\mathbf{H}^{\\top}=\\mathbf{H}$ and $\\mathbf{H}^2=\\mathbf{H}$.",
+          problem: "Show $\\mathbf{H} = \\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}$ satisfies $\\mathbf{H}^{\\top}=\\mathbf{H}$ and $\\mathbf{H}^2=\\mathbf{H}$.",
           steps: [
-            "$\\mathbf{H}^{\\top} = \\mathbf{X}^{\\top\\top}\\big((\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\big)^{\\top}\\mathbf{X}^{\\top} = X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top} = \\mathbf{H}$, using that $(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}$ is itself symmetric.",
-            "$\\mathbf{H}^2 = X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}$.",
-            "The middle $\\mathbf{X}^{\\top}X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}$ collapses to the identity matrix $\\mathbf{I}_p$.",
-            "What remains is $\\mathbf{X} \\cdot \\mathbf{I}_p \\cdot (\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top} = X(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top} = \\mathbf{H}$.",
+            "$\\mathbf{H}^{\\top} = \\mathbf{X}^{\\top\\top}\\big((\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\big)^{\\top}\\mathbf{X}^{\\top} = \\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top} = \\mathbf{H}$, using that $(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}$ is itself symmetric.",
+            "$\\mathbf{H}^2 = \\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}\\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}$.",
+            "The middle $\\mathbf{X}^{\\top}\\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}$ collapses to the identity matrix $\\mathbf{I}_p$.",
+            "What remains is $\\mathbf{X} \\cdot \\mathbf{I}_p \\cdot (\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top} = \\mathbf{X}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top} = \\mathbf{H}$.",
           ],
           answer:
             "$\\mathbf{H}^{\\top}=\\mathbf{H}$ and $\\mathbf{H}^2=\\mathbf{H}$: $\\mathbf{H}$ is a symmetric idempotent matrix, hence the orthogonal projector onto $C(\\mathbf{X})$ — exactly the least-squares fit $\\hat{\\mathbf{y}}$ is defined to be.",
@@ -98,7 +98,7 @@ export const idempotentMatrices: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Because $H(\\mathbf{I}-\\mathbf{H})=0$, the fitted values and the residuals are orthogonal: $\\hat{\\mathbf{y}}^{\\top}(\\mathbf{y}-\\hat{\\mathbf{y}}) = (\\mathbf{H}\\mathbf{y})^{\\top}(\\mathbf{I}-\\mathbf{H})\\mathbf{y} = \\mathbf{y}^{\\top}H(\\mathbf{I}-\\mathbf{H})\\mathbf{y} = 0$. This is the Pythagorean split $\\|\\mathbf{y}\\|^2 = \\|\\hat{\\mathbf{y}}\\|^2 + \\|\\mathbf{y}-\\hat{\\mathbf{y}}\\|^2$ behind the ANOVA decomposition $\\text{SST} = \\text{SSR} + \\text{SSE}$, and it is also why the residual sum of squares, written as the quadratic form $\\mathbf{\\varepsilon}^{\\top}(\\mathbf{I}-\\mathbf{H})\\mathbf{\\varepsilon}$, has an exact chi-square distribution with $n-p$ degrees of freedom under normal errors — a quadratic form in a standard normal vector built from a rank-$(n-p)$ symmetric idempotent matrix is exactly the definition of $\\chi^2_{n-p}$, the same fact `distribution-of-beta-hat` and `quadratic-forms-random-vectors` use directly.",
+          text: "Because $\\mathbf{H}$ is symmetric and $\\mathbf{H}(\\mathbf{I}-\\mathbf{H})=\\mathbf{0}$, the fitted values and the residuals are orthogonal: $\\hat{\\mathbf{y}}^{\\top}(\\mathbf{y}-\\hat{\\mathbf{y}}) = (\\mathbf{H}\\mathbf{y})^{\\top}(\\mathbf{I}-\\mathbf{H})\\mathbf{y} = \\mathbf{y}^{\\top}\\mathbf{H}(\\mathbf{I}-\\mathbf{H})\\mathbf{y} = 0$. This is the Pythagorean split $\\|\\mathbf{y}\\|^2 = \\|\\hat{\\mathbf{y}}\\|^2 + \\|\\mathbf{y}-\\hat{\\mathbf{y}}\\|^2$ behind the ANOVA decomposition $\\text{SST} = \\text{SSR} + \\text{SSE}$, and it is also why the residual sum of squares, written as the quadratic form $\\boldsymbol{\\varepsilon}^{\\top}(\\mathbf{I}-\\mathbf{H})\\boldsymbol{\\varepsilon}$ and divided by $\\sigma^2$, has an exact chi-square distribution with $n-p$ degrees of freedom under normal errors — a quadratic form in a standard normal vector built from a rank-$(n-p)$ symmetric idempotent matrix has exactly the $\\chi^2_{n-p}$ distribution, the same fact `distribution-of-beta-hat` and `quadratic-forms-random-vectors` use directly.",
         },
       ],
     },
@@ -109,10 +109,10 @@ export const idempotentMatrices: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "Leverage: the diagonal entries $h_{ii}$ of $\\mathbf{H}$ satisfy $0 \\le h_{ii} \\le 1$ — a direct consequence of $\\mathbf{H}$ being idempotent, since $h_{ii} = (\\mathbf{H}^2)_{ii} = \\sum_j h_{ij}^2 \\ge h_{ii}^2$, forcing $h_{ii}(1-h_{ii}) \\ge 0$.",
-            "Centering matrix $C = \\mathbf{I} - \\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{\\top}$ (used to remove a mean before computing sample variance or PCA) is symmetric idempotent, projecting onto the subspace orthogonal to the all-ones vector; $\\operatorname{tr}(C) = n-1$ is exactly the divisor in the sample variance's degrees of freedom.",
-            "Any orthogonal projection matrix built from an orthonormal basis $Q$ of a subspace, $\\mathbf{P} = QQ^{\\top}$, is automatically symmetric idempotent: $\\mathbf{P}^{\\top}=QQ^{\\top}=\\mathbf{P}$ and $\\mathbf{P}^2 = Q(Q^{\\top}Q)Q^{\\top} = QIQ^{\\top} = \\mathbf{P}$.",
-            "In ANOVA and experimental design, every sum-of-squares term is $\\mathbf{y}^{\\top}A_i\\mathbf{y}$ for some symmetric idempotent $A_i$, and Cochran's theorem's independence and chi-square conclusions both key off $A_iA_j=0$ and idempotence exactly as above.",
+            "Leverage: the diagonal entries $h_{ii}$ of $\\mathbf{H}$ satisfy $0 \\le h_{ii} \\le 1$ — a direct consequence of $\\mathbf{H}$ being symmetric and idempotent, since $h_{ii} = (\\mathbf{H}^2)_{ii} = \\sum_j h_{ij}^2 \\ge h_{ii}^2$, forcing $h_{ii}(1-h_{ii}) \\ge 0$.",
+            "Centering matrix $\\mathbf{C} = \\mathbf{I} - \\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{\\top}$ (used to remove a mean before computing sample variance or PCA) is symmetric idempotent, projecting onto the subspace orthogonal to the all-ones vector; $\\operatorname{tr}(\\mathbf{C}) = n-1$ is exactly the divisor in the sample variance's degrees of freedom.",
+            "Any orthogonal projection matrix built from an orthonormal basis $\\mathbf{Q}$ of a subspace, $\\mathbf{P} = \\mathbf{Q}\\mathbf{Q}^{\\top}$, is automatically symmetric idempotent: $\\mathbf{P}^{\\top}=\\mathbf{Q}\\mathbf{Q}^{\\top}=\\mathbf{P}$ and $\\mathbf{P}^2 = \\mathbf{Q}(\\mathbf{Q}^{\\top}\\mathbf{Q})\\mathbf{Q}^{\\top} = \\mathbf{Q}\\mathbf{I}\\mathbf{Q}^{\\top} = \\mathbf{P}$.",
+            "In ANOVA and experimental design, every sum-of-squares term is $\\mathbf{y}^{\\top}\\mathbf{A}_i\\mathbf{y}$ for some symmetric idempotent $\\mathbf{A}_i$, and Cochran's theorem's independence and chi-square conclusions both key off $\\mathbf{A}_i\\mathbf{A}_j=\\mathbf{0}$ and idempotence exactly as above.",
           ],
         },
         {
@@ -127,7 +127,5 @@ export const idempotentMatrices: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.2 (projection matrices)" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lecture 15" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
-    { source: "Mathlingo assessment bank", locator: "assessments/mp-02-quadratic-forms-and-regression.md (distribution-of-beta-hat)" },
   ],
 };

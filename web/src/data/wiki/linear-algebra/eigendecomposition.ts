@@ -11,7 +11,7 @@ export const eigendecomposition: WikiArticle = {
         {
           kind: "formula",
           latex: "\\mathbf{A} = \\mathbf{V}\\boldsymbol{\\Lambda} \\mathbf{V}^{-1}, \\qquad \\mathbf{A}^{k} = \\mathbf{V}\\boldsymbol{\\Lambda}^{k}\\mathbf{V}^{-1}, \\qquad f(\\mathbf{A}) = \\mathbf{V}f(\\boldsymbol{\\Lambda})\\mathbf{V}^{-1}",
-          caption: "Matrix functions reduce to functions of the eigenvalues",
+          caption: "Matrix functions reduce to functions of the eigenvalues. $\\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$ and $\\mathbf{Q}\\boldsymbol{\\Lambda}\\mathbf{Q}^{-1}$ are other names for the same factorisation.",
         },
         {
           kind: "prose",
@@ -23,8 +23,8 @@ export const eigendecomposition: WikiArticle = {
           rows: [
             ["General $\\mathbf{A} = \\mathbf{V}\\boldsymbol{\\Lambda} \\mathbf{V}^{-1}$", "$n$ independent eigenvectors", "invertible, possibly ill-conditioned"],
             ["Symmetric $\\mathbf{A} = \\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$", "$\\mathbf{A} = \\mathbf{A}^{\\top}$", "orthogonal — always well conditioned"],
-            ["Schur $\\mathbf{A} = QTQ^{\\top}$", "nothing", "orthogonal, but $T$ only triangular"],
-            ["Jordan $\\mathbf{A} = VJV^{-1}$", "nothing", "invertible; $J$ nearly diagonal"],
+            ["Schur $\\mathbf{A} = QTQ^{\\top}$", "nothing over $\\mathbb{C}$ (with $Q$ unitary and $Q^{*}$ for $Q^{\\top}$); real eigenvalues over $\\mathbb{R}$", "orthogonal, but $T$ only triangular"],
+            ["Jordan $\\mathbf{A} = VJV^{-1}$", "nothing over $\\mathbb{C}$; real eigenvalues over $\\mathbb{R}$", "invertible; $J$ nearly diagonal"],
           ],
         },
       ],
@@ -47,7 +47,7 @@ export const eigendecomposition: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "They coincide for symmetric positive semidefinite matrices",
-          text: "There the eigenvalues are non-negative and the eigenvectors orthogonal, so $\\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$ *is* the SVD with $\\mathbf{U} = \\mathbf{V} = \\mathbf{Q}$ and $\\boldsymbol{\\Sigma} = \\boldsymbol{\\Lambda}$. This is why PCA can be described either as an eigendecomposition of the covariance matrix or an SVD of the data — for that particular matrix the two constructions agree.",
+          text: "There the eigenvalues are non-negative and the eigenvectors orthogonal, so $\\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$ *is* the SVD with $\\mathbf{U} = \\mathbf{V} = \\mathbf{Q}$ and $\\boldsymbol{\\Sigma} = \\boldsymbol{\\Lambda}$. PCA uses a related fact: if the centred data is $\\mathbf{X} = \\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^{\\top}$, then $\\mathbf{X}^{\\top}\\mathbf{X} = \\mathbf{V}\\boldsymbol{\\Sigma}^{\\top}\\boldsymbol{\\Sigma}\\mathbf{V}^{\\top}$, so the SVD of the data gives the eigenvectors of the covariance matrix.",
         },
       ],
     },
@@ -85,6 +85,5 @@ export const eigendecomposition: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.2, §6.4" },
     { source: "Moler & Van Loan, 'Nineteen Dubious Ways to Compute the Exponential of a Matrix'", locator: "SIAM Review 45(1), 2003" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 24–26" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-06-determinants-and-eigenstuff.md" },
   ],
 };

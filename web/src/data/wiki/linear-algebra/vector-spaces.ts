@@ -43,7 +43,7 @@ export const vectorSpaces: WikiArticle = {
             ["$\\mathbb{P}_n$", "polynomials of degree $\\le n$", "$n+1$"],
             ["$\\mathbb{R}^{m\\times n}$", "matrices", "$mn$"],
             ["$C[a,b]$", "continuous functions on $[a,b]$", "infinite"],
-            ["Solutions of $A\\mathbf{x} = \\mathbf{0}$", "vectors in the null space", "$n - \\operatorname{rank}(A)$"],
+            ["Solutions of $\\mathbf{A}\\mathbf{x} = \\mathbf{0}$", "vectors in the null space", "$n - \\operatorname{rank}(\\mathbf{A})$"],
             ["$L^{2}$ random variables", "variables with finite variance", "infinite"],
           ],
         },
@@ -102,6 +102,5 @@ export const vectorSpaces: WikiArticle = {
   references: [
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 1B–1C" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.1" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-03-vector-spaces-and-bases.md" },
   ],
 };

@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const gramSchmidt: WikiArticle = {
   conceptId: "gram-schmidt",
   summary:
-    "Gram–Schmidt converts any independent set into an orthonormal one spanning the same subspace. Each new vector has its components along the previous directions subtracted off, leaving only what is genuinely new — and the leftovers, recorded, are exactly the $\\mathbf{R}$ of a QR decomposition.",
+    "Gram–Schmidt converts any independent set into an orthonormal one spanning the same subspace. Each new vector has its components along the previous directions subtracted off, leaving only what is genuinely new. The coefficients subtracted, together with the lengths divided by, are exactly the entries of the $\\mathbf{R}$ in a QR decomposition.",
   sections: [
     {
       heading: "The procedure",
@@ -52,7 +52,7 @@ export const gramSchmidt: WikiArticle = {
         {
           kind: "formula",
           latex: "\\mathbf{A} = \\mathbf{Q}\\mathbf{R}, \\qquad \\mathbf{R}_{jk} = \\mathbf{v}_k \\cdot \\mathbf{q}_j \\ (j \\le k)",
-          caption: "The coefficients discarded during orthogonalisation are the entries of $\\mathbf{R}$",
+          caption: "The coefficients subtracted during orthogonalisation, with the lengths $\\|\\mathbf{w}_k\\|$ on the diagonal, are the entries of $\\mathbf{R}$",
         },
         {
           kind: "prose",
@@ -77,7 +77,7 @@ export const gramSchmidt: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The procedure generalises to any inner product space. Applied to $1, x, x^{2}, \\ldots$ under $\\langle f,g\\rangle = \\int_{-1}^{1} fg$, it produces the Legendre polynomials; other weight functions give Hermite and Chebyshev. Orthogonal polynomial families are Gram–Schmidt applied to monomials, which is why they all satisfy three-term recurrences — that is the nested-span property showing through.",
+          text: "The procedure generalises to any inner product space. Applied to $1, x, x^{2}, \\ldots$ under $\\langle f,g\\rangle = \\int_{-1}^{1} fg$, it produces the Legendre polynomials; other weight functions give Hermite and Chebyshev. Orthogonal polynomial families are Gram–Schmidt applied to monomials, and they all satisfy three-term recurrences because multiplication by $x$ is symmetric in these inner products: $\\langle xf, g\\rangle = \\langle f, xg\\rangle$.",
         },
       ],
     },
@@ -85,6 +85,5 @@ export const gramSchmidt: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.4" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 7–8, 10" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-05-rank-and-orthogonalization.md" },
   ],
 };

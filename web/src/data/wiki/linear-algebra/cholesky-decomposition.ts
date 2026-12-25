@@ -21,7 +21,7 @@ export const choleskyDecomposition: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "No pivoting is required, and that is unusual",
-          text: "General LU needs row swaps for stability. Positive definiteness guarantees every pivot is positive without any searching, so Cholesky is unconditionally stable as written — no permutation matrix, no branching, and a memory access pattern that vectorises well. This is why it is the workhorse in Gaussian process regression and Kalman filtering, where the same structure appears repeatedly.",
+          text: "General LU needs row swaps for stability. Positive definiteness guarantees every pivot is positive without any searching, so Cholesky never breaks down in exact arithmetic. It is also stable as written, because $\\ell_{j1}^{2} + \\cdots + \\ell_{jj}^{2} = a_{jj}$ means no entry in row $j$ of $\\mathbf{L}$ can exceed $\\sqrt{a_{jj}}$ in size, so rounding errors stay small — no permutation matrix, no branching, and a memory access pattern that vectorises well. This is why it is the workhorse in Gaussian process regression and Kalman filtering, where the same structure appears repeatedly.",
         },
       ],
     },
@@ -78,7 +78,7 @@ export const choleskyDecomposition: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "For symmetric matrices that are *not* positive definite, the $\\mathbf{L}\\mathbf{D}\\mathbf{L}^{\\top}$ factorisation applies instead — it avoids square roots by pulling the diagonal out separately, allowing negative entries in $\\mathbf{D}$. It keeps the symmetry advantage while handling indefinite cases, at the cost of needing pivoting again.",
+          text: "For symmetric matrices that are *not* positive definite, the $\\mathbf{L}\\mathbf{D}\\mathbf{L}^{\\top}$ factorisation applies instead — it avoids square roots by pulling the diagonal out separately, allowing negative entries in $\\mathbf{D}$. It keeps the symmetry advantage while handling indefinite cases, at the cost of needing pivoting again, and sometimes $2 \\times 2$ blocks in $\\mathbf{D}$.",
         },
       ],
     },
@@ -87,6 +87,5 @@ export const choleskyDecomposition: WikiArticle = {
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 23" },
     { source: "Golub & Van Loan, Matrix Computations", locator: "§4.2" },
     { source: "Rasmussen & Williams, Gaussian Processes for Machine Learning", locator: "Appendix A.4" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };

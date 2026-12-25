@@ -30,7 +30,7 @@ export const basis: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "A space has infinitely many bases, all of the same size. $\\{[1, 0],[0, 1]\\}$ and $\\{[1, 1],[1, -1]\\}$ both work for $\\mathbb{R}^{2}$, and choosing between them is choosing a coordinate system — the vectors themselves are unchanged.",
+          text: "A nonzero real vector space has infinitely many bases. If it is finite-dimensional, they all have the same size. $\\{[1, 0],[0, 1]\\}$ and $\\{[1, 1],[1, -1]\\}$ both work for $\\mathbb{R}^{2}$, and choosing between them is choosing a coordinate system — the vectors themselves are unchanged.",
         },
         {
           kind: "table",
@@ -68,7 +68,7 @@ export const basis: WikiArticle = {
           problem:
             "Express $\\mathbf{v} = [3, 1]$ in the basis $\\mathbf{b}_1 = [1, 1]$, $\\mathbf{b}_2 = [1, -1]$.",
           steps: [
-            "Solve $c_1(1,1) + c_2(1,-1) = [3, 1]$.",
+            "Solve $c_1[1, 1] + c_2[1, -1] = [3, 1]$.",
             "$c_1 + c_2 = 3$ and $c_1 - c_2 = 1$.",
             "Adding: $2c_1 = 4$, so $c_1 = 2$ and $c_2 = 1$.",
             "This basis happens to be orthogonal, so the shortcut also works: $c_1 = \\dfrac{\\mathbf{v}\\cdot\\mathbf{b}_1}{\\|\\mathbf{b}_1\\|^{2}} = \\dfrac{4}{2} = 2$. ✓",
@@ -103,6 +103,5 @@ export const basis: WikiArticle = {
   references: [
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 2B–2C" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.4–3.5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-03-vector-spaces-and-bases.md" },
   ],
 };

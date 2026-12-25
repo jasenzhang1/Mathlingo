@@ -25,7 +25,7 @@ export const svdFourFundamentalSubspaces: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The split falls exactly where $\\sigma_i$ stops being nonzero. For $i \\le r$, $\\mathbf{A}\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i \\ne \\mathbf{0}$, so $\\mathbf{v}_i$ contributes to the row space and $\\mathbf{u}_i$ to the column space. For $i > r$, $\\sigma_i = 0$, so $\\mathbf{A}\\mathbf{v}_i = \\mathbf{0}$ — $\\mathbf{v}_i$ is, by definition, in the null space. The left null space columns of $\\mathbf{U}$ arise symmetrically from $\\mathbf{A}^{\\top}\\mathbf{u}_i = \\mathbf{0}$ for $i > r$.",
+          text: "The split falls exactly where $\\sigma_i$ stops being nonzero. For $i \\le r$, $\\mathbf{A}\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i \\ne \\mathbf{0}$, so $\\mathbf{v}_i$ contributes to the row space and $\\mathbf{u}_i$ to the column space. For $i > r$, either $\\sigma_i = 0$ or, when $i > m$, there is no $\\sigma_i$ at all; in both cases $\\mathbf{A}\\mathbf{v}_i = \\mathbf{0}$ — $\\mathbf{v}_i$ is, by definition, in the null space. The left null space columns of $\\mathbf{U}$ arise symmetrically from $\\mathbf{A}^{\\top}\\mathbf{u}_i = \\mathbf{0}$ for $i > r$.",
         },
       ],
     },
@@ -36,7 +36,7 @@ export const svdFourFundamentalSubspaces: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "No separate proof needed",
-          text: "Row space ⊥ null space and column space ⊥ left null space are usually proved abstractly (e.g. via $\\mathbf{A}x = 0 \\Leftrightarrow x \\perp$ every row of $\\mathbf{A}$). SVD makes this concrete for free: $\\mathbf{V}$ is an orthogonal matrix, so *all* of its columns are mutually orthonormal regardless of which group — row space or null space — they end up assigned to. The orthogonal-complement relationship isn't proved after the fact; it's built into $\\mathbf{V}$ being orthogonal in the first place. The same argument, applied to $\\mathbf{U}$, gives $C(\\mathbf{A}) \\perp N(\\mathbf{A}^{\\top})$.",
+          text: "Row space ⊥ null space and column space ⊥ left null space are usually proved abstractly (e.g. via $\\mathbf{A}\\mathbf{x} = \\mathbf{0} \\Leftrightarrow \\mathbf{x} \\perp$ every row of $\\mathbf{A}$). SVD makes this concrete for free: $\\mathbf{V}$ is an orthogonal matrix, so *all* of its columns are mutually orthonormal regardless of which group — row space or null space — they end up assigned to. The orthogonal-complement relationship isn't proved after the fact; it's built into $\\mathbf{V}$ being orthogonal in the first place. The same argument, applied to $\\mathbf{U}$, gives $C(\\mathbf{A}) \\perp N(\\mathbf{A}^{\\top})$.",
         },
         {
           kind: "prose",
@@ -46,7 +46,7 @@ export const svdFourFundamentalSubspaces: WikiArticle = {
           kind: "example",
           title: "Reading off all four subspaces directly",
           problem:
-            "A = [[1, 0], [0, 0]] (already diagonal, rank 1). Identify all four fundamental subspaces from its SVD.",
+            "$\\mathbf{A} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ (already diagonal, rank $1$). Identify all four fundamental subspaces from its SVD.",
           steps: [
             "$\\mathbf{A}^{\\top}\\mathbf{A} = \\mathrm{diag}(1,0)$: eigenvalues 1 and 0, so singular values 1 and 0, $r=1$.",
             "$\\mathbf{v}_1 = \\mathbf{e}_1$ (row space), $\\mathbf{v}_2 = \\mathbf{e}_2$ (null space) — matches $\\mathbf{A}\\mathbf{e}_2 = \\mathbf{0}$ directly.",
@@ -79,7 +79,7 @@ export const svdFourFundamentalSubspaces: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**One decomposition, four subspaces.** Row reduction gives the null space and (with more work) the row space, but the column space and left null space need a second computation on $\\mathbf{A}^{\\top}$. SVD produces all four simultaneously.",
+            "**One decomposition, four subspaces.** Row reducing $\\mathbf{A}$ once gives bases for the null space, the row space (the nonzero rows) and the column space (the pivot columns of the original $\\mathbf{A}$); the left null space needs extra work, such as reducing $\\mathbf{A}^{\\top}$. These bases are usually not orthonormal. SVD produces orthonormal bases for all four simultaneously.",
             "**rank(A) = rank(Aᵀ) is immediate.** $\\mathbf{A}$ and $\\mathbf{A}^{\\top}$ share the same nonzero singular values (just with $\\mathbf{U}$ and $\\mathbf{V}$ swapped), so the count of nonzero singular values — the rank — is manifestly identical for both.",
             "**N(A) = N(AᵀA) exactly.** For $i \\le r$, $\\mathbf{A}^{\\top}\\mathbf{A}\\mathbf{v}_i = \\sigma_i^2\\mathbf{v}_i \\ne \\mathbf{0}$; for $i>r$, both are zero. The null space is the same $n-r$ dimensional subspace either way.",
             "**Truncated bases approximate subspaces for incomplete data.** In recommender systems, the top singular vectors of a (completed) ratings matrix approximate a low-dimensional 'preference subspace,' even though the true four subspaces of the underlying full matrix are never observed directly.",
@@ -92,6 +92,5 @@ export const svdFourFundamentalSubspaces: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.3" },
     { source: "Strang, Linear Algebra and Its Applications", locator: "§3.6 (Four Fundamental Subspaces)" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 4" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

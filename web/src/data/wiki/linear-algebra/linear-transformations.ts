@@ -42,7 +42,7 @@ export const linearTransformations: WikiArticle = {
           headers: ["Transformation", "Matrix in $\\mathbb{R}^{2}$", "Effect"],
           rows: [
             ["Rotation by $\\theta$", "$\\begin{bmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{bmatrix}$", "preserves lengths and angles"],
-            ["Scaling by $c$", "$cI$", "uniform stretch"],
+            ["Scaling by $c$", "$c\\mathbf{I}$", "uniform stretch"],
             ["Reflection in the $x$-axis", "$\\begin{bmatrix}1 & 0\\\\ 0 & -1\\end{bmatrix}$", "flips orientation"],
             ["Shear", "$\\begin{bmatrix}1 & k\\\\ 0 & 1\\end{bmatrix}$", "slides layers; preserves area"],
             ["Projection onto $x$-axis", "$\\begin{bmatrix}1 & 0\\\\ 0 & 0\\end{bmatrix}$", "collapses a dimension; not invertible"],
@@ -66,7 +66,7 @@ export const linearTransformations: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Composition is matrix multiplication",
-          text: "$(S \\circ T)(\\mathbf{x}) = S(T(\\mathbf{x}))$ corresponds to the product $BA$ — which is the entire reason matrix multiplication is defined as it is. Non-commutativity is then unsurprising: rotating then reflecting differs from reflecting then rotating, so the matrices must differ too.",
+          text: "If $T$ has matrix $\\mathbf{A}$ and $S$ has matrix $\\mathbf{B}$, then $(S \\circ T)(\\mathbf{x}) = S(T(\\mathbf{x}))$ has matrix $\\mathbf{B}\\mathbf{A}$ — which is the entire reason matrix multiplication is defined as it is. Non-commutativity is then unsurprising: rotating then reflecting differs from reflecting then rotating, so the matrices must differ too.",
         },
         {
           kind: "example",
@@ -94,7 +94,7 @@ export const linearTransformations: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "That last point is not a curiosity",
-          text: "Composing linear layers gives $W_3W_2W_1\\mathbf{x}$, which is one matrix. Without activation functions a hundred-layer network has exactly the expressive power of a single layer. The non-linearity is not a refinement — it is the only thing making depth meaningful.",
+          text: "Composing linear layers gives $\\mathbf{W}_3\\mathbf{W}_2\\mathbf{W}_1\\mathbf{x}$, which is one matrix. Without activation functions a hundred-layer network has exactly the expressive power of a single layer. The non-linearity is not a refinement — it is the only thing making depth meaningful.",
         },
       ],
     },
@@ -102,6 +102,5 @@ export const linearTransformations: WikiArticle = {
   references: [
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 3A–3B" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§8.1–8.2" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-02-matrices-and-structure.md" },
   ],
 };

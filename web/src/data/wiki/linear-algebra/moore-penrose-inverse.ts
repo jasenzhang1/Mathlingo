@@ -35,7 +35,7 @@ export const moorePenroseInverse: WikiArticle = {
             ["$\\mathbf{A}$ square, invertible", "$\\mathbf{A}^{-1}$", "the pseudoinverse generalises, not replaces"],
             ["Full column rank", "$(\\mathbf{A}^{\\top}\\mathbf{A})^{-1}\\mathbf{A}^{\\top}$", "the least-squares formula"],
             ["Full row rank", "$\\mathbf{A}^{\\top}(\\mathbf{A}\\mathbf{A}^{\\top})^{-1}$", "the minimum-norm formula"],
-            ["Rank deficient", "only via the SVD", "neither product is invertible"],
+            ["Neither full column nor full row rank", "$\\mathbf{V}\\boldsymbol{\\Sigma}^{+}\\mathbf{U}^{\\top}$, from the SVD", "neither product is invertible"],
           ],
         },
         {
@@ -86,7 +86,7 @@ export const moorePenroseInverse: WikiArticle = {
           items: [
             "**The four Penrose conditions** — $\\mathbf{A}\\mathbf{A}^{+}\\mathbf{A} = \\mathbf{A}$, $\\mathbf{A}^{+}\\mathbf{A}\\mathbf{A}^{+} = \\mathbf{A}^{+}$, and both $\\mathbf{A}\\mathbf{A}^{+}$ and $\\mathbf{A}^{+}\\mathbf{A}$ symmetric — characterise $\\mathbf{A}^{+}$ uniquely, and are how it is defined without reference to the SVD.",
             "$\\mathbf{A}\\mathbf{A}^{+}$ and $\\mathbf{A}^{+}\\mathbf{A}$ are the orthogonal projections onto $C(\\mathbf{A})$ and $C(\\mathbf{A}^{\\top})$ respectively.",
-            "$(\\mathbf{A}^{+})^{+} = \\mathbf{A}$, but **$(AB)^{+} \\ne B^{+}\\mathbf{A}^{+}$** in general — the reversal rule for inverses does not survive.",
+            "$(\\mathbf{A}^{+})^{+} = \\mathbf{A}$, but **$(\\mathbf{A}\\mathbf{B})^{+} \\ne \\mathbf{B}^{+}\\mathbf{A}^{+}$** in general — the reversal rule for inverses does not survive.",
             "**Use `lstsq`, not `pinv(A) @ b`.** Forming the pseudoinverse explicitly is more expensive and less accurate than solving directly, for the same reason as with ordinary inverses.",
           ],
         },
@@ -97,6 +97,5 @@ export const moorePenroseInverse: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.4" },
     { source: "Golub & Van Loan, Matrix Computations", locator: "§5.5" },
     { source: "Penrose, 'A generalized inverse for matrices'", locator: "Math. Proc. Camb. Phil. Soc. 51(3), 1955" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

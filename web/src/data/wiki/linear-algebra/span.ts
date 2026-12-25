@@ -24,7 +24,7 @@ export const span: WikiArticle = {
             ["none, or only $\\mathbf{0}$", "the origin", "0"],
             ["one non-zero vector", "a line through the origin", "1"],
             ["two independent vectors", "a plane through the origin", "2"],
-            ["two vectors, one a multiple of the other", "still a line", "1"],
+            ["two non-zero vectors, one a multiple of the other", "still a line", "1"],
             ["three independent vectors", "all of $\\mathbb{R}^{3}$", "3"],
           ],
         },
@@ -54,13 +54,13 @@ export const span: WikiArticle = {
           problem:
             "Is $\\mathbf{b} = [3, 5, 7]$ in the span of $[1, 1, 1]$ and $[1, 2, 3]$?",
           steps: [
-            "Seek $c_1, c_2$ with $c_1(1,1,1) + c_2(1,2,3) = [3, 5, 7]$.",
+            "Seek $c_1, c_2$ with $c_1[1, 1, 1] + c_2[1, 2, 3] = [3, 5, 7]$.",
             "First coordinate: $c_1 + c_2 = 3$. Second: $c_1 + 2c_2 = 5$.",
             "Subtracting: $c_2 = 2$, hence $c_1 = 1$.",
             "Check the third coordinate: $1 + 3(2) = 7$. ✓",
           ],
           answer:
-            "Yes, $\\mathbf{b} = 1\\cdot(1,1,1) + 2\\cdot(1,2,3)$. Had the third coordinate disagreed, $\\mathbf{b}$ would lie off the plane spanned by the two.",
+            "Yes, $\\mathbf{b} = 1\\cdot[1, 1, 1] + 2\\cdot[1, 2, 3]$. Had the third coordinate disagreed, $\\mathbf{b}$ would lie off the plane spanned by the two.",
         },
       ],
     },
@@ -83,6 +83,5 @@ export const span: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.1, §3.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 2A" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-03-vector-spaces-and-bases.md" },
   ],
 };

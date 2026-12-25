@@ -21,7 +21,7 @@ export const schurComplement: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "It comes from block Gaussian elimination",
-          text: "Left-multiplying $\\mathbf{M}$ by $\\begin{bmatrix} \\mathbf{I} & -\\mathbf{B}\\mathbf{D}^{-1} \\\\ 0 & \\mathbf{I}\\end{bmatrix}$ zeroes out the top-right block, leaving $\\begin{bmatrix} \\mathbf{A}-\\mathbf{B}\\mathbf{D}^{-1}\\mathbf{C} & 0 \\\\ \\mathbf{C} & \\mathbf{D}\\end{bmatrix}$ — block-upper-triangular, with $\\mathbf{S}=\\mathbf{A}-\\mathbf{B}\\mathbf{D}^{-1}\\mathbf{C}$ sitting exactly where elimination would have put it. It is nothing more than Gaussian elimination performed one block at a time instead of one entry at a time.",
+          text: "Left-multiplying $\\mathbf{M}$ by $\\begin{bmatrix} \\mathbf{I} & -\\mathbf{B}\\mathbf{D}^{-1} \\\\ 0 & \\mathbf{I}\\end{bmatrix}$ zeroes out the top-right block, leaving $\\begin{bmatrix} \\mathbf{A}-\\mathbf{B}\\mathbf{D}^{-1}\\mathbf{C} & 0 \\\\ \\mathbf{C} & \\mathbf{D}\\end{bmatrix}$ — block-lower-triangular, with $\\mathbf{S}=\\mathbf{A}-\\mathbf{B}\\mathbf{D}^{-1}\\mathbf{C}$ sitting exactly where elimination would have put it. It is nothing more than Gaussian elimination performed one block at a time instead of one entry at a time.",
         },
       ],
     },
@@ -40,7 +40,7 @@ export const schurComplement: WikiArticle = {
         },
         {
           kind: "example",
-          title: "A worked $3 \\times 3$ block inversion",
+          title: "A worked $3 \\times 3$ block determinant",
           problem:
             "Let $\\mathbf{M} = \\begin{bmatrix} 5 & 1 & 2 \\\\ 1 & 2 & 0 \\\\ 2 & 0 & 3 \\end{bmatrix}$, partitioned with $\\mathbf{A}=[5]$, $\\mathbf{B}=\\begin{bmatrix}1&2\\end{bmatrix}$, $\\mathbf{C}=\\mathbf{B}^{\\top}$, $\\mathbf{D}=\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$. Find $\\det(\\mathbf{M})$ via the Schur complement of $\\mathbf{D}$.",
           steps: [
@@ -104,7 +104,7 @@ export const schurComplement: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "A Kalman filter's measurement update is a Schur complement computation performed at every time step. The prior state and a new noisy observation are jointly Gaussian; the posterior state estimate and its covariance are exactly the conditional mean and conditional covariance of the state given the observation. The “innovation covariance” $\\mathbf{S} = \\mathbf{H} \\mathbf{P} \\mathbf{H}^{\\top} + R$ and the “Kalman gain” $\\mathbf{K} = \\mathbf{P}\\mathbf{H}^{\\top}\\mathbf{S}^{-1}$ are the $\\mathbf{D}$ and $\\mathbf{B}\\mathbf{D}^{-1}$ pieces of the Schur complement formula, renamed for the filtering literature — there is no separate derivation, only this identity applied recursively.",
+          text: "A Kalman filter's measurement update is a Schur complement computation performed at every time step. The prior state and a new noisy observation are jointly Gaussian; the posterior state estimate and its covariance are exactly the conditional mean and conditional covariance of the state given the observation. The “innovation covariance” $\\mathbf{S} = \\mathbf{H} \\mathbf{P} \\mathbf{H}^{\\top} + \\mathbf{R}$ and the “Kalman gain” $\\mathbf{K} = \\mathbf{P}\\mathbf{H}^{\\top}\\mathbf{S}^{-1}$ are the $\\mathbf{D}$ and $\\mathbf{B}\\mathbf{D}^{-1}$ pieces of the Schur complement formula, renamed for the filtering literature — there is no separate derivation, only this identity applied recursively.",
         },
         {
           kind: "prose",
@@ -115,7 +115,7 @@ export const schurComplement: WikiArticle = {
           ordered: false,
           items: [
             "**Block matrix inversion** — the identity above reduces one large inverse to two small ones, the standard trick behind the matrix inversion lemma (Sherman–Morrison–Woodbury).",
-            "**Positive definiteness of block matrices** — a symmetric block matrix $\\begin{bmatrix}\\mathbf{A}&\\mathbf{B}\\\\B^{\\top}&\\mathbf{D}\\end{bmatrix}$ is positive definite iff $\\mathbf{D}$ is positive definite and the Schur complement $\\mathbf{A}-\\mathbf{B}\\mathbf{D}^{-1}\\mathbf{B}^{\\top}$ is positive definite, reducing one large check to two smaller ones.",
+            "**Positive definiteness of block matrices** — a symmetric block matrix $\\begin{bmatrix}\\mathbf{A}&\\mathbf{B}\\\\\\mathbf{B}^{\\top}&\\mathbf{D}\\end{bmatrix}$ is positive definite iff $\\mathbf{D}$ is positive definite and the Schur complement $\\mathbf{A}-\\mathbf{B}\\mathbf{D}^{-1}\\mathbf{B}^{\\top}$ is positive definite, reducing one large check to two smaller ones.",
             "**Partial correlation** in statistics is defined directly from Schur complements of a covariance or precision matrix, measuring correlation between two variables after controlling for a third.",
             "**Sparse linear solvers** eliminate large, sparse blocks first via their Schur complement, leaving a small dense system to solve directly — the same block-elimination idea scaled to millions of variables.",
           ],
@@ -127,6 +127,5 @@ export const schurComplement: WikiArticle = {
     { source: "Boyd & Vandenberghe, Convex Optimization", locator: "§A.5.5" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "§0.8" },
     { source: "Bishop, Pattern Recognition and Machine Learning", locator: "§2.3.1 (conditional Gaussians)" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };

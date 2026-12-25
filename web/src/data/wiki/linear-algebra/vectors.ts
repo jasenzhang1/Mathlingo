@@ -29,7 +29,7 @@ export const vectors: WikiArticle = {
             {
               term: "As a point",
               description:
-                "The location reached from the origin. This is the reading used when a vector holds a data record — one person's height, weight, and age.",
+                "The location reached from the origin. This is the reading used when a vector holds a data record — one person's height, weight, and age. Strictly, a point is a place and a vector is a movement: a point is matched with the arrow from the origin to it, so its vector depends on where the origin is, while the displacement between two points does not.",
             },
           ],
         },
@@ -37,7 +37,7 @@ export const vectors: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Why dimension is not spatial",
-          text: "A vector in $\\mathbb{R}^{784}$ is a $28 \\times 28$ image flattened; one in $\\mathbb{R}^{50000}$ is a document's word counts. There is nothing to visualise and nothing needs visualising — the algebra is identical to $\\mathbb{R}^{2}$, and every result proved in two dimensions holds unchanged. Dimension counts *degrees of freedom*, not directions in physical space.",
+          text: "A vector in $\\mathbb{R}^{784}$ is a $28 \\times 28$ image flattened; one in $\\mathbb{R}^{50000}$ is a document's word counts. There is nothing to visualise and nothing needs visualising — the algebra is identical to $\\mathbb{R}^{2}$, and the rules for adding and scaling are the same. Dimension counts *degrees of freedom*, not directions in physical space.",
         },
       ],
     },
@@ -105,6 +105,5 @@ export const vectors: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§1.1" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 1A" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lecture 1" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
   ],
 };

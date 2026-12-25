@@ -31,7 +31,7 @@ export const matmulFourFundamentalSubspaces: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "A hidden bijection inside a singular matrix",
-          text: "Restrict $\\mathbf{A}$'s domain to the row space alone. No nonzero vector there is sent to $\\mathbf{0}$ — those live in $N(\\mathbf{A})$, which meets the row space only at the origin. So distinct row-space vectors always produce distinct outputs (injective), and every output in $C(\\mathbf{A})$ is reached by definition (surjective onto $C(\\mathbf{A})$). The restriction $\\mathbf{A}\\big|_{C(\\mathbf{A}^{\\top})} : C(\\mathbf{A}^{\\top}) \\to C(\\mathbf{A})$ is therefore a genuine linear bijection — invertible — even when $\\mathbf{A}$ itself, acting on all of $\\mathbb{R}^{n}$, is singular.",
+          text: "Restrict $\\mathbf{A}$'s domain to the row space alone. No nonzero vector there is sent to $\\mathbf{0}$ — those live in $N(\\mathbf{A})$, which meets the row space only at the origin. So distinct row-space vectors always produce distinct outputs (injective), and every output in $C(\\mathbf{A})$ is reached, because $\\mathbf{A}\\mathbf{x} = \\mathbf{A}\\mathbf{x}_{\\text{row}}$ (surjective onto $C(\\mathbf{A})$). The restriction $\\mathbf{A}\\big|_{C(\\mathbf{A}^{\\top})} : C(\\mathbf{A}^{\\top}) \\to C(\\mathbf{A})$ is therefore a genuine linear bijection — invertible — even when $\\mathbf{A}$ itself, acting on all of $\\mathbb{R}^{n}$, is singular.",
         },
         {
           kind: "example",
@@ -90,6 +90,5 @@ export const matmulFourFundamentalSubspaces: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.1 (foreshadowing the SVD)" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lecture 14" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

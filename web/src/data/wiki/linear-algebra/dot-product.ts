@@ -107,6 +107,6 @@ export const dotProduct: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§1.2" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 6A" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
+    { source: "3Blue1Brown, Essence of Linear Algebra", locator: "Ch. 9, Dot products and duality" },
   ],
 };

@@ -22,7 +22,7 @@ export const rowSpace: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "The orthogonality is a restatement of $\\mathbf{A}\\mathbf{x} = \\mathbf{0}$",
-          text: "That equation says every row of $\\mathbf{A}$ has zero dot product with $\\mathbf{x}$. So null space vectors are orthogonal to all rows, hence to the entire row space. Nothing needs proving — the two subspaces are complements because the equation defining one says exactly that.",
+          text: "That equation says every row of $\\mathbf{A}$ has zero dot product with $\\mathbf{x}$. So null space vectors are orthogonal to all rows, hence to the entire row space. They are full complements, not just orthogonal, because their dimensions add up to $n$ (rank–nullity).",
         },
       ],
     },
@@ -31,7 +31,7 @@ export const rowSpace: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "Row operations replace rows with linear combinations of rows, which cannot leave their span. So the row space of the reduced form equals that of the original — and the non-zero rows of the reduced row echelon form are a basis for it.",
+          text: "Row operations replace rows with linear combinations of rows, so the new rows cannot leave the old span. Each operation can also be undone by another row operation, so the old rows are combinations of the new ones and nothing is lost. So the row space of the reduced form equals that of the original — and the non-zero rows of the reduced row echelon form are a basis for it.",
         },
         {
           kind: "callout",
@@ -68,7 +68,7 @@ export const rowSpace: WikiArticle = {
           items: [
             "**Minimum-norm solutions.** Any solution of $\\mathbf{A}\\mathbf{x}=\\mathbf{b}$ splits into a row space part and a null space part; the null space part adds length without changing $\\mathbf{A}\\mathbf{x}$. The pseudoinverse returns the purely row-space solution, which is the shortest one.",
             "**Constraints.** Each row of $\\mathbf{A}$ is a linear constraint on $\\mathbf{x}$. The row space is the space of all constraints implied by the system, and its dimension counts how many are genuinely independent.",
-            "**Identifiability.** In regression, only the component of $\\boldsymbol{\\beta}$ in the row space of $X$ affects predictions. Collinearity means a non-trivial null space, so part of $\\boldsymbol{\\beta}$ is invisible to the data.",
+            "**Identifiability.** In regression, only the component of $\\boldsymbol{\\beta}$ in the row space of $\\mathbf{X}$ affects predictions. Collinearity means a non-trivial null space, so part of $\\boldsymbol{\\beta}$ is invisible to the data.",
           ],
         },
         {
@@ -83,6 +83,5 @@ export const rowSpace: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.5, §4.1" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 6, 10" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

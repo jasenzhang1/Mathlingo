@@ -11,7 +11,7 @@ export const diagonalization: WikiArticle = {
         {
           kind: "formula",
           latex: "\\mathbf{A} = \\mathbf{V}\\boldsymbol{\\Lambda} \\mathbf{V}^{-1}, \\qquad \\mathbf{V} = [\\mathbf{v}_1 \\cdots \\mathbf{v}_n], \\quad \\boldsymbol{\\Lambda} = \\operatorname{diag}(\\lambda_1,\\ldots,\\lambda_n)",
-          caption: "Eigenvectors as columns of $\\mathbf{V}$; eigenvalues on the diagonal of $\\boldsymbol{\\Lambda}$",
+          caption: "Eigenvectors as columns of $\\mathbf{V}$; eigenvalues on the diagonal of $\\boldsymbol{\\Lambda}$. The practice questions write the same factorisation as $\\mathbf{A} = \\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1}$, with $\\mathbf{P} = \\mathbf{V}$ and $\\mathbf{D} = \\boldsymbol{\\Lambda}$",
         },
         {
           kind: "prose",
@@ -31,7 +31,7 @@ export const diagonalization: WikiArticle = {
           kind: "table",
           headers: ["Condition", "Diagonalisable?"],
           rows: [
-            ["$n$ distinct eigenvalues", "**yes** — always"],
+            ["$n$ distinct eigenvalues", "**yes** — over $\\mathbb{C}$, and over $\\mathbb{R}$ if they are all real"],
             ["Symmetric (real)", "**yes** — with orthogonal $\\mathbf{V}$, by the spectral theorem"],
             ["Repeated eigenvalue with a full eigenspace", "yes"],
             ["Repeated eigenvalue with a deficient eigenspace", "**no** — defective"],
@@ -45,7 +45,7 @@ export const diagonalization: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Defective matrices need the Jordan form $\\mathbf{A} = \\mathbf{V}\\mathbf{J}\\mathbf{V}^{-1}$, where $\\mathbf{J}$ is block-diagonal with 1s just above the diagonal in each block. It is theoretically complete and numerically unusable: the block structure is discontinuous in the matrix entries, so arbitrarily small perturbations change it. Schur decomposition — $\\mathbf{A} = QTQ^{\\top}$ with $T$ triangular and $\\mathbf{Q}$ orthogonal — always exists and is what numerical software actually computes.",
+          text: "Defective matrices need the Jordan form $\\mathbf{A} = \\mathbf{V}\\mathbf{J}\\mathbf{V}^{-1}$, where $\\mathbf{J}$ is block-diagonal with 1s just above the diagonal in each block. It is theoretically complete and numerically unusable: the block structure is discontinuous in the matrix entries, so arbitrarily small perturbations change it. Schur decomposition — $\\mathbf{A} = \\mathbf{Q}\\mathbf{T}\\mathbf{Q}^{*}$ with $\\mathbf{T}$ triangular, $\\mathbf{Q}$ unitary (the complex version of orthogonal) and $\\mathbf{Q}^{*}$ its conjugate transpose — always exists and is what numerical software actually computes.",
         },
       ],
     },
@@ -64,7 +64,7 @@ export const diagonalization: WikiArticle = {
             "$(2/5)^{k} \\to 0$, so for large $k$ the second term is negligible.",
           ],
           answer:
-            "$\\mathbf{A}^{k} \\approx 5^{k}\\,\\mathbf{v}_1\\mathbf{w}_1^{\\top}$ — growth governed entirely by the largest eigenvalue, with every starting vector aligning toward $[1, 1]$. This is the power method, and it is why the dominant eigenvector describes long-run behaviour.",
+            "$\\mathbf{A}^{k} \\approx 5^{k}\\,\\mathbf{v}_1\\mathbf{w}_1^{\\top}$, where $\\mathbf{w}_1^{\\top}$ is the first row of $\\mathbf{V}^{-1}$ — growth governed by the largest eigenvalue, with every starting vector aligning toward the line of $[1, 1]$ unless it is a multiple of $[1, -2]$. This is the power method, and it is why the dominant eigenvector describes long-run behaviour.",
         },
       ],
     },
@@ -76,9 +76,9 @@ export const diagonalization: WikiArticle = {
           ordered: false,
           items: [
             "**Linear recurrences.** Fibonacci's closed form comes from diagonalising $\\begin{bmatrix}1&1\\\\1&0\\end{bmatrix}$; the golden ratio is its dominant eigenvalue.",
-            "**Differential equations.** $\\dot{\\mathbf{x}} = \\mathbf{A}\\mathbf{x}$ has solution $e^{At}\\mathbf{x}_0 = \\mathbf{V}e^{\\boldsymbol{\\Lambda} t}\\mathbf{V}^{-1}\\mathbf{x}_0$, decoupling a system into independent exponentials.",
+            "**Differential equations.** $\\dot{\\mathbf{x}} = \\mathbf{A}\\mathbf{x}$ has solution $e^{\\mathbf{A}t}\\mathbf{x}_0 = \\mathbf{V}e^{\\boldsymbol{\\Lambda} t}\\mathbf{V}^{-1}\\mathbf{x}_0$, decoupling a system into independent exponentials.",
             "**Markov chains.** The eigenvalue 1 gives the stationary distribution; the second-largest modulus sets the mixing rate.",
-            "**Matrix functions generally.** $f(\\mathbf{A}) = \\mathbf{V}f(\\boldsymbol{\\Lambda})\\mathbf{V}^{-1}$ defines $\\sqrt{\\mathbf{A}}$, $\\log \\mathbf{A}$, $e^{A}$ by applying $f$ to the eigenvalues.",
+            "**Matrix functions generally.** $f(\\mathbf{A}) = \\mathbf{V}f(\\boldsymbol{\\Lambda})\\mathbf{V}^{-1}$ defines $\\sqrt{\\mathbf{A}}$, $\\log \\mathbf{A}$, $e^{\\mathbf{A}}$ by applying $f$ to the eigenvalues.",
           ],
         },
         {
@@ -94,6 +94,5 @@ export const diagonalization: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.2" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 5C, 8D" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 24–25" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-06-determinants-and-eigenstuff.md" },
   ],
 };

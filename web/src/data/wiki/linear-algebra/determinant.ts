@@ -33,9 +33,9 @@ export const determinant: WikiArticle = {
           headers: ["Property", "Statement", "Why"],
           rows: [
             ["Product", "$\\det(\\mathbf{A}\\mathbf{B}) = \\det \\mathbf{A} \\cdot \\det \\mathbf{B}$", "volume scalings compose multiplicatively"],
-            ["Transpose", "$\\det \\mathbf{A}^{\\top} = \\det \\mathbf{A}$", "row rank = column rank, in effect"],
+            ["Transpose", "$\\det \\mathbf{A}^{\\top} = \\det \\mathbf{A}$", "every product in the permutation sum takes one entry from each row and each column, so both sums have the same terms"],
             ["Inverse", "$\\det(\\mathbf{A}^{-1}) = 1/\\det \\mathbf{A}$", "undoing a scaling by $k$ scales by $1/k$"],
-            ["Scaling", "$\\det(cA) = c^{n}\\det \\mathbf{A}$", "**note the $n$** — scaling all $n$ directions"],
+            ["Scaling", "$\\det(c\\mathbf{A}) = c^{n}\\det \\mathbf{A}$", "**note the $n$** — scaling all $n$ directions"],
             ["Triangular", "product of the diagonal", "no mixing between directions"],
             ["Row swap", "flips the sign", "orientation reverses"],
             ["Row addition", "unchanged", "shearing preserves volume"],
@@ -69,7 +69,7 @@ export const determinant: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Cofactor expansion is unusable beyond small matrices",
-          text: "It costs $O(n!)$ operations — a $20\\times20$ determinant would need more arithmetic than there are atoms in a person. Elimination to triangular form costs $O(n^{3})$ and is what every library actually does. Determinants also overflow badly: a $1000\\times1000$ matrix with entries around 2 has a determinant near $2^{1000}$, so software returns the *log* determinant instead.",
+          text: "It costs $O(n!)$ operations — a $20\\times20$ determinant would need more than $20! \\approx 2.4 \\times 10^{18}$ multiplications. Elimination to triangular form costs $O(n^{3})$ and is what every library actually does. Determinants also overflow badly: a $1000\\times1000$ triangular matrix with $3$s on the diagonal has determinant $3^{1000} \\approx 10^{477}$, beyond the largest double (about $10^{308}$), so software returns the *log* determinant instead.",
         },
       ],
     },
@@ -99,6 +99,5 @@ export const determinant: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "Ch. 5" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 10B" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 12" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-06-determinants-and-eigenstuff.md" },
   ],
 };

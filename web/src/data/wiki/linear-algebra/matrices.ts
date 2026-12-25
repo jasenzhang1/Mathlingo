@@ -51,8 +51,8 @@ export const matrices: WikiArticle = {
             ["Square", "$m = n$", "domain and codomain match; invertibility is possible"],
             ["Symmetric", "$\\mathbf{A}^{\\top} = \\mathbf{A}$", "real eigenvalues, orthogonal eigenvectors — the spectral theorem"],
             ["Diagonal", "$a_{ij} = 0$ for $i \\ne j$", "acts by independent scaling on each axis"],
-            ["Identity $I$", "diagonal of ones", "$IA = AI = \\mathbf{A}$"],
-            ["Orthogonal", "$Q^{\\top}Q = I$", "preserves lengths and angles; $Q^{-1} = Q^{\\top}$"],
+            ["Identity $\\mathbf{I}$", "square, ones on the diagonal, zeros elsewhere", "$\\mathbf{I}\\mathbf{A} = \\mathbf{A}\\mathbf{I} = \\mathbf{A}$ for square $\\mathbf{A}$"],
+            ["Orthogonal", "square with $\\mathbf{Q}^{\\top}\\mathbf{Q} = \\mathbf{I}$", "preserves lengths and angles; $\\mathbf{Q}^{-1} = \\mathbf{Q}^{\\top}$"],
             ["Triangular", "zeros above or below the diagonal", "systems solve by substitution; eigenvalues on the diagonal"],
           ],
         },
@@ -94,7 +94,7 @@ export const matrices: WikiArticle = {
             "Column 1 is $\\mathbf{A}\\mathbf{e}_1 = [0, 1]$ — so $\\mathbf{e}_1 = [1, 0]$ maps to $[0, 1]$.",
             "Column 2 is $\\mathbf{A}\\mathbf{e}_2 = [-1, 0]$ — so $\\mathbf{e}_2 = [0, 1]$ maps to $[-1, 0]$.",
             "Both basis vectors rotate a quarter turn anticlockwise.",
-            "Check: $\\mathbf{A}^{\\top}\\mathbf{A} = I$, so it is orthogonal — lengths are preserved, as a rotation must.",
+            "Check: $\\mathbf{A}^{\\top}\\mathbf{A} = \\mathbf{I}$, so it is orthogonal — lengths are preserved, as a rotation must.",
           ],
           answer:
             "A 90° anticlockwise rotation. Reading off the columns identifies it in two steps, without computing a general formula.",
@@ -106,6 +106,5 @@ export const matrices: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§2.1–2.3" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 3C" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 1–3" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-02-matrices-and-structure.md" },
   ],
 };

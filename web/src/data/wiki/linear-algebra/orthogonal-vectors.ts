@@ -106,6 +106,5 @@ export const orthogonalVectors: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.1, §4.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 6B" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-01-vectors-and-operations.md" },
   ],
 };

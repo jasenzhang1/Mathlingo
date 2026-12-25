@@ -48,7 +48,7 @@ export const matrixMultiplication: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "(\\mathbf{A}\\mathbf{B})\\mathbf{x} = A(\\mathbf{B}\\mathbf{x})",
+          latex: "(\\mathbf{A}\\mathbf{B})\\mathbf{x} = \\mathbf{A}(\\mathbf{B}\\mathbf{x})",
           caption: "$\\mathbf{A}\\mathbf{B}$ is the matrix of “apply $\\mathbf{B}$, then apply $\\mathbf{A}$”",
         },
         {
@@ -70,8 +70,8 @@ export const matrixMultiplication: WikiArticle = {
           kind: "table",
           headers: ["Holds", "Fails"],
           rows: [
-            ["Associative: $(\\mathbf{A}\\mathbf{B})\\mathbf{C} = A(\\mathbf{B}\\mathbf{C})$", "Commutative: $\\mathbf{A}\\mathbf{B} \\ne \\mathbf{B}\\mathbf{A}$"],
-            ["Distributive: $A(\\mathbf{B}+\\mathbf{C}) = \\mathbf{A}\\mathbf{B} + \\mathbf{A}\\mathbf{C}$", "Cancellation: $\\mathbf{A}\\mathbf{B} = \\mathbf{A}\\mathbf{C} \\not\\Rightarrow \\mathbf{B} = \\mathbf{C}$"],
+            ["Associative: $(\\mathbf{A}\\mathbf{B})\\mathbf{C} = \\mathbf{A}(\\mathbf{B}\\mathbf{C})$", "Commutative: $\\mathbf{A}\\mathbf{B} \\ne \\mathbf{B}\\mathbf{A}$"],
+            ["Distributive: $\\mathbf{A}(\\mathbf{B}+\\mathbf{C}) = \\mathbf{A}\\mathbf{B} + \\mathbf{A}\\mathbf{C}$", "Cancellation: $\\mathbf{A}\\mathbf{B} = \\mathbf{A}\\mathbf{C} \\not\\Rightarrow \\mathbf{B} = \\mathbf{C}$"],
             ["$(\\mathbf{A}\\mathbf{B})^{\\top} = \\mathbf{B}^{\\top}\\mathbf{A}^{\\top}$", "Zero divisors: $\\mathbf{A}\\mathbf{B} = 0$ with $\\mathbf{A},\\mathbf{B} \\ne 0$"],
             ["$(\\mathbf{A}\\mathbf{B})^{-1} = \\mathbf{B}^{-1}\\mathbf{A}^{-1}$", "$(\\mathbf{A}+\\mathbf{B})^{2} = \\mathbf{A}^{2} + 2\\mathbf{A}\\mathbf{B} + \\mathbf{B}^{2}$"],
           ],
@@ -84,7 +84,7 @@ export const matrixMultiplication: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Associativity is worth exploiting",
-          text: "Computing $A(\\mathbf{B}\\mathbf{C})$ versus $(\\mathbf{A}\\mathbf{B})\\mathbf{C}$ gives the same answer at very different cost. For $\\mathbf{A}$ of size $1000\\times1$, $\\mathbf{B}$ of $1\\times1000$, and $\\mathbf{C}$ of $1000\\times1$: $(\\mathbf{A}\\mathbf{B})\\mathbf{C}$ builds a $1000\\times1000$ matrix first — about $10^{6}$ multiplications — while $A(\\mathbf{B}\\mathbf{C})$ computes a scalar first, at about $2000$. Reassociating is a standard optimisation in deep learning and in matrix chain problems.",
+          text: "Computing $\\mathbf{A}(\\mathbf{B}\\mathbf{C})$ versus $(\\mathbf{A}\\mathbf{B})\\mathbf{C}$ gives the same answer at very different cost. For $\\mathbf{A}$ of size $1000\\times1$, $\\mathbf{B}$ of $1\\times1000$, and $\\mathbf{C}$ of $1000\\times1$: $(\\mathbf{A}\\mathbf{B})\\mathbf{C}$ builds a $1000\\times1000$ matrix first and takes about $2 \\times 10^{6}$ multiplications in total, while $\\mathbf{A}(\\mathbf{B}\\mathbf{C})$ computes a scalar first, at about $2000$. Reassociating is a standard optimisation in deep learning and in matrix chain problems.",
         },
       ],
     },
@@ -106,7 +106,7 @@ export const matrixMultiplication: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The outer-product view is the one to carry forward. Writing $\\mathbf{A}\\mathbf{B} = \\sum_k \\mathbf{a}_k\\mathbf{b}_k^{\\top}$ as a sum of rank-1 matrices is exactly the form the SVD produces, and it is why truncating that sum gives the best low-rank approximation.",
+          text: "The outer-product view is the one to carry forward. Writing $\\mathbf{A}\\mathbf{B} = \\sum_k \\mathbf{a}_k\\mathbf{b}_k^{\\top}$ as a sum of rank-1 matrices is exactly the form the SVD produces, and keeping only the largest terms of the SVD's sum gives the best low-rank approximation.",
         },
       ],
     },
@@ -115,6 +115,5 @@ export const matrixMultiplication: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§2.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 3C" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 1–3" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-02-matrices-and-structure.md" },
   ],
 };

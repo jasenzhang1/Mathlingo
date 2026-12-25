@@ -31,7 +31,7 @@ export const columnSpace: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Use the *original* columns, not the reduced ones",
-          text: "Row reduction identifies which columns are pivot columns, but it changes the column space — row operations mix rows and therefore move the columns. So the algorithm is: reduce to find the pivot positions, then take those columns *from the original matrix*. Taking them from the reduced form gives the wrong subspace. Row reduction preserves the row space and the null space; the column space is the one it destroys.",
+          text: "Row reduction identifies which columns are pivot columns, but it changes the column space — row operations mix rows and therefore move the columns. So the algorithm is: reduce to find the pivot positions, then take those columns *from the original matrix*. Taking them from the reduced form gives the wrong subspace. Row reduction preserves the row space and the null space; it generally changes the column space and the left null space.",
         },
         {
           kind: "example",
@@ -64,7 +64,7 @@ export const columnSpace: WikiArticle = {
         {
           kind: "callout",
           tone: "insight",
-          title: "Adding a predictor enlarges the column space",
+          title: "Adding a predictor never shrinks the column space",
           text: "This is why $\\mathbf{R}^{2}$ can never decrease when a variable is added: the new column space contains the old one, so the projection can only get closer to $\\mathbf{y}$. It is also why $\\mathbf{R}^{2}$ is a poor model-selection criterion — it rewards enlarging the space regardless of whether the extra direction is real signal. Adjusted $\\mathbf{R}^{2}$, AIC, and cross-validation all exist to penalise that.",
         },
       ],
@@ -93,6 +93,5 @@ export const columnSpace: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.1, §4.1" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 5–10" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

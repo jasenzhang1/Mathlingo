@@ -41,7 +41,7 @@ export const orthogonalMatrices: WikiArticle = {
           kind: "table",
           headers: ["Quantity", "Value for orthogonal $\\mathbf{Q}$"],
           rows: [
-            ["$\\det \\mathbf{Q}$", "$+1$ (rotation) or $-1$ (reflection)"],
+            ["$\\det \\mathbf{Q}$", "$+1$ (rotation) or $-1$ (includes a reflection)"],
             ["Eigenvalues", "all have $|\\lambda| = 1$; may be complex"],
             ["Singular values", "all exactly 1"],
             ["Condition number", "$\\kappa(\\mathbf{Q}) = 1$ — the best possible"],
@@ -52,7 +52,7 @@ export const orthogonalMatrices: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Condition number 1 is why algorithms use them",
-          text: "Multiplying by an orthogonal matrix neither amplifies nor damps error — relative errors pass through unchanged. That is precisely why QR, Householder reflections, Givens rotations, and the SVD are built from orthogonal transformations, while Gaussian elimination without pivoting is not. Numerical stability in linear algebra largely means “expressed via orthogonal operations”.",
+          text: "Multiplying by an orthogonal matrix neither amplifies nor damps error — relative errors pass through unchanged. That is precisely why QR, Householder reflections, Givens rotations, and the SVD are built from orthogonal transformations, while Gaussian elimination without pivoting is not. Orthogonal operations are a reliable way to get numerical stability, but not the only way.",
         },
       ],
     },
@@ -88,9 +88,9 @@ export const orthogonalMatrices: WikiArticle = {
           items: [
             "**QR and SVD** both produce orthogonal factors, which is the source of their stability.",
             "**The spectral theorem** gives an orthogonal eigenvector matrix for symmetric input, so $A = \\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$ needs no inverse.",
-            "**PCA** rotates data into an orthogonal basis — distances between points are preserved exactly, which is why PCA does not distort the geometry it summarises.",
+            "**PCA** describes centred data in an orthonormal basis. If you keep all components, distances between points are preserved exactly; if you drop some, distances can shrink but never grow.",
             "**Graphics and robotics.** Rigid-body motions are orthogonal matrices plus a translation, and re-orthogonalising a drifting rotation matrix is a routine maintenance step.",
-            "**Orthogonal weight initialisation** in deep networks keeps signal magnitudes stable across layers, for the same condition-number reason.",
+            "**Orthogonal weight initialisation** in deep networks keeps signal magnitudes stable across layers, because multiplying by $\\mathbf{Q}$ preserves length.",
           ],
         },
         {
@@ -105,6 +105,5 @@ export const orthogonalMatrices: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.4, §6.4" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 10, 16" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };

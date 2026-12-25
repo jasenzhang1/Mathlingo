@@ -11,7 +11,7 @@ export const kroneckerProduct: WikiArticle = {
         {
           kind: "formula",
           latex:
-            "A \\otimes B = \\begin{bmatrix} a_{11}B & a_{12}B & \\cdots & a_{1n}B \\\\ a_{21}B & a_{22}B & \\cdots & a_{2n}B \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1}B & a_{m2}B & \\cdots & a_{mn}B \\end{bmatrix}",
+            "\\mathbf{A} \\otimes \\mathbf{B} = \\begin{bmatrix} a_{11}\\mathbf{B} & a_{12}\\mathbf{B} & \\cdots & a_{1n}\\mathbf{B} \\\\ a_{21}\\mathbf{B} & a_{22}\\mathbf{B} & \\cdots & a_{2n}\\mathbf{B} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1}\\mathbf{B} & a_{m2}\\mathbf{B} & \\cdots & a_{mn}\\mathbf{B} \\end{bmatrix}",
           caption: "Every entry $a_{ij}$ of $\\mathbf{A}$ is replaced by the block $a_{ij}\\mathbf{B}$",
         },
         {
@@ -22,7 +22,7 @@ export const kroneckerProduct: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "A special case you already know",
-          text: "When $\\mathbf{A}$ is $m\\times 1$ and $\\mathbf{B}$ is $1\\times n$, $\\mathbf{A}\\otimes \\mathbf{B}$ is exactly the ordinary outer product $\\mathbf{A} \\mathbf{B}^{\\top}$-style construction: a column times a row. The Kronecker product generalizes the outer product from vectors to matrices.",
+          text: "When $\\mathbf{A}$ is $m\\times 1$ and $\\mathbf{B}$ is $1\\times n$, $\\mathbf{A}\\otimes \\mathbf{B}$ is exactly the ordinary outer product $\\mathbf{A}\\mathbf{B}$: a column times a row. For column vectors, this says $\\mathbf{u}\\otimes \\mathbf{v}^{\\top} = \\mathbf{u}\\mathbf{v}^{\\top}$. The Kronecker product generalizes the outer product from vectors to matrices.",
         },
       ],
     },
@@ -45,7 +45,7 @@ export const kroneckerProduct: WikiArticle = {
             ["$(\\mathbf{A}\\otimes \\mathbf{B})^{\\top} = \\mathbf{A}^{\\top}\\otimes \\mathbf{B}^{\\top}$", "block transpose"],
             [
               "$(\\mathbf{A}\\otimes \\mathbf{B})^{-1} = \\mathbf{A}^{-1}\\otimes \\mathbf{B}^{-1}$ (both invertible)",
-              "mixed-product: $(\\mathbf{A}\\otimes \\mathbf{B})(\\mathbf{A}^{-1}\\otimes \\mathbf{B}^{-1}) = I\\otimes I = I$",
+              "mixed-product: $(\\mathbf{A}\\otimes \\mathbf{B})(\\mathbf{A}^{-1}\\otimes \\mathbf{B}^{-1}) = \\mathbf{I}\\otimes \\mathbf{I} = \\mathbf{I}$",
             ],
             ["$\\operatorname{tr}(\\mathbf{A}\\otimes \\mathbf{B}) = \\operatorname{tr}(\\mathbf{A})\\operatorname{tr}(\\mathbf{B})$", "diagonal blocks are $a_{ii}\\mathbf{B}$"],
             [
@@ -96,9 +96,9 @@ export const kroneckerProduct: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Multivariate / multi-output regression.** A coefficient matrix modeled as $\\mathbf{B}_1\\otimes \\mathbf{B}_2$ needs only as many parameters as $\\mathbf{B}_1$ and $\\mathbf{B}_2$ combined, instead of their full product — at the cost of assuming feature effects and output effects factor independently.",
+            "**Multivariate / multi-output regression.** A coefficient matrix modeled as $\\mathbf{B}_1\\otimes \\mathbf{B}_2$ needs only as many parameters as $\\mathbf{B}_1$ and $\\mathbf{B}_2$ combined, instead of the product of the two counts — at the cost of assuming that every block of the coefficient matrix is the same pattern $\\mathbf{B}_2$ times one number.",
             "**Kronecker-structured covariance.** Multilevel and spatio-temporal models often assume the joint covariance across two indices (e.g. subject and timepoint) is $\\boldsymbol{\\Sigma}_{\\text{subject}}\\otimes\\boldsymbol{\\Sigma}_{\\text{time}}$. Because $(\\mathbf{A}\\otimes \\mathbf{B})^{-1}=\\mathbf{A}^{-1}\\otimes \\mathbf{B}^{-1}$, inverting this huge covariance reduces to inverting each small factor separately.",
-            "**Deep learning layers.** Kronecker-factored weight matrices $W = W_1\\otimes W_2$ store far fewer parameters than a dense matrix of the same size, and the vectorization identity gives a way to apply $W$ to an input without ever forming the full $(mp)\\times(nq)$ matrix.",
+            "**Deep learning layers.** Kronecker-factored weight matrices $\\mathbf{W} = \\mathbf{W}_1\\otimes \\mathbf{W}_2$ store far fewer parameters than a dense matrix of the same size, and the vectorization identity gives a way to apply $\\mathbf{W}$ to an input without ever forming the full $(mp)\\times(nq)$ matrix.",
           ],
         },
         {
@@ -114,6 +114,5 @@ export const kroneckerProduct: WikiArticle = {
     { source: "Horn & Johnson, Topics in Matrix Analysis", locator: "Ch. 4" },
     { source: "Petersen & Pedersen, The Matrix Cookbook", locator: "§10" },
     { source: "Van Loan, “The ubiquitous Kronecker product”", locator: "J. Comput. Appl. Math., 2000" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-02-matrices-and-structure.md" },
   ],
 };

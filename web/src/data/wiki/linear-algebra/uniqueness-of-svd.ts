@@ -25,12 +25,12 @@ export const uniquenessOfSvd: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\mathbf{A}\\mathbf{v}_i = \\sigma_i \\mathbf{u}_i \\quad\\Longrightarrow\\quad A(-\\mathbf{v}_i) = \\sigma_i(-\\mathbf{u}_i)",
+          latex: "\\mathbf{A}\\mathbf{v}_i = \\sigma_i \\mathbf{u}_i \\quad\\Longrightarrow\\quad \\mathbf{A}(-\\mathbf{v}_i) = \\sigma_i(-\\mathbf{u}_i)",
           caption: "Flipping both vectors in a pair leaves the relation — and A — unchanged",
         },
         {
           kind: "prose",
-          text: "When σᵢ is a simple (non-repeated) singular value, vᵢ is the unique unit eigenvector of AᵀA for the simple eigenvalue σᵢ² — unique up to an overall sign, since an eigenspace is a line and a line has two unit vectors. Once vᵢ's sign is picked, uᵢ = Avᵢ/σᵢ is forced, and its sign moves with vᵢ's. So the pair (uᵢ, vᵢ) has exactly one bit of freedom: flip both, or flip neither. Never one alone — flipping only vᵢ would break Avᵢ = σᵢuᵢ, since A(−vᵢ) = −σᵢuᵢ ≠ σᵢuᵢ unless uᵢ flips too. The rank-one term σᵢuᵢvᵢᵀ that this pair contributes to A is identical either way, because the two sign flips cancel inside the outer product.",
+          text: "When σᵢ is a simple (non-repeated), nonzero singular value, vᵢ is the unique unit eigenvector of AᵀA for the simple eigenvalue σᵢ² — unique up to an overall sign, since an eigenspace is a line and a line has two unit vectors. Once vᵢ's sign is picked, uᵢ = Avᵢ/σᵢ is forced, and its sign moves with vᵢ's. So the pair (uᵢ, vᵢ) has exactly one bit of freedom: flip both, or flip neither. Never one alone — flipping only vᵢ would break Avᵢ = σᵢuᵢ, since A(−vᵢ) = −σᵢuᵢ ≠ σᵢuᵢ unless uᵢ flips too. The rank-one term σᵢuᵢvᵢᵀ that this pair contributes to A is identical either way, because the two sign flips cancel inside the outer product.",
         },
       ],
     },
@@ -101,7 +101,7 @@ export const uniquenessOfSvd: WikiArticle = {
           items: [
             "**A sign flip is not a bug.** If reconstructing UΣVᵀ still gives back A, both sign conventions are correct — comparing raw vector coordinates across two runs is the wrong test; comparing the reconstructed matrix or the spanned subspace is the right one.",
             "**Ties do not have to be exact to matter.** Singular values that are merely *close* behave numerically like a soft version of a repeated singular value: small perturbations to the data can swing the vectors substantially inside that near-degenerate subspace.",
-            "**The values alone are always a safe comparison.** Two SVD routines that disagree on U or V but agree on Σ (up to sorting and rounding) are agreeing about A completely.",
+            "**Matching singular values are not enough.** Every orthogonal matrix has the same Σ as I, so two routines can agree on Σ while one has a wrong U or V. To check an output, confirm that UΣVᵀ gives back A up to rounding and that U and V have orthonormal columns.",
             "**Ordering is a convention, not a discovery.** Listing σ₁ ≥ σ₂ ≥ ⋯ is what makes “the first singular value” a well-defined phrase; without an ordering rule, the indices themselves could be permuted arbitrarily.",
           ],
         },
@@ -112,6 +112,5 @@ export const uniquenessOfSvd: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.1" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 4" },
     { source: "Golub & Van Loan, Matrix Computations", locator: "§2.4" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

@@ -108,7 +108,7 @@ export const determinantProperties: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Multiplication order still matters for the matrices",
-          text: "det(AB) = det(BA) is a statement about one scalar, not a license to swap matrix products around. If a computation needs the actual matrix $\\mathbf{A}\\mathbf{B}$ — its action on a specific vector, its eigenvalues, its rows — order matters exactly as much as it always does for matrix multiplication. Only the aggregate volume-scaling number is order-independent.",
+          text: "det(AB) = det(BA) is a statement about one scalar, not a license to swap matrix products around. If a computation needs the actual matrix $\\mathbf{A}\\mathbf{B}$ — its action on a specific vector, its eigenvectors, its rows — order matters exactly as much as it always does for matrix multiplication. Only the aggregate volume-scaling number is order-independent.",
         },
       ],
     },
@@ -116,7 +116,5 @@ export const determinantProperties: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "Ch. 5" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 10B" },
-    { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 12" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-06-determinants-and-eigenstuff.md" },
   ],
 };

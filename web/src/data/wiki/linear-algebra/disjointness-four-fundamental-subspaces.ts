@@ -89,7 +89,7 @@ export const disjointnessFourFundamentalSubspaces: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Least squares.** Fitted values $\\hat{\\mathbf{y}} \\in C(X)$ and residuals $\\mathbf{y}-\\hat{\\mathbf{y}} \\in N(X^{\\top})$ are automatically orthogonal — not an assumption, but a forced consequence of this complement relationship, which is why residual-predictor orthogonality needs no separate proof once the projection is defined this way.",
+            "**Least squares.** Fitted values $\\hat{\\mathbf{y}} \\in C(\\mathbf{X})$ and residuals $\\mathbf{y}-\\hat{\\mathbf{y}} \\in N(\\mathbf{X}^{\\top})$ are automatically orthogonal — not an assumption, but a forced consequence of this complement relationship, which is why residual-predictor orthogonality needs no separate proof once the projection is defined this way.",
             "**Network flow.** Circulations ($N(\\mathbf{A})$, flow with zero net effect at every node) are orthogonal to the row space (the constraints actually determining node balances) — a genuine physical separation between internal recirculation and net transport, not merely an algebraic coincidence.",
             "**Conservation laws.** In chemical reaction networks and electrical circuits, the same complement structure identifies conserved quantities (left null space) as everything orthogonal to what the system can actually produce (column space).",
           ],
@@ -100,6 +100,5 @@ export const disjointnessFourFundamentalSubspaces: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.1" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lecture 10" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

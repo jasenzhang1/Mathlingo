@@ -83,7 +83,7 @@ export const linearDependence: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Near-dependence is the practical problem",
-          text: "Exact collinearity is rare in real data and easy to detect. Vectors that are *nearly* dependent are common and far more damaging: $\\mathbf{A}^{\\top}\\mathbf{A}$ is technically invertible but ill-conditioned, so coefficients swing wildly with tiny data changes while predictions stay stable. Height in centimetres and height in inches, entered as separate predictors, is exactly this. The variance inflation factor measures it, and ridge regression is the standard remedy.",
+          text: "Exact collinearity is rare in real data and easy to detect. Vectors that are *nearly* dependent are common and far more damaging: $\\mathbf{A}^{\\top}\\mathbf{A}$ is technically invertible but ill-conditioned, so coefficients swing wildly with tiny data changes while predictions stay stable. Height in centimetres and height in inches, each rounded and entered as separate predictors, is an example. The variance inflation factor measures it, and ridge regression is the standard remedy.",
         },
         {
           kind: "list",
@@ -100,6 +100,5 @@ export const linearDependence: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 2A" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-03-vector-spaces-and-bases.md" },
   ],
 };

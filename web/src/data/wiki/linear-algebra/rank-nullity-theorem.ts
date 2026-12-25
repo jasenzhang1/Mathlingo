@@ -75,7 +75,7 @@ export const rankNullityTheorem: WikiArticle = {
             "**Degrees of freedom.** In a regression with $n$ observations and $p$ estimated parameters, residuals lie in an $(n-p)$-dimensional space — which is the $n-p$ in the residual variance denominator and in every $t$ and $F$ test's degrees of freedom.",
             "**Identifiability.** A non-trivial null space in a design matrix means parameters are not identifiable; the dimension of that null space counts how many constraints are needed to pin them down.",
             "**Constraint counting.** Each independent linear constraint on $\\mathbb{R}^{n}$ reduces the solution space by exactly one dimension, because each adds one to the rank.",
-            "**Dimensionality reduction.** If data lies in a rank-$r$ subspace of $\\mathbb{R}^{n}$, there are $n-r$ exact linear relationships among the features — the null space directions are the redundancies.",
+            "**Dimensionality reduction.** If data lies in an $r$-dimensional subspace of $\\mathbb{R}^{n}$, there are $n-r$ exact linear relationships among the features — the null space directions are the redundancies.",
           ],
         },
         {
@@ -90,6 +90,5 @@ export const rankNullityTheorem: WikiArticle = {
   references: [
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 3B, Thm 3.22" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.3, §4.1" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

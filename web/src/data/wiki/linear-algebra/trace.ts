@@ -11,18 +11,18 @@ export const trace: WikiArticle = {
         {
           kind: "formula",
           latex: "\\operatorname{tr}(\\mathbf{A}) = \\sum_{i=1}^{n} a_{ii} = \\sum_{i=1}^{n} \\lambda_i",
-          caption: "Diagonal sum — and eigenvalue sum, counting multiplicity",
+          caption: "The sum of the diagonal entries. It also equals the sum of the eigenvalues $\\lambda_i$ of $\\mathbf{A}$, counted with multiplicity; eigenvalues are taught in a later lesson",
         },
         {
           kind: "formula",
-          latex: "\\operatorname{tr}(ABC) = \\operatorname{tr}(BCA) = \\operatorname{tr}(CAB)",
+          latex: "\\operatorname{tr}(\\mathbf{A}\\mathbf{B}\\mathbf{C}) = \\operatorname{tr}(\\mathbf{B}\\mathbf{C}\\mathbf{A}) = \\operatorname{tr}(\\mathbf{C}\\mathbf{A}\\mathbf{B})",
           caption: "Cyclic invariance — rotate the product, do not reorder it arbitrarily",
         },
         {
           kind: "callout",
           tone: "warning",
           title: "Cyclic, not commutative",
-          text: "$\\operatorname{tr}(ABC) = \\operatorname{tr}(BCA)$ holds; $\\operatorname{tr}(ABC) = \\operatorname{tr}(ACB)$ generally does not. The permutation must be a rotation of the sequence. Getting this wrong is the most common error in matrix-calculus derivations, and it produces plausible-looking results that are simply false.",
+          text: "$\\operatorname{tr}(\\mathbf{A}\\mathbf{B}\\mathbf{C}) = \\operatorname{tr}(\\mathbf{B}\\mathbf{C}\\mathbf{A})$ holds; $\\operatorname{tr}(\\mathbf{A}\\mathbf{B}\\mathbf{C}) = \\operatorname{tr}(\\mathbf{A}\\mathbf{C}\\mathbf{B})$ generally does not. The permutation must be a rotation of the sequence. Getting this wrong is the most common error in matrix-calculus derivations, and it produces plausible-looking results that are simply false.",
         },
         {
           kind: "prose",
@@ -46,11 +46,11 @@ export const trace: WikiArticle = {
           kind: "table",
           headers: ["Property", "Statement"],
           rows: [
-            ["Linear", "$\\operatorname{tr}(\\mathbf{A}+B) = \\operatorname{tr}\\mathbf{A} + \\operatorname{tr}B$, $\\operatorname{tr}(cA) = c\\operatorname{tr}\\mathbf{A}$"],
+            ["Linear", "$\\operatorname{tr}(\\mathbf{A}+\\mathbf{B}) = \\operatorname{tr}(\\mathbf{A}) + \\operatorname{tr}(\\mathbf{B})$, $\\operatorname{tr}(c\\mathbf{A}) = c\\operatorname{tr}(\\mathbf{A})$"],
             ["Transpose", "$\\operatorname{tr}(\\mathbf{A}^{\\top}) = \\operatorname{tr}(\\mathbf{A})$"],
             ["Frobenius norm", "$\\|\\mathbf{A}\\|_F^{2} = \\operatorname{tr}(\\mathbf{A}^{\\top}\\mathbf{A}) = \\sum_i \\sigma_i^{2}$"],
             ["Projection", "$\\operatorname{tr}(\\mathbf{P}) = \\operatorname{rank}(\\mathbf{P})$ for an orthogonal projection"],
-            ["Not multiplicative", "$\\operatorname{tr}(AB) \\ne \\operatorname{tr}(\\mathbf{A})\\operatorname{tr}(B)$ in general"],
+            ["Not multiplicative", "$\\operatorname{tr}(\\mathbf{A}\\mathbf{B}) \\ne \\operatorname{tr}(\\mathbf{A})\\operatorname{tr}(\\mathbf{B})$ in general"],
           ],
         },
         {
@@ -83,8 +83,8 @@ export const trace: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Matrix calculus.** $\\dfrac{\\partial}{\\partial \\mathbf{A}}\\operatorname{tr}(AB) = B^{\\top}$ and $\\dfrac{\\partial}{\\partial \\mathbf{A}}\\operatorname{tr}(\\mathbf{A}^{\\top}\\mathbf{A}) = 2\\mathbf{A}$ — trace form is how matrix derivatives are usually stated.",
-            "**Frobenius inner product.** $\\langle \\mathbf{A},B\\rangle = \\operatorname{tr}(\\mathbf{A}^{\\top}B)$ makes matrices an inner product space, which is what gives them a geometry at all.",
+            "**Matrix calculus.** $\\dfrac{\\partial}{\\partial \\mathbf{A}}\\operatorname{tr}(\\mathbf{A}\\mathbf{B}) = \\mathbf{B}^{\\top}$ and $\\dfrac{\\partial}{\\partial \\mathbf{A}}\\operatorname{tr}(\\mathbf{A}^{\\top}\\mathbf{A}) = 2\\mathbf{A}$ — trace form is how matrix derivatives are usually stated.",
+            "**Frobenius inner product.** $\\langle \\mathbf{A},\\mathbf{B}\\rangle = \\operatorname{tr}(\\mathbf{A}^{\\top}\\mathbf{B})$ makes matrices an inner product space, which is what gives them a geometry at all.",
             "**Nuclear norm.** $\\sum_i\\sigma_i$ is the convex relaxation of rank, and low-rank matrix recovery minimises it — the matrix analogue of lasso.",
             "**Hutchinson's estimator.** $\\operatorname{tr}(\\mathbf{A}) \\approx \\frac{1}{m}\\sum_j \\mathbf{z}_j^{\\top}\\mathbf{A}\\mathbf{z}_j$ for random $\\pm1$ vectors, estimating a trace using only matrix–vector products — essential when $\\mathbf{A}$ is too large to form.",
           ],
@@ -96,6 +96,5 @@ export const trace: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.1" },
     { source: "Petersen & Pedersen, The Matrix Cookbook", locator: "§1.1, §2.5" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "§1.2" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-02-matrices-and-structure.md" },
   ],
 };

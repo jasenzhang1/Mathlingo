@@ -73,7 +73,7 @@ export const qrDecomposition: WikiArticle = {
       ],
     },
     {
-      heading: "Other uses",
+      heading: "A worked example and other uses",
       blocks: [
         {
           kind: "example",
@@ -105,6 +105,5 @@ export const qrDecomposition: WikiArticle = {
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 7–11, 28–29" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.4" },
     { source: "Golub & Van Loan, Matrix Computations", locator: "Ch. 5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-05-rank-and-orthogonalization.md" },
   ],
 };

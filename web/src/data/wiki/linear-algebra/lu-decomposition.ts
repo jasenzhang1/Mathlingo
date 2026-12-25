@@ -73,7 +73,7 @@ export const luDecomposition: WikiArticle = {
           rows: [
             ["General square", "$\\mathbf{P}\\mathbf{A} = \\mathbf{L}\\mathbf{U}$", "$\\tfrac{2}{3}n^{3}$"],
             ["Symmetric positive definite", "$\\mathbf{A} = \\mathbf{L}\\mathbf{L}^{\\top}$ (Cholesky)", "$\\tfrac{1}{3}n^{3}$ — half"],
-            ["Symmetric indefinite", "$\\mathbf{A} = LDL^{\\top}$", "$\\tfrac{1}{3}n^{3}$"],
+            ["Symmetric indefinite", "$\\mathbf{A} = \\mathbf{L}\\mathbf{D}\\mathbf{L}^{\\top}$", "$\\tfrac{1}{3}n^{3}$"],
             ["Rectangular / least squares", "QR instead", "$2mn^{2}$"],
             ["Banded or sparse", "sparse LU with reordering", "far less"],
           ],
@@ -95,6 +95,5 @@ export const luDecomposition: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§2.6" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 20–22" },
     { source: "Golub & Van Loan, Matrix Computations", locator: "Ch. 3" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-05-rank-and-orthogonalization.md" },
   ],
 };

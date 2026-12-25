@@ -10,7 +10,7 @@ export const eckartYoung: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\mathbf{A}_k = \\sum_{i=1}^{k} \\sigma_i\\,\\mathbf{u}_i\\mathbf{v}_i^{\\top} \\ = \\ \\arg\\min_{\\operatorname{rank}(B) \\le k} \\|\\mathbf{A} - \\mathbf{B}\\|",
+          latex: "\\mathbf{A}_k = \\sum_{i=1}^{k} \\sigma_i\\,\\mathbf{u}_i\\mathbf{v}_i^{\\top} \\ \\in \\ \\arg\\min_{\\operatorname{rank}(\\mathbf{B}) \\le k} \\|\\mathbf{A} - \\mathbf{B}\\|",
           caption: "The truncated SVD minimises the error over all rank-$k$ matrices",
         },
         {
@@ -37,7 +37,7 @@ export const eckartYoung: WikiArticle = {
           kind: "example",
           title: "Choosing a rank",
           problem:
-            "A matrix has singular values $50, 30, 12, 3, 1, 0.4, 0.2$. What rank retains 95% of the Frobenius norm?",
+            "A matrix has singular values $50, 30, 12, 3, 1, 0.4, 0.2$. What rank retains 95% of the squared Frobenius norm?",
           steps: [
             "Squares: $2500,\\ 900,\\ 144,\\ 9,\\ 1,\\ 0.16,\\ 0.04$. Total $= 3554.2$.",
             "$k=1$: $2500/3554.2 = 70.3\\%$.",
@@ -63,7 +63,7 @@ export const eckartYoung: WikiArticle = {
           headers: ["Application", "What the rank-$k$ structure means"],
           rows: [
             ["PCA", "$k$ principal components capture the dominant variance directions"],
-            ["Image compression", "$k(m+n)$ numbers instead of $mn$, with quantified loss"],
+            ["Image compression", "$k(m+n+1)$ numbers instead of $mn$, counting the $k$ singular values, with quantified loss"],
             ["Latent semantic analysis", "$k$ latent topics underlying a term–document matrix"],
             ["Recommender systems", "$k$ latent factors for users and items"],
             ["Denoising", "signal in the large singular values, noise spread across the small ones"],
@@ -85,7 +85,7 @@ export const eckartYoung: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Optimality is for unitarily invariant norms.** Under the $\\ell_1$ norm or with weighted entries, the truncated SVD is no longer optimal, which is why robust PCA and weighted low-rank problems need different algorithms.",
+            "**Optimality is for unitarily invariant norms**, which do not change when the matrix is multiplied on either side by an orthogonal matrix. Under the entrywise $\\ell_1$ norm or with weighted entries, the truncated SVD is no longer optimal in general, which is why robust PCA and weighted low-rank problems need different algorithms.",
             "**Missing entries break it.** The SVD needs a complete matrix; matrix completion for recommender systems is a genuinely harder, non-convex problem that the theorem does not cover.",
             "**Non-negativity is not preserved.** A truncated SVD of a non-negative matrix generally has negative entries, which is why non-negative matrix factorisation exists as a separate method with a different — and non-unique — solution.",
             "**Computing the full SVD is wasteful** when only the top $k$ are needed; randomised and Krylov methods obtain them far more cheaply for large sparse matrices.",
@@ -98,6 +98,5 @@ export const eckartYoung: WikiArticle = {
     { source: "Eckart & Young, 'The approximation of one matrix by another of lower rank'", locator: "Psychometrika 1(3), 1936" },
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.2" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lecture 5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

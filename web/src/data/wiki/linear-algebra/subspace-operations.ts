@@ -118,7 +118,7 @@ export const subspaceOperations: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Because the row space and null space are orthogonal complements, they intersect only at $\\mathbf{0}$ (an orthogonal vector to itself must be zero), so the general dimension formula $\\dim(U+W)=\\dim(U)+\\dim(W)-\\dim(U\\cap W)$ collapses to plain addition — which is exactly the rank–nullity theorem. Every vector $\\mathbf{x}\\in\\mathbb{R}^n$ splits uniquely into a row-space component and a null-space component, and this decomposition is the engine behind least-squares projection: the part of a vector already reachable by $\\mathbf{A}^{\\mathsf T}$'s rows is kept, and the part in the null space is exactly what gets discarded with no effect on $\\mathbf{A}\\mathbf{x}$.",
+          text: "Because the row space and null space are orthogonal complements, they intersect only at $\\mathbf{0}$ (an orthogonal vector to itself must be zero), so the general dimension formula $\\dim(U+W)=\\dim(U)+\\dim(W)-\\dim(U\\cap W)$ collapses to plain addition — which is exactly the rank–nullity theorem. Every vector $\\mathbf{x}\\in\\mathbb{R}^n$ splits uniquely into a row-space component and a null-space component, and this decomposition is the engine behind least-squares projection: the part of a vector already reachable by $\\mathbf{A}$'s rows is kept, and the part in the null space is exactly what gets discarded with no effect on $\\mathbf{A}\\mathbf{x}$.",
         },
         {
           kind: "callout",
@@ -132,6 +132,5 @@ export const subspaceOperations: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§3.1, §4.1" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 1C" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-03-vector-spaces-and-bases.md" },
   ],
 };

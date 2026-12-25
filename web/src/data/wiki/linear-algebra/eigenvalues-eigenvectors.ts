@@ -62,7 +62,7 @@ export const eigenvaluesEigenvectors: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "This is the payoff. Computing $\\mathbf{A}^{100}$ directly is a hundred matrix multiplications; in the eigenbasis it is raising $n$ numbers to the hundredth power. The same move solves linear recurrences and systems of differential equations, where $e^{At} = \\mathbf{V}e^{\\boldsymbol{\\Lambda} t}\\mathbf{V}^{-1}$ reduces a coupled system to independent exponentials.",
+          text: "This is the payoff. Computing $\\mathbf{A}^{100}$ one factor at a time takes $99$ matrix multiplications; in the eigenbasis it is raising $n$ numbers to the hundredth power. The same move solves linear recurrences and systems of differential equations, where $e^{\\mathbf{A}t} = \\mathbf{V}e^{\\boldsymbol{\\Lambda} t}\\mathbf{V}^{-1}$ reduces a coupled system to independent exponentials.",
         },
         {
           kind: "table",
@@ -90,7 +90,7 @@ export const eigenvaluesEigenvectors: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Real matrices can have complex eigenvalues.** A rotation has none that are real — no direction survives unrotated — and its eigenvalues are $e^{\\pm i\\theta}$.",
+            "**Real matrices can have complex eigenvalues.** A rotation of the plane by an angle $\\theta$ that is not a multiple of $180^\\circ$ has none that are real — no direction stays on its own line — and its eigenvalues are $e^{\\pm i\\theta}$.",
             "**Symmetric matrices are the well-behaved case.** The spectral theorem guarantees real eigenvalues, orthogonal eigenvectors, and diagonalisability, always. Covariance matrices and Hessians are symmetric, which is why PCA and second-order optimisation are on firm ground.",
             "**Eigenvectors are not unique.** Any non-zero multiple is another eigenvector, so they are usually normalised to unit length — and even then the sign is arbitrary, which is why PCA loadings can flip between software packages.",
             "**Numerically, roots of the characteristic polynomial are a bad method.** Polynomial root-finding is ill-conditioned; real algorithms use QR iteration on the matrix directly.",
@@ -103,6 +103,5 @@ export const eigenvaluesEigenvectors: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.1–6.2" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 5A–5B" },
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 24–28" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-06-determinants-and-eigenstuff.md" },
   ],
 };

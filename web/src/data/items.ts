@@ -134,6 +134,7 @@ import { dlSixty05Items } from "./items/dl-sixty-05";
 import { dlSixty06Items } from "./items/dl-sixty-06";
 import { dlEvseq01Items } from "./items/dl-evseq-01";
 import { dlJepa01Items } from "./items/dl-jepa-01";
+import { laPanelItems } from "./items/la-panel";
 import { opt01Items } from "./items/opt-01";
 import { opt02Items } from "./items/opt-02";
 import { opt03Items } from "./items/opt-03";
@@ -5330,6 +5331,7 @@ export const items: Item[] = [
   ...dlSixty06Items,
   ...dlEvseq01Items,
   ...dlJepa01Items,
+  ...laPanelItems,
   // Optimization course (root finding through ADMM).
   ...opt01Items,
   ...opt02Items,
@@ -5385,15 +5387,46 @@ for (const item of items) {
  */
 let fullBank: Promise<Map<string, Item[]>> | null = null;
 
+/**
+ * Corrections from a question review (`panelRevisions.json`; see
+ * reports/linear-algebra-panel.md): replacement fields, a corrected
+ * difficulty, or retirement. Kept as differences because the review touched
+ * questions in many source files, `items.generated.ts` included.
+ */
+interface PanelRevisions {
+  /** itemId -> replacement fields; null removes a field (a changed format). */
+  patches: Record<string, Record<string, unknown>>;
+  /** itemId -> difficulty (logit). */
+  difficulty: Record<string, number>;
+  /** itemId -> why it was retired. */
+  retired: Record<string, string>;
+}
+
+function applyPanelRevision(item: Item, panel: PanelRevisions): Item {
+  const patch = panel.patches[item.id];
+  const difficulty = panel.difficulty[item.id];
+  const retired = item.id in panel.retired;
+  if (!patch && difficulty === undefined && !retired) return item;
+  const revised = {
+    ...item,
+    ...patch,
+    ...(difficulty !== undefined ? { difficulty } : {}),
+    ...(retired ? { status: "retired" as const } : {}),
+  };
+  return Object.fromEntries(Object.entries(revised).filter(([, value]) => value !== null)) as unknown as Item;
+}
+
 export function loadItemBank(): Promise<Map<string, Item[]>> {
   fullBank ??= Promise.all([
     import("./items.generated"),
     import("./devOverrides.json"),
-  ]).then(([{ generatedItems }, devOverridesModule]) => {
+    import("./panelRevisions.json"),
+  ]).then(([{ generatedItems }, devOverridesModule, panelRevisionsModule]) => {
     const devOverrides = devOverridesModule.default as {
       overrides?: Record<string, Item>;
       newItems?: Record<string, Item>;
     };
+    const panel = panelRevisionsModule.default as unknown as PanelRevisions;
     const index = new Map<string, Item[]>();
     // Hand-authored items are indexed first, so where both exist for a concept
     // the reviewed ones lead — they carry real multiple-choice distractors that
@@ -5401,8 +5434,11 @@ export function loadItemBank(): Promise<Map<string, Item[]>> {
     // last: it's what the `/dev/questions` "Publish" flow lands in the repo
     // via PR, so an edit or new question shipped that way takes effect for
     // every visitor once merged and deployed, not just the browser that made it.
-    const overridden = items.map((item) => devOverrides.overrides?.[item.id] ?? item);
-    for (const authored of [...overridden, ...generatedItems, ...Object.values(devOverrides.newItems ?? {})]) {
+    // It is applied to the imported bank too, and it wins over a panel revision.
+    const current = [...items, ...generatedItems].map(
+      (item) => devOverrides.overrides?.[item.id] ?? applyPanelRevision(item, panel),
+    );
+    for (const authored of [...current, ...Object.values(devOverrides.newItems ?? {})]) {
       // Questions moved to the lesson whose prerequisites actually cover them.
       const movedTo = CONCEPT_MOVES[authored.id];
       const item = movedTo

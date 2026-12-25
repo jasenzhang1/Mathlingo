@@ -53,14 +53,14 @@ export const pcaMatrixEdition: WikiArticle = {
           items: [
             "**Loadings** — columns of $\\mathbf{V}$, giving each original variable's contribution to a component.",
             "**Scores** — $\\mathbf{X}_c\\mathbf{V} = \\mathbf{U}\\boldsymbol{\\Sigma}$, the data in the new coordinates.",
-            "**Whitening** — $\\mathbf{U}$ alone, or $\\mathbf{X}_c\\mathbf{V}\\boldsymbol{\\Sigma}^{-1}$, produces uncorrelated unit-variance components.",
+            "**Whitening** — when every $\\sigma_k > 0$, $\\sqrt{n-1}\\,\\mathbf{U} = \\sqrt{n-1}\\,\\mathbf{X}_c\\mathbf{V}\\boldsymbol{\\Sigma}^{-1}$ has uncorrelated columns with unit variance. The columns of $\\mathbf{U}$ alone have unit length, so their variance is $1/(n-1)$.",
           ],
         },
         {
           kind: "callout",
           tone: "warning",
           title: "Compute the SVD of $\\mathbf{X}_c$, not the eigendecomposition of $\\mathbf{X}_c^{\\top}\\mathbf{X}_c$",
-          text: "Forming the covariance matrix squares the condition number, so small components are lost to rounding — the same argument as for the normal equations. Every serious PCA implementation runs the SVD on the centred data directly. It is also cheaper when $n \\gg p$ or $p \\gg n$, since only the smaller dimension's decomposition is needed.",
+          text: "Forming the covariance matrix squares the condition number, so small components are lost to rounding — the same argument as for the normal equations. Running the SVD on the centred data directly avoids this. It is also cheaper when $p \\gg n$, since the $p \\times p$ covariance matrix is never formed.",
         },
       ],
     },
@@ -109,6 +109,5 @@ export const pcaMatrixEdition: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§7.3" },
     { source: "Hastie, Tibshirani & Friedman, Elements of Statistical Learning", locator: "§14.5" },
     { source: "Jolliffe & Cadima, 'Principal component analysis: a review'", locator: "Phil. Trans. R. Soc. A 374, 2016" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

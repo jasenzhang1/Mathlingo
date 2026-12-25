@@ -21,7 +21,7 @@ export const symmetricMatrices: WikiArticle = {
             ["Covariance $\\boldsymbol{\\Sigma}$", "$\\text{Cov}(X_i,X_j) = \\text{Cov}(X_j,X_i)$", "PCA, multivariate normal"],
             ["Hessian", "mixed partials commute (Clairaut)", "second-order optimisation"],
             ["Graph Laplacian", "undirected edges have no direction", "spectral clustering"],
-            ["Projection $P$", "orthogonal projections are self-adjoint", "least squares"],
+            ["Projection $\\mathbf{P}$", "orthogonal projections are self-adjoint", "least squares"],
           ],
         },
         {
@@ -72,9 +72,9 @@ export const symmetricMatrices: WikiArticle = {
           steps: [
             "$\\det(\\mathbf{A}-\\lambda \\mathbf{I}) = (2-\\lambda)^{2} - 1 = \\lambda^{2} - 4\\lambda + 3$.",
             "Roots: $\\lambda = 3, 1$ — both real, as guaranteed.",
-            "$\\lambda = 3$: $(\\mathbf{A} - 3\\mathbf{I})\\mathbf{v} = 0$ gives $\\mathbf{v} = [1, 1]$.",
+            "$\\lambda = 3$: $(\\mathbf{A} - 3\\mathbf{I})\\mathbf{v} = \\mathbf{0}$ gives $\\mathbf{v} = [1, 1]$.",
             "$\\lambda = 1$: gives $\\mathbf{v} = [1, -1]$.",
-            "$[1, 1]\\cdot(1,-1) = 0$ ✓ — orthogonal, as guaranteed.",
+            "$[1, 1]\\cdot[1, -1] = 0$ ✓ — orthogonal, as guaranteed.",
             "Normalise: $\\mathbf{Q} = \\tfrac{1}{\\sqrt2}\\begin{bmatrix}1 & 1\\\\ 1 & -1\\end{bmatrix}$, $\\boldsymbol{\\Lambda} = \\operatorname{diag}(3,1)$.",
           ],
           answer: "$\\mathbf{A} = \\mathbf{Q}\\boldsymbol{\\Lambda} \\mathbf{Q}^{\\top}$ with orthonormal $\\mathbf{Q}$.",
@@ -90,7 +90,7 @@ export const symmetricMatrices: WikiArticle = {
           items: [
             "**The quadratic form** $\\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}$ becomes $\\sum_i \\lambda_i y_i^{2}$ in the eigenbasis — a sum of independent squared terms, which is what makes definiteness a question about the signs of eigenvalues.",
             "**Rayleigh quotient bounds.** $\\lambda_{\\min} \\le \\dfrac{\\mathbf{x}^{\\top}\\mathbf{A}\\mathbf{x}}{\\mathbf{x}^{\\top}\\mathbf{x}} \\le \\lambda_{\\max}$, with the extremes attained at the corresponding eigenvectors — the basis of PCA's optimality.",
-            "**Matrix functions are easy.** $\\mathbf{A}^{k} = \\mathbf{Q}\\boldsymbol{\\Lambda}^{k}\\mathbf{Q}^{\\top}$, and likewise $\\mathbf{A}^{1/2}$, $e^{A}$, $\\log \\mathbf{A}$ — apply the function to the eigenvalues.",
+            "**Matrix functions are easy.** $\\mathbf{A}^{k} = \\mathbf{Q}\\boldsymbol{\\Lambda}^{k}\\mathbf{Q}^{\\top}$, and likewise $\\mathbf{A}^{1/2}$, $e^{\\mathbf{A}}$, $\\log \\mathbf{A}$ — apply the function to the eigenvalues.",
             "**Numerically excellent.** Symmetric eigensolvers are faster and far more stable than general ones, and small perturbations move eigenvalues by at most the perturbation size (Weyl's inequality).",
           ],
         },
@@ -107,6 +107,5 @@ export const symmetricMatrices: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.4" },
     { source: "Axler, Linear Algebra Done Right", locator: "Ch. 7A–7B" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "Ch. 4" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };

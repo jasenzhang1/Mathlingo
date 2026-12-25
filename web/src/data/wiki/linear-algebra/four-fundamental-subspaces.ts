@@ -82,9 +82,9 @@ export const fourFundamentalSubspaces: WikiArticle = {
           steps: [
             "Row 2 is twice row 1, so $r = 1$.",
             "$C(\\mathbf{A}) = \\operatorname{span}\\{[1, 2]\\}$ — a line in $\\mathbb{R}^{2}$.",
-            "$N(\\mathbf{A}^{\\top}) = \\operatorname{span}\\{[2, -1]\\}$ — the perpendicular line. Indeed $[1, 2]\\cdot(2,-1) = 0$. ✓",
+            "$N(\\mathbf{A}^{\\top}) = \\operatorname{span}\\{[2, -1]\\}$ — the perpendicular line. Indeed $[1, 2]\\cdot[2, -1] = 0$. ✓",
             "$C(\\mathbf{A}^{\\top}) = \\operatorname{span}\\{[1, 2]\\}$ — here it coincides with $C(\\mathbf{A})$, because $\\mathbf{A}$ is symmetric.",
-            "$N(\\mathbf{A}) = \\operatorname{span}\\{[2, -1]\\}$, since $[1, 2]\\cdot(2,-1) = 0$.",
+            "$N(\\mathbf{A}) = \\operatorname{span}\\{[2, -1]\\}$, since $[1, 2]\\cdot[2, -1] = 0$.",
           ],
           answer:
             "Two orthogonal lines in each copy of $\\mathbb{R}^{2}$: $1 + 1 = 2$ on both sides. The matrix flattens the whole plane onto one line.",
@@ -101,6 +101,5 @@ export const fourFundamentalSubspaces: WikiArticle = {
   references: [
     { source: "Strang, Introduction to Linear Algebra", locator: "§4.1, and the 'big picture' diagram" },
     { source: "MIT 18.06 (OpenCourseWare)", locator: "Lectures 10, 14" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-04-four-fundamental-subspaces.md" },
   ],
 };

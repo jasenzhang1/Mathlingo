@@ -40,7 +40,7 @@ export const matrixNorms: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "The spectral norm is an *operator* norm",
-          text: "It is defined by what the matrix does, not by its entries: the largest factor by which any vector's length can grow. That definition makes $\\|\\mathbf{A}\\mathbf{x}\\| \\le \\|\\mathbf{A}\\|_2\\|\\mathbf{x}\\|$ true by construction, and it is the property every error-propagation argument in numerical analysis relies on. The identity $\\|\\mathbf{A}\\|_2 = \\sigma_1$ then says the largest singular value *is* the worst-case stretch.",
+          text: "It is defined by what the matrix does, not by its entries: the largest factor by which any vector's length can grow. That definition makes $\\|\\mathbf{A}\\mathbf{x}\\| \\le \\|\\mathbf{A}\\|_2\\|\\mathbf{x}\\|$ true by construction, and it is the property every error-propagation argument in numerical analysis relies on. The singular values $\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge 0$ are the square roots of the eigenvalues of $\\mathbf{A}^{\\top}\\mathbf{A}$, so $\\|\\mathbf{A}\\|_2 = \\sigma_1 = \\sqrt{\\lambda_{\\max}(\\mathbf{A}^{\\top}\\mathbf{A})}$: the largest singular value *is* the worst-case stretch, and this is how to compute it for a non-diagonal matrix.",
         },
       ],
     },
@@ -54,7 +54,7 @@ export const matrixNorms: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "This is what lets errors be bounded through a chain of operations: composing transformations can amplify by at most the product of their individual amplifications. It is also why the *max-entry* norm $\\max_{ij}|a_{ij}|$ is rarely used — it fails this inequality, so it cannot bound anything downstream.",
+          text: "This is what lets errors be bounded through a chain of operations: composing transformations can amplify by at most the product of their individual amplifications. It is also why the *max-entry* norm $\\max_{ij}|a_{ij}|$ is rarely used — it fails this inequality, so on its own it does not bound a product: an extra factor of the matrix size is needed.",
         },
         {
           kind: "example",
@@ -68,7 +68,7 @@ export const matrixNorms: WikiArticle = {
             "$\\|\\mathbf{A}\\|_* = 4 + 3 = 7$.",
           ],
           answer:
-            "$4$, $5$, $7$. In general $\\|\\mathbf{A}\\|_2 \\le \\|\\mathbf{A}\\|_F \\le \\|\\mathbf{A}\\|_*$, with equality throughout only for rank-one matrices.",
+            "$4$, $5$, $7$. In general $\\|\\mathbf{A}\\|_2 \\le \\|\\mathbf{A}\\|_F \\le \\|\\mathbf{A}\\|_*$, with equality throughout exactly when the rank is at most one.",
         },
       ],
     },
@@ -77,7 +77,7 @@ export const matrixNorms: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\kappa(\\mathbf{A}) = \\|\\mathbf{A}\\|\\,\\|\\mathbf{A}^{-1}\\| = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}}",
+          latex: "\\kappa(\\mathbf{A}) = \\|\\mathbf{A}\\|_2\\,\\|\\mathbf{A}^{-1}\\|_2 = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}}",
           caption: "How much relative error can be amplified when solving $\\mathbf{A}\\mathbf{x}=\\mathbf{b}$",
         },
         {
@@ -88,7 +88,7 @@ export const matrixNorms: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Conditioning is a property of the problem, not the algorithm",
-          text: "No algorithm can solve an ill-conditioned system accurately — the sensitivity is in the matrix itself. A *stable* algorithm achieves accuracy proportional to $\\kappa$; an unstable one does worse. This is why forming $\\mathbf{A}^{\\top}\\mathbf{A}$ is criticised: it squares $\\kappa$, converting a hard-but-solvable problem into an unsolvable one, and no amount of care afterwards recovers the lost digits.",
+          text: "No algorithm can solve an ill-conditioned system accurately — the sensitivity is in the matrix itself. A *stable* algorithm achieves error proportional to $\\kappa$; an unstable one does worse. This is why forming $\\mathbf{A}^{\\top}\\mathbf{A}$ is criticised: it squares $\\kappa$, converting a hard-but-solvable problem into an unsolvable one, and no amount of care afterwards recovers the lost digits.",
         },
       ],
     },
@@ -101,8 +101,8 @@ export const matrixNorms: WikiArticle = {
           items: [
             "**Spectral norm** — Lipschitz constants, gradient-explosion analysis in deep networks, and spectral normalisation in GANs, which divides weights by $\\sigma_1$ to control amplification.",
             "**Frobenius norm** — the objective in matrix least squares, PCA reconstruction error, and the natural loss for matrix completion.",
-            "**Nuclear norm** — minimised in low-rank recovery, exactly as $\\ell_1$ is minimised for sparse vectors. It is the convex envelope of rank, which is what makes the problem tractable.",
-            "**Unitary invariance.** All three are unchanged by orthogonal transformations, $\\|QAZ\\| = \\|\\mathbf{A}\\|$ — which is why they are expressible in singular values, and why Eckart–Young holds for spectral and Frobenius simultaneously.",
+            "**Nuclear norm** — minimised in low-rank recovery, exactly as $\\ell_1$ is minimised for sparse vectors. It is the convex envelope of rank on the set $\\|\\mathbf{A}\\|_2 \\le 1$, which is what makes the problem tractable.",
+            "**Unitary invariance.** All three are unchanged by orthogonal transformations, $\\|\\mathbf{Q}\\mathbf{A}\\mathbf{Z}\\| = \\|\\mathbf{A}\\|$ for orthogonal $\\mathbf{Q}$ and $\\mathbf{Z}$ — which is why they are expressible in singular values, and why Eckart–Young holds for spectral and Frobenius simultaneously.",
           ],
         },
       ],
@@ -112,6 +112,5 @@ export const matrixNorms: WikiArticle = {
     { source: "Trefethen & Bau, Numerical Linear Algebra", locator: "Lectures 3, 12" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "Ch. 5" },
     { source: "Boyd & Vandenberghe, Convex Optimization", locator: "§A.1.5" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-08-svd-and-applications.md" },
   ],
 };

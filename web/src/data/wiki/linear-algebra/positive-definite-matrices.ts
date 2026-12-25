@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const positiveDefiniteMatrices: WikiArticle = {
   conceptId: "positive-definite-matrices",
   summary:
-    "A symmetric matrix is positive definite when its quadratic form is strictly positive for every non-zero vector. It is the matrix analogue of a positive number, and it is the condition that makes a critical point a minimum, a covariance matrix valid, and a Cholesky factorisation exist.",
+    "A symmetric matrix is positive definite when its quadratic form is strictly positive for every non-zero vector. It is the matrix analogue of a positive number, and it is the condition that makes a critical point a minimum, a covariance matrix invertible, and a Cholesky factorisation exist.",
   sections: [
     {
       heading: "Definition and equivalents",
@@ -20,7 +20,7 @@ export const positiveDefiniteMatrices: WikiArticle = {
             ["Eigenvalues", "all $\\lambda_i > 0$", "conceptually clearest"],
             ["Pivots", "all pivots in elimination positive", "$O(n^{3})$, cheap"],
             ["Leading minors", "every upper-left $\\det > 0$", "Sylvester's criterion; fine for small $n$"],
-            ["Cholesky", "$\\mathbf{A} = LL^{\\top}$ exists with positive diagonal", "**the practical test**"],
+            ["Cholesky", "$\\mathbf{A} = \\mathbf{L}\\mathbf{L}^{\\top}$ exists with positive diagonal", "**the practical test**"],
             ["Factorisation", "$\\mathbf{A} = \\mathbf{B}^{\\top}\\mathbf{B}$ with $\\mathbf{B}$ of full column rank", "how they arise"],
           ],
         },
@@ -63,7 +63,7 @@ export const positiveDefiniteMatrices: WikiArticle = {
             ["Hessian negative definite", "a local maximum"],
             ["Hessian indefinite (mixed signs)", "a saddle point"],
             ["Covariance matrix", "no variable is an exact linear combination of others"],
-            ["Kernel/Gram matrix", "the kernel is valid (Mercer's condition)"],
+            ["Kernel/Gram matrix", "no feature vector is a linear combination of the others (a valid kernel only needs semidefinite)"],
             ["$\\mathbf{X}^{\\top}\\mathbf{X}$ in regression", "coefficients are identifiable and unique"],
           ],
         },
@@ -83,7 +83,7 @@ export const positiveDefiniteMatrices: WikiArticle = {
             "Eigenvalues are $3$ and $-1$ — indefinite, so the quadratic form is a saddle.",
           ],
           answer:
-            "$\\mathbf{A}$ is positive definite; $\\mathbf{B}$ is indefinite. Note both have the same diagonal — definiteness depends on the off-diagonal terms, not on the diagonal being positive.",
+            "$\\mathbf{A}$ is positive definite; $\\mathbf{B}$ is indefinite. Note both have a positive diagonal — that alone does not settle definiteness, because the off-diagonal terms matter too.",
         },
         {
           kind: "callout",
@@ -98,6 +98,5 @@ export const positiveDefiniteMatrices: WikiArticle = {
     { source: "Strang, Introduction to Linear Algebra", locator: "§6.5" },
     { source: "Boyd & Vandenberghe, Convex Optimization", locator: "§A.5.5, §9.5" },
     { source: "Horn & Johnson, Matrix Analysis", locator: "Ch. 7" },
-    { source: "Mathlingo assessment bank", locator: "assessments/la-07-spectral-theory-and-special-matrices.md" },
   ],
 };
