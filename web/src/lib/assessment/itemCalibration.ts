@@ -1,4 +1,5 @@
 import { supabase } from "../supabase";
+import { MIN_EXPOSURES_FOR_JUDGEMENT } from "./calibration";
 import type { ItemBelief } from "./mastery";
 import type { Ability, Item } from "./types";
 
@@ -54,12 +55,20 @@ export async function loadCalibrations(
   return out;
 }
 
-/** The item as it should be served: at its calibrated difficulty, if it has one. */
+/**
+ * The item as it should be served: at its calibrated difficulty, if it has one.
+ * A shadow item goes live by itself once enough learners have answered it, so
+ * a new question is on probation rather than parked until someone promotes it.
+ */
 export function withCalibration(item: Item, calibration: Calibration | undefined): Item {
   if (!calibration) return item;
   return {
     ...item,
     difficulty: calibration.difficulty,
+    status:
+      item.status === "shadow" && calibration.exposures >= MIN_EXPOSURES_FOR_JUDGEMENT
+        ? "live"
+        : item.status,
     calibration: {
       variance: calibration.variance,
       exposures: calibration.exposures,

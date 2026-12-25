@@ -159,8 +159,11 @@ export function difficultyLogit(q: InterviewQuestion): number {
 
 export const DISCRIMINATION = 1.2;
 
+/** The most one answer moves a skill, in logits (lessons use a smaller step, see mastery.ts). */
+const SKILL_MAX_STEP = 1;
+
 export function updateSkill(ability: Ability | undefined, q: InterviewQuestion, score: number): Ability {
-  return updateAbility(ability ?? PRIOR_ABILITY, { difficulty: difficultyLogit(q), discrimination: DISCRIMINATION }, score);
+  return updateAbility(ability ?? PRIOR_ABILITY, { difficulty: difficultyLogit(q), discrimination: DISCRIMINATION }, score, SKILL_MAX_STEP);
 }
 
 /** 0–100. An untouched section reads 0, not the prior's conservative-end value. */

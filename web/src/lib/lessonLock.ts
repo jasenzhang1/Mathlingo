@@ -12,6 +12,9 @@ import { UNLOCK_THRESHOLD } from "./assessment/exp";
  * lessons often build on another course (probability on set theory), and a
  * free student may have only this one course — so a lesson with no
  * prerequisite inside its course is open from the start.
+ *
+ * A lesson the student has already answered questions in stays open, even if a
+ * prerequisite's bar later falls below the threshold (`started`).
  */
 export interface UnmetPrerequisite {
   concept: Concept;
@@ -21,9 +24,10 @@ export interface UnmetPrerequisite {
 export function unmetPrerequisites(
   conceptId: string,
   ceiling: Map<string, number>,
+  started: Set<string>,
 ): UnmetPrerequisite[] {
   const concept = conceptById.get(conceptId);
-  if (!concept) return [];
+  if (!concept || started.has(conceptId)) return [];
   return concept.prerequisites
     .map((id) => conceptById.get(id))
     .filter((c): c is Concept => c !== undefined && c.domain === concept.domain)

@@ -269,13 +269,14 @@ let savedScrollTop = 0;
 
 export function ConceptList() {
   const { user } = useAuth();
-  const { proficiency, ceiling, dueAt, bleeding, refresh, loading: proficiencyLoading } = useProficiency();
+  const { proficiency, ceiling, started, dueAt, bleeding, refresh, loading: proficiencyLoading } = useProficiency();
   const isDeveloper = useIsDeveloper();
   const courseAccess = useCourseAccess();
   const access = buildLessonAccess({
     courses: courseAccess,
     isDeveloper,
     ceiling,
+    started,
     proficiencyReady: !proficiencyLoading,
   });
   // "Locked" means view-only: the lesson opens, but its assessment doesn't.

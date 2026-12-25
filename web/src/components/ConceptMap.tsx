@@ -312,13 +312,14 @@ let savedViewBox: ViewBox | null = null;
 
 export function ConceptMap() {
   const navigate = useNavigate();
-  const { proficiency, ceiling, bleeding, refresh, loading: proficiencyLoading } = useProficiency();
+  const { proficiency, ceiling, started, bleeding, refresh, loading: proficiencyLoading } = useProficiency();
   const isDeveloper = useIsDeveloper();
   const courseAccess = useCourseAccess();
   const access = buildLessonAccess({
     courses: courseAccess,
     isDeveloper,
     ceiling,
+    started,
     proficiencyReady: !proficiencyLoading,
   });
   // "Locked" means view-only: the lesson opens, but its assessment doesn't.

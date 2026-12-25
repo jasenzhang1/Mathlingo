@@ -24,6 +24,8 @@ export function useProficiency(): {
   proficiency: Map<string, number>;
   /** Un-decayed proficiency (the bar’s ghost line) — what lesson gating reads. */
   ceiling: Map<string, number>;
+  /** Lessons the user has answered at least one question in; these never re-lock. */
+  started: Set<string>;
   dueAt: Map<string, number>;
   bleeding: Set<string>;
   loading: boolean;
@@ -34,6 +36,7 @@ export function useProficiency(): {
     new Map(),
   );
   const [ceiling, setCeiling] = useState<Map<string, number>>(new Map());
+  const [started, setStarted] = useState<Set<string>>(new Set());
   const [dueAt, setDueAt] = useState<Map<string, number>>(new Map());
   const [bleeding, setBleeding] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -47,6 +50,7 @@ export function useProficiency(): {
       if (!user) {
         setProficiency(new Map());
         setCeiling(new Map());
+        setStarted(new Set());
         setDueAt(new Map());
         setBleeding(new Set());
         setLoading(false);
@@ -60,11 +64,13 @@ export function useProficiency(): {
       const proficiencyMap = new Map<string, number>();
       const dueAtMap = new Map<string, number>();
       const ceilingMap = new Map<string, number>();
+      const startedSet = new Set<string>();
       const bleedingSet = new Set<string>();
       for (const state of states) {
         const snapshot = expFor(state, now);
         proficiencyMap.set(state.conceptId, snapshot.value);
         ceilingMap.set(state.conceptId, snapshot.ceiling);
+        if (state.ability.observations > 0) startedSet.add(state.conceptId);
         if (snapshot.dueAt !== undefined) {
           dueAtMap.set(state.conceptId, snapshot.dueAt);
         }
@@ -74,6 +80,7 @@ export function useProficiency(): {
       }
       setProficiency(proficiencyMap);
       setCeiling(ceilingMap);
+      setStarted(startedSet);
       setDueAt(dueAtMap);
       setBleeding(bleedingSet);
       setLoading(false);
@@ -87,5 +94,5 @@ export function useProficiency(): {
 
   const refresh = useCallback(() => setGeneration((g) => g + 1), []);
 
-  return { proficiency, ceiling, dueAt, bleeding, loading, refresh };
+  return { proficiency, ceiling, started, dueAt, bleeding, loading, refresh };
 }

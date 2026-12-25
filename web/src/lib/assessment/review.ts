@@ -5,8 +5,6 @@ import {
   capMastery,
   confidenceWeightedScore,
   decayConfidence,
-  enforceMinExpFloor,
-  masteryLevel,
   PASS_THRESHOLD,
   priorItemBelief,
   PRIOR_ABILITY,
@@ -163,22 +161,13 @@ export function applyReview(
         // Held to the evidence cap so one answer can never read as proficient,
         // however much indirect evidence the concept had collected beforehand.
         ability: capMastery(
-          enforceMinExpFloor(
-            updateAbility(target.ability, item, score),
-            // Model to model: the floor guarantees the *delta*, which carryProficiency
-            // then applies to the stored number. The baseline is the belief itself
-            // (uncapped) — before a first answer that's the prior (~19), not the 0
-            // the bar shows, so a first miss isn't measured from 0 and slammed down.
-            100 * masteryLevel(target.ability),
-            score,
-            probabilityCorrect(target.ability.mean, item),
-          ),
+          updateAbility(target.ability, item, score),
           evidenceCap(target.ability.observations + 1),
         ),
         memory,
       }
     : target;
-  if (counts) nextTarget.proficiency = carryProficiency(target, nextTarget, rawScore >= PASS_THRESHOLD);
+  if (counts) nextTarget.proficiency = carryProficiency(target, nextTarget);
   updated.set(item.conceptId, nextTarget);
 
   if (counts) {
@@ -220,11 +209,10 @@ export function applyReview(
  * far each new answer pushes it. The evidence cap still limits how fast it can
  * rise, but never pulls an existing number down.
  *
- * A right answer (`passed`, direct answers only) always gains at least
- * `MIN_CORRECT_GAIN`. Near the top of the bar the model barely moves on an easy
- * question, which read to learners as a right answer earning nothing.
+ * Nothing is added on top: a right answer to an easy question may leave the bar
+ * where it is. Guaranteed gains used to carry it past what the answers showed.
  */
-export function carryProficiency(before: ConceptState, after: ConceptState, passed = false): number {
+export function carryProficiency(before: ConceptState, after: ConceptState): number {
   // The first direct answer on a lesson sets the bar to the engine's honest
   // estimate. (Moving from the 0 an unassessed lesson shows would leave the
   // bar permanently ~19 below the estimate — the prior's offset — forever.)
@@ -234,13 +222,9 @@ export function carryProficiency(before: ConceptState, after: ConceptState, pass
   const stored = before.proficiency ?? modelProficiency(before);
   let next = stored + (modelProficiency(after) - modelProficiency(before));
   const cap = evidenceCap(after.ability.observations);
-  if (passed) next = Math.max(next, Math.min(stored + MIN_CORRECT_GAIN, cap));
   if (next > stored && next > cap) next = Math.max(stored, cap);
   return clamp(next, 0, 100);
 }
-
-/** The least a right answer adds to the bar (until it reaches the evidence cap or 100). */
-export const MIN_CORRECT_GAIN = 0.5;
 
 function applyPropagation(
   states: Map<string, ConceptState>,

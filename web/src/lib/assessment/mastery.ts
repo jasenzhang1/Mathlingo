@@ -69,8 +69,12 @@ const ABILITY_BOUND = 4;
  * the step keeps the shape of the Bayesian update while making the estimate
  * robust to a distracted first answer, a misread question, or a bad
  * transcription.
+ *
+ * At 0.5 one answer moves the bar by about 15 points at most. It was 1 (about
+ * 29 points) until the linear algebra panel voted for smaller steps; see
+ * reports/linear-algebra-panel.md. Interview Prep passes its own cap.
  */
-const MAX_STEP = 1;
+const MAX_STEP = 0.5;
 
 /**
  * The two IRT parameters the ability math reads. Anything carrying them can be
@@ -95,6 +99,7 @@ export function updateAbility(
   ability: Ability,
   item: ItemParams,
   score: number,
+  maxStep = MAX_STEP,
 ): Ability {
   const a = item.discrimination;
   const p = probabilityCorrect(ability.mean, item);
@@ -111,7 +116,7 @@ export function updateAbility(
   const information = a * a * p * (1 - p);
   const posteriorVariance = 1 / (priorPrecision + information);
 
-  const step = clamp(posteriorVariance * a * (score - p), -MAX_STEP, MAX_STEP);
+  const step = clamp(posteriorVariance * a * (score - p), -maxStep, maxStep);
   const mean = clamp(ability.mean + step, -ABILITY_BOUND, ABILITY_BOUND);
 
   return {
@@ -362,71 +367,6 @@ export function applyIndirectEvidence(
     variance: Math.max(posteriorVariance, ABILITY_VARIANCE_FLOOR),
     observations: ability.observations,
   };
-}
-
-/**
- * How many EXP points a single graded response is guaranteed to move the bar,
- * in the direction the response earned. The Bayesian step shrinks with
- * observations by design — that is the point of uncertainty-scaled learning —
- * but taken to its logical end a well-established learner can answer
- * correctly and watch the bar sit still, which reads as "nothing happened"
- * rather than "you are already strong here." A visible floor keeps every
- * graded response feeling like it counted, without touching the underlying
- * ability belief (only its *display* is nudged to satisfy the floor).
- */
-export const MIN_EXP_DELTA = 2;
-
-/**
- * Extra guaranteed movement per unit of surprise. The bar is a sigmoid of
- * ability, so near 0 or 100 even a large step in ability barely moves it — a
- * learner sitting at 2/100 who scores 35% on a question they were expected to
- * score 1% on has shown real ability, and should see it. With this, that
- * answer moves the bar at least 2 + 8 × 0.34 ≈ 4.7 points; a full-credit
- * answer the model gave a 5% chance moves it at least ~9.6.
- */
-export const SURPRISE_EXP_DELTA = 8;
-
-/** Responses within this of what was expected count as "no news" — no forced move. */
-const SURPRISE_DEADBAND = 0.05;
-
-/**
- * If the ordinary IRT update would move mastery (in EXP points) by less than
- * the floor in the direction the response earned, push the ability mean just
- * far enough to hit it.
- *
- * The direction is *surprise*, not pass/fail: scoring above what the model
- * expected at the learner's level moves them up, even below the pass mark (35%
- * on a question you were given a 1% chance at is good news), and scoring below
- * it moves them down. The floor scales with the surprise, so an answer that
- * contradicts the estimate always shows. `masteryLevel` is a monotonic sigmoid,
- * so the floor is met by inverting it directly.
- */
-export function enforceMinExpFloor(
-  ability: Ability,
-  priorCeiling: number,
-  score: number,
-  expected: number,
-): Ability {
-  const surprise = score - expected;
-  if (Math.abs(surprise) < SURPRISE_DEADBAND) return ability;
-  const up = surprise > 0;
-  const minDelta = MIN_EXP_DELTA + SURPRISE_EXP_DELTA * Math.abs(surprise);
-  // Never aim at the very ends: a target of 0 would pin the estimate to the
-  // ability bound, a "can't answer anything" verdict no single answer supports.
-  const desiredCeiling = clamp(up ? priorCeiling + minDelta : priorCeiling - minDelta, 0.5, 99.5);
-  const currentCeiling = 100 * masteryLevel(ability);
-  const floorMet = up ? currentCeiling >= desiredCeiling : currentCeiling <= desiredCeiling;
-  if (floorMet) return ability;
-
-  const p = clamp(desiredCeiling / 100, 1e-6, 1 - 1e-6);
-  const conservativeMean = Math.log(p / (1 - p)) / REFERENCE_DISCRIMINATION + REFERENCE_DIFFICULTY;
-  const mean = clamp(
-    conservativeMean + CONSERVATISM_Z * Math.sqrt(ability.variance),
-    -ABILITY_BOUND,
-    ABILITY_BOUND,
-  );
-
-  return { ...ability, mean };
 }
 
 /**

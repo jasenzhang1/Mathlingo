@@ -163,8 +163,8 @@ Going live additionally requires:
   numeric simulation, say) over a sample of drawn parameters. Disagreement blocks.
 - **Human spot-review** of a sample from each new template.
 - **Exposure floor.** Shadow items are served and graded, but the response does not move the
-  learner's bar (`applyReview` checks `item.status === "live"`). Once the item has 30+ exposures and
-  no flags from §4, it graduates. This is the single most important safety property in the design: a
+  learner's bar (`applyReview` checks `item.status === "live"`). Once 30 answers have calibrated it,
+  it is served as live (`withCalibration`). The flags from §4 are not yet part of that check. This is the single most important safety property in the design: a
   question nobody has vetted can never cost a learner EXP they earned.
 
 ### 1.7 The authoring stage, and why retrieval alone accepts nothing
@@ -355,7 +355,8 @@ approximation. Posterior precision is prior precision plus the Fisher informatio
 - **Confidence is displayable.** A confident 0.8 and a one-lucky-answer 0.8 are different states and
   the bar shows them differently.
 
-A **trust region** caps any single update at 1 logit. Without it the first response on a concept moves
+A **trust region** caps any single update at 0.5 logits, about 15 points on the bar (Interview Prep
+keeps 1 logit). Without it the first response on a concept moves
 the estimate ~2.4 logits, so one fumbled opening question collapses the bar — and because the item
 selector then follows the estimate down, subsequent successes are unsurprising and worth little, so
 recovery is slow. The cap keeps the shape of the Bayesian update while making it robust to a
@@ -414,16 +415,15 @@ padded by a lower confidence bound.
 
 **Lesson gating.** A signed-in student can open a lesson only once every direct prerequisite has a
 ceiling of at least 65 (`unmetPrerequisites` in `web/src/lib/lessonLock.ts`); until then the lesson page
-shows what is missing, and the map and list mark it 🔒. Developers bypass the gate; signed-out visitors
+shows what is missing, and the map and list mark it 🔒. Once a student has answered a question in a
+lesson it stays open, even if a prerequisite's bar later falls below 65. Developers bypass the gate; signed-out visitors
 can browse.
 
 **Proficiency is stored, not recomputed.** `concept_states.proficiency` (migration 0016) holds the
 number the learner sees. Each answer moves it by however much the model moved (`carryProficiency` in
 `review.ts`), so a change to the engine's formulas never moves anyone's existing number; it only
 changes how far future answers push it. A learner's first answer on a lesson sets it to the model's
-estimate ("Starting proficiency"). After that, a right answer always adds at least 0.5
-(`MIN_CORRECT_GAIN`), up to the evidence cap and 100. Without that, an easy question near the top
-of the bar added nothing.
+estimate ("Starting proficiency").
 
 **Saved progress is protected.** An answer is applied against every saved state (`loadStatesForReview`),
 because it also moves prerequisites, and a prerequisite missing from the map would start from blank and be
@@ -434,11 +434,11 @@ previous version of a row on every update or delete. The answer log (`assessment
 append-only, so progress can also be rebuilt from it. Rows saved before 0016 are backfilled from the last logged
 `mastery_after`, or frozen at their current value on first load.
 
-**Minimum move follows surprise.** Every answer moves the bar at least `2 + 8 × |score − expected|`
-points, in the direction of `score − expected` (the expected score at the learner's current
-estimate), not pass/fail. Partial credit above expectation moves a learner up even below the pass
-mark; answers within 0.05 of expectation aren't forced. The bar is a sigmoid, so at its ends a
-real step in ability barely shows without this.
+**No guaranteed moves.** The bar shows the estimate and nothing else. It used to move at least
+`2 + 8 × |score − expected|` points on any surprising answer, and at least 0.5 on any right one. In
+simulation those floors pushed the bar's average error from about 10 points after 20 answers to 14
+after 40; without them it stays near 10. The price is that an easy right answer may add nothing, and
+that comebacks take longer (`reports/linear-algebra-panel.md`).
 
 **Evidence cap.** The bar can never read higher than the number of direct answers supports:
 `min(100, 40 + 10n)` after `n` answers — 50, 60, 70, 80, 90, then no cap — enforced on the belief

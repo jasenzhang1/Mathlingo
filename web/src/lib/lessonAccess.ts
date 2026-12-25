@@ -18,8 +18,8 @@ import { useProficiency } from "./useProficiency";
  *
  * Within a visible course, reading is open — any lesson's slides, wiki and the
  * rest — while making progress is gated: a lesson's assessment opens once every
- * direct prerequisite in the same course reaches the unlock threshold (see
- * lessonLock). Signed-out visitors live under the same rule with nothing saved,
+ * direct prerequisite in the same course reaches the unlock threshold, and
+ * stays open once the student has answered in it (see lessonLock). Signed-out visitors live under the same rule with nothing saved,
  * so for them only lessons without in-course prerequisites can be assessed.
  *
  * Developers bypass all of it; "Student view" turns them back into students,
@@ -81,14 +81,16 @@ export function buildLessonAccess({
   courses,
   isDeveloper,
   ceiling,
+  started,
   proficiencyReady,
 }: {
   courses: CourseAccess;
   isDeveloper: boolean;
   ceiling: Map<string, number>;
+  started: Set<string>;
   proficiencyReady: boolean;
 }): LessonAccess {
-  const unmet = (conceptId: string) => (isDeveloper ? [] : unmetPrerequisites(conceptId, ceiling));
+  const unmet = (conceptId: string) => (isDeveloper ? [] : unmetPrerequisites(conceptId, ceiling, started));
 
   return {
     ready: courses.ready && proficiencyReady,
@@ -105,6 +107,6 @@ export function buildLessonAccess({
 export function useLessonAccess(): LessonAccess {
   const courses = useCourseAccess();
   const isDeveloper = useIsDeveloper();
-  const { ceiling, loading } = useProficiency();
-  return buildLessonAccess({ courses, isDeveloper, ceiling, proficiencyReady: !loading });
+  const { ceiling, started, loading } = useProficiency();
+  return buildLessonAccess({ courses, isDeveloper, ceiling, started, proficiencyReady: !loading });
 }

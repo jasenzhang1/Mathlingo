@@ -243,7 +243,7 @@ export function AssessmentPanel({
   const withheldCount = useMemo(() => {
     if (canGrade) return 0;
     return conceptItems.filter(
-      (i) => canInstantiate(i) && routeGrader(i) === "llm",
+      (i) => i.status !== "retired" && canInstantiate(i) && routeGrader(i) === "llm",
     ).length;
   }, [conceptItems, canGrade]);
 
