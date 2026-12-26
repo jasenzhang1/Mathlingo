@@ -58,7 +58,7 @@ export const laplaceApproximationWiki: WikiArticle = {
           kind: "prose",
           text:
             "The Hessian of the log-likelihood at the MLE, negated, is the observed Fisher information " +
-            "J(θ̂). So the Laplace covariance is J(θ̂)⁻¹ — the same expression that gives the asymptotic " +
+            "J(θ̂). So with a flat prior, or when the data swamp the prior, the Laplace covariance is J(θ̂)⁻¹ — the same expression that gives the asymptotic " +
             "variance of the MLE. This is not a resemblance; it is the same quantity arrived at from two " +
             "directions.",
         },

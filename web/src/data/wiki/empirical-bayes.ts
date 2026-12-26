@@ -159,7 +159,7 @@ export const empiricalBayesIntervalsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "The variance $(1 - B)\\sigma^2$ is correct only if $\\mu$ and $B$ are known. The estimate $\\hat{\\theta}_i$ also varies because " +
+            "Here $y_i \\sim N(\\theta_i, \\sigma^2)$ for $k$ units with mean $\\bar{y}$, $\\theta_i \\sim N(\\mu, \\tau^2)$ and $B = \\sigma^2/(\\sigma^2 + \\tau^2)$. The variance $(1 - B)\\sigma^2$ is correct only if $\\mu$ and $B$ are known. The estimate $\\hat{\\theta}_i$ also varies because " +
             "$\\hat{\\mu}$ and $\\hat{B}$ vary, and that variation matters most for units far from $\\bar{y}$, which are moved the most.",
         },
       ],
@@ -442,7 +442,7 @@ export const gModelingWiki: WikiArticle = {
           items: [
             { term: "NPMLE (Kiefer–Wolfowitz)", description: "The unrestricted maximiser is discrete with few atoms; it is tuning-free and gives excellent posterior means, though a poor picture of $g$’s shape." },
             { term: "EM on a grid", description: "$g_j^{\\text{new}} = \\frac{1}{n}\\sum_i\\frac{g_jp(x_i \\mid \\theta_j)}{\\sum_kg_kp(x_i \\mid \\theta_k)}$; each step never lowers the likelihood. Convex solvers are faster." },
-            { term: "Efron’s g-model", description: "$\\log g(\\theta_j) = \\mathbf{Q}_j^{\\top}\\boldsymbol{\\alpha} - \\phi(\\boldsymbol{\\alpha})$ with a spline basis $\\mathbf{Q}$, fitted by penalised maximum likelihood; smooth, with delta-method standard errors." },
+            { term: "Efron’s g-model", description: "$\\log g(\\theta_j) = \\mathbf{Q}_j^{\\top}\\boldsymbol{\\alpha} - \\phi(\\boldsymbol{\\alpha})$ with a spline basis $\\mathbf{Q}$ and $\\phi(\\boldsymbol{\\alpha}) = \\log\\sum_k e^{\\mathbf{Q}_k^{\\top}\\boldsymbol{\\alpha}}$ normalising $g$, fitted by penalised maximum likelihood; smooth, with delta-method standard errors." },
           ],
         },
         {

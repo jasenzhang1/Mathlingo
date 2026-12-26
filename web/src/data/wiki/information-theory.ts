@@ -88,7 +88,7 @@ const shannonEntropy: WikiArticle = {
   summary:
     "Entropy is the expected surprisal of a random variable: $H(X) = \\mathbb{E}[-\\log p(X)]$. It measures " +
     "uncertainty before you look — zero for a constant, largest for a uniform distribution — and in bits it " +
-    "is the average number of yes/no questions an optimal strategy needs to identify the outcome.",
+    "is a lower bound on the average number of yes/no questions needed to identify the outcome, and the best strategy is within one question of it.",
   sections: [
     {
       heading: "Definition and range",
@@ -336,7 +336,7 @@ const mutualInformation: WikiArticle = {
             "$X \\sim \\text{Bernoulli}(\\tfrac{1}{2})$ is sent through a channel that flips it with probability $0.1$, giving $Y$. Find $I(X; Y)$ in bits.",
           steps: [
             "By symmetry $Y$ is also $\\text{Bernoulli}(\\tfrac{1}{2})$, so $H(Y) = 1$.",
-            "Given $X$, $Y$ is wrong with probability $0.1$, so $H(Y \\mid X) = H_b(0.1) \\approx 0.469$.",
+            "Given $X$, $Y$ is wrong with probability $0.1$, so $H(Y \\mid X) = H_b(0.1) \\approx 0.469$, where $H_b(p) = -p \\log_2 p - (1 - p) \\log_2 (1 - p)$.",
             "$I(X; Y) = 1 - 0.469$.",
           ],
           answer: "$I(X; Y) \\approx 0.531$ bits — the capacity of this binary symmetric channel.",

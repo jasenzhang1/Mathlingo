@@ -7,7 +7,7 @@ export const bayesianLinearRegressionWiki: WikiArticle = {
     "Put a prior on β and σ², combine it with the normal likelihood, and the posterior for β is again " +
     "normal (given σ²) with a mean that is a precision-weighted average of the prior mean and the least-" +
     "squares estimate. The conjugate normal–inverse-gamma family makes every step closed-form. Two " +
-    "limits frame it: a flat prior gives back least squares, and a zero-centred prior with spherical " +
+    "special cases frame it: a flat prior gives back least squares, and a zero-centred prior with spherical " +
     "covariance gives back ridge regression.",
 
   sections: [
@@ -51,7 +51,7 @@ export const bayesianLinearRegressionWiki: WikiArticle = {
           tone: "insight",
           title: "A penalty is a prior",
           text:
-            "Ridge's penalty k‖β‖² is −2σ² times the log of an N(0, (σ²/k)I) prior, so the ridge estimate " +
+            "Ridge's penalty k‖β‖² is, up to an additive constant, −2σ² times the log of an N(0, (σ²/k)I) prior, so the ridge estimate " +
             "is a posterior mode. The Bayesian reading explains the one thing the penalty view leaves " +
             "arbitrary: k is the ratio of noise variance to prior variance, i.e. how strongly you believed " +
             "the coefficients were small before seeing the data.",

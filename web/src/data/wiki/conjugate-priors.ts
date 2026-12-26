@@ -26,7 +26,7 @@ export const conjugatePriorsWiki: WikiArticle = {
           headers: ["Likelihood", "Conjugate prior", "Posterior"],
           rows: [
             ["Bernoulli/Binomial(n, θ)", "Beta(α, β)", "Beta(α + successes, β + failures)"],
-            ["Poisson(λ)", "Gamma(α, β)", "Gamma(α + Σxᵢ, β + n)"],
+            ["Poisson(λ)", "Gamma(α, rate β)", "Gamma(α + Σxᵢ, rate β + n)"],
             ["Normal(μ, known σ²)", "Normal(μ₀, τ₀²)", "Normal, precision-weighted average of prior and data means"],
             ["Multinomial", "Dirichlet(α)", "Dirichlet(α + category counts)"],
           ],
@@ -35,7 +35,7 @@ export const conjugatePriorsWiki: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "The Beta-Binomial pattern is 'pseudo-counts'",
-          text: "Beta(α, β) as a prior for a coin's bias θ behaves exactly like having already observed α − 1 heads and β − 1 tails before any real data arrives. Seeing k heads in n flips just adds those counts on: posterior Beta(α + k, β + n − k). The prior's hyperparameters are literally denominated in the same units as the data — which is both what makes the update trivial and what makes a conjugate prior easy to reason about as 'how much data is my prior opinion worth.'",
+          text: "Beta(α, β) as a prior for a coin's bias θ behaves exactly like starting from a uniform prior and having already observed α − 1 heads and β − 1 tails before any real data arrives. Seeing k heads in n flips just adds those counts on: posterior Beta(α + k, β + n − k). The prior's hyperparameters are literally denominated in the same units as the data — which is both what makes the update trivial and what makes a conjugate prior easy to reason about as 'how much data is my prior opinion worth.'",
         },
       ],
     },

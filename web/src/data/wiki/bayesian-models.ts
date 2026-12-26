@@ -226,7 +226,7 @@ export const posteriorPredictiveDistributionWiki: WikiArticle = {
   summary:
     "The posterior predictive distribution forecasts a new observation $\\tilde{y}$ by averaging the sampling model over the " +
     "posterior. Its intervals — posterior predictive intervals — answer “where will the next value land?”, and they are " +
-    "always wider than credible intervals for a parameter because they carry observation noise as well as parameter " +
+    "wider, in the Normal model, than the credible interval for the mean because they carry observation noise as well as parameter " +
     "uncertainty.",
   sections: [
     {
@@ -337,7 +337,7 @@ export const empiricalBayesWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\hat{\\theta}_{JS} = \\left(1 - \\frac{(p - 2)\\sigma^2}{\\|y\\|^2}\\right)y",
-          caption: "for $y \\sim N_p(\\theta, \\sigma^2 I)$; shrinking towards $\\bar{y}$ instead uses $p - 3$",
+          caption: "for $y \\sim N_p(\\theta, \\sigma^2 I)$; shrinking towards $\\bar{y}$ instead uses $p - 3$ and needs $p \\ge 4$",
         },
         {
           kind: "prose",
@@ -409,7 +409,7 @@ export const bayesianAbTestingWiki: WikiArticle = {
           steps: [
             "Posteriors: $\\mathrm{Beta}(121, 881)$ with mean $0.121$, and $\\mathrm{Beta}(151, 851)$ with mean $0.151$.",
             "$p_B - p_A$ has mean $0.030$ and SD $\\approx 0.0153$, so $P(p_B > p_A) \\approx \\Phi(1.96) \\approx 0.975$.",
-            "Expected loss of shipping B $\\approx 0.00014$ — about $1.4$ conversions per $10\\,000$ visitors in the worst-case scenarios, weighted by their probability.",
+            "Expected loss of shipping B $\\approx 0.00014$ — an average of about $1.4$ conversions per $10\\,000$ visitors over the whole posterior, counting zero loss when B is better.",
           ],
           answer: "Ship B if a loss of $0.014$ percentage points is below your threshold of caring — it almost certainly is.",
         },
@@ -473,7 +473,7 @@ export const mcmcDiagnosticsWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\text{ESS} = \\frac{S}{1 + 2\\sum_{k \\ge 1}\\rho_k},\\qquad \\text{MCSE} = \\frac{\\mathrm{sd}(\\theta \\mid y)}{\\sqrt{\\text{ESS}}}",
-          caption: "for an AR(1)-like chain, $1 + 2\\sum\\rho_k = (1 + \\rho)/(1 - \\rho)$",
+          caption: "$S$: number of draws; $\\rho_k$: lag-$k$ autocorrelation; for an AR(1)-like chain with lag-$1$ autocorrelation $\\rho$, $1 + 2\\sum\\rho_k = (1 + \\rho)/(1 - \\rho)$",
         },
         {
           kind: "example",

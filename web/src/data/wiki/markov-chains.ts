@@ -146,7 +146,7 @@ export const markovChainsWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "‖πₙ − π‖ = O(|λ₂|ⁿ)",
-          caption: "The spectral gap 1 − |λ₂| sets the mixing rate",
+          caption: "For diagonalisable P; otherwise a polynomial factor in n can appear. The spectral gap 1 − |λ₂| sets the mixing rate",
         },
         {
           kind: "callout",

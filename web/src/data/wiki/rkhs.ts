@@ -17,7 +17,7 @@ export const rkhsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Mercer's theorem is an existence result: if k is symmetric and positive semi-definite, " +
+            "Mercer's theorem is an existence result: if k is continuous, symmetric and positive semi-definite on a compact domain, " +
             "then there exists a feature map φ into some inner-product space with k(x, x′) = " +
             "⟨φ(x), φ(x′)⟩. That licenses the kernel trick, but it says “some space” and leaves the " +
             "space unnamed. For many purposes that is enough. For others — understanding what kernel " +

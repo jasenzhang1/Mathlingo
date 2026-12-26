@@ -43,7 +43,7 @@ export const graphsWiki: WikiArticle = {
               term: "Path",
               description:
                 "A sequence of nodes each joined to the next. Paths are how dependence travels through " +
-                "the graph, which is why d-separation is stated in terms of blocking paths.",
+                "the graph, which is why d-separation (the rule for reading conditional independence from a directed graph) is stated in terms of blocking paths.",
             },
           ],
         },
@@ -75,7 +75,7 @@ export const graphsWiki: WikiArticle = {
           kind: "formula",
           latex: "2ⁿ − 1 free parameters  vs.  Σᵢ (2^{|paᵢ|}) with a graph",
           caption:
-            "Full table versus a factorization where each variable has only |paᵢ| direct influences",
+            "Full table versus a factorization where each variable has only |paᵢ| direct influences (paᵢ: the parents of Xᵢ, the nodes with arrows into it)",
         },
         {
           kind: "prose",
@@ -124,7 +124,7 @@ export const graphsWiki: WikiArticle = {
             ["Missing edge", "A conditional independence assumption"],
             ["Neighbourhood / parents", "What a variable's local factor conditions on"],
             ["Separation of two node sets", "Conditional independence of the corresponding variables"],
-            ["Clique", "A group of variables sharing one potential function"],
+            ["Clique", "A set of nodes that are all joined to each other; its variables can share one potential function (a non-negative local factor)"],
           ],
           caption:
             "The dictionary that makes graph algorithms into inference algorithms and back again.",

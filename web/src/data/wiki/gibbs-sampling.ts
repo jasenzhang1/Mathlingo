@@ -58,7 +58,7 @@ export const gibbsSamplingWiki: WikiArticle = {
           steps: [
             "Update X: X | Y=0 ~ N(0.6·0, 0.64) = N(0, 0.64). Its mean is 0 — draw, say, x' = 0.1 (any draw from this conditional is valid).",
             "Update Y using the new x': Y | X=0.1 ~ N(0.6·0.1, 0.64) = N(0.06, 0.64). Draw y' from this, e.g. y' = 0.3.",
-            "State after one sweep: (0.1, 0.3) — both coordinates have moved from the far-from-typical start (2, 0) toward the bulk of the distribution.",
+            "State after one sweep: (0.1, 0.3) — the state has moved from the far-from-typical start (2, 0) into the bulk of the distribution.",
           ],
           answer: "One sweep updates X from its conditional given the old Y, then Y from its conditional given the new X — each draw uses the most recently updated value of the other coordinate.",
         },

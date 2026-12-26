@@ -157,7 +157,7 @@ export const directedVsUndirectedGraphsWiki: WikiArticle = {
               "is meaningless, reach for an MRF.",
             "If you need to compute normalised probabilities cheaply, the directed form's free " +
               "normalisation is a large practical advantage.",
-            "Both convert into the same factor graph for inference, which is why message-passing " +
+            "Both convert into a factor graph (variable nodes linked to the factors they appear in) for inference, which is why message-passing " +
               "algorithms are usually stated on factor graphs rather than on either form directly.",
           ],
         },

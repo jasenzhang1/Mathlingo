@@ -14,7 +14,7 @@ export const markovChainMonteCarloWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "`importance-sampling` needs one global proposal q that covers a possibly high-dimensional, oddly-shaped target well — hard to design by hand, and its weights degenerate badly as dimension grows. MCMC instead only needs *local* proposals: at each step, propose a small move from wherever the chain currently is, and decide whether to take it. Global coverage becomes something the chain achieves by wandering, not something a single proposal has to get right up front.",
+          text: "Importance sampling needs one global proposal q that covers a possibly high-dimensional, oddly-shaped target well — hard to design by hand, and its weights degenerate badly as dimension grows. MCMC instead only needs *local* proposals: at each step, propose a small move from wherever the chain currently is, and decide whether to take it. Global coverage becomes something the chain achieves by wandering, not something a single proposal has to get right up front.",
         },
       ],
     },

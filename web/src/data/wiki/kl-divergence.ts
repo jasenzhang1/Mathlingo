@@ -231,7 +231,7 @@ export const klDivergenceWiki: WikiArticle = {
             "Variational autoencoders: the regularisation term is the KL from the encoder's " +
               "posterior to the prior, in closed form because both are Gaussian.",
             "t-SNE: minimises the KL from the high-dimensional neighbourhood distribution to the " +
-              "low-dimensional one, and its mode-seeking asymmetry is why t-SNE preserves local " +
+              "low-dimensional one, and its asymmetry (a heavy penalty for placing close neighbours far apart) is why t-SNE preserves local " +
               "structure at the expense of global structure.",
             "Model selection: the AIC is derived as an estimate of the expected KL divergence " +
               "between the fitted model and the truth.",

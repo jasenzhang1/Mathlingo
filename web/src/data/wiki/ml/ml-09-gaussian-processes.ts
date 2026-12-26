@@ -68,7 +68,7 @@ const gpRegression: WikiArticle = {
             "k(x, x′) = exp(−γ‖x − x′‖²) decays towards 0 as the points separate.",
             "Far from every training point, K* ≈ 0, so the subtracted term K*ᵀ(K + σ²I)⁻¹K* ≈ 0.",
             "The posterior variance therefore returns to the prior variance K**.",
-            "Near a training point, K* is large, the subtraction is large, and the variance collapses towards σ².",
+            "Near a training point, K* is large, the subtraction is large, and the variance of f collapses to at most about σ², and lower still when several points are nearby.",
           ],
           answer:
             "The correlation structure of the kernel translates directly into the shape of the error bars. Extrapolation reverts to the prior — honest behaviour, and the opposite of what a fitted polynomial does.",

@@ -187,15 +187,15 @@ export const markovRandomFieldsWiki: WikiArticle = {
           text:
             "Lay the nodes out in a line, X₁ – X₂ – X₃ – ⋯ – Xₙ, each joined only to its immediate " +
             "neighbours. The local Markov property then reads: Xᵢ is conditionally independent of " +
-            "everything else given Xᵢ₋₁ and Xᵢ₊₁. Restricted to the forward direction, that is exactly " +
+            "everything else given Xᵢ₋₁ and Xᵢ₊₁. Since Xᵢ also separates the earlier nodes from the later ones, the global Markov property gives exactly " +
             "the Markov property — the future depends on the past only through the present.",
         },
         {
           kind: "prose",
           text:
             "The cliques of a chain graph are its edges, so Hammersley–Clifford gives " +
-            "p(x) = (1/Z)∏ᵢ ψ(xᵢ, xᵢ₊₁): a product of pairwise transition potentials. Normalise each " +
-            "potential into a conditional distribution and Z becomes 1, recovering the familiar " +
+            "p(x) = (1/Z)∏ᵢ ψ(xᵢ, xᵢ₊₁): a product of pairwise transition potentials. Rescaling the " +
+            "potentials by backward messages, which leaves the joint unchanged, turns them into conditional distributions and makes Z equal 1, recovering the familiar " +
             "p(x₁)∏ p(xᵢ₊₁ | xᵢ). A Markov chain is an MRF whose graph happens to be a path.",
         },
         {
@@ -204,8 +204,8 @@ export const markovRandomFieldsWiki: WikiArticle = {
           title: "Tree structure is what makes inference tractable",
           text:
             "Chains and trees have no cycles, and on them exact inference runs in linear time by " +
-            "message passing — the forward–backward algorithm for chains is precisely this. Add one " +
-            "cycle and exact inference becomes exponential in the graph's treewidth, which is why " +
+            "message passing — the forward–backward algorithm for chains is precisely this. With " +
+            "cycles, exact inference takes time exponential in the graph's treewidth, which is small for a single cycle but large for a grid. This is why " +
             "grid-structured MRFs need approximate methods such as loopy belief propagation or " +
             "variational inference.",
         },

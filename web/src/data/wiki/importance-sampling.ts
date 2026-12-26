@@ -5,7 +5,7 @@ export const importanceSamplingWiki: WikiArticle = {
   summary:
     "Importance sampling estimates an expectation under a distribution p you can't (easily) sample " +
     "from by sampling instead from a proposal q you can, and correcting each sample by how over- or " +
-    "under-represented it was under q relative to p. It costs nothing in bias, exactly — the estimator " +
+    "under-represented it was under q relative to p. When p is normalised, it costs nothing in bias, exactly — the estimator " +
     "is unbiased for any q with the right support — but the wrong q can make the variance explode.",
   sections: [
     {

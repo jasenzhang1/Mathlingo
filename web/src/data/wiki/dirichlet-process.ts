@@ -37,11 +37,11 @@ export const dirichletProcessWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "A DP mixture model draws cluster parameters θᵢ for each data point from a DP, then draws the data point from a likelihood conditioned on θᵢ. Because G is discrete, many data points end up sharing the exact same atom — that shared atom *is* a cluster. This is the nonparametric generalization of `gaussian-mixture-models`: same generative story, except the number of distinct atoms actually used is itself random and grows (logarithmically) with the amount of data, rather than being fixed as K in advance.",
+          text: "A DP mixture model draws G from a DP, then draws cluster parameters θᵢ for each data point from G, then draws the data point from a likelihood conditioned on θᵢ. Because G is discrete, many data points end up sharing the exact same atom — that shared atom *is* a cluster. This is the nonparametric generalization of `gaussian-mixture-models`: same generative story, except the number of distinct atoms actually used is itself random and grows (logarithmically) with the amount of data, rather than being fixed as K in advance.",
         },
         {
           kind: "prose",
-          text: "Fitting one is exactly where `gibbs-sampling` earns its keep: the full conditional for each point's cluster assignment, given every other point's current assignment, is available in closed form (the Chinese Restaurant Process representation) precisely because the DP is conjugate to itself in this sense — which is what makes a DP mixture Gibbs sampler straightforward to write down rather than needing general Metropolis-Hastings.",
+          text: "Fitting one is exactly where `gibbs-sampling` earns its keep: the full conditional for each point's cluster assignment, given every other point's current assignment, is available in closed form when H is conjugate to the likelihood: the Chinese Restaurant Process gives the prior weights, and conjugacy gives the integrated likelihoods — which is what makes a DP mixture Gibbs sampler straightforward to write down rather than needing general Metropolis-Hastings.",
         },
       ],
     },

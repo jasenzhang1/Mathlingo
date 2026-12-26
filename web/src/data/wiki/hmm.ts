@@ -75,7 +75,7 @@ export const hmmWiki: WikiArticle = {
             "Marginalising the hidden states out leaves an observation sequence with long-range " +
             "dependence: X₁ genuinely carries information about X_T, because both are informative about " +
             "the state path in between. This is precisely why HMMs are useful — a short-memory hidden " +
-            "process generates a long-memory observed one.",
+            "process generates observations that need not be Markov of any fixed order.",
         },
       ],
     },
@@ -135,7 +135,7 @@ export const hmmWiki: WikiArticle = {
     },
 
     {
-      heading: "Worked example: decoding a mood",
+      heading: "Worked example: inferring a mood",
       blocks: [
         {
           kind: "example",

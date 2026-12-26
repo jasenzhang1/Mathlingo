@@ -103,7 +103,7 @@ export const priorSelectionWiki: WikiArticle = {
           items: [
             { term: "Informative", description: "Encodes substantive knowledge, e.g. a treatment effect prior centred on a previous trial's estimate." },
             { term: "Weakly informative", description: "Deliberately wide but proper, e.g. $N(0, 2.5^2)$ on standardised logistic coefficients — excludes effects no one believes possible, stabilising estimates." },
-            { term: "Flat / improper", description: "$p(\\theta) \\propto 1$. Not a distribution; the posterior may still be proper, but must be checked." },
+            { term: "Flat / improper", description: "$p(\\theta) \\propto 1$. On an unbounded range it is not a distribution; the posterior may still be proper, but must be checked." },
             { term: "Jeffreys", description: "$p(\\theta) \\propto \\sqrt{\\det I(\\theta)}$, invariant under reparameterisation; $\\mathrm{Beta}(\\tfrac12, \\tfrac12)$ for a Bernoulli probability." },
           ],
         },
@@ -192,7 +192,7 @@ export const credibleIntervalsWiki: WikiArticle = {
         {
           kind: "example",
           title: "Normal posterior",
-          problem: "The posterior is $\\theta \\mid y \\sim N(1.6, 0.2)$. Give the $95\\%$ credible interval.",
+          problem: "The posterior is $\\theta \\mid y \\sim N(1.6, 0.2)$, with mean $1.6$ and variance $0.2$. Give the $95\\%$ credible interval.",
           steps: ["SD $= \\sqrt{0.2} \\approx 0.447$.", "Interval $= 1.6 \\pm 1.96 \\times 0.447$."],
           answer: "$(0.72, 2.48)$ — for a symmetric unimodal posterior, equal-tailed and HPD intervals coincide.",
         },

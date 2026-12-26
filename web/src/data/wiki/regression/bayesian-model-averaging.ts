@@ -49,7 +49,7 @@ export const bayesianModelAveragingWiki: WikiArticle = {
             "Relative weights: e^{−50} and e^{−52}; divide both by e^{−50}: 1 and e^{−2} ≈ 0.135.",
             "Normalise: 1/1.135 ≈ 0.881 and 0.135/1.135 ≈ 0.119.",
           ],
-          answer: "About 0.88 and 0.12: a BIC difference of 4 is decisive but not overwhelming.",
+          answer: "About 0.88 and 0.12: a BIC difference of 4 is positive evidence but not decisive.",
         },
       ],
     },

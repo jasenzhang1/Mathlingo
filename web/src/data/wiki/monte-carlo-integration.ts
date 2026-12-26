@@ -69,10 +69,10 @@ export const monteCarloIntegrationWiki: WikiArticle = {
             "Draw $n = 10{,}000$ points uniformly in the unit square and count the fraction $\\hat{p}$ that land inside the quarter-circle $x^2 + y^2 \\le 1$. Estimate $\\pi$ and its standard error.",
           steps: [
             "The quarter-circle has area $\\pi/4$, so $p = P(\\text{inside}) = \\pi/4 \\approx 0.785$ and $\\pi = 4p$.",
-            "$\\hat{p}$ is a mean of indicators, so its standard error is $\\sqrt{p(1-p)/n} = \\sqrt{0.785 \\times 0.215 / 10{,}000} \\approx 0.0130$.",
-            "The estimator $4\\hat{p}$ has standard error $4 \\times 0.0130 \\approx 0.052$.",
+            "$\\hat{p}$ is a mean of indicators, so its standard error is $\\sqrt{p(1-p)/n} = \\sqrt{0.785 \\times 0.215 / 10{,}000} \\approx 0.0041$.",
+            "The estimator $4\\hat{p}$ has standard error $4 \\times 0.0041 \\approx 0.016$.",
           ],
-          answer: "$\\hat{\\pi} = 4\\hat{p}$, typically within about $\\pm 0.10$ ($95\\%$) of $\\pi$ at $n = 10{,}000$ — only one reliable decimal place, which is the $\\sqrt{n}$ rate in action.",
+          answer: "$\\hat{\\pi} = 4\\hat{p}$, typically within about $\\pm 0.03$ ($95\\%$) of $\\pi$ at $n = 10{,}000$ — only one reliable decimal place, which is the $\\sqrt{n}$ rate in action.",
         },
       ],
     },

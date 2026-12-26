@@ -187,7 +187,7 @@ export const linearGaussianInversionWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "With $C_0 = \\tau^2 I$ and $\\Gamma = \\sigma^2 I$, the posterior mean minimises $\\|y - Au\\|^2 + \\frac{\\sigma^2}{\\tau^2}\\|u\\|^2$ — Tikhonov " +
+            "With $m_0 = 0$, $C_0 = \\tau^2 I$ and $\\Gamma = \\sigma^2 I$, the posterior mean minimises $\\|y - Au\\|^2 + \\frac{\\sigma^2}{\\tau^2}\\|u\\|^2$ — Tikhonov " +
             "with $\\alpha = \\sigma^2/\\tau^2$. In the SVD $A = \\sum_j s_j v_j w_j^\\top$, it filters each component: " +
             "$m = \\sum_j \\frac{s_j^2}{s_j^2 + \\alpha}\\cdot\\frac{\\langle y, v_j\\rangle}{s_j}\\,w_j$. Well-determined directions ($s_j^2 \\gg \\alpha$) " +
             "follow the data; poorly determined ones fall back to the prior, and the posterior variance there stays near $\\tau^2$.",

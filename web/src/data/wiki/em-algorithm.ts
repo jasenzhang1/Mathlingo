@@ -186,7 +186,7 @@ export const emAlgorithmWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "EM finds a local optimum, never a guaranteed global one. Anyone claiming otherwise has confused monotone improvement with global optimality.",
+            "Under mild conditions EM converges to a stationary point, usually a local maximum; a global one is never guaranteed. Anyone claiming otherwise has confused monotone improvement with global optimality.",
             "Convergence is typically first-order and can be slow near the optimum, especially when components overlap heavily; Newton-type methods converge faster but lack the monotonicity guarantee.",
             "Monitor the log-likelihood every iteration — it must be non-decreasing. A decrease is a bug in your implementation, and one of the most useful assertions you can add.",
             "Degenerate solutions exist: a component collapsing onto a single point drives its variance to zero and the likelihood to infinity. Floor the variances or add a prior (giving MAP-EM).",

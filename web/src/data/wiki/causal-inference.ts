@@ -24,7 +24,7 @@ export const causalDagsWiki: WikiArticle = {
           text:
             "Intervening on $X$ cuts every arrow into $X$ — whatever normally causes $X$ no longer does — and leaves the rest of " +
             "the mechanism intact. Conditioning on $X$ leaves the graph alone and only restricts attention to units where $X$ took " +
-            "that value. The two agree exactly when nothing that causes $X$ also affects $Y$ by another route.",
+            "that value. The two are guaranteed to agree when no backdoor path between $X$ and $Y$ is open.",
         },
         {
           kind: "formula",
@@ -125,7 +125,7 @@ export const backdoorAdjustmentWiki: WikiArticle = {
             "$P(s \\mid do(t)) = 0.9(0.5) + 0.4(0.5) = 0.65$.",
             "$P(s \\mid do(\\bar{t})) = 0.8(0.5) + 0.3(0.5) = 0.55$.",
           ],
-          answer: "Treatment raises success by $0.10$ — whatever the raw pooled rates suggest, which depend on who happened to be treated.",
+          answer: "Treatment raises success by $0.10$. If $80\\%$ of treated but only $20\\%$ of untreated patients are severe, the pooled rates are $0.50$ treated and $0.70$ untreated, which wrongly suggests harm.",
         },
         {
           kind: "callout",

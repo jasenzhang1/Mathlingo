@@ -99,7 +99,7 @@ export const jointGraphicalLassoWiki: WikiArticle = {
           title: "Limits of the penalty parameters",
           text:
             "As $\\lambda_2 \\to \\infty$, FGL forces $\\Theta^{(1)} = \\cdots = \\Theta^{(K)}$ and reduces to a single graphical lasso " +
-            "fitted to the sample-size-weighted pooled covariance. GGL forces a common sparsity pattern, but the nonzero " +
+            "fitted to the sample-size-weighted pooled covariance. GGL instead sets every off-diagonal entry to zero in all classes; at moderate $\\lambda_2$ it encourages a common sparsity pattern, but the nonzero " +
             "values may still differ. Tuning is usually by AIC, BIC or stability selection over a $(\\lambda_1, \\lambda_2)$ grid.",
         },
         {

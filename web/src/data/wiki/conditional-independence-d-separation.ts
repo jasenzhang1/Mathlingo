@@ -113,7 +113,7 @@ export const conditionalIndependenceDSeparationWiki: WikiArticle = {
             "So Rain and Sprinkler are d-connected given WetGrass.",
           ],
           answer:
-            "No — they are dependent given WetGrass. Conditioning on the collider created the " +
+            "No — they are d-connected given WetGrass, so for generic parameters they are dependent. Conditioning on the collider created the " +
             "dependence, even though the arrows never point from one to the other.",
         },
       ],

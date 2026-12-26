@@ -61,7 +61,7 @@ export const gaussianProcessWiki: WikiArticle = {
           text:
             "A GP does not look like a graph, which raises a fair question about why it sits in this " +
             "domain. The answer is that it is the limit of one. A multivariate Normal over n variables " +
-            "is a graphical model — a Gaussian MRF — whose edges are given by the zeros of the " +
+            "is a graphical model — a Gaussian MRF — whose edges are given by the nonzero off-diagonal entries of the " +
             "precision matrix. A GP is what you get when the index set becomes a continuum: every " +
             "possible input point x is implicitly a node, and the kernel function specifies the " +
             "dependence between every pair of them.",

@@ -10520,6 +10520,1560 @@
   },
   "credit-default-swaps--apply-expected-loss": {
    "tolerance": 0.0011
+  },
+  "joint-and-conditional-entropy--x-apply-bsc-reverse": {
+   "stem": "A fair bit $X$ is sent through a channel that flips it with probability $0.1$, giving $Y$. What is $H(X \\mid Y)$ in bits? Give $3$ decimal places."
+  },
+  "joint-and-conditional-entropy--x4-apply-table-xy": {
+   "stem": "The joint pmf of $X$ and $Y$ is $p(0, 0) = 1/2$, $p(0, 1) = 1/4$, $p(1, 0) = 0$, $p(1, 1) = 1/4$, written as $p(x, y)$. Compute $H(X \\mid Y)$ in bits."
+  },
+  "joint-and-conditional-entropy--x-explain-conditioning-reduces": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "valid-proof",
+      "description": "Gives a complete valid argument that $H(Y) - H(Y \\mid X) \\ge 0$: for example writing it as $D_{\\mathrm{KL}}(p(x, y) \\,\\|\\, p(x)p(y))$, applying Jensen directly, or using concavity of entropy with $p(y) = \\sum_x p(x)p(y \\mid x)$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "inequality-justified",
+      "description": "Names the reason the inequality holds (Gibbs’ inequality, Jensen’s inequality or concavity) instead of only asserting that conditioning reduces entropy.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "kl-divergence--t1": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "KL divergence is non-negative and equals $0$ exactly when $P = Q$, so minimising it is a sensible objective even without symmetry or the triangle inequality.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "likelihood",
+      "description": "Adds another valid reason, such as its link to maximum likelihood, cross-entropy or coding cost.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "kl-divergence--e1": {
+   "stem": "Prove $D_{\\mathrm{KL}}(P \\,\\|\\, Q) \\ge 0$ for discrete distributions using Jensen’s inequality.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "Writes $D_{\\mathrm{KL}}(P \\,\\|\\, Q) = \\mathbb{E}_P[-\\log(Q(X)/P(X))]$.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "element-2",
+      "description": "Uses convexity of $-\\log$ (or concavity of $\\log$) to get $D_{\\mathrm{KL}}(P \\,\\|\\, Q) \\ge -\\log \\mathbb{E}_P[Q(X)/P(X)]$.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "element-3",
+      "description": "Shows $\\mathbb{E}_P[Q(X)/P(X)] = \\sum_{x: P(x) > 0} Q(x) \\le 1$, so the bound is at least $-\\log 1 = 0$. Do not penalise writing $= 1$ if $P$ and $Q$ are assumed to share a support.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "kl-divergence--explain-fisher-information-connection": {
+   "stem": "For a smooth parametric family $P_\\theta$, show that $D_{\\mathrm{KL}}(P_\\theta \\,\\|\\, P_{\\theta + \\delta}) \\approx \\frac{1}{2}\\delta^2 I(\\theta)$ for small $\\delta$, where $I(\\theta)$ is the Fisher information at $\\theta$. (You may use, without proving it, that $\\mathbb{E}_\\theta[\\partial_\\theta \\log p_\\theta(X)] = 0$ and $\\mathbb{E}_\\theta[(\\partial_\\theta \\log p_\\theta(X))^2] = I(\\theta)$.)",
+   "rubric": {
+    "elements": [
+     {
+      "id": "taylor-expand",
+      "description": "Writes the divergence as $\\mathbb{E}_\\theta[\\log p_\\theta(X) - \\log p_{\\theta + \\delta}(X)]$ and expands $\\log p_{\\theta + \\delta}(X) = \\log p_\\theta(X) + \\delta\\,\\partial_\\theta \\log p_\\theta(X) + \\frac{\\delta^2}{2}\\partial_\\theta^2 \\log p_\\theta(X) + O(\\delta^3)$, or uses an equivalent second-order expansion.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "first-order-vanishes",
+      "description": "Shows that the zeroth-order terms cancel and the first-order term vanishes because the score has mean zero.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "second-order-is-fisher-info",
+      "description": "Identifies $-\\mathbb{E}_\\theta[\\partial_\\theta^2 \\log p_\\theta(X)]$ with $I(\\theta)$ (the information-matrix identity), giving $\\frac{\\delta^2}{2}I(\\theta)$. An equivalent route that uses the squared score directly is also accepted.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "kl-divergence--apply-bernoulli-moderate": {
+   "stem": "$P = \\text{Bernoulli}(0.3)$ and $Q = \\text{Bernoulli}(0.5)$. Compute $D_{\\mathrm{KL}}(P \\,\\|\\, Q)$ in nats. Give $4$ decimal places.",
+   "answerKey": 0.0823,
+   "tolerance": 0.001
+  },
+  "cross-entropy--x4-apply-gap": {
+   "stem": "$p = (1/2, 1/2)$ and $q = (1/4, 3/4)$. What is $H(p, q) - H(p)$ in bits? Give $4$ decimal places."
+  },
+  "mutual-information--x-transfer-estimation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "density",
+      "description": "Mutual information depends on the unknown joint density (or density ratio), and estimating that from samples suffers from the curse of dimensionality: histogram or kernel plug-in estimates are badly biased or need very large samples.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "methods",
+      "description": "Notes that practical estimators, such as nearest-neighbour or variational ones, trade bias against variance. For example, the InfoNCE bound cannot exceed $\\ln N$ for batch size $N$.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "differential-entropy--x-transfer-worst-noise": {
+   "stem": "A channel outputs $Y = X + N$, where the noise $N$ is independent of the input $X$, has mean $0$ and has fixed variance $\\sigma^2$. Its capacity is the largest $I(X; Y)$ over inputs with $\\mathbb{E}[X^2] \\le P$. Show that the capacity is smallest when $N$ is Gaussian, where it equals $\\frac{1}{2}\\ln(1 + P/\\sigma^2)$. Hint: for any other noise, try a Gaussian input and write $I(X; Y) = h(X) - h(X \\mid Y)$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "lower-bound",
+      "description": "Shows that a $\\mathcal{N}(0, P)$ input achieves at least $\\frac{1}{2}\\ln(1 + P/\\sigma^2)$ whatever the noise shape. One route: $h(X \\mid Y) \\le h(X - aY) \\le \\frac{1}{2}\\ln\\left(2\\pi e \\frac{P\\sigma^2}{P + \\sigma^2}\\right)$ for the best linear estimate $aY$, because a Gaussian has the largest entropy for its variance. An entropy power inequality or saddle-point argument is equally valid.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "conclusion",
+      "description": "Concludes that capacity, being a maximum over inputs, is at least this value for every noise shape, and that Gaussian noise attains it.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "maximum-entropy--x-transfer-missing-structure": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "constraints",
+      "description": "Maximum entropy uses only the constraints supplied. Mean and variance say nothing about heavy tails, so the result has thin normal tails and gives extreme losses far too little probability.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "lesson",
+      "description": "Notes that tail information must be supplied as a constraint: for example, fixing $\\mathbb{E}[\\log(1 + X^2)]$ leads to power-law (Student-$t$ type) tails.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bayesian-model-averaging--x-explain-variance": {
+   "stem": "Which source of uncertainty does the BMA predictive variance include that a single selected model’s variance leaves out? Must the BMA variance therefore be larger than the variance of every candidate model?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "between",
+      "description": "BMA adds the spread of the models’ predictive means around the averaged mean (between-model uncertainty) to the average within-model variance; a single model ignores this spread.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "not-always",
+      "description": "Says no: the within-model part is a weighted average, so the total can be below the variance of the most uncertain model. For example, equal means and variances $4$ and $100$ with equal weights give $52$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "gp-regression--explain-error-bars-widen": {
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "asserts-without-the-chain",
+      "description": "States that GPs are 'less certain far from data' without tracing kernel decay → weak correlation → little variance reduction.",
+      "weight": 2
+     }
+    ],
+    "elements": [
+     {
+      "id": "kernel-decays",
+      "description": "A decaying kernel means a far-away point is only weakly correlated with every observation.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "weak-correlation-means-little-subtracted",
+      "description": "The posterior variance subtracts a term built from those correlations, so with weak correlation almost nothing is subtracted and the variance returns to the prior.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "near-points-pinned-down",
+      "description": "Near an observation the correlation is strong and the subtraction is large, so the variance of $f$ becomes small: at a training point it is below the noise variance $\\sigma^2$, and it approaches $0$ when noise is small or many points are nearby.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "gp-classification--x-apply-shrink": {
+   "stem": "A GP classifier uses the probit link $p(y = 1 \\mid f) = \\Phi(f)$. At a test point the latent value has approximate posterior $f \\sim \\mathcal{N}(2, 3)$, where $3$ is the variance. Averaging over $f$ gives $p(y = 1) = \\Phi\\left(\\mu/\\sqrt{1 + s^2}\\right)$. Using $\\Phi(0.5) = 0.691$, $\\Phi(1) = 0.841$ and $\\Phi(2) = 0.977$, find $p(y = 1)$. Give $3$ decimal places.",
+   "answerKey": 0.841,
+   "tolerance": 0.002,
+   "expectedSeconds": 60
+  },
+  "graphs--explain-graph-not-unique": {
+   "stem": "Two different directed acyclic graphs can represent the same set of conditional independences. Explain why this means ‘the graph’ for a distribution is not always unique, and what is preserved across such graphs.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "multiple-graphs",
+      "description": "States that more than one directed graph can encode the same independences (Markov equivalence), for example $A \\to B \\to C$ and $A \\leftarrow B \\leftarrow C$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "independence-preserved",
+      "description": "States that the implied set of conditional independences is the same across the equivalent graphs.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "caution",
+      "description": "Notes that equivalent graphs join the same pairs of nodes and have the same unshielded colliders, so only some arrow directions can differ.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "directed-vs-undirected-graphs--a1": {
+   "stem": "A directed graph has $\\text{Rain} \\to \\text{WetGrass}$ and $\\text{Sprinkler} \\to \\text{WetGrass}$, and no other edges. Which distributions does the graph tell you to specify, and how do you combine them to compute $P(\\text{WetGrass})$?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "factors",
+      "description": "Names the factors $P(R)$, $P(S)$ and $P(W \\mid R, S)$ for rain, sprinkler and wet grass.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "marginalise",
+      "description": "Sums over both parents: $P(W) = \\sum_{r, s} P(W \\mid r, s)P(r)P(s)$. A clear description in words is enough.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "conditional-independence-d-separation--x-apply-explaining-away-2": {
+   "stem": "$A$ and $B$ are independent fair coins with values $0$ and $1$, and $C = 1$ exactly when at least one of them is $1$. What is $P(A = 1 \\mid C = 1, B = 1)$?"
+  },
+  "conditional-independence-d-separation--x-apply-blocked": {
+   "stem": "A DAG has edges $A \\to B$, $A \\to C$, $B \\to D$ and $C \\to D$, so two undirected paths connect $A$ and $D$. After conditioning on $\\lbrace B, C \\rbrace$, how many of these two paths remain open?"
+  },
+  "causal-dags--x-apply-berkson-2": {
+   "stem": "$A$ and $B$ are independent and each equals $1$ with probability $0.5$, otherwise $0$. A student is admitted if $A = 1$ or $B = 1$. Among admitted students, what is $P(A = 1 \\mid B = 0)$?"
+  },
+  "causal-dags--x-apply-do-sim": {
+   "stem": "A structural model has $Z \\sim \\text{Bernoulli}(0.5)$, $X = Z$ and $Y = 2X + 3Z$. What is $\\mathbb{E}[Y \\mid do(X = 1)] - \\mathbb{E}[Y \\mid do(X = 0)]$?"
+  },
+  "backdoor-adjustment--transfer-simpson": {
+   "stem": "A treatment succeeds with probability $0.9$ in mild cases and $0.4$ in severe cases. Without it, the success rates are $0.8$ (mild) and $0.3$ (severe). Doctors give the treatment mostly to severe cases: $80\\%$ of treated patients and $20\\%$ of untreated patients are severe. Compute the naive difference $P(\\text{success} \\mid \\text{treated}) - P(\\text{success} \\mid \\text{untreated})$."
+  },
+  "backdoor-adjustment--x4-apply-naive": {
+   "stem": "For units with $X = x$, the outcome rates are $P(y \\mid x, z = 1) = 0.9$ and $P(y \\mid x, z = 0) = 0.5$. Among these units, $P(z = 1 \\mid x) = 0.8$. What is the naive $P(y \\mid x)$?"
+  },
+  "backdoor-adjustment--x4-apply-bias": {
+   "stem": "A binary confounder $Z$ satisfies the backdoor criterion, with $P(z = 1) = 0.4$ overall but $P(z = 1 \\mid x) = 0.8$ among units with $X = x$. The outcome rates are $P(y \\mid x, z = 1) = 0.9$ and $P(y \\mid x, z = 0) = 0.5$. What is the confounding bias $P(y \\mid x) - P(y \\mid do(x))$?",
+   "expectedSeconds": 120
+  },
+  "mediation-analysis--x4-apply-proportion": {
+   "stem": "In a linear mediation model without interaction, $X \\to M$ has coefficient $a = 0.5$, $M \\to Y$ has coefficient $b = 0.4$, and the direct effect of $X$ on $Y$ is $c' = 0.3$. What proportion of the total effect is mediated?"
+  },
+  "markov-random-fields--x4-apply-gibbs": {
+   "stem": "An Ising spin $s \\in \\lbrace -1, +1 \\rbrace$ has two neighbours, both $+1$. Each edge contributes a factor $e^{Jss'}$ with $J = 1$, and there is no external field. What is $P(s = +1 \\mid \\text{neighbours})$? Give $3$ decimal places."
+  },
+  "mrf--transfer-chain-as-mrf": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "graph-shape",
+      "description": "Identifies the graph: a path $X_1 - X_2 - \\cdots - X_n$, where each node is joined only to its immediate predecessor and successor.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "property-mapping",
+      "description": "Connects the graph to the Markov property: $X_i$ separates the earlier nodes from the later ones, so given the present the future is independent of the past. Any valid argument counts, including one from the factorisation into pairwise factors.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "cliques-are-edges",
+      "description": "Notes that a path's largest cliques are its edges, so the joint is a product of pairwise factors, which the transition probabilities supply.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "mrf--explain-log-linear-form": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "guarantees-positivity",
+      "description": "The exponential makes every potential positive automatically, with no constraint needed on the weights $w_c$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "easy-gradients",
+      "description": "The log of the joint is linear in the weights minus the log partition function, so with fully observed data the log-likelihood is concave, or has the simple gradient “observed minus expected features”. Either point earns credit. The expected features may still be expensive to compute, so an answer need not claim that training is cheap.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "generalizes",
+      "description": "Notes that this is the exponential-family form, or that weights can be shared across cliques so far fewer parameters are needed than in a full table.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   },
+   "stem": "The potentials of a Markov random field are often written as $\\psi_c(\\mathbf{x}_c) = \\exp(\\mathbf{w}_c \\cdot \\mathbf{f}_c(\\mathbf{x}_c))$, the “log-linear” form. Explain what this buys over an arbitrary table of non-negative values."
+  },
+  "markov-random-fields--x4-explain-markov-props": {
+   "stem": "State the pairwise, local and global Markov properties of an undirected graph. Which of them imply which others, and when are all three equivalent?"
+  },
+  "mrf--transfer-ising-phase-transition": {
+   "stem": "The Ising model on a two-dimensional grid is a pairwise binary MRF. In the limit of an infinite grid it has a phase transition: as the coupling strength crosses a critical value, correlations that were short-range become long-range. Explain, at the level of the graphical model, why stronger pairwise coupling alone, with no change to the graph, can change how information spreads across the whole grid.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "local-vs-global",
+      "description": "Explains that each factor is still local, but the effects of many local couplings compound along the many paths through the grid, so above a threshold they produce long-range correlation.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "why-not-obvious",
+      "description": "Notes that the correlation between two distant nodes depends on the whole model and cannot be read off single edges.",
+      "weight": 2,
+      "required": false
+     },
+     {
+      "id": "real-world-analogue",
+      "description": "Offers an example, such as ferromagnetism or consensus forming in a network of opinions.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "markov-random-fields--x4-apply-ising-agree": {
+   "stem": "Two Ising spins $s_1, s_2 \\in \\lbrace -1, +1 \\rbrace$ have joint probability proportional to $e^{Js_1s_2}$ with $J = 1$. What is $P(s_1 = s_2)$? Give $4$ decimal places."
+  },
+  "graphical-lasso--x4-explain-diag": {
+   "stem": "The graphical lasso maximises $\\log\\det\\boldsymbol{\\Theta} - \\operatorname{tr}(\\mathbf{S}\\boldsymbol{\\Theta}) - \\lambda\\sum_{i,j}|\\Theta_{ij}|$, with the diagonal entries included in the penalty. How do the diagonal entries of the estimated covariance $\\mathbf{W} = \\hat{\\boldsymbol{\\Theta}}^{-1}$ compare with those of $\\mathbf{S}$, and why?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "diag",
+      "description": "States $W_{ii} = S_{ii} + \\lambda$ and justifies it from the stationarity condition: $\\Theta_{ii} > 0$, so the penalty has derivative $\\lambda$ and $W_{ii} - S_{ii} - \\lambda = 0$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "effect",
+      "description": "Notes that this inflates the variance estimates, which is why some implementations leave the diagonal unpenalised.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "joint-graphical-lasso--x4-transfer-tuning": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "criterion",
+      "description": "Names a sound selection method and says what it measures. Any one is enough: AIC, BIC or extended BIC summed over classes, cross-validated likelihood, or stability selection.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "grid",
+      "description": "Notes that the two parameters are searched together, for example over a grid of $(\\lambda_1, \\lambda_2)$, or that one inspects how shared and differing edges change.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "joint-graphical-lasso--x4-transfer-prox2": {
+   "stem": "In the ADMM algorithm for the fused graphical lasso with two classes, one edge requires minimising $\\frac{\\rho}{2}\\left[(z_1 - a_1)^2 + (z_2 - a_2)^2\\right] + \\lambda_1(|z_1| + |z_2|) + \\lambda_2|z_1 - z_2|$ over $z_1$ and $z_2$. Describe the closed-form solution.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "fuse",
+      "description": "Handles the fused term: if $|a_1 - a_2| \\le 2\\lambda_2/\\rho$, both values become their average; otherwise each moves towards the other by $\\lambda_2/\\rho$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "lasso",
+      "description": "Then soft-thresholds each value by $\\lambda_1/\\rho$. An equivalent case-by-case solution also earns full credit.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "markov-chains--e1": {
+   "stem": "A finite Markov chain is irreducible and aperiodic. How do the eigenvalues of its transition matrix govern how fast it converges to its stationary distribution?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "The eigenvalue $1$ belongs to the stationary distribution; the others have magnitude below $1$ and their contributions decay like powers of the eigenvalue. The largest of these magnitudes sets the rate: close to $1$ means slow mixing, close to $0$ means fast mixing.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "markov-chains--x4-apply-return": {
+   "stem": "A two-state Markov chain has $P(0 \\to 1) = 0.3$ and $P(1 \\to 0) = 0.1$. Starting from state $1$, what is the expected number of steps until the chain is next in state $1$? Give $4$ decimal places."
+  },
+  "hmm--transfer-baum-welch-alternation": {
+   "stem": "HMM parameter learning alternates between inferring, for the current parameters, a distribution over which hidden state sequence generated the data, and then re-estimating the transition and emission probabilities as if those inferred quantities were observed counts. Explain why this alternation, rather than solving for the maximum in closed form, is used, and what in principle guarantees each round does not make the fit worse.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "why-necessary",
+      "description": "Explains that the states are never observed, so the log-likelihood is the log of a sum over hidden paths. The parameters are coupled inside that sum and there is no closed-form maximiser, whereas with known states the estimates would be simple normalised counts. Claiming that the likelihood itself cannot be computed is wrong: the forward algorithm computes it.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "guarantee",
+      "description": "Explains that each round maximises a lower bound on the log-likelihood that touches it at the current parameters, so raising the bound cannot lower the true likelihood.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "name",
+      "description": "Names this the Baum–Welch algorithm, or EM.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "hmm--apply-forward-recursion-setup": {
+   "stem": "Write the recursive step of the forward algorithm: given $\\alpha_t(i)$ for every state $i$ at time $t$, express $\\alpha_{t+1}(j)$ in terms of it. Say what the sum and the emission factor each do."
+  },
+  "hmm--x4-apply-filter": {
+   "stem": "A two-state HMM is equally likely to start in state $1$ or state $2$. State $1$ emits the symbol $o$ with probability $0.8$, and state $2$ emits it with probability $0.2$. The first observation is $o$. What is $P(s_1 = 1 \\mid o_1 = o)$?"
+  },
+  "mixture-models-and-latent-variables--x-apply-responsibility": {
+   "stem": "A two-component mixture has weights $0.25$ and $0.75$. At a point $x$ the component densities are $0.4$ and $0.1$. What is the posterior probability (responsibility) of component $1$ at $x$? Give $3$ decimal places.",
+   "answerKey": 0.571,
+   "tolerance": 0.002
+  },
+  "mixture-models-and-latent-variables--x4-apply-resp-mid": {
+   "stem": "A variable $X$ has the mixture density $0.3N(0, 1) + 0.7N(2, 1)$. What is the responsibility of the first component at $x = 1$?"
+  },
+  "mixtures--apply-three-component-responsibility": {
+   "stem": "A box holds coins of three types in proportions $0.2$, $0.3$ and $0.5$, with heads probabilities $0.1$, $0.5$ and $0.9$. You draw a coin at random, flip it once and see heads. What is the probability that the coin was the first type? Give $4$ decimal places.",
+   "answerKey": 0.0323,
+   "tolerance": 0.01
+  },
+  "mixture-models-and-latent-variables--x4-apply-resp0": {
+   "stem": "A variable $X$ has the mixture density $0.3N(0, 1) + 0.7N(2, 1)$. What is the responsibility of the first component at $x = 0$? Give $3$ decimal places."
+  },
+  "mixture-models-and-latent-variables--x4-apply-var": {
+   "stem": "A variable $X$ has the mixture density $0.3N(0, 1) + 0.7N(2, 1)$. What is the variance of $X$?"
+  },
+  "mixtures--explain-choosing-k": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "monotone-in-k",
+      "description": "Explains that a $(K + 1)$-component mixture contains every $K$-component one (duplicate a component, or give one zero weight), so adding components can never lower the maximised likelihood and always favours a larger $K$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "remedy",
+      "description": "Names a penalised or held-out criterion, such as BIC, AIC or cross-validated likelihood.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "em--transfer-hard-em-vs-soft-em": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "loses-monotonicity",
+      "description": "Explains that the hard assignment is not the exact posterior, so the lower bound no longer touches the observed-data log-likelihood at the current parameters. The guarantee that this likelihood never decreases is lost.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "practical-note",
+      "description": "Notes that hard EM still climbs a different objective, the likelihood of the data with the assignments, or that it can still be useful in practice.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "em-algorithm--x4-apply-sigma": {
+   "stem": "In a Gaussian mixture, the data are $1$, $5$, $2$, $6$ and the responsibilities of component $1$ are $0.9$, $0.2$, $0.7$, $0.2$. The M-step has already given $\\mu_1 = 2.25$. What is the updated variance of component $1$? Give $4$ decimal places."
+  },
+  "em--explain-generalises-beyond-mixtures": {
+   "stem": "EM is presented via mixture models, but it applies to any latent-variable model. Explain what property of a model is actually required for EM to be applicable, independent of what the latent variable represents. Give one example of such a model that is not a mixture."
+  },
+  "em-algorithm--x4-apply-mu": {
+   "stem": "In a Gaussian mixture, the data are $1$, $5$, $2$, $6$ and the responsibilities of component $1$ are $0.9$, $0.2$, $0.7$, $0.2$. What is the updated mean $\\mu_1$ after the M-step?"
+  },
+  "em--apply-convergence-check": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "criterion",
+      "description": "States a workable criterion: stop when the increase in the observed-data log-likelihood between iterations falls below a small threshold. Combining this with a check on the parameters is also fine.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "why-params-insufficient",
+      "description": "Gives one valid reason: the size of a parameter change depends on its units or parametrisation; parameters can drift along a flat direction while the fit barely changes; or EM can take tiny steps while still far from the maximum.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "variational-inference-elbo--t1": {
+   "stem": "How is the EM algorithm a special case of variational inference? Say what the E-step and the M-step each do to the ELBO.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "The E-step maximises the ELBO over $q$ by setting $q(\\mathbf{Z})$ to the exact posterior under the current parameters, and the M-step maximises the ELBO over the model parameters with $q$ held fixed. Variational inference is the general case, where $q$ may be restricted to a simpler family.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "laplace-approximation--x4-apply-beta-var": {
+   "stem": "A log posterior is $7\\log\\theta + 3\\log(1 - \\theta) + c$ for $0 < \\theta < 1$. What variance does the Laplace approximation give? Give $4$ decimal places."
+  },
+  "bayesian-inference--b-transfer-evidence": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Within one model $p(y)$ is a constant that only rescales the posterior; across models it is the probability each model assigned to the data, which drives Bayes factors.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "It is an integral of likelihood times prior over the whole parameter space, usually with no closed form. In many dimensions the integrand is concentrated in a small region, so a grid is too large and draws from the prior mostly miss it. Any one of these reasons is enough.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "bayesian-inference--b-weight": {
+   "stem": "The prior is $\\mu \\sim N(0, 1)$. You see $4$ independent observations from $N(\\mu, 1)$, with sample mean $2$. The posterior mean is a weighted average of the prior mean and the sample mean. What weight does it put on the sample mean?"
+  },
+  "bayesian-inference--b-normal-var": {
+   "stem": "The prior is $\\mu \\sim N(0, 1)$. You see $4$ independent observations from $N(\\mu, 1)$, with sample mean $2$. What is the posterior variance of $\\mu$?"
+  },
+  "prior-selection--b-sensitivity": {
+   "stem": "You observe $7$ heads in $10$ tosses. How much larger is the posterior mean of the heads probability under a $\\mathrm{Beta}(1, 1)$ prior than under a $\\mathrm{Beta}(10, 10)$ prior?",
+   "expectedSeconds": 60
+  },
+  "prior-selection--b-transfer-marginalisation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Gives one valid example of a prior that looks non-informative but causes trouble. Examples: flat priors on many normal means (Stein), the joint Jeffreys prior for a multivariate normal, a flat prior on a hierarchical variance, a flat prior that is strongly informative on a transformed scale, or an improper prior in a Bayes factor. Any other correct example counts.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Explains the mechanism: why this prior gives a poor, paradoxical or improper result in that example.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "conjugate-priors--x-apply-gamma-rate": {
+   "stem": "A Poisson rate has a $\\mathrm{Gamma}(\\text{shape } 2, \\text{rate } 1)$ prior. You observe the counts $3, 5, 4$. What is the rate parameter of the posterior?"
+  },
+  "conjugate-priors--x4-transfer-limits": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "limits",
+      "description": "Names a real limitation, such as a restricted prior shape (for example one mode or fixed tail behaviour), unintended information in the prior, or the fact that many likelihoods have no convenient conjugate prior.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "relax",
+      "description": "Gives a valid way to relax them. The standard one is a mixture of conjugate priors, whose posterior is a reweighted mixture. Conditional conjugacy with Gibbs sampling, or another workable approximation, also counts.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "conjugate-priors--x-apply-beta-update-b": {
+   "stem": "Prior $\\mathrm{Beta}(2, 2)$; you observe $7$ successes and $3$ failures. What is the second parameter $\\beta$ of the posterior?"
+  },
+  "conjugate-priors--x4-apply-normal-var": {
+   "stem": "Prior $\\mu \\sim N(0, 1)$; $n = 4$ observations from $N(\\mu, 1)$ with sample mean $2$. What is the posterior variance of $\\mu$?"
+  },
+  "credible-intervals--b-exp-et": {
+   "stem": "The posterior of $\\theta$ is $\\mathrm{Exponential}$ with rate $2$. What is the upper end of the $95\\%$ equal-tailed credible interval (to $4$ decimals)?"
+  },
+  "credible-intervals--b-normal-lower": {
+   "stem": "The posterior is normal with mean $1.6$ and variance $0.2$. What is the lower end of the $95\\%$ equal-tailed credible interval (to $2$ decimals)?"
+  },
+  "credible-intervals--b-exp-hpd": {
+   "stem": "The posterior of $\\theta$ is $\\mathrm{Exponential}$ with rate $2$. Its $95\\%$ HPD interval is $[0, q]$. What is $q$ (to $4$ decimals)?"
+  },
+  "posterior-predictive-checks--b-explain-pit": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "For each held-out observation, compute $u_i = P(\\tilde{y}_i \\le y_i \\mid \\text{training data})$, the predictive CDF at the observed value.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "If the model is calibrated, the $u_i$ are uniform (for continuous data), so departures from uniformity reveal miscalibration.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "shapes",
+      "description": "A U-shape means predictions that are too narrow; a hump means predictions that are too wide.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "posterior-predictive-checks--b-two": {
+   "stem": "The posterior for a coin’s heads probability is $\\mathrm{Beta}(9, 5)$. What is the probability that the next two tosses are both heads (to $4$ decimals)?"
+  },
+  "posterior-predictive-checks--b-poisson-zero": {
+   "stem": "A Poisson rate has posterior $\\mathrm{Gamma}(\\text{shape } a = 12, \\text{rate } b = 4)$. For a new count, what is $P(\\tilde{y} = 0) = (b/(b + 1))^a$ (to $4$ decimals)?"
+  },
+  "posterior-predictive-checks--b-poisson-var": {
+   "stem": "A Poisson rate has posterior $\\lambda \\sim \\mathrm{Gamma}(\\text{shape } 12, \\text{rate } 4)$. The predictive distribution of a new count is negative binomial with variance $\\mathbb{E}\\lambda + \\operatorname{Var}\\lambda$. What is this variance?"
+  },
+  "hierarchical-bayesian-models--b-transfer-stein": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "With $\\theta_j \\sim N(\\mu, \\tau^2)$ and $\\bar{y}_j \\sim N(\\theta_j, \\sigma^2)$, the posterior mean shrinks $\\bar{y}_j$ towards $\\mu$ by the factor $B = \\sigma^2/(\\sigma^2 + \\tau^2)$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Estimating $B$ from the data (empirical Bayes) gives the James–Stein estimator.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "dominance",
+      "description": "It dominates the MLE in total squared error for at least $3$ groups when shrinking to a fixed point, and at least $4$ when shrinking to the estimated grand mean.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "hierarchical-bayesian-models--b-shrink-large": {
+   "stem": "A group has $n_j = 36$ observations with mean $\\bar{y}_j = 80$ and within-group variance $\\sigma^2 = 100$. The group means have population mean $\\mu = 70$ and variance $\\tau^2 = 25$. What is the posterior mean of $\\theta_j$ (to $2$ decimals)?"
+  },
+  "hierarchical-bayesian-models--b-eight-post": {
+   "stem": "A school’s estimate is $\\bar{y}_j = 28$ with standard error $15$. The population of schools has mean $\\mu = 8$ and SD $\\tau = 5$. What is the posterior mean of the school’s effect?"
+  },
+  "bayes-factors--b-post-prob-three": {
+   "stem": "Three models have prior probabilities $0.5$, $0.25$, $0.25$ and marginal likelihoods $0.02$, $0.08$, $0.04$. What is the posterior probability of the second model?",
+   "answerKey": 0.5,
+   "tolerance": 0.001
+  },
+  "bayes-factors--b-coin-bf": {
+   "stem": "You see $9$ heads in $10$ tosses. $M_0$ says $\\theta = 0.5$; $M_1$ puts a uniform prior on $\\theta$. What is $\\mathrm{BF}_{10}$ (to $2$ decimals)?",
+   "expectedSeconds": 90
+  },
+  "bayes-factors--b-sequential": {
+   "stem": "A first dataset gives a Bayes factor of $3$ for $M_1$ over $M_0$. A second, independent dataset gives $4$, computed with each model’s posterior from the first dataset as its prior. What is the Bayes factor for both datasets together?"
+  },
+  "exchangeability--b-polya-rb": {
+   "stem": "An urn starts with $1$ red and $1$ blue ball. Each drawn ball is returned with another of its colour. What is $P(\\text{red, then blue})$ (to $4$ decimals)?"
+  },
+  "exchangeability--b-cov": {
+   "stem": "Given $\\theta \\sim \\mathrm{Beta}(2, 2)$, the variables $X_1, X_2$ are independent $\\mathrm{Bernoulli}(\\theta)$. What is $\\operatorname{Cov}(X_1, X_2) = \\operatorname{Var}(\\theta)$?"
+  },
+  "exchangeability--b-transfer-finite": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Explains that a finite exchangeable sequence need not be a mixture of i.i.d. laws. A valid example or argument is enough, such as the negative correlation in sampling without replacement.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "States the approximate version (Diaconis–Freedman): if the $n$ variables are the start of an exchangeable sequence of length $N$, their law is close to a mixture of i.i.d. laws when $N$ is much larger than $n$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "rate",
+      "description": "Gives a rate in total variation: $O(n/N)$ for a finite state space, or $O(n^2/N)$ in general.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "exchangeability--b-polya-rrr": {
+   "stem": "An urn starts with $1$ red and $1$ blue ball. Each drawn ball is returned with another of its colour. What is $P(\\text{red, red, red})$?"
+  },
+  "exchangeability--b-explain-corr": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Writes $\\operatorname{Var}(\\sum_i X_i) = n\\sigma^2 + n(n - 1)\\rho\\sigma^2 \\ge 0$, or uses an equivalent argument such as the eigenvalue $\\sigma^2(1 + (n - 1)\\rho)$ of the covariance matrix.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Divides by $n\\sigma^2 > 0$ to get $1 + (n - 1)\\rho \\ge 0$ and rearranges to the bound.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "limit",
+      "description": "Notes that $n \\to \\infty$ forces $\\rho \\ge 0$.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "exchangeability--b-corr": {
+   "stem": "Given $\\theta \\sim \\mathrm{Beta}(2, 2)$, the variables $X_1, X_2$ are independent $\\mathrm{Bernoulli}(\\theta)$, so $\\operatorname{Var}(X_1) = 0.25$. What is $\\operatorname{corr}(X_1, X_2)$?"
+  },
+  "bayesian-inverse-problems--b-model-error": {
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Widen the posterior, because the model is less certain",
+     "correct": false,
+     "misconception": {
+      "id": "bayesian-inverse-problems--b-model-error--panel-1",
+      "description": "The likelihood does not know about the model error, so nothing widens the posterior.",
+      "blameConceptId": "bayesian-inverse-problems"
+     }
+    },
+    {
+     "id": "choice-2",
+     "text": "Make the posterior biased and overconfident",
+     "correct": true
+    },
+    {
+     "id": "choice-3",
+     "text": "Leave the posterior centred correctly, because model errors average out",
+     "correct": false,
+     "misconception": {
+      "id": "bayesian-inverse-problems--b-model-error--panel-3",
+      "description": "Model error is systematic, so it does not average out like independent noise.",
+      "blameConceptId": "bayesian-inverse-problems"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Matter less and less as more data arrive",
+     "correct": false,
+     "misconception": {
+      "id": "bayesian-inverse-problems--b-model-error--panel-4",
+      "description": "More data narrow the posterior around a biased value.",
+      "blameConceptId": "bayesian-inverse-problems"
+     }
+    }
+   ]
+  },
+  "linear-gaussian-inverse-problems--b-var2": {
+   "stem": "Prior $u \\sim N(1, 4)$, $y = u + \\eta$ with $\\eta \\sim N(0, 1)$, and $y = 3$. What is the posterior variance of $u$?"
+  },
+  "linear-gaussian-inverse-problems--b-postvar-strong": {
+   "stem": "A linear inverse problem $\\mathbf{y} = \\mathbf{A}\\mathbf{u} + \\boldsymbol{\\eta}$ has noise covariance $\\sigma^2\\mathbf{I}$ with $\\sigma^2 = 0.01$ and prior covariance $\\tau^2\\mathbf{I}$ with $\\tau^2 = 1$. What is the posterior variance along a singular direction of $\\mathbf{A}$ with singular value $s = 1$ (to $4$ decimals)?"
+  },
+  "linear-gaussian-inverse-problems--b-cov12": {
+   "stem": "Prior $\\mathbf{u} \\sim N(\\mathbf{0}, \\mathbf{I}_2)$; you observe $y = u_1 + u_2 + \\eta$ with $\\eta \\sim N(0, 1)$. What is the posterior covariance of $u_1$ and $u_2$ (to $4$ decimals)? Use $\\mathbf{C} = \\mathbf{C}_0 - \\mathbf{K}\\mathbf{A}\\mathbf{C}_0$ with $\\mathbf{K} = [1/3, 1/3]^\\top$."
+  },
+  "linear-gaussian-inverse-problems--b-mean": {
+   "stem": "Prior $u \\sim N(0, 1)$ and $y = 2u + \\eta$ with $\\eta \\sim N(0, 1)$. You observe $y = 3$. What is the posterior mean of $u$?"
+  },
+  "linear-gaussian-inverse-problems--b-gain-num": {
+   "stem": "Prior $u \\sim N(0, 1)$ and $y = 2u + \\eta$ with $\\eta \\sim N(0, 1)$. What is the Kalman gain?"
+  },
+  "pcn-mcmc--b-explain-reversible": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "If $u \\sim N(0, C_0)$ and $\\xi \\sim N(0, C_0)$ independently, then $v = \\sqrt{1 - \\beta^2}u + \\beta\\xi$ is Gaussian with mean $0$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Its covariance is $(1 - \\beta^2)C_0 + \\beta^2C_0 = C_0$, so $v \\sim N(0, C_0)$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "reversible",
+      "description": "Notes that $(u, v)$ is jointly symmetric, so the proposal is also reversible for the prior.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "pcn-mcmc--b-var-meaning": {
+   "stem": "The prior is $N(0, 1)$, and $u$ and $\\xi$ are independent draws from it. The pCN proposal $v = 0.8u + 0.6\\xi$ has variance $0.64 + 0.36 = 1$. What does this show?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "The proposal adds variance to the chain at every step",
+     "correct": false,
+     "misconception": {
+      "id": "pcn-mcmc--b-var-meaning--panel-1",
+      "description": "That is the random walk; the factor $0.8$ removes exactly the variance that the noise adds.",
+      "blameConceptId": "pcn-mcmc"
+     }
+    },
+    {
+     "id": "choice-2",
+     "text": "Every proposal is accepted, whatever the data",
+     "correct": false,
+     "misconception": {
+      "id": "pcn-mcmc--b-var-meaning--panel-2",
+      "description": "Preserving the prior removes the prior terms only; the change in misfit still decides acceptance.",
+      "blameConceptId": "pcn-mcmc"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "The proposal is independent of $u$",
+     "correct": false,
+     "misconception": {
+      "id": "pcn-mcmc--b-var-meaning--panel-3",
+      "description": "The marginal variance is $1$, but $v$ still has correlation $0.8$ with $u$.",
+      "blameConceptId": "pcn-mcmc"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "The proposal preserves the prior distribution",
+     "correct": true
+    }
+   ]
+  },
+  "ensemble-kalman-inversion--b-update": {
+   "stem": "An ensemble has parameters $1, 2, 3$ with predictions $2, 4, 6$. The noise variance is $\\Gamma = 1$ and the observation is $y = 5$ (ignore perturbations). Covariances use the divisor $J - 1$. After one EKI update, what is the new value of the member with $u = 1$?"
+  },
+  "approximate-bayesian-computation--b-accept-prob": {
+   "stem": "Exact-match rejection ABC is run on data of $2$ successes in $2$ Bernoulli trials. For a proposal $\\theta = 0.2$, what is the probability that the simulated data set is accepted?"
+  },
+  "approximate-bayesian-computation--b-explain-wide": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Accepted $\\theta$ need only produce data near $y$, so parameters that rarely produce $y$ exactly but often come close are accepted too. Equivalently, the likelihood is replaced by its average over data sets within $\\varepsilon$ of $y$, which is flatter.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Notes that a smaller $\\varepsilon$ or regression adjustment reduces the extra spread.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "beta-binomial-model--b-pred-one": {
+   "stem": "The posterior for a success probability is $\\mathrm{Beta}(8, 22)$. What is the predictive probability of exactly $1$ success in the next $2$ trials? Give $4$ decimal places."
+  },
+  "beta-binomial-model--b-pred-mean": {
+   "stem": "The posterior for a success probability is $\\mathrm{Beta}(8, 22)$. What is the predictive mean number of successes in the next $10$ trials? Give $3$ decimal places."
+  },
+  "gamma-poisson-model--b-elicit-b": {
+   "stem": "An expert’s prior for a Poisson rate $\\lambda$ is $\\mathrm{Gamma}(\\alpha, \\beta)$, with $\\beta$ the rate parameter. It has mean $4$ and standard deviation $2$. What is $\\beta$?"
+  },
+  "gamma-poisson-model--b-mode": {
+   "stem": "The posterior for a Poisson rate is $\\mathrm{Gamma}(23, 6)$, with $6$ the rate parameter. What is its mode? Give $4$ decimal places."
+  },
+  "normal-normal-model--b-mean": {
+   "stem": "Prior $\\mu \\sim N(100, 10^2)$; $n = 9$ observations with known $\\sigma = 15$ have sample mean $\\bar{y} = 110$. What is the posterior mean?"
+  },
+  "normal-normal-model--b-transfer-conflict": {
+   "stem": "The prior on a mean is $N(0, 1)$, but the data give $\\bar{y} = 10$ with standard error $1$. What does the normal model’s posterior do, and what would a Student-$t$ prior with $3$ degrees of freedom do instead?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The normal posterior is centred at the precision-weighted compromise, here $5$, a value that neither the prior nor the data supports.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "A heavy-tailed prior has bounded influence when it conflicts with the data, so the posterior moves close to $10$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "normal-normal-model--b-var-2": {
+   "stem": "Prior $\\mu \\sim N(50, 25)$, where $25$ is the variance; $n = 4$ observations with known variance $\\sigma^2 = 100$. What is the posterior variance of $\\mu$?"
+  },
+  "normal-normal-model--b-sd": {
+   "stem": "Prior $\\mu \\sim N(100, 10^2)$; $n = 9$ observations with known $\\sigma = 15$. What is the posterior standard deviation of $\\mu$? Give $4$ decimal places."
+  },
+  "normal-normal-model--b-t-upper": {
+   "stem": "Normal data with unknown mean and variance have $\\bar{y} = 20$, $s = 4$ and $n = 16$. Under the noninformative prior $p(\\mu, \\sigma^2) \\propto 1/\\sigma^2$, and with $t_{15, 0.975} = 2.131$, what is the upper end of the $95\\%$ credible interval for $\\mu$? Give $3$ decimal places."
+  },
+  "posterior-predictive-distribution--b-sd": {
+   "stem": "The posterior is $\\mu \\sim N(108, 20)$ and a new observation is $\\tilde{y} \\sim N(\\mu, 225)$, where $20$ and $225$ are variances. What is the predictive standard deviation of $\\tilde{y}$? Give $4$ decimal places."
+  },
+  "empirical-bayes--b-js-est": {
+   "stem": "James–Stein shrinkage toward $0$ is applied to $p = 10$ observed means with $\\sigma^2 = 1$ and $\\|\\mathbf{y}\\|^2 = 40$. What is the estimate of the component with $y_1 = 3$?"
+  },
+  "parametric-empirical-bayes--explain-why-p3": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Gives a valid reason why the threshold falls at $p \\ge 3$. Accept a risk argument (the risk saving involves $(p - 2)$ and a finite $\\mathbb{E}[1/\\lVert\\mathbf{y}\\rVert^2]$), a geometric argument ($\\lVert\\mathbf{y}\\rVert^2$ overstates $\\lVert\\boldsymbol{\\theta}\\rVert^2$ by about $p\\sigma^2$, and only with enough dimensions does this outweigh the cost of shrinking), or another correct argument.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "States the risk saving explicitly for $p \\ge 3$: $(p - 2)^2\\sigma^4\\mathbb{E}[1/\\lVert\\mathbf{y}\\rVert^2]$.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "empirical-bayes-rates-and-proportions--apply-rank-b": {
+   "stem": "With a $\\text{Beta}(4, 16)$ prior, a unit has $40$ successes in $100$ trials. Compute its posterior mean. Give $4$ decimal places.",
+   "tolerance": 0.001
+  },
+  "empirical-bayes-rates-and-proportions--apply-weight-own": {
+   "stem": "With a $\\text{Beta}(2, 8)$ prior, a unit has $3$ successes in $10$ trials. Its posterior mean is a weighted average of the prior mean and the unit’s own proportion. What is the weight on the unit’s own proportion?"
+  },
+  "robbins-formula--apply-posterior-var": {
+   "tolerance": 0.002
+  },
+  "tweedies-formula--apply-mixture-6": {
+   "stem": "The prior on $\\mu$ puts mass $0.9$ at $0$ and mass $0.1$ on $\\mathcal{N}(0, 9)$, and $z \\mid \\mu \\sim \\mathcal{N}(\\mu, 1)$. Compute $\\mathbb{E}[\\mu \\mid z = 6]$. Give $3$ decimal places."
+  },
+  "tweedies-formula--apply-mixture-limit": {
+   "stem": "The prior on $\\mu$ puts mass $0.9$ at $0$ and mass $0.1$ on $\\mathcal{N}(0, 9)$, and $z \\mid \\mu \\sim \\mathcal{N}(\\mu, 1)$. For very large $z$ the Tweedie estimate of $\\mu$ approaches:"
+  },
+  "tweedies-formula--apply-lindsey-var": {
+   "stem": "Lindsey’s method fits $l(z) = \\beta_0 + \\beta_1 z + \\beta_2 z^2$ to the log marginal density, with $\\beta_1 = 0.1$ and $\\beta_2 = -0.3$. With $\\sigma^2 = 1$, compute $\\text{Var}(\\mu \\mid z)$."
+  },
+  "tweedies-formula--apply-normal-variance": {
+   "stem": "The marginal distribution of $z$ is $\\mathcal{N}(0, 4)$, where $z \\mid \\mu \\sim \\mathcal{N}(\\mu, 1)$. Use Tweedie’s variance formula to compute $\\text{Var}(\\mu \\mid z)$."
+  },
+  "g-modeling-deconvolution--apply-normal-mean": {
+   "stem": "A prior on the grid $\\lbrace 0, 3 \\rbrace$ has weights $g = [0.8, 0.2]$, and $x \\mid \\theta \\sim \\mathcal{N}(\\theta, 1)$. For $x = 2$, compute $\\mathbb{E}[\\theta \\mid x]$. Give $4$ decimal places."
+  },
+  "g-modeling-deconvolution--apply-loglik-after": {
+   "stem": "A Poisson mixture has prior weights on the grid $\\theta \\in \\lbrace 0, 2 \\rbrace$ and data $x = [0, 0, 1]$. One EM step from $g = [0.5, 0.5]$ gives $g = [0.5872, 0.4128]$. Compute the new log-likelihood $2\\log f(0) + \\log f(1)$, where $f$ is the marginal under the new weights. Give $4$ decimal places.",
+   "tolerance": 0.001
+  },
+  "g-modeling-deconvolution--apply-post-mean-1": {
+   "stem": "A prior puts mass $0.5$ on each of $\\theta = 0$ and $\\theta = 2$, and $x \\mid \\theta \\sim \\text{Poisson}(\\theta)$. What is $\\mathbb{E}[\\theta \\mid x = 1]$?"
+  },
+  "g-modeling-deconvolution--apply-post-mean-0": {
+   "stem": "A prior puts mass $0.5$ on each of $\\theta = 0$ and $\\theta = 2$, and $x \\mid \\theta \\sim \\text{Poisson}(\\theta)$. Compute $\\mathbb{E}[\\theta \\mid x = 0]$. Give $4$ decimal places.",
+   "tolerance": 0.001
+  },
+  "g-modeling-deconvolution--explain-uncertainty": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Proposes a workable method and says how it gives uncertainty. Accept a bootstrap (resample the data or simulate from $\\hat{g}$, refit, and recompute the posterior quantities), delta-method standard errors from the curvature of the penalised likelihood, or a full Bayesian model with a hyperprior on $g$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Notes a limitation, such as that delta-method standard errors do not capture the bias from the penalty.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bayesian-ab-testing--b-transfer-exact": {
+   "stem": "Independent posteriors are $p_A \\sim \\mathrm{Beta}(a_A, b_A)$ and $p_B \\sim \\mathrm{Beta}(a_B, b_B)$, all with integer parameters. Then $P(p_B > p_A)$ can be written as a finite sum. Sketch how this is derived.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Writes the probability as a single integral, such as $P(p_B > p_A) = \\int_0^1 f_A(x)(1 - F_B(x))\\,dx$, and says that for integer $a_B$ the function $1 - F_B$ is a finite sum of terms $x^i(1 - x)^{b_B}$ with $0 \\le i \\le a_B - 1$. The mirrored version, $\\int_0^1 f_B(x)F_A(x)\\,dx$ with $F_A$ expanded, is equally valid.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Integrates term by term, recognising each integral as a Beta function, so the result is a finite sum of Beta-function ratios.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "formula",
+      "description": "Gives the sum, for example $\\sum_{i=0}^{a_B - 1}\\frac{B(a_A + i, b_A + b_B)}{(b_B + i)B(1 + i, b_B)B(a_A, b_A)}$.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bayesian-ab-testing--b-prob": {
+   "stem": "The posterior of $p_B - p_A$ in an A/B test is approximately normal with mean $0.02994$ and standard deviation $0.01528$. What is $P(p_B > p_A \\mid \\text{data})$? Give $3$ decimal places."
+  },
+  "quadrature-rules--x-recall-order": {
+   "choices": [
+    {
+     "id": "c",
+     "text": "$16$",
+     "correct": false,
+     "misconception": {
+      "id": "qr-order-16",
+      "description": "That's Simpson ($O(h^4)$).",
+      "blameConceptId": "quadrature-rules"
+     }
+    },
+    {
+     "id": "a",
+     "text": "$4$",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "$1$",
+     "correct": false,
+     "misconception": {
+      "id": "qr-order-1",
+      "description": "It improves.",
+      "blameConceptId": "quadrature-rules"
+     }
+    },
+    {
+     "id": "b",
+     "text": "$2$",
+     "correct": false,
+     "misconception": {
+      "id": "qr-order-2",
+      "description": "That's first order.",
+      "blameConceptId": "quadrature-rules"
+     }
+    }
+   ]
+  },
+  "gaussian-quadrature--x4-transfer-cc": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "analytic",
+      "description": "For a non-polynomial integrand, exactness on polynomials does not set the error. Clenshaw–Curtis integrates polynomials of degree somewhat above its exactness limit with only a very small error, so for typical functions both errors are governed by how well the function is approximated by polynomials. Any equivalent argument is accepted.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "practical",
+      "description": "Bonus: Clenshaw–Curtis nodes are nested and its weights are computable by FFT, or Gauss shows a clear advantage mainly for very smooth integrands.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "gaussian-quadrature--x-transfer-clenshaw": {
+   "stem": "Compare Gauss–Legendre with Clenshaw–Curtis quadrature, both with $n + 1$ points: what polynomial degree is each exact to, how do they compare in practice, and which one lets you reuse function evaluations when you add points?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "cc",
+      "description": "With $n + 1$ points, Clenshaw–Curtis is exact to degree $n$ (or $n + 1$ when $n$ is even, by symmetry) and Gauss–Legendre to degree $2n + 1$, yet for most functions their accuracy is similar in practice.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "practical",
+      "description": "Clenshaw–Curtis lets you reuse evaluations, because its nodes are nested (for example when $n$ doubles); Gauss–Legendre nodes in general are not.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "monte-carlo-integration--x4-apply-se": {
+   "stem": "For $f(U) = U$ with $U$ uniform on $[0, 1]$, $\\operatorname{Var}(f) = 1/12$. What is the standard error of the Monte Carlo estimate with $n = 100$ samples? Give $4$ decimal places.",
+   "tolerance": 0.005
+  },
+  "monte-carlo-integration--x-apply-relative": {
+   "stem": "You estimate a probability $p = 0.01$ by Monte Carlo with $N = 10{,}000$ samples. What is the relative error, $\\mathrm{SE}/p$? Give $4$ decimal places.",
+   "tolerance": 0.01
+  },
+  "monte-carlo-integration--x4-explain-infinite": {
+   "stem": "What happens to plain Monte Carlo for $\\int_0^1x^{-0.6}\\,dx$, whose integrand has finite integral but infinite variance, and how would you fix it?"
+  },
+  "variance-reduction--x4-apply-antithetic-sq": {
+   "stem": "Let $U$ be uniform on $[0, 1]$ and $f(U) = U^2$. What is $\\operatorname{Var}\\left(\\frac{1}{2}(U^2 + (1 - U)^2)\\right)$? Give $4$ decimal places.",
+   "tolerance": 0.02
+  },
+  "variance-reduction--x4-apply-strat": {
+   "stem": "Let $U$ be uniform on $[0, 1]$. Estimate $\\mathbb{E}[U]$ by averaging one uniform draw from each of $4$ equal strata of $[0, 1]$. What is the variance of this stratified estimator? Give $4$ decimal places.",
+   "tolerance": 0.02
+  },
+  "importance-sampling--x-explain-mixture-proposal": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "mixture",
+      "description": "Describes mixing a tailored proposal $q_0$ with a broad safety component: $q = \\alpha p_0 + (1 - \\alpha)q_0$, where $p_0$ is the target $p$ itself or any heavy-tailed density that covers it.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "bound",
+      "description": "Says that the safety component stops the weights $p/q$ from blowing up where $q_0$ is too thin, which keeps the variance under control. (With $p_0 = p$ they are at most $1/\\alpha$.)",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "importance-sampling--x-apply-defensive": {
+   "stem": "A defensive proposal mixes the target into the proposal: $q = \\alpha p + (1 - \\alpha)q_0$ with $\\alpha = 0.2$. What is the largest possible value of the importance weight $p/q$?"
+  },
+  "importance-sampling--x-transfer-psis": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "psis",
+      "description": "Fits a generalised Pareto distribution to the largest importance weights and replaces them with smoothed values, which stabilises the estimate.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "khat",
+      "description": "$\\hat{k}$ estimates how heavy the tail of the weights is: larger is worse, and values above about $0.7$ mean the estimate should not be trusted. (The weight variance is already infinite for $k > 0.5$; stating this is not required.)",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "importance-sampling--x-apply-rare": {
+   "stem": "To estimate $P(X > 4)$ for $X \\sim N(0, 1)$ you sample from the proposal $N(4, 1)$, so the importance weight is $e^{-4x + 8}$. What is the weight at $x = 4$? Give $6$ decimal places.",
+   "tolerance": 0.005
+  },
+  "importance-sampling--x4-apply-selfnorm": {
+   "stem": "Two samples have $f$ values $1$ and $2$ and unnormalised importance weights $2$ and $0.5$. What is the self-normalised estimate $\\sum w_if_i/\\sum w_i$?"
+  },
+  "markov-chain-monte-carlo--x-transfer-mala": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "proposal",
+      "description": "It proposes $x' = x + \\tfrac{\\epsilon^2}{2}\\nabla\\log\\pi(x) + \\epsilon\\xi$, a gradient-informed drift toward high density, then applies a Metropolis–Hastings correction.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "scaling",
+      "description": "The drift allows larger steps at a reasonable acceptance rate, so the chain mixes faster in high dimensions. (Exact rates are not required: the step standard deviation $\\epsilon$ scales as $d^{-1/6}$, against $d^{-1/2}$ for random-walk Metropolis.)",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "gibbs-sampling--x4-apply-condmean": {
+   "stem": "A Gibbs sampler targets a standard bivariate normal with correlation $\\rho = 0.8$. What is the conditional mean of $x$ given $y = 1.5$?"
+  },
+  "dirichlet-process--x4-apply-crp-join": {
+   "stem": "In a Chinese restaurant process with $\\alpha = 1$, $4$ customers are seated and one table has $3$ of them. What is the probability that the $5$th customer joins that table?"
+  },
+  "dirichlet-process--explain-discreteness": {
+   "stem": "A Dirichlet process draw is $G \\sim \\mathrm{DP}(\\alpha, H)$, where the base distribution $H$ is continuous. What does $G$ itself look like?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Discrete almost surely: countably many weighted atoms, at locations drawn from $H$",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Continuous almost surely: a random density that inherits its smoothness from $H$",
+     "correct": false,
+     "misconception": {
+      "id": "dirichlet-process--explain-discreteness--panel-2",
+      "description": "A DP draw is discrete almost surely, even when the base distribution is continuous.",
+      "blameConceptId": "dirichlet-process"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Discrete only for small $\\alpha$: for large $\\alpha$ it becomes a continuous density",
+     "correct": false,
+     "misconception": {
+      "id": "dirichlet-process--explain-discreteness--panel-3",
+      "description": "A larger concentration spreads the mass over more atoms, but every draw is still discrete.",
+      "blameConceptId": "dirichlet-process"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "A mixture: some mass sits on atoms, and the rest is spread continuously like $H$",
+     "correct": false,
+     "misconception": {
+      "id": "dirichlet-process--explain-discreteness--panel-4",
+      "description": "That describes the posterior mean of G after seeing data, not a draw of G.",
+      "blameConceptId": "dirichlet-process"
+     }
+    }
+   ]
+  },
+  "stick-breaking-construction--x-apply-remaining": {
+   "stem": "A stick of length $1$ is broken with proportions $\\beta_1 = 0.4$, $\\beta_2 = 0.5$ and $\\beta_3 = 0.5$. How much of the stick remains after these three breaks?"
+  },
+  "gaussian-process--x-transfer-nn-limit": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "limit",
+      "description": "A single-hidden-layer network with i.i.d. random weights (suitably scaled priors) converges to a GP as the width goes to infinity, by the central limit theorem.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "extension",
+      "description": "This extends to deep networks (NNGP kernels), and the NTK describes training dynamics in the same limit — though finite networks learn features that GPs cannot.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "gp--explain-cubic-cost": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "cubic",
+      "description": "Identifies the cost: the prediction equations require solving with (or inverting) an n-by-n kernel matrix, costing cubic time and quadratic memory in the number of training points.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "scale",
+      "description": "Gives a sense of scale: comfortable to a few thousand points, painful well beyond that.",
+      "weight": 2,
+      "required": false
+     },
+     {
+      "id": "remedies",
+      "description": "Names an approach that mitigates it, such as sparse approximations built on a smaller set of inducing points, or structured kernels that exploit grid structure.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "gaussian-process--x4-apply-post-var": {
+   "stem": "A zero-mean GP is observed without noise at one point $x'$. The kernel values are $k(x, x) = k(x', x') = 1$ and $k(x, x') = 0.5$. What is the posterior variance at $x$?"
+  },
+  "gaussian-process--x4-apply-noisy": {
+   "stem": "A zero-mean GP has $k(x', x') = 1$ and $k(x, x') = 0.5$. You observe $y = 2$ at $x'$ with noise variance $\\sigma^2 = 1$. What is the posterior mean at $x$?"
+  },
+  "gaussian-process--x4-transfer-sparse": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Summarise the function by its values at $m \\ll n$ inducing inputs and approximate the posterior through them (for example FITC, or the variational method of Titsias).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Only an $m \\times m$ matrix has to be inverted, so the cost drops to $O(nm^2)$. (Stochastic variational versions also allow minibatches; not required.)",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "gp--apply-posterior-variance": {
+   "stem": "A zero-mean GP has kernel $k(x, x') = \\exp\\left(-\\frac{(x - x')^2}{2}\\right)$ and a noiseless observation $f(0) = 2$. What is the posterior variance at $x = 1$? Give $3$ decimal places."
+  },
+  "rkhs--explain-mercer-vs-rkhs": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "existence",
+      "description": "States that Mercer's theorem guarantees a valid feature space exists, but does not single out a canonical one: the same kernel has many feature maps, and the eigenfunction one that Mercer supplies depends on the chosen domain and measure.",
+      "weight": 4,
+      "required": true,
+      "misconception": {
+       "id": "mercer-and-rkhs-conflated",
+       "description": "Treats the two as the same result restated, missing the existence-versus-construction distinction that is the whole point of the question.",
+       "blameConceptId": "mercers-theorem"
+      }
+     },
+     {
+      "id": "construction",
+      "description": "States that every positive semidefinite kernel, on any set, has one canonical space of functions: the RKHS, built from the functions $k(\\cdot, x)$. Naming the reproducing property $f(x) = \\langle f, k(\\cdot, x)\\rangle$ or the Moore–Aronszajn theorem earns this too.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-it-enables",
+      "description": "Names one thing the space makes possible: a norm on functions to use for regularisation, the representer theorem, or evaluating a function through an inner product.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   },
+   "stem": "Mercer’s theorem writes a kernel on a suitable domain as an inner product of features. What does the theory of reproducing kernel Hilbert spaces (RKHS) add? Name the space it builds from the kernel and say what that space makes possible."
+  },
+  "rkhs--apply-reproducing-usefulness": {
+   "stem": "The reproducing property equates evaluating a function at a point with an inner product. Why is turning evaluation into an inner product useful rather than merely elegant? Give one concrete consequence for function values.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "geometry-available",
+      "description": "States that it makes the whole apparatus of Hilbert-space geometry — projections, orthogonality, norms, Cauchy–Schwarz — available for reasoning about function values.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "norm-controls-values",
+      "description": "Gives a concrete consequence, for example by Cauchy–Schwarz $|f(x) - g(x)| \\le \\|f - g\\|_{\\mathcal{H}}\\sqrt{k(x, x)}$, so norm convergence implies pointwise convergence. Any other correct consequence for function values is accepted.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wasserstein--recall-describe": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "transport-cost",
+      "description": "States that it is the minimum cost of transforming one distribution into the other, cost being mass moved times the distance it moves.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "structural-difference",
+      "description": "Names any one correct structural difference from KL divergence: it is a true metric (symmetric, triangle inequality), or it uses the distances of the underlying space, or it stays finite when the supports do not overlap.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wasserstein--explain-dual-formulation-teaser": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "ties-to-primal",
+      "description": "Explains that the general dual maximises over pairs of functions with $f(x) - g(y) \\le \\lVert x - y \\rVert$, so no pair may charge more than the cost of moving mass from $x$ to $y$. With distance as the cost this reduces to one function whose change is at most the distance moved, which is the $1$-Lipschitz condition.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "connects-to-training",
+      "description": "Connects it to WGAN practice: the critic network must be approximately enforced to be 1-Lipschitz (e.g. weight clipping or a gradient penalty) for the estimated distance to be meaningful.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   },
+   "stem": "The $1$-Wasserstein distance $W_1$ has a dual form: a supremum over $1$-Lipschitz functions (Kantorovich–Rubinstein duality), used in Wasserstein GAN training. Explain, without a full derivation, why a Lipschitz constraint in particular shows up in this dual."
+  },
+  "wasserstein-distance--x4-transfer-curse": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "$W_1(\\hat{P}_n, P) \\asymp n^{-1/d}$ for $d \\ge 3$ — the curse of dimensionality.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "So estimates of the distance from samples are very inaccurate in high dimensions: the sample size needed for a fixed accuracy grows exponentially with $d$. (Remedies such as entropic regularisation or sliced Wasserstein are not required.)",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   },
+   "stem": "Let $P$ have a density on a bounded set in $d \\ge 3$ dimensions. How fast does the empirical distribution $\\hat{P}_n$ converge to $P$ in $W_1$, and what does this imply for estimating the distance from samples?"
+  },
+  "wasserstein--transfer-barycenters": {
+   "stem": "A Wasserstein barycenter minimises the weighted average of the squared $2$-Wasserstein distances to a set of given distributions: a kind of mean, but for distributions. Take two well-separated Gaussians on the line, with equal weights. Explain how their barycenter differs from the average of their densities, and why it is often the more sensible “average”.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "pointwise-average-problem",
+      "description": "Explains pointwise-averaging the densities of two distributions with well-separated modes produces a bimodal density with a dip in between, rather than anything like an 'in-between' distribution.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "barycenter-behavior",
+      "description": "Explains that the barycenter moves the mass of each Gaussian toward a shared middle location, so the result is a single Gaussian lying between the two.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wasserstein--explain-order-of-moment": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "more-sensitive-to-outliers",
+      "description": "Explains squaring distance weights moving mass a long way much more heavily than a short way, so the 2-Wasserstein distance is more sensitive to a small amount of mass that must travel very far.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "still-a-metric",
+      "description": "Notes both are still valid metrics, just weighting large single moves differently.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bayesian-linear-regression--x-apply-posterior-mean": {
+   "stem": "In a regression through the origin ($\\sigma^2 = 1$, $\\sum x_i^2 = 9$, prior $N(0, 1)$) we observe $\\sum x_iy_i = 18$. What is the posterior mean of $\\beta$?"
+  },
+  "markov-chains--apply-three-step": {
+   "stem": "In a two-state weather chain, from Sunny, tomorrow is Sunny with probability 0.8; from Rainy, tomorrow is Sunny with probability 0.4. Today is Rainy. What is the probability that in three days it is Sunny? Give a decimal to three places."
+  },
+  "mixtures--apply-responsibility": {
+   "stem": "In a box of coins, half are type 1 (heads with probability 0.3), half type 2 (heads with probability 0.8). You draw one, flip it, and see heads. What is the probability it was a type 1 coin? Give a decimal to three places."
+  },
+  "laplace--apply-beta-variance": {
+   "stem": "A posterior for $p$ has log-density, up to a constant, 2·log(p) + log(1 − p), with its mode at p = 2/3. What variance does the Laplace approximation assign? Give a decimal to three places."
+  },
+  "laplace-approximation--x-apply-var-2": {
+   "stem": "A log-posterior is $\\ell(\\theta) = -(\\theta - 3)^2$. What variance does the Laplace approximation give ($-1/\\ell''$)?"
+  },
+  "laplace--apply-exponential-posterior-variance": {
+   "stem": "A posterior for lambda has log-density, up to a constant, 4·log(lambda) − 3·lambda, with its mode at lambda = 4/3. What variance does the Laplace approximation assign? Give a decimal to three places."
+  },
+  "bayesian-inference--b-beta-mean": {
+   "stem": "A posterior is $\\mathrm{Beta}(4, 2)$. What is its mean (to $4$ decimals)?"
+  },
+  "gamma-poisson-model--b-var": {
+   "stem": "A posterior is $\\mathrm{Gamma}(23, 6)$. What is its variance $\\alpha/\\beta^2$ (to $4$ decimals)?"
+  },
+  "gamma-poisson-model--b-mean": {
+   "stem": "A posterior is $\\mathrm{Gamma}(14, 4)$. What is its mean?"
+  },
+  "gamma-poisson-model--b-weight": {
+   "stem": "A Poisson rate has a $\\mathrm{Gamma}(\\alpha, \\beta)$ prior with $\\beta = 1$, and we observe $n = 5$ counts. The posterior mean is $w \\cdot$ prior mean $+ (1 - w) \\cdot \\bar{y}$. What is $w$ (to $4$ decimals)?"
+  },
+  "gamma-poisson-model--b-rate": {
+   "stem": "A Poisson rate has prior $\\mathrm{Gamma}(2, 1)$, and the counts are $3, 5, 4$. What is the posterior rate?"
+  },
+  "normal-normal-model--b-weight": {
+   "stem": "A Normal mean has prior $N(100, 10^2)$, and we observe $n = 9$ values with known $\\sigma = 15$. What weight does the posterior mean give to $\\bar{y}$?"
+  },
+  "posterior-predictive-distribution--b-lower": {
+   "stem": "A posterior predictive distribution is $N(108, 245)$. What is the lower end of the $95\\%$ predictive interval (to $2$ decimals)?"
+  },
+  "posterior-predictive-distribution--b-limit": {
+   "stem": "Data are Normal with known standard deviation $\\sigma = 15$ and unknown mean. As $n \\to \\infty$ the posterior variance goes to $0$. What does the predictive standard deviation approach?"
+  },
+  "posterior-predictive-distribution--b-upper": {
+   "stem": "A posterior predictive distribution is $N(108, 245)$. What is the upper end of the $95\\%$ predictive interval (to $2$ decimals)?"
+  },
+  "posterior-predictive-distribution--b-t-upper": {
+   "stem": "A Normal model with unknown mean and variance has the noninformative prior, and the data give $\\bar{y} = 20$, $s = 4$, $n = 16$ and $t_{15, 0.975} = 2.131$. What is the upper end of the $95\\%$ predictive interval (to $2$ decimals)?"
+  },
+  "empirical-bayes--b-B2": {
+   "stem": "In a Normal–Normal empirical Bayes model, the estimated prior variance is $\\hat{\\tau}^2 = 3$ and the sampling variance is $\\sigma^2 = 2$. What is the shrinkage factor $\\hat{B} = \\frac{\\sigma^2}{\\sigma^2 + \\hat{\\tau}^2}$?"
+  },
+  "bayesian-ab-testing--b-loss-normal": {
+   "stem": "In an A/B test the posterior of $p_B - p_A$ is approximately $N(0.02994, 0.01528^2)$. With $D = p_B - p_A$, the expected loss of shipping B is $\\mathbb{E}[\\max(-D, 0)] = s\\varphi(\\mu/s) - \\mu\\Phi(-\\mu/s)$. What is it (to $2$ significant figures)?"
+  },
+  "dirichlet-process--x-apply-crp-join": {
+   "stem": "A Chinese restaurant process has $\\alpha = 2$ and $n = 8$ customers seated. A table with $4$ customers is joined with probability $n_k/(\\alpha + n)$. Compute it."
+  },
+  "gp-regression--apply-cost-scaling": {
+   "tolerance": 0.0078
+  },
+  "elbo--apply-gap-arithmetic-two": {
+   "tolerance": 0.001
   }
  },
  "difficulty": {
@@ -17049,7 +18603,1600 @@
   "stochastic-calculus-with-jumps--apply-ou-variance": -3.5,
   "control-of-counting-processes--apply-round-trip-profit-rate": -1.5,
   "execution-with-limit-orders--apply-asymptotic": 1.5,
-  "pairs-trading-optimal-bands--apply-trade-count": -3.5
+  "pairs-trading-optimal-bands--apply-trade-count": -3.5,
+  "self-information--x-transfer-continuous": 0.5,
+  "self-information--x-apply-double-six": -3.0,
+  "self-information--x-apply-ace-spades": -3.5,
+  "self-information--x4-transfer-typical": 1.5,
+  "self-information--x4-apply-poker": -2.5,
+  "self-information--apply-die-at-least-five": -3.0,
+  "self-information--explain-one-bit-halving": -2.5,
+  "self-information--x-recall-log-loss": -4.0,
+  "self-information--x4-transfer-continuous": 1.5,
+  "self-information--x-apply-partial-knowledge": -2.5,
+  "self-information--x4-apply-message": -2.5,
+  "self-information--transfer-password": -2.5,
+  "self-information--x4-apply-convert": -3.0,
+  "self-information--x-transfer-pmi": 0.5,
+  "self-information--x4-explain-log": 0.5,
+  "self-information--x-apply-tenth-nats": -3.5,
+  "self-information--recall-why-log": -3.5,
+  "self-information--x-apply-chain": -3.0,
+  "self-information--x-transfer-proper-score": 1.5,
+  "self-information--explain-certain-event": -1.5,
+  "self-information--x-apply-shannon-length": -2.5,
+  "self-information--x-explain-dependent": -1.5,
+  "self-information--x4-transfer-logloss": 0.5,
+  "self-information--apply-one-percent": -3.5,
+  "self-information--x-explain-uniqueness": 3.0,
+  "self-information--recall-one-eighth": -3.5,
+  "shannon-entropy--transfer-information-gain": -1.0,
+  "shannon-entropy--x-transfer-aep": -2.5,
+  "shannon-entropy--x4-transfer-estimation": 1.5,
+  "shannon-entropy--recall-zero": -4.0,
+  "shannon-entropy--x4-apply-geometric": -2.5,
+  "shannon-entropy--recall-uniform": -4.0,
+  "shannon-entropy--x4-transfer-fano": 0.5,
+  "shannon-entropy--x-transfer-markov-rate": -1.5,
+  "shannon-entropy--x-apply-constrained": -1.0,
+  "shannon-entropy--x-apply-die": -3.5,
+  "shannon-entropy--explain-relabel": -3.0,
+  "shannon-entropy--x-apply-geometric": -1.5,
+  "shannon-entropy--apply-biased-coin": -3.0,
+  "shannon-entropy--x-explain-grouping": -2.5,
+  "shannon-entropy--transfer-twenty-questions": -2.5,
+  "shannon-entropy--x4-transfer-renyi": 1.5,
+  "shannon-entropy--x-explain-function": 0.5,
+  "shannon-entropy--x4-explain-concave": -0.5,
+  "shannon-entropy--x-apply-coin-nats": -4.0,
+  "shannon-entropy--x-apply-two-dice-sum": -1.0,
+  "shannon-entropy--apply-half-quarter-quarter": -3.5,
+  "joint-and-conditional-entropy--x4-apply-table-yx": -2.5,
+  "joint-and-conditional-entropy--x-explain-chain-three": -2.0,
+  "joint-and-conditional-entropy--x-recall-self": -4.0,
+  "joint-and-conditional-entropy--apply-chain-rule": -4.0,
+  "joint-and-conditional-entropy--x-apply-iid-block": -2.5,
+  "joint-and-conditional-entropy--x4-transfer-rate": 1.0,
+  "joint-and-conditional-entropy--x4-apply-markov3": -1.0,
+  "joint-and-conditional-entropy--x-apply-bsc-reverse": -2.5,
+  "joint-and-conditional-entropy--x4-apply-table-xy": -2.5,
+  "joint-and-conditional-entropy--x-transfer-fano-bound": -3.0,
+  "joint-and-conditional-entropy--x-transfer-fano": 0.5,
+  "joint-and-conditional-entropy--x-apply-table": -2.5,
+  "joint-and-conditional-entropy--x4-explain-specific": 0.5,
+  "joint-and-conditional-entropy--x-explain-chain-proof": -1.5,
+  "joint-and-conditional-entropy--x-apply-function-joint": -2.5,
+  "joint-and-conditional-entropy--x4-explain-chain": -1.5,
+  "joint-and-conditional-entropy--apply-parity": -3.0,
+  "joint-and-conditional-entropy--explain-subadditivity": -3.5,
+  "joint-and-conditional-entropy--x-explain-conditioning-reduces": -1.0,
+  "joint-and-conditional-entropy--transfer-dice-sum": -2.5,
+  "joint-and-conditional-entropy--recall-chain-rule": -4.5,
+  "joint-and-conditional-entropy--x-apply-bsc": -3.0,
+  "joint-and-conditional-entropy--x-apply-from-joint": -4.0,
+  "joint-and-conditional-entropy--recall-function": -3.5,
+  "kl-divergence--transfer-elbo-nonnegativity": 0.0,
+  "kl-divergence--apply-bernoulli-forward": -2.5,
+  "kl-divergence--t1": -0.5,
+  "kl-divergence--x4-transfer-stein": 1.0,
+  "kl-divergence--apply-nats-to-bits": -3.5,
+  "kl-divergence--x4-apply-pinsker": -3.5,
+  "kl-divergence--explain-fisher-information-connection": 3.5,
+  "kl-divergence--apply-bernoulli-reverse": -2.5,
+  "kl-divergence--recall-definition": -3.0,
+  "kl-divergence--explain-cross-entropy": -0.5,
+  "kl-divergence--apply-normals": -3.5,
+  "kl-divergence--transfer-symmetrised-still-not-a-metric": 0.0,
+  "kl-divergence--x4-explain-forward-reverse": 0.5,
+  "kl-divergence--recall-units": -3.5,
+  "kl-divergence--x4-apply-normals": -3.5,
+  "kl-divergence--apply-bernoulli-moderate": -2.5,
+  "kl-divergence--a1": -3.5,
+  "kl-divergence--x4-transfer-dv": 2.5,
+  "cross-entropy--x4-apply-bce": -2.5,
+  "cross-entropy--x-apply-minimum": -2.5,
+  "cross-entropy--apply-two-point": -2.5,
+  "cross-entropy--x-transfer-gibbs-proof": 0.5,
+  "cross-entropy--apply-classifier-loss": -3.5,
+  "cross-entropy--recall-decomposition": -4.0,
+  "cross-entropy--x-transfer-forward-reverse": 1.5,
+  "cross-entropy--x-recall-binary": -4.5,
+  "cross-entropy--explain-asymmetry": -3.0,
+  "cross-entropy--x-apply-mismatch": -2.5,
+  "cross-entropy--x4-apply-gap": -3.0,
+  "cross-entropy--x-apply-average": -4.5,
+  "cross-entropy--x-apply-perplexity-bits": -4.0,
+  "cross-entropy--x-apply-bce-negative": -3.5,
+  "cross-entropy--x4-transfer-compression": 0.5,
+  "cross-entropy--x4-transfer-focal": -0.5,
+  "cross-entropy--x-transfer-focal": -0.5,
+  "cross-entropy--x-apply-uniform-ten": -3.5,
+  "cross-entropy--x4-apply-perplexity": -3.5,
+  "cross-entropy--x-apply-mismatch-kl": -2.5,
+  "cross-entropy--recall-zero-prob": -3.5,
+  "cross-entropy--transfer-perplexity": -3.5,
+  "mutual-information--x4-apply-gaussian": -3.5,
+  "mutual-information--x-transfer-estimation": 0.5,
+  "mutual-information--x-recall-invariance": -3.5,
+  "mutual-information--x4-transfer-estimation": 0.5,
+  "mutual-information--apply-bsc": -2.5,
+  "mutual-information--recall-zero": -4.0,
+  "mutual-information--x4-transfer-xor": 0.5,
+  "mutual-information--x4-apply-copy": -4.0,
+  "mutual-information--x-apply-infonce-cap": -3.5,
+  "mutual-information--x4-explain-vs-corr": -0.5,
+  "mutual-information--x4-transfer-bottleneck": -0.5,
+  "mutual-information--x4-explain-capacity": 0.5,
+  "mutual-information--x-apply-xor": -1.5,
+  "mutual-information--x-transfer-infonce": -0.5,
+  "mutual-information--x-explain-chain": -2.5,
+  "mutual-information--recall-identity": -3.5,
+  "mutual-information--transfer-feature-selection": -3.0,
+  "mutual-information--x-explain-capacity": -2.0,
+  "mutual-information--x-apply-gaussian-bits": -4.0,
+  "mutual-information--x-transfer-bsc-capacity": -2.5,
+  "mutual-information--x-explain-xor": -2.0,
+  "mutual-information--x-transfer-kl-form": -0.5,
+  "mutual-information--explain-self": -4.0,
+  "data-processing-inequality--recall-statement": -4.0,
+  "data-processing-inequality--x-transfer-contraction": -4.0,
+  "data-processing-inequality--x4-explain-sufficient": 0.5,
+  "data-processing-inequality--x-explain-preprocessing": -1.0,
+  "data-processing-inequality--apply-chain": -1.5,
+  "data-processing-inequality--x4-transfer-deep": 2.0,
+  "data-processing-inequality--x-explain-reverse": -2.5,
+  "data-processing-inequality--apply-broken-chain": -2.5,
+  "data-processing-inequality--x4-explain-features": -1.0,
+  "data-processing-inequality--x-explain-four": 0.5,
+  "data-processing-inequality--x-apply-layers": -3.5,
+  "data-processing-inequality--x4-transfer-fdiv": -1.5,
+  "data-processing-inequality--x-apply-constant": -4.0,
+  "data-processing-inequality--x4-apply-cascade": -2.5,
+  "data-processing-inequality--x-apply-cascade-loss": -3.5,
+  "data-processing-inequality--x4-apply-bound": -3.5,
+  "data-processing-inequality--x-apply-cascade-mi": -2.5,
+  "data-processing-inequality--transfer-deep-network": -3.5,
+  "data-processing-inequality--x4-apply-equality": -2.5,
+  "differential-entropy--recall-negative": -3.5,
+  "differential-entropy--x4-apply-scale": -3.0,
+  "differential-entropy--x-apply-mvn": -2.5,
+  "differential-entropy--x-apply-exponential-rate2": -3.5,
+  "differential-entropy--x4-explain-not-invariant": 1.0,
+  "differential-entropy--x-recall-max": -4.0,
+  "differential-entropy--x4-transfer-gauss-max": 2.5,
+  "differential-entropy--x4-apply-normal": -4.0,
+  "differential-entropy--x-apply-normal-4": -3.0,
+  "differential-entropy--x-explain-normal-derivation": -1.0,
+  "differential-entropy--x-apply-normal-bits": -2.5,
+  "differential-entropy--x4-apply-unif-half": -3.5,
+  "differential-entropy--x-transfer-epi": -1.5,
+  "differential-entropy--explain-not-limit": -2.5,
+  "differential-entropy--x-apply-quantisation": -3.0,
+  "differential-entropy--x-apply-gaussian-mi": -1.5,
+  "differential-entropy--x4-transfer-quantise": -0.5,
+  "differential-entropy--x4-transfer-epi": -1.5,
+  "differential-entropy--x-apply-laplace": -1.5,
+  "differential-entropy--x-explain-not-invariant": -0.5,
+  "differential-entropy--x-apply-linear-map": -2.5,
+  "differential-entropy--recall-scaling": -3.5,
+  "differential-entropy--transfer-variance-change": -3.0,
+  "maximum-entropy--x-apply-boltzmann": -3.0,
+  "maximum-entropy--apply-exponential-entropy": -2.5,
+  "maximum-entropy--x-recall-gamma": -2.5,
+  "maximum-entropy--explain-mle-duality": -1.5,
+  "maximum-entropy--apply-die-mean": -2.5,
+  "maximum-entropy--x-transfer-missing-structure": 0.5,
+  "maximum-entropy--x-transfer-uniqueness": 1.5,
+  "maximum-entropy--x4-transfer-brandeis": -1.0,
+  "maximum-entropy--recall-finite-support": -4.5,
+  "maximum-entropy--recall-positive-mean": -4.0,
+  "maximum-entropy--x-transfer-sufficient": 0.5,
+  "maximum-entropy--transfer-gaussian-noise": -3.5,
+  "maximum-entropy--x4-recall-normal": -4.0,
+  "maximum-entropy--x4-transfer-critique": 0.5,
+  "maximum-entropy--x4-apply-geometric": -2.5,
+  "maximum-entropy--x-transfer-mvn": -3.0,
+  "maximum-entropy--x4-apply-die-uniform": -3.5,
+  "maximum-entropy--x-explain-least-committal": -0.5,
+  "maximum-entropy--x-recall-form": -4.0,
+  "maximum-entropy--x4-transfer-gamma": 1.0,
+  "maximum-entropy--x-transfer-softmax": 2.0,
+  "source-coding--recall-kraft": -3.5,
+  "source-coding--x-transfer-universal": 1.5,
+  "source-coding--x4-apply-impossible": -3.5,
+  "source-coding--x-apply-entropy-skewed": -2.5,
+  "source-coding--x4-apply-shannon-len": -3.5,
+  "source-coding--x-apply-shannon-eighth": -4.0,
+  "source-coding--x4-apply-huffman4": -1.5,
+  "source-coding--x-apply-wrong-code": -2.5,
+  "source-coding--x-apply-huffman-four-equal": -3.5,
+  "source-coding--x4-transfer-mismatch": -0.5,
+  "source-coding--x-apply-huffman-two": -4.5,
+  "source-coding--recall-theorem": -3.5,
+  "source-coding--x-apply-arithmetic": -1.5,
+  "source-coding--apply-kraft-check": -2.5,
+  "source-coding--transfer-huffman": -1.5,
+  "source-coding--x-recall-huffman": -3.5,
+  "source-coding--x4-transfer-lz": 0.5,
+  "source-coding--x4-apply-kraft": -3.5,
+  "source-coding--x4-apply-redundancy": -1.5,
+  "source-coding--transfer-random-data": -1.5,
+  "bayesian-linear-regression--apply-g-prior": -3.5,
+  "bayesian-linear-regression--x-apply-n-limit": -2.5,
+  "bayesian-linear-regression--explain-penalty-as-prior": -0.5,
+  "bayesian-linear-regression--x-apply-flat-limit": -3.5,
+  "bayesian-linear-regression--x-transfer-evidence": 1.5,
+  "bayesian-linear-regression--transfer-predictive": -3.5,
+  "bayesian-linear-regression--x-recall-ridge": -3.5,
+  "bayesian-linear-regression--recall-ridge": -2.5,
+  "bayesian-linear-regression--x-apply-posterior-var": -3.0,
+  "bayesian-linear-regression--explain-large-n": -3.0,
+  "bayesian-linear-regression--recall-precision": -3.5,
+  "bayesian-linear-regression--x-explain-nig": 0.5,
+  "bayesian-linear-regression--apply-posterior-variance": -2.5,
+  "bayesian-linear-regression--x-apply-sd": -4.0,
+  "bayesian-linear-regression--x-apply-precision": -4.5,
+  "bayesian-linear-regression--x-apply-posterior-mean": -2.5,
+  "bayesian-linear-regression--x-explain-shrinkage": -0.5,
+  "bayesian-linear-regression--x-apply-credible": -3.5,
+  "bayesian-linear-regression--x-recall-laplace": -3.5,
+  "bayesian-linear-regression--x-apply-interpret": -3.5,
+  "bayesian-linear-regression--apply-posterior-mean": -2.0,
+  "bayesian-model-averaging--x-apply-pip-interpret": -3.5,
+  "bayesian-model-averaging--x-apply-prior-odds": -4.0,
+  "bayesian-model-averaging--x-recall-mc3": -3.5,
+  "bayesian-model-averaging--transfer-inclusion": -3.5,
+  "bayesian-model-averaging--explain-lindley": -1.5,
+  "bayesian-model-averaging--apply-average": -3.5,
+  "bayesian-model-averaging--apply-variance": -1.5,
+  "bayesian-model-averaging--recall-bic": -3.5,
+  "bayesian-model-averaging--x-apply-three": -3.0,
+  "bayesian-model-averaging--x-apply-log-bf": -2.5,
+  "bayesian-model-averaging--recall-posterior": -4.0,
+  "bayesian-model-averaging--x-transfer-mclosed": 2.0,
+  "bayesian-model-averaging--x-apply-variance": -2.5,
+  "bayesian-model-averaging--apply-weights": -2.5,
+  "bayesian-model-averaging--x-explain-multiplicity": 1.5,
+  "bayesian-model-averaging--x-recall-count": -4.0,
+  "bayesian-model-averaging--explain-calibration": -0.5,
+  "bayesian-model-averaging--x-apply-bic-weight": -2.5,
+  "bayesian-model-averaging--x-apply-models": -4.0,
+  "bayesian-model-averaging--x-apply-prior-inclusion": -3.0,
+  "bayesian-model-averaging--x-apply-gprior": -4.0,
+  "gp-regression--transfer-kernel-encodes-beliefs": 0.5,
+  "gp-regression--x-transfer-sparse": 0.5,
+  "gp-regression--r1": -3.5,
+  "gp-regression--x-apply-cost": -3.5,
+  "gp-regression--transfer-bayesian-optimisation": 0.5,
+  "gp-regression--x-transfer-kernel-ridge": 0.5,
+  "gp-regression--apply-cost-scaling": -3.5,
+  "gp-regression--x-recall-lengthscale": -4.0,
+  "gp-regression--x-apply-periodic": -3.0,
+  "gp-regression--recall-describe": -4.0,
+  "gp-regression--x-transfer-posterior": 1.5,
+  "gp-regression--e1": -0.5,
+  "gp-regression--t1": -0.5,
+  "gp-regression--recall-kernel-role": -4.0,
+  "gp-regression--a1": -0.5,
+  "gp-regression--r2": -3.0,
+  "gp-classification--x-transfer-calibration": -0.5,
+  "gp-classification--x-apply-classes": -4.5,
+  "gp-classification--x-apply-shrink": -2.5,
+  "gp-classification--explain-shared-sigmoid": -2.5,
+  "gp-classification--explain-cost-of-multiclass": -0.5,
+  "gp-classification--transfer-generalises-logistic-regression": 0.5,
+  "gp-classification--r2": -3.5,
+  "gp-classification--x-transfer-multiclass": -0.5,
+  "gp-classification--recall-challenge-and-fix": -2.5,
+  "gp-classification--x-transfer-ep": 1.5,
+  "gp-classification--a1": -0.5,
+  "gp-classification--recall-tractability": -4.0,
+  "gp-classification--t1": -1.5,
+  "gp-classification--e1": -2.5,
+  "gp-classification--apply-pick-an-approximation": -1.5,
+  "gp-classification--r1": -2.5,
+  "gp-classification--x-apply-probit-avg": -4.0,
+  "bayesian-optimization--apply-budget-scenario": -0.5,
+  "bayesian-optimization--recall-acquisition-term": -4.0,
+  "bayesian-optimization--recall-budget-term": -4.5,
+  "bayesian-optimization--recall-define": -4.5,
+  "bayesian-optimization--recall-exploration-exploitation-acquisition": -3.5,
+  "bayesian-optimization--recall-black-box-term": -4.0,
+  "bayesian-optimization--recall-when-preferred": -3.5,
+  "bayesian-optimization--recall-kernel-role": -2.5,
+  "bayesian-optimization--recall-noise-term": -2.5,
+  "bayesian-optimization--recall-surrogate-term": -4.0,
+  "bayesian-optimization--transfer-parallel-batches": 0.5,
+  "bayesian-optimization--explain-cost-regime-fit": 0.5,
+  "bayesian-optimization--recall-sequential-nature": -4.0,
+  "bayesian-optimization--recall-ei-acronym": -4.5,
+  "bayesian-optimization--recall-incumbent-term": -4.5,
+  "bayesian-optimization--recall-use-case": -3.5,
+  "bayesian-optimization--recall-the-loop": -3.0,
+  "bayesian-optimization--apply-z-score": -3.5,
+  "bayesian-optimization--apply-when-not-to-use-it": -0.5,
+  "bayesian-optimization--recall-pi-def": -4.0,
+  "bayesian-optimization--recall-why-a-gp": -3.5,
+  "bayesian-optimization--apply-choose-kernel": -0.5,
+  "graphs--recall-what-graphical-models-do": -2.5,
+  "graphs--apply-full-joint-five-binary": -3.5,
+  "graphs--recall-edge-vs-node-roles": -4.0,
+  "graphs--r2": -3.5,
+  "graphs--apply-chain-parameters": -2.0,
+  "graphs--x4-apply-dags3": -1.5,
+  "graphs--x4-apply-paths2": -2.5,
+  "graphs--x4-transfer-rip": 1.5,
+  "graphs--x-transfer-laplacian": 2.5,
+  "graphs--x4-explain-chordal": 0.5,
+  "graphs--explain-parameter-savings-tradeoff": -0.5,
+  "graphs--transfer-two-fields": -1.0,
+  "graphs--x-transfer-bipartite": 1.5,
+  "graphs--x4-transfer-ordering": 1.5,
+  "graphs--e1": -1.5,
+  "graphs--recall-define-graph": -4.0,
+  "graphs--x4-explain-cycle": -0.5,
+  "graphs--x-transfer-paths": 1.5,
+  "graphs--apply-full-joint-parameters": -3.5,
+  "graphs--recall-what-nodes-are": -4.5,
+  "graphs--x4-apply-topo": -1.5,
+  "graphs--x-apply-walks": -3.0,
+  "graphs--transfer-graph-does-not-imply-causality": 0.5,
+  "graphs--recall-model-vs-flowchart": -4.5,
+  "graphs--x4-apply-moral": -1.5,
+  "directed-vs-undirected-graphs--r1": -4.0,
+  "dvug--recall-mrf-vs-bn-names": -4.5,
+  "dvug--transfer-unrolling-feedback": -0.5,
+  "dvug--recall-arrow-meaning": -4.0,
+  "directed-vs-undirected-graphs--x-transfer-moralize": -1.5,
+  "dvug--recall-clique-potential-term": -3.5,
+  "directed-vs-undirected-graphs--x4-apply-pairwise": -3.5,
+  "dvug--apply-count-dag-parameters": -2.5,
+  "directed-vs-undirected-graphs--x4-apply-cpt": -3.0,
+  "directed-vs-undirected-graphs--a1": -2.5,
+  "directed-vs-undirected-graphs--x4-apply-chain": -2.5,
+  "directed-vs-undirected-graphs--x-apply-moral-edges": -2.5,
+  "directed-vs-undirected-graphs--x4-recall-mrf": -3.5,
+  "dvug--apply-three-chain-factorization": -2.5,
+  "dvug--apply-read-off-factorization": -2.0,
+  "directed-vs-undirected-graphs--x-transfer-expressiveness": 1.5,
+  "directed-vs-undirected-graphs--t1": -0.5,
+  "directed-vs-undirected-graphs--x4-explain-moralise": -1.5,
+  "directed-vs-undirected-graphs--x4-apply-full": -3.5,
+  "directed-vs-undirected-graphs--x4-transfer-factor": 0.5,
+  "dvug--recall-distinguish-the-two": -3.5,
+  "directed-vs-undirected-graphs--x-transfer-equivalence": -0.5,
+  "dsep--explain-why-chains-and-forks-alike": -0.5,
+  "dsep--apply-identify-structure": -3.0,
+  "conditional-independence-d-separation--x-apply-explaining-away-2": -2.5,
+  "conditional-independence-d-separation--x4-transfer-cpdag": -0.5,
+  "dsep--apply-alarm-posterior": -1.5,
+  "conditional-independence-d-separation--x-transfer-descendant": 0.5,
+  "conditional-independence-d-separation--x4-apply-diamond": -1.5,
+  "conditional-independence-d-separation--x4-transfer-faithful": 0.5,
+  "conditional-independence-d-separation--x4-explain-bayesball": -2.5,
+  "dsep--recall-name-of-blocking-rule": -4.5,
+  "dsep--explain-collider-vs-chain": -1.5,
+  "dsep--recall-describe": -3.5,
+  "dsep--recall-name-three-structures": -4.0,
+  "conditional-independence-d-separation--x4-apply-descendant": -3.5,
+  "conditional-independence-d-separation--x4-transfer-complete": 0.5,
+  "conditional-independence-d-separation--x-apply-explaining-away": -2.5,
+  "conditional-independence-d-separation--x4-apply-blanket": -2.5,
+  "dsep--recall-explaining-away": -3.5,
+  "dsep--recall-three-structures": -2.5,
+  "conditional-independence-d-separation--x4-apply-collider": -4.0,
+  "causal-dags--x4-recall-do": -4.0,
+  "causal-dags--x4-transfer-counterfactual": -0.5,
+  "causal-dags--x-explain-collider-bias": -1.5,
+  "causal-dags--x-transfer-identification": 0.5,
+  "causal-dags--x-transfer-frontdoor": 1.5,
+  "causal-dags--x4-recall-confounder": -4.5,
+  "causal-dags--x-apply-instrument": -3.5,
+  "causal-dags--x4-transfer-simpson": 0.5,
+  "causal-dags--explain-berkson": -2.5,
+  "causal-dags--x-explain-assumptions": 0.5,
+  "causal-dags--x4-apply-sem": -3.0,
+  "causal-dags--apply-collider": -3.5,
+  "causal-dags--transfer-post-treatment": -1.5,
+  "causal-dags--x4-apply-confound-gap": -1.5,
+  "causal-dags--x-apply-berkson-2": -2.5,
+  "causal-dags--x4-explain-mbias": 1.5,
+  "causal-dags--x-apply-berkson": -2.5,
+  "causal-dags--recall-do": -3.5,
+  "causal-dags--x-apply-do-sim": -1.5,
+  "backdoor-adjustment--apply-adjustment": -2.5,
+  "backdoor-adjustment--x4-apply-adjust": -3.0,
+  "backdoor-adjustment--x-apply-naive": -3.5,
+  "backdoor-adjustment--x4-explain-bad-controls": -0.5,
+  "backdoor-adjustment--recall-formula": -3.5,
+  "backdoor-adjustment--x-apply-strata": -4.5,
+  "backdoor-adjustment--transfer-simpson": -1.0,
+  "backdoor-adjustment--x-explain-positivity": -0.5,
+  "backdoor-adjustment--x-apply-simpson": -2.0,
+  "backdoor-adjustment--x-transfer-minimal": 2.5,
+  "backdoor-adjustment--x4-transfer-dr": 0.5,
+  "backdoor-adjustment--x-apply-ipw-control": -4.0,
+  "backdoor-adjustment--x-apply-weighted-mean": -3.5,
+  "backdoor-adjustment--x4-apply-ipw": -4.0,
+  "backdoor-adjustment--x-apply-ess": -3.0,
+  "backdoor-adjustment--x4-apply-naive": -2.5,
+  "backdoor-adjustment--apply-valid-sets": -1.0,
+  "backdoor-adjustment--x-apply-ipw": -4.0,
+  "backdoor-adjustment--x4-apply-bias": -1.0,
+  "backdoor-adjustment--explain-many-sets": -1.5,
+  "backdoor-adjustment--recall-criterion": -3.0,
+  "backdoor-adjustment--x-apply-e-value": -3.5,
+  "mediation-analysis--x-apply-prop-2": -4.0,
+  "mediation-analysis--x4-apply-sobel": -3.0,
+  "mediation-analysis--x-recall-baron-kenny": -4.0,
+  "mediation-analysis--recall-product": -3.5,
+  "mediation-analysis--x4-apply-indirect": -4.0,
+  "mediation-analysis--x-transfer-sensitivity": 1.5,
+  "mediation-analysis--x4-transfer-interaction": 1.5,
+  "mediation-analysis--x4-explain-natural": -0.5,
+  "mediation-analysis--x-transfer-product-vs-diff": 1.5,
+  "mediation-analysis--apply-proportion": -2.5,
+  "mediation-analysis--x4-explain-bootstrap": -0.5,
+  "mediation-analysis--x-transfer-randomized-mediator": 0.5,
+  "mediation-analysis--x4-recall-decomp": -4.0,
+  "mediation-analysis--x4-apply-proportion": -3.5,
+  "mediation-analysis--x-apply-suppression": -3.5,
+  "mediation-analysis--x-apply-example": -4.0,
+  "mediation-analysis--x4-transfer-crossworld": 2.5,
+  "mediation-analysis--x-apply-interaction": -3.5,
+  "mediation-analysis--x-apply-cde": -3.5,
+  "mediation-analysis--x-apply-no-effect": -4.5,
+  "mediation-analysis--explain-cde-nde": -1.5,
+  "mediation-analysis--apply-difference": -3.0,
+  "mediation-analysis--recall-decomposition": -3.5,
+  "mediation-analysis--transfer-bootstrap": -2.5,
+  "mrf--explain-partition-function-cost": -0.5,
+  "markov-random-fields--x4-apply-gibbs": -1.5,
+  "markov-random-fields--x-transfer-pseudo": 1.5,
+  "markov-random-fields--x-transfer-z-hard": 0.5,
+  "mrf--recall-name-of-object": -4.5,
+  "markov-random-fields--x4-transfer-phase": 1.5,
+  "markov-random-fields--x-apply-ising": -3.5,
+  "markov-random-fields--x4-transfer-lbp": 0.5,
+  "markov-random-fields--x4-explain-crf": -0.5,
+  "markov-random-fields--x4-apply-ising-z": -2.5,
+  "markov-random-fields--x4-apply-grid-edges": -3.5,
+  "mrf--recall-why-undirected": -3.5,
+  "markov-random-fields--x4-explain-markov-props": -0.5,
+  "mrf--recall-defining-property": -3.5,
+  "mrf--transfer-conditional-random-fields": 0.5,
+  "mrf--apply-two-node-normalisation": -2.0,
+  "markov-random-fields--x4-recall-hc": -3.5,
+  "markov-random-fields--x4-apply-ising-agree": -2.5,
+  "mrf--recall-clique-definition": -3.0,
+  "markov-random-fields--x-transfer-hc": -1.5,
+  "mrf--apply-identify-cliques": -2.5,
+  "mrf--apply-three-node-normalisation": -1.5,
+  "gaussian-graphical-models--explain-correlation-network-misleads": -1.5,
+  "gaussian-graphical-models--x-transfer-discrete": 0.5,
+  "gaussian-graphical-models--x-apply-det": -2.5,
+  "gaussian-graphical-models--x-apply-params": -4.0,
+  "gaussian-graphical-models--apply-count-zeros": -3.5,
+  "gaussian-graphical-models--x4-recall-zero": -4.0,
+  "gaussian-graphical-models--recall-missing-edge": -3.5,
+  "gaussian-graphical-models--x-transfer-nonparanormal": 0.5,
+  "gaussian-graphical-models--x-apply-sparse-params": -3.5,
+  "gaussian-graphical-models--transfer-fmri-singular": -1.5,
+  "gaussian-graphical-models--x4-apply-params": -3.5,
+  "gaussian-graphical-models--x-explain-p-gt-n": -1.5,
+  "gaussian-graphical-models--x-apply-regression": -3.5,
+  "gaussian-graphical-models--x4-transfer-decomposable": 1.5,
+  "gaussian-graphical-models--x4-transfer-latent": 2.5,
+  "gaussian-graphical-models--x-transfer-zeros": 1.5,
+  "gaussian-graphical-models--apply-separation": -2.0,
+  "gaussian-graphical-models--x-apply-chain": -3.5,
+  "gaussian-graphical-models--x4-explain-dempster": 0.5,
+  "gaussian-graphical-models--x-apply-cond-mean": -3.5,
+  "gaussian-graphical-models--x4-explain-existence": -0.5,
+  "graphical-lasso--x-apply-ebic": -3.5,
+  "graphical-lasso--recall-objective": -2.5,
+  "graphical-lasso--x4-apply-screen": -3.0,
+  "graphical-lasso--x-apply-max-edges": -3.5,
+  "graphical-lasso--x4-recall-objective": -4.0,
+  "graphical-lasso--x4-apply-soft": -4.0,
+  "graphical-lasso--explain-refit": -2.5,
+  "graphical-lasso--apply-parameter-count": -3.0,
+  "graphical-lasso--apply-empty-graph-threshold": -2.5,
+  "graphical-lasso--x4-explain-lambda": -2.0,
+  "graphical-lasso--x-transfer-joint": 0.5,
+  "graphical-lasso--x-apply-stars": -4.0,
+  "graphical-lasso--x4-transfer-npn": 0.0,
+  "graphical-lasso--x4-apply-soft-zero": -3.5,
+  "graphical-lasso--x-apply-edges": -3.5,
+  "graphical-lasso--x-explain-bias": -1.0,
+  "graphical-lasso--x-explain-choose-lambda": -1.5,
+  "graphical-lasso--transfer-heavy-tails": -1.5,
+  "graphical-lasso--x4-explain-diag": 2.5,
+  "joint-graphical-lasso--recall-tuning": -3.5,
+  "joint-graphical-lasso--apply-screening": -2.5,
+  "joint-graphical-lasso--apply-theta-update": -3.5,
+  "joint-graphical-lasso--recall-algorithm": -4.5,
+  "joint-graphical-lasso--x4-explain-borrow": -0.5,
+  "joint-graphical-lasso--apply-choose": -3.0,
+  "joint-graphical-lasso--apply-fused-pairs": -4.0,
+  "joint-graphical-lasso--x4-apply-group": -4.0,
+  "joint-graphical-lasso--transfer-group-prox": 2.5,
+  "joint-graphical-lasso--x4-transfer-tuning": -0.5,
+  "joint-graphical-lasso--explain-screening": 0.5,
+  "joint-graphical-lasso--apply-fused-shift": -3.5,
+  "joint-graphical-lasso--x4-explain-admm": 1.5,
+  "joint-graphical-lasso--apply-pooled-problem": -3.5,
+  "joint-graphical-lasso--apply-group-norm": -4.0,
+  "joint-graphical-lasso--x4-transfer-screen": 0.5,
+  "joint-graphical-lasso--apply-lambda1-total": -4.0,
+  "joint-graphical-lasso--recall-convex": -3.0,
+  "joint-graphical-lasso--transfer-differential": 1.5,
+  "joint-graphical-lasso--x4-apply-gst": -3.0,
+  "joint-graphical-lasso--apply-fused-merge": -3.5,
+  "joint-graphical-lasso--x4-apply-fgl-ggl": -3.5,
+  "joint-graphical-lasso--x4-transfer-prox2": 3.5,
+  "joint-graphical-lasso--x4-apply-fused": -4.5,
+  "markov-chains--explain-uniform-is-special": -0.5,
+  "markov-chains--x-apply-two-step": -2.0,
+  "markov-chains--transfer-pagerank": 0.0,
+  "markov-chains--x4-apply-eigen": -2.5,
+  "markov-chains--apply-balance-equation-setup": -1.5,
+  "markov-chains--recall-stationary-definition": -3.0,
+  "markov-chains--apply-two-state-stationary": -2.5,
+  "markov-chains--recall-markov-property": -3.5,
+  "markov-chains--x4-explain-ergodic": -2.5,
+  "markov-chains--transfer-mcmc": 0.0,
+  "markov-chains--x4-transfer-pagerank": -1.5,
+  "markov-chains--x4-transfer-cftp": 2.5,
+  "markov-chains--x4-apply-absorb": -0.5,
+  "markov-chains--x-transfer-pagerank": -0.5,
+  "markov-chains--x4-explain-balance": -0.5,
+  "markov-chains--recall-transition-matrix": -3.5,
+  "markov-chains--x4-apply-return": -0.5,
+  "hmm--x4-recall-forward": -4.0,
+  "hmm--x-apply-forward-cost": -4.5,
+  "hmm--x-transfer-scaling": 0.5,
+  "hmm--x4-transfer-kalman": 1.5,
+  "hmm--apply-forward-recursion-setup": -2.5,
+  "hmm--x4-explain-baum-welch": 0.5,
+  "hmm--recall-name-forward-algorithm": -4.0,
+  "hmm--recall-three-problems": -3.5,
+  "hmm--x4-apply-brute": -3.5,
+  "hmm--explain-joint-factorization": -0.5,
+  "hmm--transfer-general-purpose": -1.5,
+  "hmm--recall-components": -3.5,
+  "hmm--r1": -3.5,
+  "hmm--x4-explain-viterbi": 0.5,
+  "hmm--recall-structure": -3.5,
+  "hmm--x-apply-joint": -2.5,
+  "hmm--x4-transfer-identify": 1.5,
+  "hmm--apply-decoding-problem": -1.5,
+  "hmm--x4-apply-filter": -2.5,
+  "hmm--x4-apply-evidence": -3.5,
+  "hmm--recall-what-is-hidden": -4.5,
+  "hmm--x-apply-forward": -2.5,
+  "hmm--apply-single-step-posterior": -2.5,
+  "mixtures--explain-simple-to-complex": -0.5,
+  "mixtures--recall-latent-means": -4.5,
+  "mixtures--transfer-universal-approximation": 0.5,
+  "mixture-models-and-latent-variables--x4-explain-degenerate": -0.5,
+  "mixture-models-and-latent-variables--x-apply-sample": -4.5,
+  "mixture-models-and-latent-variables--x4-explain-label": 0.5,
+  "mixture-models-and-latent-variables--x4-explain-marginal": 0.5,
+  "mixtures--transfer-nonparametric-mixture": 0.5,
+  "mixtures--explain-identifiability-label-switching": -0.5,
+  "mixture-models-and-latent-variables--x-transfer-identifiability": 2.5,
+  "mixtures--apply-two-coin-marginal": -3.0,
+  "mixture-models-and-latent-variables--x4-apply-mean": -3.5,
+  "mixture-models-and-latent-variables--x-transfer-label-switching": 0.5,
+  "mixture-models-and-latent-variables--x4-transfer-moe": 0.5,
+  "mixture-models-and-latent-variables--x-transfer-singularity": 0.5,
+  "mixture-models-and-latent-variables--x4-apply-resp-mid": -2.5,
+  "mixtures--apply-three-component-responsibility": -2.0,
+  "mixtures--apply-marginalise-to-mixture": -1.5,
+  "mixture-models-and-latent-variables--x4-apply-resp0": -2.5,
+  "mixtures--recall-describe": -2.5,
+  "mixtures--transfer-segmentation": -0.5,
+  "mixture-models-and-latent-variables--x4-apply-var": -1.5,
+  "mixture-models-and-latent-variables--x-apply-params": -3.0,
+  "mixture-models-and-latent-variables--x4-transfer-k": 1.5,
+  "mixture-models-and-latent-variables--x4-apply-params": -2.0,
+  "mixtures--apply-three-component-marginal": -3.0,
+  "mixtures--recall-generative-story": -3.5,
+  "mixtures--apply-responsibility": -2.5,
+  "mixtures--recall-name-of-weights": -4.5,
+  "em-algorithm--x-apply-rate": -2.5,
+  "em-algorithm--x4-apply-pi": -3.5,
+  "em--transfer-hard-em-vs-soft-em": 0.5,
+  "em-algorithm--x4-apply-sigma": -1.5,
+  "em-algorithm--r1": -3.5,
+  "em--recall-why-needed": -3.5,
+  "em-algorithm--a1": -2.0,
+  "em-algorithm--x4-apply-mu": -2.5,
+  "em--apply-e-step-three-component": -3.0,
+  "em--recall-full-name": -4.5,
+  "em--explain-log-of-sum-obstruction": -1.5,
+  "em-algorithm--x-transfer-elbo": 1.5,
+  "em--apply-convergence-check": -0.5,
+  "em-algorithm--x-transfer-generalized": 0.0,
+  "em--recall-two-steps": -2.5,
+  "em--recall-what-it-guarantees": -3.5,
+  "em-algorithm--x4-apply-missing": -3.0,
+  "em-algorithm--x-transfer-rate": 1.0,
+  "em--transfer-restarts": 0.0,
+  "em-algorithm--x4-transfer-map": 1.0,
+  "gaussian-mixture-models--x-apply-resp": -3.5,
+  "gaussian-mixture-models--x-transfer-kmeans-limit": 0.5,
+  "gaussian-mixture-models--x4-apply-density": -2.5,
+  "gmm--apply-two-component-different-variance": -1.5,
+  "gaussian-mixture-models--x4-apply-bic": -3.0,
+  "gaussian-mixture-models--x4-apply-logistic": -3.5,
+  "gaussian-mixture-models--x4-transfer-bayes": 0.5,
+  "gaussian-mixture-models--x-transfer-density": 0.5,
+  "gaussian-mixture-models--x4-explain-cov-types": -0.5,
+  "gaussian-mixture-models--r2": -2.5,
+  "gaussian-mixture-models--x-apply-params": -2.5,
+  "gaussian-mixture-models--t1": -1.5,
+  "gmm--recall-vs-hard-assignment": -3.5,
+  "gaussian-mixture-models--x4-apply-kmeans": -3.5,
+  "gaussian-mixture-models--x4-apply-diag-params": -2.5,
+  "gaussian-mixture-models--x4-explain-init": -0.5,
+  "gaussian-mixture-models--x4-recall-def": -4.5,
+  "gmm--apply-responsibility-1d": -1.5,
+  "gmm--recall-describe": -3.5,
+  "gmm--recall-component-distribution": -4.5,
+  "gmm--apply-covariance-types": -0.5,
+  "gmm--recall-fitting-method": -3.5,
+  "gmm--apply-parameter-count": -2.5,
+  "variational-inference-elbo--x4-transfer-iwae": 1.5,
+  "variational-inference-elbo--x4-apply-cavi": -3.5,
+  "elbo--apply-why-lower-bound": -1.0,
+  "variational-inference-elbo--x4-explain-svi": 1.0,
+  "variational-inference-elbo--x4-apply-gap": -3.5,
+  "variational-inference-elbo--x4-apply-entropy": -3.5,
+  "elbo--recall-why-not-direct-kl": -2.5,
+  "variational-inference-elbo--x-apply-mean-field-var": -4.0,
+  "variational-inference-elbo--x4-apply-underest": -3.5,
+  "elbo--recall-what-is-optimised": -3.5,
+  "variational-inference-elbo--x4-transfer-amortised": 0.5,
+  "variational-inference-elbo--x-transfer-reparam": 1.5,
+  "variational-inference-elbo--x4-explain-reverse": 0.5,
+  "elbo--recall-vi-goal": -3.0,
+  "elbo--apply-gap-arithmetic-two": -3.5,
+  "elbo--explain-family-choice-tradeoff": -0.5,
+  "elbo--recall-full-name": -4.5,
+  "laplace--recall-covariance-source": -3.5,
+  "laplace--recall-what-it-approximates": -4.0,
+  "laplace-approximation--x4-explain-failure": -0.5,
+  "laplace-approximation--x4-recall-idea": -4.0,
+  "laplace--apply-beta-variance": -1.5,
+  "laplace-approximation--x4-transfer-dl": 1.5,
+  "laplace-approximation--x4-apply-beta-var": -2.5,
+  "laplace--explain-cost-relative-to-mcmc": -0.5,
+  "laplace-approximation--x4-apply-beta-mode": -2.5,
+  "laplace-approximation--x-transfer-nn": 1.5,
+  "laplace--apply-exponential-posterior-mode": -2.5,
+  "laplace-approximation--x-apply-beta": -2.5,
+  "laplace--apply-exponential-posterior-variance": -2.0,
+  "laplace--apply-beta-mode": -2.5,
+  "laplace--recall-describe": -3.0,
+  "laplace-approximation--x-apply-sd": -3.5,
+  "bayesian-inference--b-transfer-evidence": 1.0,
+  "bayesian-inference--b-transfer-stopping": 1.5,
+  "bayesian-inference--b-transfer-exchange": 1.5,
+  "bayesian-inference--b-transfer-cromwell": -0.5,
+  "bayesian-inference--b-large-n": -2.5,
+  "bayesian-inference--b-transfer-decision": -0.5,
+  "bayesian-inference--b-mle-link": -3.5,
+  "bayesian-inference--b-weight": -2.5,
+  "bayesian-inference--b-two-step": -2.5,
+  "bayesian-inference--b-prob-gt": -2.5,
+  "bayesian-inference--b-transfer-bvm": 0.5,
+  "bayesian-inference--b-explain-pvalue": -0.5,
+  "bayesian-inference--b-transfer-misspec": 1.5,
+  "bayesian-inference--b-sequential": -3.5,
+  "bayesian-inference--b-poisson": -2.5,
+  "bayesian-inference--b-transfer-likelihood": 1.5,
+  "bayesian-inference--b-explain-shrink": -0.5,
+  "bayesian-inference--b-explain-coherence": -1.5,
+  "bayesian-inference--b-mode": -3.5,
+  "prior-selection--b-predictive": -4.0,
+  "prior-selection--b-normal-sd": -1.5,
+  "prior-selection--b-transfer-robust": 0.5,
+  "prior-selection--b-flat-logodds": -2.0,
+  "prior-selection--b-jeffreys-def": -4.5,
+  "prior-selection--b-prior-mean": -4.5,
+  "prior-selection--b-elicit": -3.5,
+  "prior-selection--b-sensitivity": -2.0,
+  "prior-selection--b-transfer-power": -0.5,
+  "prior-selection--b-explain-weakly": -0.5,
+  "prior-selection--b-explain-conjugate-choice": -0.5,
+  "prior-selection--b-match": -4.0,
+  "prior-selection--b-transfer-horseshoe": 0.5,
+  "prior-selection--b-logit-sd": -1.5,
+  "prior-selection--b-transfer-marginalisation": 1.5,
+  "prior-selection--b-proper-check": -4.0,
+  "prior-selection--b-transfer-conflict": -0.5,
+  "prior-selection--b-gamma": -2.5,
+  "prior-selection--b-pseudo": -4.5,
+  "prior-selection--b-beta-ess": -3.0,
+  "prior-selection--b-transfer-reference": 1.5,
+  "prior-selection--b-explain-sensitivity": -1.0,
+  "conjugate-priors--x4-apply-gamma-post": -2.5,
+  "conjugate-priors--x-apply-gamma-mean": -4.0,
+  "conjugate-priors--recall-beta-binomial": -3.5,
+  "conjugate-priors--x4-explain-nig": 0.5,
+  "conjugate-priors--explain-pseudo-counts": -2.5,
+  "conjugate-priors--x-apply-predictive": -4.0,
+  "conjugate-priors--x4-apply-beta-post": -3.0,
+  "conjugate-priors--x-apply-gamma-var": -4.0,
+  "conjugate-priors--x-explain-shrinkage": -0.5,
+  "conjugate-priors--x-apply-dirichlet": -3.0,
+  "conjugate-priors--x-apply-laplace-rule": -4.0,
+  "conjugate-priors--x-recall-why": -4.0,
+  "conjugate-priors--x4-apply-normal-mean": -2.5,
+  "conjugate-priors--x4-apply-predictive": -3.5,
+  "conjugate-priors--x4-explain-dirichlet": -0.5,
+  "conjugate-priors--x-apply-weight": -3.5,
+  "conjugate-priors--x-transfer-improper": 0.5,
+  "conjugate-priors--x4-transfer-limits": 0.5,
+  "conjugate-priors--x-transfer-mixtures": 1.0,
+  "conjugate-priors--x4-transfer-jeffreys": -0.5,
+  "conjugate-priors--x-apply-sequential": -3.5,
+  "conjugate-priors--apply-posterior-mean": -3.0,
+  "conjugate-priors--x-apply-var-beta": -3.5,
+  "conjugate-priors--x4-apply-normal-var": -2.5,
+  "credible-intervals--b-transfer-rope": -0.5,
+  "credible-intervals--b-exp-et": -2.5,
+  "credible-intervals--b-mean-beta": -4.0,
+  "credible-intervals--b-explain-vs-ci": -1.5,
+  "credible-intervals--b-draws-mean": -4.5,
+  "credible-intervals--b-quantile-norm": -3.0,
+  "credible-intervals--b-transfer-predictive": -0.5,
+  "credible-intervals--b-draws": -3.0,
+  "credible-intervals--b-mode-beta": -3.5,
+  "credible-intervals--b-transfer-mcse": 1.0,
+  "credible-intervals--b-explain-bimodal": 0.5,
+  "credible-intervals--b-transform": -1.5,
+  "credible-intervals--b-transfer-multiplicity": 1.5,
+  "credible-intervals--b-transfer-boundary": 1.5,
+  "credible-intervals--b-hpd-not": -2.0,
+  "credible-intervals--b-exp-median": -2.5,
+  "credible-intervals--b-var-beta": -3.5,
+  "credible-intervals--b-prob": -2.0,
+  "posterior-predictive-checks--b-explain-pit": -0.5,
+  "posterior-predictive-checks--b-transfer-stacking": 0.5,
+  "posterior-predictive-checks--b-transfer-waic": 0.0,
+  "posterior-predictive-checks--b-binom-pred": -3.5,
+  "posterior-predictive-checks--b-ppp": -3.5,
+  "posterior-predictive-checks--b-transfer-scoring": -0.5,
+  "posterior-predictive-checks--b-check-goal": -4.0,
+  "posterior-predictive-checks--b-normal-var": -3.5,
+  "posterior-predictive-checks--b-t-scale": -3.5,
+  "posterior-predictive-checks--b-plugin-var": -4.0,
+  "posterior-predictive-checks--b-ppp-interp": -2.5,
+  "posterior-predictive-checks--b-transfer-prior-vs-post": -0.5,
+  "posterior-predictive-checks--b-poisson-zero": -3.5,
+  "posterior-predictive-checks--b-poisson-mean": -3.5,
+  "posterior-predictive-checks--b-statistic": -3.0,
+  "posterior-predictive-checks--b-steps": -3.5,
+  "posterior-predictive-checks--b-transfer-mixed": 0.5,
+  "posterior-predictive-checks--b-explain-graphical": -1.0,
+  "posterior-predictive-checks--b-explain-loo": -0.5,
+  "posterior-predictive-checks--b-transfer-sbc": 0.5,
+  "posterior-predictive-checks--b-poisson-var": -2.5,
+  "posterior-predictive-checks--b-rep-count": -4.5,
+  "hierarchical-bayesian-models--b-eight": -3.5,
+  "hierarchical-bayesian-models--b-small": -3.5,
+  "hierarchical-bayesian-models--b-transfer-overdispersion": -0.5,
+  "hierarchical-bayesian-models--b-post-mean-b": -3.5,
+  "hierarchical-bayesian-models--b-factor": -3.5,
+  "hierarchical-bayesian-models--b-effective": -4.0,
+  "hierarchical-bayesian-models--b-postvar": -3.5,
+  "hierarchical-bayesian-models--b-transfer-stein": 1.0,
+  "hierarchical-bayesian-models--b-noncentred": -3.5,
+  "hierarchical-bayesian-models--b-explain-regression": 0.5,
+  "hierarchical-bayesian-models--b-explain-borrow": -1.5,
+  "hierarchical-bayesian-models--b-grand": -4.5,
+  "hierarchical-bayesian-models--b-transfer-few": 0.5,
+  "hierarchical-bayesian-models--b-exchange": -3.0,
+  "hierarchical-bayesian-models--b-transfer-identifiability": 2.5,
+  "hierarchical-bayesian-models--b-transfer-eb": 0.5,
+  "hierarchical-bayesian-models--b-transfer-meta": 0.5,
+  "hierarchical-bayesian-models--b-transfer-mrp": -1.5,
+  "hierarchical-bayesian-models--b-eight-post": -1.5,
+  "hierarchical-bayesian-models--b-icc": -4.0,
+  "bayes-factors--b-explain-sd": 0.5,
+  "bayes-factors--b-explain-vs-lrt": 0.5,
+  "bayes-factors--b-transfer-consistency": 0.5,
+  "bayes-factors--b-bic": -2.5,
+  "bayes-factors--b-bic-diff": -2.5,
+  "bayes-factors--b-null-prob": -3.0,
+  "bayes-factors--b-occam": -2.5,
+  "bayes-factors--b-transfer-bma": 0.5,
+  "bayes-factors--b-simple": -4.0,
+  "bayes-factors--b-transfer-jzs": 1.5,
+  "bayes-factors--b-reciprocal": -4.5,
+  "bayes-factors--b-vs-p": -4.0,
+  "bayes-factors--b-transfer-fractional": 1.5,
+  "bayes-factors--b-post-prob-three": -2.5,
+  "bayes-factors--b-coin-bf": -1.0,
+  "bayes-factors--b-explain-improper": 0.5,
+  "bayes-factors--b-transfer-compute": 1.5,
+  "bayes-factors--b-log": -4.5,
+  "bayes-factors--b-sequential": -3.5,
+  "bayes-factors--b-transfer-mopen": 1.5,
+  "bayes-factors--b-three": -3.5,
+  "bayes-factors--b-transfer-sensitivity": 0.5,
+  "bayes-factors--b-coin-null": -3.5,
+  "exchangeability--b-order": -4.0,
+  "exchangeability--b-transfer-time": 0.5,
+  "exchangeability--b-finite": -2.5,
+  "exchangeability--b-transfer-hierarchical": 0.5,
+  "exchangeability--b-conformal": -3.5,
+  "exchangeability--b-permutation": -3.5,
+  "exchangeability--b-infinite-corr": -3.0,
+  "exchangeability--b-conditional": -2.5,
+  "exchangeability--b-transfer-finite": 2.5,
+  "exchangeability--b-explain-corr": 1.0,
+  "exchangeability--b-urn-wo": -3.5,
+  "exchangeability--b-hewitt": -3.5,
+  "exchangeability--b-count": -3.5,
+  "exchangeability--b-predictive": -3.5,
+  "exchangeability--b-min-corr": -4.0,
+  "exchangeability--b-corr": -2.5,
+  "bayesian-inverse-problems--b-map-mean": -3.5,
+  "bayesian-inverse-problems--b-pde": -3.5,
+  "bayesian-inverse-problems--b-log-post": -3.5,
+  "bayesian-inverse-problems--b-model-error": -2.5,
+  "bayesian-inverse-problems--b-dof": -4.0,
+  "bayesian-inverse-problems--b-stable": -2.5,
+  "bayesian-inverse-problems--b-transfer-design": 2.0,
+  "bayesian-inverse-problems--b-hyper": -3.5,
+  "bayesian-inverse-problems--b-transfer-inverse-crime": -0.5,
+  "bayesian-inverse-problems--b-uq": -4.5,
+  "bayesian-inverse-problems--b-misfit-vec": -2.5,
+  "bayesian-inverse-problems--b-explain-summary": -1.5,
+  "bayesian-inverse-problems--b-explain-prior": 0.5,
+  "bayesian-inverse-problems--b-discretise": -3.5,
+  "bayesian-inverse-problems--b-underdetermined": -3.5,
+  "bayesian-inverse-problems--b-transfer-nonlinear": 0.5,
+  "bayesian-inverse-problems--b-map-tik": -3.5,
+  "linear-gaussian-inverse-problems--b-sum": -2.5,
+  "linear-gaussian-inverse-problems--b-reduction": -4.5,
+  "linear-gaussian-inverse-problems--b-weak-dir": -2.5,
+  "linear-gaussian-inverse-problems--b-explain-tikhonov": 0.5,
+  "linear-gaussian-inverse-problems--b-var2": -3.5,
+  "linear-gaussian-inverse-problems--b-explain-negcov": 0.5,
+  "linear-gaussian-inverse-problems--b-postvar-strong": -2.0,
+  "linear-gaussian-inverse-problems--b-transfer-4dvar": 0.5,
+  "linear-gaussian-inverse-problems--b-cov12": -1.5,
+  "linear-gaussian-inverse-problems--b-alpha": -3.5,
+  "linear-gaussian-inverse-problems--b-2d": -3.0,
+  "linear-gaussian-inverse-problems--b-which-form": -2.0,
+  "linear-gaussian-inverse-problems--b-map-mean": -3.5,
+  "linear-gaussian-inverse-problems--b-offline": -2.5,
+  "linear-gaussian-inverse-problems--b-transfer-hyper": 1.5,
+  "function-space-priors--b-cm": -2.5,
+  "function-space-priors--b-smooth": -3.5,
+  "function-space-priors--b-spde": -3.5,
+  "function-space-priors--b-ktrunc": -1.5,
+  "function-space-priors--b-matern": -4.0,
+  "function-space-priors--b-transfer-nongaussian": -0.5,
+  "function-space-priors--b-grf-var": -2.5,
+  "function-space-priors--b-length": -3.5,
+  "function-space-priors--b-invariance": -3.5,
+  "function-space-priors--b-truncate": -3.0,
+  "function-space-priors--b-laplace-d": -4.0,
+  "function-space-priors--b-frac1": -3.5,
+  "pcn-mcmc--b-tune": -3.5,
+  "pcn-mcmc--b-beta-from": -3.5,
+  "pcn-mcmc--b-accepted": -4.5,
+  "pcn-mcmc--b-mesh": -3.5,
+  "pcn-mcmc--b-transfer-delayed": 0.5,
+  "pcn-mcmc--b-dili": -2.5,
+  "pcn-mcmc--b-inf-mala": -2.5,
+  "pcn-mcmc--b-corr": -2.0,
+  "pcn-mcmc--b-transfer-nongauss": 1.5,
+  "pcn-mcmc--b-shrink08": -4.0,
+  "pcn-mcmc--b-var": -3.5,
+  "pcn-mcmc--b-explain-reversible": 0.5,
+  "pcn-mcmc--b-rwm": -3.5,
+  "pcn-mcmc--b-weakness": -2.5,
+  "pcn-mcmc--b-explain-tune": -0.5,
+  "pcn-mcmc--b-var-meaning": -3.5,
+  "ensemble-kalman-inversion--b-gain-limit": -4.0,
+  "ensemble-kalman-inversion--b-transfer-calibrate": 0.5,
+  "ensemble-kalman-inversion--b-bimodal": -2.5,
+  "ensemble-kalman-inversion--b-gain2": -3.0,
+  "ensemble-kalman-inversion--b-transfer-weather": 0.5,
+  "ensemble-kalman-inversion--b-localisation": -3.5,
+  "ensemble-kalman-inversion--b-optim": -2.5,
+  "ensemble-kalman-inversion--b-transfer-sampler": 1.5,
+  "ensemble-kalman-inversion--b-explain-vs-mcmc": 1.0,
+  "ensemble-kalman-inversion--b-explain-subspace": 0.5,
+  "ensemble-kalman-inversion--b-enkf": -3.5,
+  "ensemble-kalman-inversion--b-runs": -4.0,
+  "ensemble-kalman-inversion--b-span": -2.5,
+  "ensemble-kalman-inversion--b-gain-new": -3.5,
+  "ensemble-kalman-inversion--b-subspace": -3.5,
+  "ensemble-kalman-inversion--b-collapse": -3.0,
+  "ensemble-kalman-inversion--b-nonlinear": -3.5,
+  "approximate-bayesian-computation--b-accept-prob": -3.5,
+  "approximate-bayesian-computation--b-explain-summaries": 0.5,
+  "approximate-bayesian-computation--b-kernel": -3.5,
+  "approximate-bayesian-computation--b-explain-wide": 0.5,
+  "approximate-bayesian-computation--b-transfer-model": 1.5,
+  "approximate-bayesian-computation--b-accepted": -4.0,
+  "approximate-bayesian-computation--b-snpe": -3.5,
+  "approximate-bayesian-computation--b-curse": -3.0,
+  "approximate-bayesian-computation--b-examples": -4.0,
+  "approximate-bayesian-computation--b-post-mean": -3.5,
+  "approximate-bayesian-computation--b-rate": -4.0,
+  "approximate-bayesian-computation--b-transfer-misspec": 1.5,
+  "approximate-bayesian-computation--b-regression": -3.0,
+  "approximate-bayesian-computation--b-amortised": -3.5,
+  "approximate-bayesian-computation--b-transfer-sbi": 0.5,
+  "approximate-bayesian-computation--b-smc": -3.5,
+  "approximate-bayesian-computation--b-explain-correct": 0.5,
+  "approximate-bayesian-computation--b-adjust": -3.5,
+  "approximate-bayesian-computation--b-mcmc": -3.5,
+  "approximate-bayesian-computation--b-eps-large": -3.5,
+  "beta-binomial-model--b-transfer-groups": 0.5,
+  "beta-binomial-model--b-explain-overdispersion": 0.5,
+  "beta-binomial-model--b-pred-two": -3.0,
+  "beta-binomial-model--b-pred-var": -2.5,
+  "beta-binomial-model--b-sequential": -3.5,
+  "beta-binomial-model--b-elicit-sd": -2.0,
+  "beta-binomial-model--b-limit": -3.5,
+  "beta-binomial-model--b-jeffreys": -4.0,
+  "beta-binomial-model--b-pred-one": -2.0,
+  "beta-binomial-model--b-var": -3.5,
+  "beta-binomial-model--b-explain-shrink": -0.5,
+  "beta-binomial-model--b-zero": -2.0,
+  "beta-binomial-model--b-transfer-marginal": 1.5,
+  "beta-binomial-model--b-haldane": -2.5,
+  "beta-binomial-model--b-transfer-rare": -0.5,
+  "beta-binomial-model--b-prior-n": -4.5,
+  "beta-binomial-model--b-pred-mean": -3.5,
+  "beta-binomial-model--b-explain-derive": -1.5,
+  "gamma-poisson-model--b-transfer-compare": 1.5,
+  "gamma-poisson-model--b-elicit-b": -2.5,
+  "gamma-poisson-model--b-var": -3.5,
+  "gamma-poisson-model--b-elicit-a": -2.5,
+  "gamma-poisson-model--b-transfer-marginal": 2.0,
+  "gamma-poisson-model--b-pred-var": -3.5,
+  "gamma-poisson-model--b-jeffreys-zero": -4.0,
+  "gamma-poisson-model--b-mode": -3.5,
+  "gamma-poisson-model--b-explain-derive": -0.5,
+  "gamma-poisson-model--b-p0": -3.0,
+  "gamma-poisson-model--b-exposure-rule": -3.5,
+  "gamma-poisson-model--b-weight": -3.0,
+  "gamma-poisson-model--b-explain-shrink": -0.5,
+  "gamma-poisson-model--b-exposure": -3.0,
+  "gamma-poisson-model--b-overdisp": -2.5,
+  "gamma-poisson-model--b-param": -4.5,
+  "gamma-poisson-model--b-jeffreys": -3.5,
+  "gamma-poisson-model--b-sequential": -2.0,
+  "gamma-poisson-model--b-predictive": -4.0,
+  "gamma-poisson-model--b-transfer-hospitals": 0.5,
+  "normal-normal-model--b-explain-var-free": 0.0,
+  "normal-normal-model--b-sequential": -1.5,
+  "normal-normal-model--b-nig": -3.5,
+  "normal-normal-model--b-transfer-conflict": 0.5,
+  "normal-normal-model--b-prior-worth": -3.5,
+  "normal-normal-model--b-transfer-ridge": 1.5,
+  "normal-normal-model--b-transfer-marginal": 1.5,
+  "normal-normal-model--b-flat": -2.5,
+  "normal-normal-model--b-unknown-var": -2.5,
+  "normal-normal-model--b-shrink-more": -3.0,
+  "normal-normal-model--b-backsolve": -1.5,
+  "normal-normal-model--b-explain-weighted": -1.0,
+  "normal-normal-model--b-single-2": -2.5,
+  "normal-normal-model--b-t-upper": -2.5,
+  "normal-normal-model--b-upper": -3.0,
+  "posterior-predictive-distribution--b-future-mean": -2.0,
+  "posterior-predictive-distribution--b-negbin-var": -2.0,
+  "posterior-predictive-distribution--b-negbin": -3.5,
+  "posterior-predictive-distribution--b-plugin": -3.0,
+  "posterior-predictive-distribution--b-explain-sources": -0.5,
+  "posterior-predictive-distribution--b-transfer-calibration": 0.5,
+  "posterior-predictive-distribution--b-ratio": -2.0,
+  "posterior-predictive-distribution--b-lower": -3.0,
+  "posterior-predictive-distribution--b-explain-mcmc": -0.5,
+  "posterior-predictive-distribution--b-p0": -3.5,
+  "posterior-predictive-distribution--b-three": -4.0,
+  "posterior-predictive-distribution--b-discrete": -2.5,
+  "posterior-predictive-distribution--b-transfer-regression": 0.5,
+  "posterior-predictive-distribution--b-transfer-new-group": 1.5,
+  "posterior-predictive-distribution--b-flat-equals": -2.5,
+  "posterior-predictive-distribution--b-draws": -3.0,
+  "posterior-predictive-distribution--b-explain-derive": 0.0,
+  "posterior-predictive-distribution--b-total-var": -3.5,
+  "posterior-predictive-distribution--b-t-upper": -2.5,
+  "empirical-bayes--b-tau": -3.5,
+  "empirical-bayes--b-p3": -2.5,
+  "empirical-bayes--b-js-est": -3.0,
+  "empirical-bayes--b-baseball": -4.0,
+  "empirical-bayes--b-B2": -3.5,
+  "empirical-bayes--b-complete": -3.0,
+  "empirical-bayes--b-positive": -3.0,
+  "empirical-bayes--b-type2": -4.0,
+  "empirical-bayes--b-bb-size": -3.0,
+  "empirical-bayes--b-understate": -3.5,
+  "empirical-bayes--b-explain-derive": 1.0,
+  "empirical-bayes--b-js-factor": -3.5,
+  "empirical-bayes--b-transfer-hospitals": 0.5,
+  "empirical-bayes--b-bb-post": -3.0,
+  "empirical-bayes--b-transfer-intervals": 1.0,
+  "empirical-bayes--b-robbins": -2.5,
+  "empirical-bayes--b-js-dominate": -4.0,
+  "empirical-bayes--b-js-paradox": -2.5,
+  "empirical-bayes--b-explain-unequal": -0.5,
+  "empirical-bayes--b-transfer-large-scale": 1.5,
+  "parametric-empirical-bayes--apply-ml-tau": -3.0,
+  "parametric-empirical-bayes--apply-savings": -3.5,
+  "parametric-empirical-bayes--apply-fay-herriot-num": -2.0,
+  "parametric-empirical-bayes--apply-js-risk-approx": -3.5,
+  "parametric-empirical-bayes--apply-limited-translation": -3.5,
+  "parametric-empirical-bayes--apply-tau-zero": -3.0,
+  "parametric-empirical-bayes--apply-mse-outlier": -2.0,
+  "parametric-empirical-bayes--transfer-small-k": 1.5,
+  "parametric-empirical-bayes--transfer-false-statement": -1.5,
+  "parametric-empirical-bayes--apply-fay-herriot": -3.5,
+  "parametric-empirical-bayes--apply-js-risk-zero": -3.0,
+  "parametric-empirical-bayes--apply-bayes-risk": -4.0,
+  "parametric-empirical-bayes--apply-who-shrinks": -3.5,
+  "parametric-empirical-bayes--apply-indirect-evidence": -3.5,
+  "parametric-empirical-bayes--apply-unequal-variance": -3.0,
+  "parametric-empirical-bayes--apply-js-p3": -4.0,
+  "parametric-empirical-bayes--explain-non-exchangeable": 0.5,
+  "parametric-empirical-bayes--apply-weighted-mean": -2.0,
+  "parametric-empirical-bayes--apply-implied-tau": -2.5,
+  "parametric-empirical-bayes--transfer-heavy-tails": 2.5,
+  "parametric-empirical-bayes--apply-mle-risk": -4.5,
+  "parametric-empirical-bayes--apply-batting": -3.0,
+  "parametric-empirical-bayes--transfer-ridge": 1.5,
+  "parametric-empirical-bayes--transfer-frequentist-justification": 0.5,
+  "parametric-empirical-bayes--apply-stein-paradox": -1.5,
+  "parametric-empirical-bayes--explain-total-vs-each": 0.5,
+  "empirical-bayes-rates-and-proportions--apply-rank-conclusion": -2.5,
+  "empirical-bayes-rates-and-proportions--apply-negbin-var": -3.5,
+  "empirical-bayes-rates-and-proportions--apply-exposure-weighting": -0.5,
+  "empirical-bayes-rates-and-proportions--apply-buhlmann-estimate": -0.5,
+  "empirical-bayes-rates-and-proportions--apply-disease-map": -3.5,
+  "empirical-bayes-rates-and-proportions--apply-gamma-post-var": -3.5,
+  "empirical-bayes-rates-and-proportions--transfer-rule-of-succession": -0.5,
+  "empirical-bayes-rates-and-proportions--apply-mom-three": -1.5,
+  "empirical-bayes-rates-and-proportions--apply-mom-a": -4.0,
+  "empirical-bayes-rates-and-proportions--transfer-hb-few-units": 1.5,
+  "empirical-bayes-rates-and-proportions--apply-posterior-fitted": -3.5,
+  "empirical-bayes-rates-and-proportions--transfer-funnel": 2.0,
+  "empirical-bayes-rates-and-proportions--apply-buhlmann-k": -3.5,
+  "empirical-bayes-rates-and-proportions--apply-bb-variance": -3.0,
+  "empirical-bayes-rates-and-proportions--apply-credibility-premium": -2.5,
+  "empirical-bayes-rates-and-proportions--apply-negative-between": -2.5,
+  "empirical-bayes-rates-and-proportions--transfer-mixture": -0.5,
+  "empirical-bayes-rates-and-proportions--apply-rank-b": -3.5,
+  "empirical-bayes-rates-and-proportions--apply-baseball-beta": -3.5,
+  "empirical-bayes-rates-and-proportions--apply-rank-a": -3.5,
+  "empirical-bayes-rates-and-proportions--apply-beta-binomial-zero": -3.5,
+  "empirical-bayes-rates-and-proportions--transfer-cold-start": -0.5,
+  "empirical-bayes-rates-and-proportions--apply-overdispersion": -3.0,
+  "empirical-bayes-rates-and-proportions--apply-zero-successes": -3.5,
+  "empirical-bayes-intervals--apply-coverage-shortfall": -4.5,
+  "empirical-bayes-intervals--apply-morris-halfwidth": -3.5,
+  "empirical-bayes-intervals--apply-t-quantiles": -2.5,
+  "empirical-bayes-intervals--apply-total-variance": -3.5,
+  "empirical-bayes-intervals--apply-hb-small-k": -2.5,
+  "empirical-bayes-intervals--apply-naive-zero": -3.5,
+  "empirical-bayes-intervals--apply-sd-ratio": -3.0,
+  "empirical-bayes-intervals--apply-expected-misses": -4.0,
+  "empirical-bayes-intervals--apply-morris-ratio": -4.0,
+  "empirical-bayes-intervals--explain-eb-vs-frequentist": 1.0,
+  "empirical-bayes-intervals--apply-mu-term": -4.0,
+  "empirical-bayes-intervals--apply-worst-case": -2.0,
+  "empirical-bayes-intervals--transfer-hyperprior": 1.5,
+  "empirical-bayes-intervals--apply-naive-halfwidth-2": -3.5,
+  "empirical-bayes-intervals--apply-width-gain": -4.0,
+  "empirical-bayes-intervals--transfer-non-normal": 2.0,
+  "empirical-bayes-intervals--apply-percentile-index": -3.0,
+  "empirical-bayes-intervals--transfer-false": -2.0,
+  "empirical-bayes-intervals--transfer-reporting": 0.5,
+  "empirical-bayes-intervals--apply-bootstrap-total": -3.0,
+  "empirical-bayes-intervals--apply-carlin-louis": -2.5,
+  "empirical-bayes-intervals--apply-morris-other": -2.5,
+  "empirical-bayes-intervals--explain-distance-term": 1.0,
+  "empirical-bayes-intervals--apply-morris-coverage": -3.0,
+  "empirical-bayes-intervals--transfer-high-stakes": 2.0,
+  "empirical-bayes-intervals--apply-mc-replications": -2.5,
+  "robbins-formula--recall-gamma-linear": -2.5,
+  "robbins-formula--apply-posterior-var": -1.5,
+  "robbins-formula--apply-gamma-x0": -3.5,
+  "robbins-formula--explain-f-vs-g": 0.5,
+  "robbins-formula--apply-generalisation": -2.5,
+  "robbins-formula--apply-zero-next": -2.5,
+  "robbins-formula--apply-gt-prob": -4.0,
+  "robbins-formula--apply-asymptotic": -2.5,
+  "robbins-formula--transfer-bridge": 1.5,
+  "robbins-formula--apply-same-structure": -1.5,
+  "robbins-formula--apply-gt-adjusted": -3.5,
+  "robbins-formula--apply-large-n": -3.5,
+  "robbins-formula--explain-derivation": 1.5,
+  "robbins-formula--apply-group-total": -2.0,
+  "robbins-formula--transfer-false": -2.5,
+  "robbins-formula--transfer-tails": 0.5,
+  "robbins-formula--transfer-species-survey": 0.5,
+  "robbins-formula--apply-chao-bias": -2.5,
+  "robbins-formula--apply-gt-half": -2.5,
+  "robbins-formula--apply-chao1": -3.5,
+  "robbins-formula--apply-total-claims": -1.5,
+  "robbins-formula--apply-negbin-zero": -3.5,
+  "robbins-formula--transfer-disease-counts": 2.5,
+  "robbins-formula--apply-chao-bias-num": -3.5,
+  "tweedies-formula--apply-second-moment": -2.5,
+  "tweedies-formula--explain-luck-skill": 1.0,
+  "tweedies-formula--apply-lindsey-normal": -4.0,
+  "tweedies-formula--apply-sigma-known": -3.5,
+  "tweedies-formula--apply-mixture-6": -0.5,
+  "tweedies-formula--explain-selection": 1.5,
+  "tweedies-formula--transfer-limitations": 1.5,
+  "tweedies-formula--apply-bias-estimate": -3.5,
+  "tweedies-formula--transfer-unequal-sigma": 1.5,
+  "tweedies-formula--transfer-vs-g-modeling": 2.0,
+  "tweedies-formula--explain-any-selection": 1.0,
+  "tweedies-formula--apply-histogram": -3.5,
+  "tweedies-formula--apply-poisson-regression": -3.0,
+  "tweedies-formula--apply-mixture-limit": -1.5,
+  "tweedies-formula--apply-smooth": -2.5,
+  "tweedies-formula--transfer-false": -3.0,
+  "tweedies-formula--transfer-ab-tests": 2.0,
+  "tweedies-formula--apply-top-ten": -3.0,
+  "tweedies-formula--apply-winners": -3.5,
+  "tweedies-formula--apply-exp-family": -2.5,
+  "tweedies-formula--apply-tail-error": -3.0,
+  "tweedies-formula--apply-interval": -4.0,
+  "tweedies-formula--apply-vs-bh": -2.5,
+  "tweedies-formula--apply-poisson-analog": -3.5,
+  "tweedies-formula--apply-hetero": -2.5,
+  "tweedies-formula--apply-cubic": -2.0,
+  "tweedies-formula--explain-derivation": 2.5,
+  "local-false-discovery-rate--apply-expected-false": -3.5,
+  "local-false-discovery-rate--transfer-fdr-vs-pvalue": 0.5,
+  "local-false-discovery-rate--transfer-separate-analysis": 0.5,
+  "local-false-discovery-rate--apply-pi1-count": -3.0,
+  "local-false-discovery-rate--apply-q-value": -3.5,
+  "local-false-discovery-rate--apply-f-not-f1": -2.5,
+  "local-false-discovery-rate--apply-expected-false-Fdr": -3.5,
+  "local-false-discovery-rate--apply-central-sigma": -2.0,
+  "local-false-discovery-rate--apply-power": -3.0,
+  "local-false-discovery-rate--transfer-combine": 0.5,
+  "local-false-discovery-rate--apply-bh-threshold": -4.0,
+  "local-false-discovery-rate--apply-expected-small-p": -3.5,
+  "local-false-discovery-rate--apply-wider-null": -2.0,
+  "local-false-discovery-rate--apply-relevance": -3.5,
+  "local-false-discovery-rate--apply-threshold-z": -1.0,
+  "local-false-discovery-rate--apply-storey": -3.5,
+  "local-false-discovery-rate--transfer-fund-managers": 2.0,
+  "local-false-discovery-rate--explain-one-vs-two-sided": 0.5,
+  "local-false-discovery-rate--transfer-design": 2.5,
+  "local-false-discovery-rate--apply-empirical-null-count": -3.5,
+  "local-false-discovery-rate--apply-Fdr-normal": -2.0,
+  "local-false-discovery-rate--apply-lindsey-fdr": -3.0,
+  "local-false-discovery-rate--explain-bh-link": 1.5,
+  "local-false-discovery-rate--explain-central-matching": 0.5,
+  "local-false-discovery-rate--transfer-false": -2.5,
+  "local-false-discovery-rate--apply-empirical-z": -3.5,
+  "g-modeling-deconvolution--apply-heteroskedastic": -2.5,
+  "g-modeling-deconvolution--apply-factorial-moment": -2.5,
+  "g-modeling-deconvolution--explain-f-vs-g": 0.5,
+  "g-modeling-deconvolution--apply-normal-mean": -1.5,
+  "g-modeling-deconvolution--apply-post-prob": -1.5,
+  "g-modeling-deconvolution--transfer-false": -2.5,
+  "g-modeling-deconvolution--explain-validation": 1.5,
+  "g-modeling-deconvolution--apply-normal-em": -1.0,
+  "g-modeling-deconvolution--transfer-choose-method": 1.5,
+  "g-modeling-deconvolution--transfer-identifiability": 2.0,
+  "g-modeling-deconvolution--apply-kw-normal": -3.5,
+  "g-modeling-deconvolution--transfer-ab-share": 1.5,
+  "g-modeling-deconvolution--apply-exp-family-g": -3.5,
+  "g-modeling-deconvolution--apply-prior-mean-normal": -3.5,
+  "g-modeling-deconvolution--apply-tail-share": -4.0,
+  "g-modeling-deconvolution--explain-npmle-vs-smooth": 0.5,
+  "g-modeling-deconvolution--apply-grid-choice": -2.5,
+  "g-modeling-deconvolution--apply-model-check": -3.0,
+  "g-modeling-deconvolution--apply-penalty": -3.5,
+  "g-modeling-deconvolution--apply-normal-posterior": -1.5,
+  "g-modeling-deconvolution--transfer-new-units": 0.5,
+  "g-modeling-deconvolution--apply-binomial-moments": -2.0,
+  "g-modeling-deconvolution--apply-discreteness": -2.5,
+  "g-modeling-deconvolution--apply-em-monotone": -3.5,
+  "g-modeling-deconvolution--apply-prior-mean": -3.5,
+  "bayesian-ab-testing--b-lift": -3.5,
+  "bayesian-ab-testing--b-prob": -2.5,
+  "bayesian-ab-testing--b-loss-normal": -1.0,
+  "bayesian-ab-testing--b-ci-diff": -3.5,
+  "bayesian-ab-testing--b-loss-sim": -2.5,
+  "bayesian-ab-testing--b-explain-mc": -1.5,
+  "bayesian-ab-testing--b-explain-not-enough": -0.5,
+  "bayesian-ab-testing--b-peek": -1.5,
+  "bayesian-ab-testing--b-loss-def": -3.5,
+  "bayesian-ab-testing--b-transfer-hierarchical": 0.5,
+  "bayesian-ab-testing--b-informative": -3.5,
+  "bayesian-ab-testing--b-ts": -3.5,
+  "bayesian-ab-testing--b-transfer-many": -0.5,
+  "bayesian-ab-testing--b-diff": -3.0,
+  "bayesian-ab-testing--b-stop": -3.5,
+  "bayesian-ab-testing--b-thompson": -3.0,
+  "bayesian-ab-testing--b-prior-post": -3.0,
+  "quadrature-rules--x4-apply-error": -3.5,
+  "quadrature-rules--x-apply-rate": -4.5,
+  "quadrature-rules--x4-apply-trap4": -3.0,
+  "quadrature-rules--x4-explain-order": -0.5,
+  "quadrature-rules--x-transfer-singular": 1.5,
+  "quadrature-rules--recall-simpson-degree": -4.0,
+  "quadrature-rules--x-apply-change-var": -4.0,
+  "quadrature-rules--x-recall-order": -3.5,
+  "quadrature-rules--x-apply-weights": -4.5,
+  "quadrature-rules--x4-transfer-romberg": 0.5,
+  "quadrature-rules--x-apply-points": -3.5,
+  "quadrature-rules--x4-apply-midpoint": -3.0,
+  "quadrature-rules--x-apply-error-ratio": -3.5,
+  "quadrature-rules--x4-apply-simpson": -3.0,
+  "quadrature-rules--explain-halving": -3.5,
+  "quadrature-rules--x-apply-linear": -3.0,
+  "quadrature-rules--apply-simpson": -2.5,
+  "quadrature-rules--x4-explain-adaptive": -0.5,
+  "quadrature-rules--transfer-kink": -1.0,
+  "quadrature-rules--x-apply-midpoint-error": -4.5,
+  "quadrature-rules--x-apply-richardson": -3.5,
+  "quadrature-rules--x4-transfer-singular": 1.5,
+  "quadrature-rules--recall-trapezoid-order": -4.0,
+  "quadrature-rules--apply-trapezoid": -3.0,
+  "gaussian-quadrature--x-apply-hermite-mean": -3.5,
+  "gaussian-quadrature--x-recall-hermite": -3.5,
+  "gaussian-quadrature--x-apply-laguerre": -4.0,
+  "gaussian-quadrature--x-apply-cubic-check": -3.5,
+  "gaussian-quadrature--x-recall-nodes": -4.0,
+  "gaussian-quadrature--apply-four-point": -4.0,
+  "gaussian-quadrature--x-transfer-error": 1.0,
+  "gaussian-quadrature--x-apply-rescale": -3.5,
+  "gaussian-quadrature--x4-transfer-cc": 2.5,
+  "gaussian-quadrature--x4-apply-x2": -3.5,
+  "gaussian-quadrature--x4-apply-x4": -2.5,
+  "gaussian-quadrature--x4-apply-nodes": -4.5,
+  "gaussian-quadrature--explain-hermite-mapping": -2.5,
+  "gaussian-quadrature--x4-explain-hermite": -1.5,
+  "gaussian-quadrature--x-transfer-clenshaw": 0.5,
+  "gaussian-quadrature--x-apply-weights-sum": -3.5,
+  "gaussian-quadrature--x4-apply-map": -3.5,
+  "gaussian-quadrature--recall-nodes": -3.5,
+  "gaussian-quadrature--x4-recall-legendre": -4.0,
+  "gaussian-quadrature--recall-degree": -4.5,
+  "gaussian-quadrature--transfer-glmm": -2.5,
+  "gaussian-quadrature--apply-fourth-moment": -2.5,
+  "gaussian-quadrature--x-transfer-sparse-grids": 1.5,
+  "gaussian-quadrature--x4-transfer-kronrod": 0.5,
+  "gaussian-quadrature--x4-explain-golub": 1.5,
+  "gaussian-quadrature--x-apply-exact": -4.5,
+  "gaussian-quadrature--x-apply-count": -3.5,
+  "monte-carlo-integration--x-apply-probability": -3.0,
+  "monte-carlo-integration--x-apply-inverse-exp": -3.0,
+  "monte-carlo-integration--x-transfer-inverse": 0.5,
+  "monte-carlo-integration--x-transfer-pseudo": -0.5,
+  "monte-carlo-integration--x-transfer-rejection": 1.5,
+  "monte-carlo-integration--x4-apply-se": -3.5,
+  "monte-carlo-integration--x4-apply-n": -3.0,
+  "monte-carlo-integration--x4-transfer-rqmc": 1.5,
+  "monte-carlo-integration--recall-dimension-free-rate": -3.0,
+  "monte-carlo-integration--x-apply-rare-n": -3.5,
+  "monte-carlo-integration--x4-apply-estimate": -4.0,
+  "monte-carlo-integration--x-apply-ci": -3.5,
+  "monte-carlo-integration--x4-explain-ci": 0.0,
+  "monte-carlo-integration--x4-transfer-mlmc": 2.5,
+  "monte-carlo-integration--x-apply-relative": -3.5,
+  "monte-carlo-integration--transfer-shrink-confidence-interval": -2.0,
+  "monte-carlo-integration--apply-uniform-volume-factor": -2.5,
+  "monte-carlo-integration--x-apply-accept": -3.5,
+  "monte-carlo-integration--recall-estimator-and-error": -2.5,
+  "monte-carlo-integration--apply-samples-for-target-se": -3.0,
+  "variance-reduction--x-transfer-common-random": 0.5,
+  "variance-reduction--x4-explain-antithetic": 0.0,
+  "variance-reduction--x-transfer-rao-blackwell": 0.5,
+  "variance-reduction--x4-explain-cv-regression": 0.5,
+  "variance-reduction--x-apply-ratio": -3.5,
+  "variance-reduction--x4-apply-antithetic-sq": -0.5,
+  "variance-reduction--x-transfer-importance-optimal": 1.0,
+  "variance-reduction--x-apply-optimal-c": -4.0,
+  "variance-reduction--x4-apply-cv-factor": -4.0,
+  "variance-reduction--x-apply-cv-var": -4.0,
+  "variance-reduction--x-explain-cv-example": -0.5,
+  "variance-reduction--recall-beta": -3.5,
+  "variance-reduction--apply-antithetic": -3.0,
+  "variance-reduction--x4-apply-antithetic-linear": -3.0,
+  "variance-reduction--x-apply-neyman": -3.5,
+  "variance-reduction--explain-worth": -3.5,
+  "variance-reduction--recall-antithetic": -3.5,
+  "variance-reduction--x4-transfer-neyman": 0.5,
+  "variance-reduction--x4-transfer-rb": 0.5,
+  "variance-reduction--transfer-equivalent-draws": -2.5,
+  "variance-reduction--x-apply-stratified": -3.5,
+  "variance-reduction--x4-apply-strat": -0.5,
+  "variance-reduction--x-apply-within": -2.5,
+  "variance-reduction--x-recall-stratified": -3.5,
+  "variance-reduction--apply-control-variate": -3.5,
+  "quasi-monte-carlo--x-transfer-lattice": 0.5,
+  "quasi-monte-carlo--x4-explain-sobol": 1.5,
+  "quasi-monte-carlo--x4-explain-discrepancy": -1.5,
+  "quasi-monte-carlo--transfer-sample-size": -2.5,
+  "quasi-monte-carlo--x4-apply-halton": -2.5,
+  "quasi-monte-carlo--x4-apply-mc-rate": -3.5,
+  "quasi-monte-carlo--x-apply-shift": -4.0,
+  "quasi-monte-carlo--transfer-when": -1.5,
+  "quasi-monte-carlo--x-recall-rate": -4.0,
+  "quasi-monte-carlo--apply-vdc-base2": -3.0,
+  "quasi-monte-carlo--x-transfer-brownian-bridge": 1.5,
+  "quasi-monte-carlo--x-apply-lattice": -3.5,
+  "quasi-monte-carlo--x-explain-rqmc": -0.5,
+  "quasi-monte-carlo--explain-koksma": -4.0,
+  "quasi-monte-carlo--x4-explain-effdim": 0.5,
+  "quasi-monte-carlo--x-apply-replicates": -3.0,
+  "quasi-monte-carlo--x-apply-disc": -4.5,
+  "quasi-monte-carlo--apply-vdc-base3": -2.5,
+  "quasi-monte-carlo--recall-van-der-corput": -3.5,
+  "quasi-monte-carlo--x4-apply-vdc3": -3.5,
+  "quasi-monte-carlo--x4-recall-kh": -4.0,
+  "quasi-monte-carlo--recall-rate": -4.0,
+  "quasi-monte-carlo--x-explain-effective-dim": 0.5,
+  "quasi-monte-carlo--x-apply-halton": -3.5,
+  "quasi-monte-carlo--x-recall-error-bars": -3.5,
+  "importance-sampling--x4-explain-selfnorm": -1.5,
+  "importance-sampling--recall-identity": -3.5,
+  "importance-sampling--x4-apply-unnorm": -3.5,
+  "importance-sampling--x4-apply-shift": -3.0,
+  "importance-sampling--x-apply-log-weight": -3.5,
+  "importance-sampling--x-apply-weights-mean": -2.5,
+  "importance-sampling--x4-transfer-degeneracy": 0.5,
+  "importance-sampling--x-apply-ess": -4.0,
+  "importance-sampling--x-explain-bias-snis": -0.5,
+  "importance-sampling--x4-transfer-smc": 0.5,
+  "importance-sampling--x-explain-mixture-proposal": -0.5,
+  "importance-sampling--x-apply-defensive": -1.5,
+  "importance-sampling--x-apply-ess-mixed": -3.5,
+  "importance-sampling--x-transfer-psis": -1.5,
+  "importance-sampling--x-recall-heavy": -3.5,
+  "importance-sampling--x-apply-normalize": -4.0,
+  "importance-sampling--x-apply-ess-2": -4.0,
+  "importance-sampling--x-transfer-smc": -0.5,
+  "importance-sampling--x4-explain-optimal": 0.5,
+  "importance-sampling--x-apply-rare": -3.5,
+  "importance-sampling--x4-apply-ess": -3.5,
+  "importance-sampling--apply-self-normalized": -3.0,
+  "importance-sampling--explain-thin-tails-danger": -2.5,
+  "importance-sampling--x-apply-kl-n": -3.5,
+  "importance-sampling--x4-explain-tails": -0.5,
+  "importance-sampling--x4-apply-selfnorm": -3.5,
+  "importance-sampling--x4-apply-weight": -4.5,
+  "importance-sampling--x-recall-self-norm": -4.0,
+  "mcmc--explain-step-size-tradeoff": -2.5,
+  "mcmc--apply-metropolis-ratio": -3.5,
+  "markov-chain-monte-carlo--x4-transfer-rhat": -0.5,
+  "markov-chain-monte-carlo--x4-apply-hastings": -3.0,
+  "markov-chain-monte-carlo--x-explain-independence": 0.5,
+  "markov-chain-monte-carlo--x-recall-proposal": -4.0,
+  "markov-chain-monte-carlo--x-apply-mcse": -3.5,
+  "markov-chain-monte-carlo--x4-explain-burnin": -1.5,
+  "markov-chain-monte-carlo--x-apply-rhat": -4.5,
+  "mcmc--recall-detailed-balance": -1.5,
+  "markov-chain-monte-carlo--x-apply-rwm-scale": -3.5,
+  "markov-chain-monte-carlo--x-apply-optimal": -4.5,
+  "markov-chain-monte-carlo--x-apply-log-accept": -3.0,
+  "markov-chain-monte-carlo--x-transfer-multimodal": 0.5,
+  "markov-chain-monte-carlo--x4-apply-rhat": -3.5,
+  "markov-chain-monte-carlo--x4-apply-ess": -3.0,
+  "markov-chain-monte-carlo--x4-apply-optimal": -4.0,
+  "markov-chain-monte-carlo--x4-transfer-clt": 2.5,
+  "markov-chain-monte-carlo--x-transfer-scaling": 2.5,
+  "markov-chain-monte-carlo--x-apply-thin": -3.5,
+  "markov-chain-monte-carlo--x-explain-diagnostics": -1.5,
+  "gibbs-sampling--x4-explain-augment": 1.5,
+  "gibbs-sampling--x4-apply-condmean": -3.5,
+  "gibbs-sampling--x4-transfer-scan": 2.5,
+  "gibbs-sampling--x-apply-correlated": -4.0,
+  "gibbs-sampling--x4-apply-ess": -2.5,
+  "gibbs-sampling--x-apply-beta-cond": -3.5,
+  "gibbs-sampling--x4-explain-collapsed": -0.5,
+  "gibbs-sampling--apply-conditional-sweep": -1.5,
+  "gibbs-sampling--x-apply-gamma-cond": -3.5,
+  "gibbs-sampling--x-apply-autocorr": -4.5,
+  "gibbs-sampling--x-apply-rao": -3.5,
+  "gibbs-sampling--recall-acceptance-rate": -1.5,
+  "gibbs-sampling--x-explain-blocking": -1.5,
+  "gibbs-sampling--x-apply-burn": -4.5,
+  "gibbs-sampling--x-apply-data-aug": -3.5,
+  "gibbs-sampling--x4-apply-condvar": -4.0,
+  "gibbs-sampling--x-transfer-slice": 1.5,
+  "gibbs-sampling--x-apply-rho-rate": -2.5,
+  "hamiltonian-monte-carlo--apply-leapfrog": -1.5,
+  "hamiltonian-monte-carlo--transfer-funnel": -2.0,
+  "hamiltonian-monte-carlo--x-transfer-typical-set": 1.5,
+  "hamiltonian-monte-carlo--apply-acceptance": -3.5,
+  "hamiltonian-monte-carlo--x-apply-u": -4.0,
+  "hamiltonian-monte-carlo--explain-divergences": -3.5,
+  "hamiltonian-monte-carlo--x4-explain-leapfrog": 0.5,
+  "hamiltonian-monte-carlo--x4-apply-half": -3.5,
+  "hamiltonian-monte-carlo--x-apply-typical-radius": -4.0,
+  "hamiltonian-monte-carlo--x-apply-leapfrog-q": -4.0,
+  "hamiltonian-monte-carlo--x-transfer-why-efficient": 1.5,
+  "hamiltonian-monte-carlo--x4-transfer-mass": 0.5,
+  "hamiltonian-monte-carlo--x4-apply-length": -4.0,
+  "hamiltonian-monte-carlo--x4-explain-nuts": 0.5,
+  "hamiltonian-monte-carlo--x-recall-nuts": -4.0,
+  "hamiltonian-monte-carlo--x-apply-kinetic": -4.0,
+  "hamiltonian-monte-carlo--x4-transfer-funnel": 1.0,
+  "hamiltonian-monte-carlo--x-apply-stability": -3.5,
+  "hamiltonian-monte-carlo--x-apply-grads": -4.0,
+  "hamiltonian-monte-carlo--recall-leapfrog": -3.5,
+  "hamiltonian-monte-carlo--recall-needs": -4.5,
+  "mcmc-diagnostics--b-warmup-stan": -3.5,
+  "mcmc-diagnostics--b-transfer-proof": -0.5,
+  "mcmc-diagnostics--b-explain-low-ess": -0.5,
+  "mcmc-diagnostics--b-dispersed": -3.5,
+  "mcmc-diagnostics--b-iat": -4.0,
+  "mcmc-diagnostics--b-split": -3.5,
+  "mcmc-diagnostics--b-explain-variance": 1.5,
+  "mcmc-diagnostics--b-rhat-simple": -3.5,
+  "mcmc-diagnostics--b-tail-ess": -3.0,
+  "mcmc-diagnostics--b-thin": -3.0,
+  "mcmc-diagnostics--b-mcse": -3.5,
+  "mcmc-diagnostics--b-explain-stuck": 0.5,
+  "mcmc-diagnostics--b-explain-rhat": -0.5,
+  "mcmc-diagnostics--b-rhat-full": -1.5,
+  "mcmc-diagnostics--b-transfer-ar1": 0.5,
+  "mcmc-diagnostics--b-transfer-sbc": 1.5,
+  "mcmc-diagnostics--b-divergent": -3.5,
+  "mcmc-diagnostics--b-draws-needed": -1.5,
+  "mcmc-diagnostics--b-funnel": -2.5,
+  "mcmc-diagnostics--b-multimodal": -2.5,
+  "reversible-jump-mcmc--x4-transfer-green": 0.5,
+  "reversible-jump-mcmc--x4-apply-prior": -3.5,
+  "reversible-jump-mcmc--x-recall-birth-death": -3.5,
+  "reversible-jump-mcmc--recall-purpose": -4.0,
+  "reversible-jump-mcmc--recall-jacobian": -2.5,
+  "reversible-jump-mcmc--x4-transfer-probs": -0.5,
+  "reversible-jump-mcmc--x4-explain-alternatives": 0.5,
+  "reversible-jump-mcmc--apply-bayes-factor": -1.5,
+  "reversible-jump-mcmc--apply-jacobian": -3.0,
+  "reversible-jump-mcmc--x-transfer-changepoints": 0.5,
+  "reversible-jump-mcmc--x-apply-accept": -4.0,
+  "reversible-jump-mcmc--transfer-change-points": -3.5,
+  "reversible-jump-mcmc--x4-apply-dim": -4.0,
+  "reversible-jump-mcmc--x-apply-log-jac": -3.5,
+  "reversible-jump-mcmc--x4-apply-accept": -2.5,
+  "reversible-jump-mcmc--explain-mixing": -2.5,
+  "reversible-jump-mcmc--x4-explain-split": 0.5,
+  "reversible-jump-mcmc--x-apply-switch": -4.0,
+  "reversible-jump-mcmc--x-apply-ratio": -4.0,
+  "dirichlet-process--x4-apply-var": -3.5,
+  "dirichlet-process--x-apply-two-tables": -3.5,
+  "dirichlet-process--x-apply-three-same": -3.5,
+  "dirichlet-process--x4-explain-mixture": 0.0,
+  "dirichlet-process--x-apply-posterior-weight": -3.5,
+  "dirichlet-process--x4-apply-crp-join": -3.5,
+  "dirichlet-process--x-transfer-inconsistency": 1.5,
+  "dirichlet-process--x-recall-dpmm": -4.0,
+  "dirichlet-process--x-apply-inference": -3.5,
+  "dirichlet-process--explain-discreteness": -3.5,
+  "dirichlet-process--recall-parameters": -3.0,
+  "dirichlet-process--x4-apply-crp-new": -3.5,
+  "dirichlet-process--x4-explain-discrete": 0.5,
+  "dirichlet-process--x-apply-var-limit": -3.5,
+  "dirichlet-process--x-explain-rich-get-richer": -0.5,
+  "dirichlet-process--x4-apply-base-weight": -4.0,
+  "dirichlet-process--x-apply-alpha-large": -4.0,
+  "dirichlet-process--x-apply-posterior-alpha": -4.5,
+  "dirichlet-process--x4-apply-clusters": -3.5,
+  "dirichlet-process--x-transfer-hdp": 1.0,
+  "dirichlet-process--x-apply-alpha-small": -3.0,
+  "dirichlet-process--x-apply-log-growth": -4.0,
+  "dirichlet-process--x4-transfer-pitman-yor": 1.5,
+  "dirichlet-process--x4-transfer-inference": 2.0,
+  "dirichlet-process--x-apply-mean": -4.5,
+  "stick-breaking-construction--x-apply-alpha-small": -4.0,
+  "stick-breaking-construction--x-apply-geometric": -3.5,
+  "stick-breaking-construction--x-transfer-pitman-yor": 0.5,
+  "stick-breaking--apply-first-two-weights": -3.5,
+  "stick-breaking--recall-recipe": -3.5,
+  "stick-breaking-construction--x-transfer-ordering": 0.5,
+  "stick-breaking-construction--x4-transfer-ibp": 2.5,
+  "stick-breaking-construction--x-apply-choose-t": -2.5,
+  "stick-breaking-construction--x-apply-truncation": -3.5,
+  "stick-breaking-construction--x4-apply-mean-beta": -4.0,
+  "stick-breaking-construction--x-apply-log-remaining": -3.5,
+  "stick-breaking-construction--x-recall-atoms": -3.5,
+  "stick-breaking--explain-alpha-role": -2.5,
+  "stick-breaking-construction--x-apply-mean-beta": -4.0,
+  "stick-breaking-construction--x-apply-pi4": -3.0,
+  "stick-breaking-construction--x-apply-weights-sum": -4.5,
+  "stick-breaking-construction--x-transfer-dependent": 2.5,
+  "stick-breaking-construction--x-apply-expected-k-weight": -3.5,
+  "stick-breaking-construction--x4-explain-gem": 0.0,
+  "stick-breaking-construction--x4-apply-trunc": -2.5,
+  "stick-breaking-construction--x4-apply-remaining": -3.5,
+  "gaussian-process--x-transfer-nn-limit": -2.5,
+  "gp--transfer-sparse-approximation-tradeoff": 0.5,
+  "gp--recall-what-it-is": -4.5,
+  "gp--recall-definition": -3.5,
+  "gaussian-process--x4-explain-marglik": 0.5,
+  "gp--explain-kernel-encodes-assumptions": 0.5,
+  "gaussian-process--a1": -2.5,
+  "gaussian-process--x-transfer-kernel-design": 0.5,
+  "gaussian-process--x4-explain-matern": 0.5,
+  "gaussian-process--x4-apply-kxx": -4.5,
+  "gp--explain-cubic-cost": -1.5,
+  "gp--apply-posterior-mean-with-noise": -1.5,
+  "gp--transfer-why-bayesian": -0.5,
+  "gp--apply-posterior-mean": -2.5,
+  "gp--apply-effect-of-lengthscale": -0.5,
+  "gaussian-process--x4-apply-post-var": -2.5,
+  "gaussian-process--x4-apply-noisy": -2.5,
+  "gaussian-process--x4-transfer-classification": 0.5,
+  "gaussian-process--x4-transfer-sparse": -0.5,
+  "gp--recall-hyperparameters": -3.5,
+  "gaussian-process--x4-apply-post-mean": -3.0,
+  "gp--recall-nonparametric-meaning": -3.5,
+  "gp--transfer-bayesian-optimization": -0.5,
+  "gaussian-process--x-transfer-weight-space": 1.5,
+  "gp--apply-posterior-variance": -1.5,
+  "gaussian-process--x-apply-matern": -3.5,
+  "rkhs--x-transfer-moore-aronszajn": -2.5,
+  "rkhs--apply-valid-kernel-check": -1.5,
+  "rkhs--x4-transfer-mmd": -0.5,
+  "rkhs--explain-kernel-trick-mechanism": 0.5,
+  "rkhs--x-transfer-smoothness": 1.5,
+  "rkhs--recall-full-name": -4.5,
+  "rkhs--x4-apply-rbf": -3.5,
+  "rkhs--x4-apply-poly": -3.5,
+  "rkhs--transfer-mmd": 0.5,
+  "rkhs--x4-apply-linear": -4.0,
+  "rkhs--recall-describe": -2.5,
+  "rkhs--x-apply-mmd": -3.5,
+  "rkhs--recall-kernel-slice": -3.5,
+  "rkhs--recall-what-it-founds": -3.5,
+  "rkhs--x4-explain-mercer": 0.5,
+  "rkhs--x-transfer-mmd": -1.5,
+  "rkhs--x4-apply-krr": -3.5,
+  "rkhs--transfer-norm-as-penalty": 0.5,
+  "rkhs--x4-transfer-rff": 1.5,
+  "rkhs--x4-apply-norm": -2.5,
+  "wasserstein-distance--x-transfer-duality": -0.5,
+  "wasserstein--apply-point-masses": -3.5,
+  "wasserstein--apply-two-point-masses-scaled": -3.5,
+  "wasserstein--recall-describe": -2.5,
+  "wasserstein--recall-advantage": -3.5,
+  "wasserstein-distance--x4-apply-empirical": -2.5,
+  "wasserstein--recall-alt-name": -4.5,
+  "wasserstein-distance--x4-apply-gauss": -2.5,
+  "wasserstein-distance--x4-transfer-curse": 0.5,
+  "wasserstein-distance--x-transfer-sinkhorn": 1.5,
+  "wasserstein--apply-discrete-transport": -2.5,
+  "wasserstein--apply-three-point-transport": -2.5,
+  "wasserstein-distance--x4-explain-sinkhorn": 0.5,
+  "wasserstein-distance--x4-explain-duality": -1.5,
+  "wasserstein-distance--x4-transfer-disjoint": -0.5,
+  "wasserstein--explain-earth-mover": -1.5,
+  "wasserstein-distance--x4-apply-scale": -3.5,
+  "mrf--transfer-chain-as-mrf": -0.5,
+  "hmm--transfer-baum-welch-alternation": 0.5,
+  "mixtures--explain-choosing-k": -0.5,
+  "bayesian-inference--b-normal-var": -3.5,
+  "hierarchical-bayesian-models--b-shrink-large": -2.5,
+  "exchangeability--b-cov": -2.5,
+  "normal-normal-model--b-var-2": -3.5,
+  "g-modeling-deconvolution--apply-post-mean-1": -1.5,
+  "monte-carlo-integration--x4-explain-infinite": 0.5,
+  "markov-chain-monte-carlo--x-transfer-mala": 0.5,
+  "wasserstein--transfer-barycenters": 0.5
  },
  "retired": {
   "basis--x4l-same-size": "Same question as `basis--x-transfer-exchange` in the same lesson.",
@@ -18144,6 +21291,338 @@
   "execution-with-limit-and-market-orders--apply-mo-count": "Subtraction about a figure the learner cannot see.",
   "market-making-utility-and-adverse-selection--apply-alpha-decay": "The drift had no unit.",
   "pairs-trading-optimal-bands--apply-band-profit": "“Each leg” could mean each asset.",
-  "liquidation-with-order-imbalance--apply-fill-ratio": "Needs unstated rates, and once they are stated it is one division that the wiki already answers."
+  "liquidation-with-order-imbalance--apply-fill-ratio": "Needs unstated rates, and once they are stated it is one division that the wiki already answers.",
+  "directed-vs-undirected-graphs--x-apply-factor": "All three raters dropped it as a repeat of `dvug--apply-count-dag-parameters`.",
+  "conditional-independence-d-separation--t1": "All three raters dropped it as a repeat of `dsep--transfer-collider-bias`.",
+  "backdoor-adjustment--x-apply-adjust-0": "All three raters dropped it as a repeat of `backdoor-adjustment--x4-apply-adjust`.",
+  "markov-random-fields--t1": "All three raters dropped it as a repeat of `mrf--transfer-chain-as-mrf`.",
+  "markov-random-fields--e1": "All three raters dropped it as a repeat of `markov-random-fields--x-transfer-hc`.",
+  "markov-chains--x-transfer-ergodic": "All three raters dropped it as a repeat of `markov-chains--x4-explain-ergodic`.",
+  "markov-chains--a1": "All three raters dropped it as a repeat of `markov-chains--r2`.",
+  "hmm--a1": "All three raters dropped it as a repeat of `hmm--apply-decoding-problem`.",
+  "em-algorithm--x4-explain-rate": "All three raters dropped it as a repeat of `em-algorithm--x-transfer-rate`.",
+  "variational-inference-elbo--x-transfer-mode-seeking": "All three raters dropped it as a repeat of `variational-inference-elbo--x4-explain-reverse`.",
+  "laplace-approximation--a1": "All three raters dropped it as a repeat of `laplace--explain-sharp-vs-flat`.",
+  "empirical-bayes-intervals--apply-var-B": "All three raters dropped it as a repeat of `empirical-bayes-intervals--apply-delta-term`.",
+  "tweedies-formula--apply-mixture-2": "All three raters dropped it as a repeat of `tweedies-formula--apply-mixture`.",
+  "quasi-monte-carlo--x4-apply-vdc5": "All three raters dropped it as a repeat of `quasi-monte-carlo--apply-vdc-base2`.",
+  "gibbs-sampling--x4-apply-acf": "All three raters dropped it as a repeat of `gibbs-sampling--x-apply-autocorr`.",
+  "reversible-jump-mcmc--x-apply-prior-k": "All three raters dropped it as a repeat of `reversible-jump-mcmc--x4-apply-prior`.",
+  "stick-breaking-construction--x4-explain-py": "All three raters dropped it as a repeat of `stick-breaking-construction--x-transfer-pitman-yor`.",
+  "wasserstein-distance--t1": "All three raters dropped it as a repeat of `wasserstein--transfer-wgan`.",
+  "kl-divergence--apply-exponential-pair": "All three raters voted to drop it.",
+  "kl-divergence--apply-normals-unequal-variance-reverse": "All three raters voted to drop it.",
+  "kl-divergence--apply-poisson-pair": "All three raters voted to drop it.",
+  "kl-divergence--apply-normals-unequal-variance-forward": "All three raters voted to drop it.",
+  "dvug--apply-count-mrf-parameters": "All three raters voted to drop it.",
+  "directed-vs-undirected-graphs--x-apply-max-edges": "All three raters voted to drop it.",
+  "causal-dags--x-apply-backdoor-count": "All three raters voted to drop it.",
+  "causal-dags--x-apply-sim-bias": "All three raters voted to drop it.",
+  "backdoor-adjustment--x-apply-ate": "All three raters voted to drop it.",
+  "mediation-analysis--x-apply-bootstrap": "All three raters voted to drop it.",
+  "markov-random-fields--x-apply-prob": "All three raters voted to drop it.",
+  "gaussian-graphical-models--x4-apply-cov": "All three raters voted to drop it.",
+  "graphical-lasso--x-apply-block": "All three raters voted to drop it.",
+  "graphical-lasso--x-apply-path": "All three raters voted to drop it.",
+  "markov-chains--x-apply-mixing": "All three raters voted to drop it.",
+  "markov-chains--x-apply-stationary": "All three raters voted to drop it.",
+  "em-algorithm--t1": "All three raters voted to drop it.",
+  "laplace-approximation--r2": "All three raters voted to drop it.",
+  "conjugate-priors--x-apply-pseudo": "All three raters voted to drop it.",
+  "parametric-empirical-bayes--apply-inverse-chisq": "All three raters voted to drop it.",
+  "robbins-formula--apply-nonmonotone": "All three raters voted to drop it.",
+  "g-modeling-deconvolution--apply-f1": "All three raters voted to drop it.",
+  "g-modeling-deconvolution--apply-penalised-objective": "All three raters voted to drop it.",
+  "g-modeling-deconvolution--apply-f0": "All three raters voted to drop it.",
+  "monte-carlo-integration--x-apply-samples": "All three raters voted to drop it.",
+  "quasi-monte-carlo--x-apply-count": "All three raters voted to drop it.",
+  "importance-sampling--x-apply-ess-frac": "All three raters voted to drop it.",
+  "importance-sampling--x-apply-uniform-proposal": "All three raters voted to drop it.",
+  "gibbs-sampling--x-apply-normal-cond": "All three raters voted to drop it.",
+  "hamiltonian-monte-carlo--x-apply-step-target": "All three raters voted to drop it.",
+  "hamiltonian-monte-carlo--x4-apply-pos": "All three raters voted to drop it.",
+  "reversible-jump-mcmc--x-apply-jacobian-scale": "All three raters voted to drop it.",
+  "dirichlet-process--x-apply-bell": "All three raters voted to drop it.",
+  "gaussian-process--x-apply-cov-far": "All three raters voted to drop it.",
+  "shannon-entropy--x4-apply-max10": "All three raters dropped it as a repeat of `shannon-entropy--x-apply-16`.",
+  "data-processing-inequality--recall-equality": "All three raters dropped it as a repeat of `data-processing-inequality--x-recall-sufficient`.",
+  "causal-dags--x-recall-do": "All three raters dropped it as a repeat of `causal-dags--x4-recall-do`.",
+  "backdoor-adjustment--x-recall-criterion": "All three raters dropped it as a repeat of `backdoor-adjustment--recall-criterion`.",
+  "gaussian-graphical-models--x4-explain-nodewise": "All three raters dropped it as a repeat of `gaussian-graphical-models--x-explain-neighbourhood`.",
+  "gaussian-graphical-models--x-explain-neighbourhood": "All three raters dropped it as a repeat of `gaussian-graphical-models--explain-neighbourhood-selection`.",
+  "markov-chains--r2": "All three raters dropped it as a repeat of `markov-chains--apply-balance-equation-setup`.",
+  "gaussian-mixture-models--a1": "All three raters dropped it as a repeat of `gaussian-mixture-models--x-transfer-kmeans-limit`.",
+  "gaussian-mixture-models--x-recall-component": "All three raters dropped it as a repeat of `gaussian-mixture-models--x4-recall-def`.",
+  "laplace-approximation--x-recall-idea": "All three raters dropped it as a repeat of `laplace--recall-covariance-source`.",
+  "laplace-approximation--t1": "All three raters dropped it as a repeat of `laplace-approximation--x4-explain-failure`.",
+  "gaussian-quadrature--x-apply-degree": "All three raters dropped it as a repeat of `gaussian-quadrature--apply-four-point`.",
+  "gaussian-quadrature--x4-apply-degree": "All three raters dropped it as a repeat of `gaussian-quadrature--apply-four-point`.",
+  "gibbs-sampling--x4-recall-mh": "All three raters dropped it as a repeat of `gibbs-sampling--x-recall-accept`.",
+  "dirichlet-process--x-apply-crp-new": "All three raters dropped it as a repeat of `dirichlet-process--x4-apply-crp-new`.",
+  "stick-breaking-construction--x4-apply-pi2": "All three raters dropped it as a repeat of `stick-breaking--apply-first-two-weights`.",
+  "stick-breaking-construction--x-apply-expected-pi1": "All three raters dropped it as a repeat of `stick-breaking-construction--x4-apply-mean-beta`.",
+  "wasserstein-distance--x-apply-points": "All three raters dropped it as a repeat of `wasserstein--apply-point-masses`.",
+  "self-information--x-apply-1024": "All three raters dropped it as a repeat of `self-information--x-apply-quarter`.",
+  "shannon-entropy--x4-apply-two-dice": "All three raters dropped it as a repeat of `shannon-entropy--x-apply-two-dice-sum`.",
+  "shannon-entropy--x4-apply-h01": "All three raters dropped it as a repeat of `shannon-entropy--apply-biased-coin`.",
+  "joint-and-conditional-entropy--x4-apply-copy": "All three raters dropped it as a repeat of `joint-and-conditional-entropy--x-apply-copy-conditional`.",
+  "joint-and-conditional-entropy--x-apply-chain": "All three raters dropped it as a repeat of `joint-and-conditional-entropy--apply-chain-rule`.",
+  "joint-and-conditional-entropy--x4-apply-self": "All three raters dropped it as a repeat of `joint-and-conditional-entropy--x-recall-self`.",
+  "joint-and-conditional-entropy--x4-apply-indep": "All three raters dropped it as a repeat of `joint-and-conditional-entropy--x-apply-independent-bits`.",
+  "kl-divergence--recall-asymmetry": "All three raters dropped it as a repeat of `kl-divergence--x4-recall-symmetric`.",
+  "kl-divergence--x4-recall-self": "All three raters dropped it as a repeat of `kl-divergence--x-apply-self`.",
+  "kl-divergence--r2": "All three raters dropped it as a repeat of `kl-divergence--x4-recall-symmetric`.",
+  "kl-divergence--r1": "All three raters dropped it as a repeat of `kl-divergence--recall-definition`.",
+  "kl-divergence--recall-self-divergence": "All three raters dropped it as a repeat of `kl-divergence--x-apply-self`.",
+  "cross-entropy--x-explain-gradient": "All three raters dropped it as a repeat of `cross-entropy--x4-explain-gradient`.",
+  "cross-entropy--x4-explain-smoothing": "All three raters dropped it as a repeat of `cross-entropy--transfer-label-smoothing`.",
+  "mutual-information--x4-apply-indep": "All three raters dropped it as a repeat of `mutual-information--x-apply-independent`.",
+  "mutual-information--x4-apply-bsc": "All three raters dropped it as a repeat of `mutual-information--apply-bsc`.",
+  "mutual-information--x-apply-gaussian-nats": "All three raters dropped it as a repeat of `mutual-information--x4-apply-gaussian`.",
+  "mutual-information--x4-apply-table": "All three raters dropped it as a repeat of `mutual-information--x-apply-table`.",
+  "mutual-information--apply-gaussian": "All three raters dropped it as a repeat of `mutual-information--x4-apply-gaussian`.",
+  "mutual-information--x-apply-copy": "All three raters dropped it as a repeat of `mutual-information--x4-apply-copy`.",
+  "data-processing-inequality--x4-apply-sdpi": "All three raters dropped it as a repeat of `data-processing-inequality--x-transfer-contraction`.",
+  "data-processing-inequality--x-recall-statement": "All three raters dropped it as a repeat of `data-processing-inequality--recall-statement`.",
+  "data-processing-inequality--x4-recall-statement": "All three raters dropped it as a repeat of `data-processing-inequality--recall-statement`.",
+  "data-processing-inequality--x-transfer-kl-dpi": "All three raters dropped it as a repeat of `data-processing-inequality--x4-transfer-fdiv`.",
+  "differential-entropy--x-apply-uniform-8": "All three raters dropped it as a repeat of `differential-entropy--x4-apply-unif4`.",
+  "differential-entropy--x4-apply-exp": "All three raters dropped it as a repeat of `differential-entropy--x-apply-exponential-rate2`.",
+  "differential-entropy--x4-apply-mvn": "All three raters dropped it as a repeat of `differential-entropy--x-apply-mvn`.",
+  "differential-entropy--apply-uniform": "All three raters dropped it as a repeat of `differential-entropy--x4-apply-unif4`.",
+  "differential-entropy--x-apply-uniform-half": "All three raters dropped it as a repeat of `differential-entropy--x4-apply-unif-half`.",
+  "differential-entropy--explain-gaussian-max": "All three raters dropped it as a repeat of `differential-entropy--x4-transfer-gauss-max`.",
+  "differential-entropy--x-recall-negative": "All three raters dropped it as a repeat of `differential-entropy--recall-negative`.",
+  "differential-entropy--apply-standard-normal": "All three raters dropped it as a repeat of `differential-entropy--x4-apply-normal`.",
+  "maximum-entropy--x4-explain-lagrange": "All three raters dropped it as a repeat of `maximum-entropy--explain-exponential-family`.",
+  "maximum-entropy--x4-recall-exp": "All three raters dropped it as a repeat of `maximum-entropy--recall-positive-mean`.",
+  "maximum-entropy--x4-transfer-mle-dual": "All three raters dropped it as a repeat of `maximum-entropy--x-explain-mle-duality`.",
+  "maximum-entropy--x-recall-variance": "All three raters dropped it as a repeat of `maximum-entropy--x4-recall-normal`.",
+  "maximum-entropy--x4-recall-uniform": "All three raters dropped it as a repeat of `maximum-entropy--recall-finite-support`.",
+  "maximum-entropy--x-apply-geometric": "All three raters dropped it as a repeat of `maximum-entropy--x4-apply-geometric`.",
+  "source-coding--x-transfer-mcmillan": "All three raters dropped it as a repeat of `source-coding--x4-transfer-mcmillan`.",
+  "source-coding--x4-explain-blocks": "All three raters dropped it as a repeat of `source-coding--x-explain-one-bit`.",
+  "graphs--t1": "All three raters dropped it as a repeat of `graphs--transfer-two-fields`.",
+  "graphs--r1": "All three raters dropped it as a repeat of `graphs--recall-define-graph`.",
+  "graphs--apply-chain-twenty": "All three raters dropped it as a repeat of `graphs--apply-chain-parameters`.",
+  "directed-vs-undirected-graphs--x-recall-directed": "All three raters dropped it as a repeat of `dvug--recall-arrow-meaning`.",
+  "dvug--transfer-v-structure-conversion": "All three raters dropped it as a repeat of `dvug--transfer-representable-independences-differ`.",
+  "directed-vs-undirected-graphs--r2": "All three raters dropped it as a repeat of `dvug--recall-arrow-meaning`.",
+  "directed-vs-undirected-graphs--x4-explain-partition": "All three raters dropped it as a repeat of `dvug--explain-normalisation-asymmetry`.",
+  "directed-vs-undirected-graphs--e1": "All three raters dropped it as a repeat of `dvug--explain-acyclicity`.",
+  "conditional-independence-d-separation--x4-explain-away": "All three raters dropped it as a repeat of `dsep--apply-explaining-away-direction`.",
+  "conditional-independence-d-separation--x-transfer-faithfulness": "All three raters dropped it as a repeat of `conditional-independence-d-separation--x4-transfer-faithful`.",
+  "conditional-independence-d-separation--r2": "All three raters dropped it as a repeat of `dsep--recall-explaining-away`.",
+  "dsep--explain-descendant-rule": "All three raters dropped it as a repeat of `conditional-independence-d-separation--x-transfer-descendant`.",
+  "conditional-independence-d-separation--r1": "All three raters dropped it as a repeat of `dsep--recall-describe`.",
+  "conditional-independence-d-separation--x4-recall-chain": "All three raters dropped it as a repeat of `conditional-independence-d-separation--x-recall-chain`.",
+  "conditional-independence-d-separation--a1": "All three raters dropped it as a repeat of `dsep--apply-explaining-away-direction`.",
+  "conditional-independence-d-separation--e1": "All three raters dropped it as a repeat of `dsep--explain-collider-vs-chain`.",
+  "causal-dags--x4-recall-arrow": "All three raters dropped it as a repeat of `causal-dags--x-recall-arrow`.",
+  "causal-dags--x4-explain-selection": "All three raters dropped it as a repeat of `causal-dags--x-explain-collider-bias`.",
+  "causal-dags--x-transfer-mbias": "All three raters dropped it as a repeat of `causal-dags--x4-explain-mbias`.",
+  "causal-dags--x4-explain-rct": "All three raters dropped it as a repeat of `causal-dags--transfer-randomisation`.",
+  "causal-dags--recall-roles": "All three raters dropped it as a repeat of `causal-dags--x4-recall-confounder`.",
+  "causal-dags--x-recall-confounder": "All three raters dropped it as a repeat of `causal-dags--x4-recall-confounder`.",
+  "backdoor-adjustment--x4-explain-positivity": "All three raters dropped it as a repeat of `backdoor-adjustment--x-explain-positivity`.",
+  "backdoor-adjustment--x-recall-formula": "All three raters dropped it as a repeat of `backdoor-adjustment--recall-formula`.",
+  "backdoor-adjustment--x-transfer-doubly-robust": "All three raters dropped it as a repeat of `backdoor-adjustment--x4-transfer-dr`.",
+  "backdoor-adjustment--x4-recall-criterion": "All three raters dropped it as a repeat of `backdoor-adjustment--recall-criterion`.",
+  "mediation-analysis--x-apply-sobel-z": "All three raters dropped it as a repeat of `mediation-analysis--x4-apply-sobel`.",
+  "mediation-analysis--x-explain-nde-nie": "All three raters dropped it as a repeat of `mediation-analysis--x4-explain-natural`.",
+  "mediation-analysis--x4-explain-confounding": "All three raters dropped it as a repeat of `mediation-analysis--x-transfer-randomized-mediator`.",
+  "markov-random-fields--r1": "All three raters dropped it as a repeat of `mrf--recall-defining-property`.",
+  "markov-random-fields--a1": "All three raters dropped it as a repeat of `mrf--apply-why-directed-pixels-awkward`.",
+  "markov-random-fields--r2": "All three raters dropped it as a repeat of `mrf--recall-why-undirected`.",
+  "markov-random-fields--x4-explain-pseudo": "All three raters dropped it as a repeat of `markov-random-fields--x-transfer-pseudo`.",
+  "gaussian-graphical-models--x4-apply-chain-zeros": "All three raters dropped it as a repeat of `gaussian-graphical-models--x-apply-chain`.",
+  "gaussian-graphical-models--x4-apply-pcorr": "All three raters dropped it as a repeat of `gaussian-graphical-models--x-apply-partial`.",
+  "gaussian-graphical-models--x-explain-chordal": "All three raters dropped it as a repeat of `gaussian-graphical-models--x4-transfer-decomposable`.",
+  "gaussian-graphical-models--x-apply-edges": "All three raters dropped it as a repeat of `gaussian-graphical-models--x-apply-params`.",
+  "graphical-lasso--x-apply-lambda-max": "All three raters dropped it as a repeat of `graphical-lasso--apply-empty-graph-threshold`.",
+  "graphical-lasso--x4-explain-bcd": "All three raters dropped it as a repeat of `graphical-lasso--x-explain-block-coordinate`.",
+  "graphical-lasso--recall-lambda-effect": "All three raters dropped it as a repeat of `graphical-lasso--x-recall-lambda`.",
+  "graphical-lasso--x4-apply-edges": "All three raters dropped it as a repeat of `graphical-lasso--x-apply-max-edges`.",
+  "graphical-lasso--x-transfer-consistency": "All three raters dropped it as a repeat of `graphical-lasso--x4-transfer-consistency`.",
+  "graphical-lasso--x-apply-soft": "All three raters dropped it as a repeat of `graphical-lasso--x4-apply-soft`.",
+  "joint-graphical-lasso--explain-vs-separate": "All three raters dropped it as a repeat of `joint-graphical-lasso--x4-explain-borrow`.",
+  "joint-graphical-lasso--apply-fused-penalty": "All three raters dropped it as a repeat of `joint-graphical-lasso--x4-apply-fused`.",
+  "markov-chains--t1": "All three raters dropped it as a repeat of `markov-chains--transfer-mcmc`.",
+  "markov-chains--r1": "All three raters dropped it as a repeat of `markov-chains--recall-markov-property`.",
+  "markov-chains--recall-name-of-property": "All three raters dropped it as a repeat of `markov-chains--x-recall-property`.",
+  "hmm--r2": "All three raters dropped it as a repeat of `hmm--x-recall-hidden`.",
+  "hmm--x4-explain-underflow": "All three raters dropped it as a repeat of `hmm--x-transfer-scaling`.",
+  "hmm--e1": "All three raters dropped it as a repeat of `hmm--explain-joint-factorization`.",
+  "hmm--x4-apply-cost": "All three raters dropped it as a repeat of `hmm--x-apply-forward-cost`.",
+  "hmm--t1": "All three raters dropped it as a repeat of `hmm--transfer-general-purpose`.",
+  "hmm--x-transfer-viterbi": "All three raters dropped it as a repeat of `hmm--x4-explain-viterbi`.",
+  "hmm--x-apply-paths": "All three raters dropped it as a repeat of `hmm--x4-apply-brute`.",
+  "hmm--x-transfer-baum-welch": "All three raters dropped it as a repeat of `hmm--x4-explain-baum-welch`.",
+  "mixture-models-and-latent-variables--t1": "All three raters dropped it as a repeat of `mixtures--transfer-segmentation`.",
+  "mixture-models-and-latent-variables--e1": "All three raters dropped it as a repeat of `mixtures--explain-simple-to-complex`.",
+  "mixture-models-and-latent-variables--r2": "All three raters dropped it as a repeat of `mixtures--recall-latent-means`.",
+  "mixture-models-and-latent-variables--a1": "All three raters dropped it as a repeat of `mixtures--apply-marginalise-to-mixture`.",
+  "mixture-models-and-latent-variables--r1": "All three raters dropped it as a repeat of `mixtures--recall-describe`.",
+  "em--explain-monotonicity": "All three raters dropped it as a repeat of `em-algorithm--x4-explain-monotone`.",
+  "em--apply-e-step-responsibility": "All three raters dropped it as a repeat of `em--apply-e-step-three-component`.",
+  "em--recall-when-used": "All three raters dropped it as a repeat of `em--recall-why-needed`.",
+  "em-algorithm--e1": "All three raters dropped it as a repeat of `em-algorithm--x4-explain-monotone`.",
+  "em-algorithm--x4-transfer-free-energy": "All three raters dropped it as a repeat of `em-algorithm--x-transfer-elbo`.",
+  "em-algorithm--x4-recall-steps": "All three raters dropped it as a repeat of `em-algorithm--x-recall-steps`.",
+  "em-algorithm--x4-explain-variants": "All three raters dropped it as a repeat of `em-algorithm--x-transfer-generalized`.",
+  "em-algorithm--r2": "All three raters dropped it as a repeat of `em--recall-why-needed`.",
+  "gaussian-mixture-models--x4-transfer-universal": "All three raters dropped it as a repeat of `gaussian-mixture-models--x-transfer-density`.",
+  "gaussian-mixture-models--r1": "All three raters dropped it as a repeat of `gmm--recall-describe`.",
+  "gaussian-mixture-models--x-recall-soft": "All three raters dropped it as a repeat of `gmm--recall-vs-hard-assignment`.",
+  "gaussian-mixture-models--x-transfer-bayesian": "All three raters dropped it as a repeat of `gaussian-mixture-models--x4-transfer-bayes`.",
+  "variational-inference-elbo--r2": "All three raters dropped it as a repeat of `elbo--recall-why-not-direct-kl`.",
+  "variational-inference-elbo--r1": "All three raters dropped it as a repeat of `elbo--recall-vi-goal`.",
+  "variational-inference-elbo--x-apply-gap": "All three raters dropped it as a repeat of `variational-inference-elbo--x4-apply-gap`.",
+  "variational-inference-elbo--e1": "All three raters dropped it as a repeat of `elbo--explain-equivalence`.",
+  "variational-inference-elbo--x4-apply-elbo": "All three raters dropped it as a repeat of `variational-inference-elbo--x-apply-elbo`.",
+  "elbo--apply-gap-arithmetic": "All three raters dropped it as a repeat of `variational-inference-elbo--x4-apply-gap`.",
+  "variational-inference-elbo--a1": "All three raters dropped it as a repeat of `elbo--apply-why-lower-bound`.",
+  "variational-inference-elbo--x4-explain-gradients": "All three raters dropped it as a repeat of `variational-inference-elbo--x-transfer-reparam`.",
+  "laplace-approximation--e1": "All three raters dropped it as a repeat of `laplace--explain-derivation`.",
+  "laplace-approximation--x-transfer-failures": "All three raters dropped it as a repeat of `laplace-approximation--x4-explain-failure`.",
+  "laplace-approximation--x4-apply-mode": "All three raters dropped it as a repeat of `laplace-approximation--x-apply-mode`.",
+  "laplace-approximation--r1": "All three raters dropped it as a repeat of `laplace--recall-describe`.",
+  "conjugate-priors--x4-explain-exp-family": "All three raters dropped it as a repeat of `conjugate-priors--x-explain-exp-family`.",
+  "conjugate-priors--x-apply-beta-update": "All three raters dropped it as a repeat of `conjugate-priors--x4-apply-beta-post`.",
+  "conjugate-priors--x-transfer-nig": "All three raters dropped it as a repeat of `conjugate-priors--x4-explain-nig`.",
+  "conjugate-priors--x-apply-beta-mean": "All three raters dropped it as a repeat of `conjugate-priors--x-apply-gamma-mean`.",
+  "conjugate-priors--x-recall-beta-binomial": "All three raters dropped it as a repeat of `conjugate-priors--x-recall-gamma-poisson`.",
+  "parametric-empirical-bayes--apply-total-risk": "All three raters dropped it as a repeat of `parametric-empirical-bayes--apply-bayes-risk`.",
+  "parametric-empirical-bayes--apply-tau-hat": "All three raters dropped it as a repeat of `parametric-empirical-bayes--apply-tau-truncated`.",
+  "empirical-bayes-rates-and-proportions--apply-ctr": "All three raters dropped it as a repeat of `empirical-bayes-rates-and-proportions--apply-beta-mean`.",
+  "empirical-bayes-rates-and-proportions--apply-beta-mean": "All three raters dropped it as a repeat of `empirical-bayes-rates-and-proportions--apply-rank-a`.",
+  "empirical-bayes-rates-and-proportions--apply-ab-from-v": "All three raters dropped it as a repeat of `empirical-bayes-rates-and-proportions--apply-mom-ab`.",
+  "empirical-bayes-intervals--apply-delta-term": "All three raters dropped it as a repeat of `empirical-bayes-intervals--apply-morris-term2`.",
+  "empirical-bayes-intervals--apply-mu-term-2": "All three raters dropped it as a repeat of `empirical-bayes-intervals--apply-mu-term`.",
+  "robbins-formula--apply-gamma-x5": "All three raters dropped it as a repeat of `robbins-formula--apply-gamma-x0`.",
+  "robbins-formula--apply-hapax": "All three raters dropped it as a repeat of `robbins-formula--apply-good-turing`.",
+  "robbins-formula--apply-x2": "All three raters dropped it as a repeat of `robbins-formula--apply-x1`.",
+  "tweedies-formula--apply-shrinkage": "All three raters dropped it as a repeat of `tweedies-formula--apply-normal-check`.",
+  "tweedies-formula--apply-fitted-l": "All three raters dropped it as a repeat of `tweedies-formula--apply-sigma2`.",
+  "tweedies-formula--apply-f-modeling": "All three raters dropped it as a repeat of `tweedies-formula--recall-no-prior`.",
+  "local-false-discovery-rate--apply-expected-true": "All three raters dropped it as a repeat of `local-false-discovery-rate--apply-expected-false`.",
+  "local-false-discovery-rate--apply-ratio-form": "All three raters dropped it as a repeat of `local-false-discovery-rate--apply-mixture-fdr`.",
+  "local-false-discovery-rate--apply-fdr": "All three raters dropped it as a repeat of `local-false-discovery-rate--apply-mixture-fdr`.",
+  "local-false-discovery-rate--apply-boundary": "All three raters dropped it as a repeat of `local-false-discovery-rate--apply-fdr-vs-Fdr`.",
+  "g-modeling-deconvolution--apply-poisson-moments": "All three raters dropped it as a repeat of `g-modeling-deconvolution--apply-factorial-moment`.",
+  "quadrature-rules--x4-explain-periodic": "All three raters dropped it as a repeat of `quadrature-rules--x-transfer-periodic`.",
+  "quadrature-rules--x4-apply-trap": "All three raters dropped it as a repeat of `quadrature-rules--x4-apply-trap4`.",
+  "quadrature-rules--explain-curse": "All three raters dropped it as a repeat of `quadrature-rules--x-explain-curse`.",
+  "quadrature-rules--x-transfer-adaptive": "All three raters dropped it as a repeat of `quadrature-rules--x4-explain-adaptive`.",
+  "quadrature-rules--transfer-grid-count": "All three raters dropped it as a repeat of `quadrature-rules--x-apply-points`.",
+  "gaussian-quadrature--x-apply-quartic": "All three raters dropped it as a repeat of `gaussian-quadrature--x4-apply-x4`.",
+  "gaussian-quadrature--x-explain-why-2n": "All three raters dropped it as a repeat of `gaussian-quadrature--explain-2n-minus-1`.",
+  "gaussian-quadrature--x-explain-golub-welsch": "All three raters dropped it as a repeat of `gaussian-quadrature--x4-explain-golub`.",
+  "monte-carlo-integration--x4-apply-halve": "All three raters dropped it as a repeat of `monte-carlo-integration--x-apply-quadruple`.",
+  "monte-carlo-integration--x4-explain-dimension": "All three raters dropped it as a repeat of `monte-carlo-integration--explain-why-dimension-free`.",
+  "monte-carlo-integration--x4-apply-pi": "All three raters dropped it as a repeat of `monte-carlo-integration--x-apply-area`.",
+  "monte-carlo-integration--x-recall-dimension": "All three raters dropped it as a repeat of `monte-carlo-integration--recall-dimension-free-rate`.",
+  "monte-carlo-integration--x-recall-rate": "All three raters dropped it as a repeat of `monte-carlo-integration--x-apply-quadruple`.",
+  "variance-reduction--x-explain-antithetic-when": "All three raters dropped it as a repeat of `variance-reduction--x4-explain-antithetic`.",
+  "variance-reduction--x4-transfer-crn": "All three raters dropped it as a repeat of `variance-reduction--x-transfer-common-random`.",
+  "quasi-monte-carlo--x-apply-vdc-2": "All three raters dropped it as a repeat of `quasi-monte-carlo--x4-apply-vdc3`.",
+  "quasi-monte-carlo--x-apply-vdc": "All three raters dropped it as a repeat of `quasi-monte-carlo--x4-apply-vdc3`.",
+  "quasi-monte-carlo--x4-transfer-lattice": "All three raters dropped it as a repeat of `quasi-monte-carlo--x-transfer-lattice`.",
+  "quasi-monte-carlo--x-apply-vdc-3": "All three raters dropped it as a repeat of `quasi-monte-carlo--x4-apply-vdc3`.",
+  "quasi-monte-carlo--x4-transfer-bb": "All three raters dropped it as a repeat of `quasi-monte-carlo--x-transfer-brownian-bridge`.",
+  "quasi-monte-carlo--explain-randomised": "All three raters dropped it as a repeat of `quasi-monte-carlo--x-explain-rqmc`.",
+  "importance-sampling--x-explain-high-dim": "All three raters dropped it as a repeat of `importance-sampling--x4-transfer-degeneracy`.",
+  "markov-chain-monte-carlo--x4-explain-db": "All three raters dropped it as a repeat of `markov-chain-monte-carlo--x-explain-detailed-balance`.",
+  "markov-chain-monte-carlo--x4-apply-accept": "All three raters dropped it as a repeat of `markov-chain-monte-carlo--x-apply-accept`.",
+  "markov-chain-monte-carlo--x4-explain-tempering": "All three raters dropped it as a repeat of `markov-chain-monte-carlo--x-transfer-multimodal`.",
+  "markov-chain-monte-carlo--x-explain-thinning": "All three raters dropped it as a repeat of `markov-chain-monte-carlo--x4-explain-burnin`.",
+  "gibbs-sampling--x-explain-collapsed": "All three raters dropped it as a repeat of `gibbs-sampling--x4-explain-collapsed`.",
+  "gibbs-sampling--explain-slow-mixing": "All three raters dropped it as a repeat of `gibbs-sampling--x-apply-correlated`.",
+  "gibbs-sampling--x4-transfer-reparam": "All three raters dropped it as a repeat of `gibbs-sampling--x-transfer-reparam`.",
+  "gibbs-sampling--x4-explain-blocked": "All three raters dropped it as a repeat of `gibbs-sampling--x-explain-blocking`.",
+  "hamiltonian-monte-carlo--x4-apply-h": "All three raters dropped it as a repeat of `hamiltonian-monte-carlo--x-apply-hamiltonian`.",
+  "hamiltonian-monte-carlo--x4-apply-accept": "All three raters dropped it as a repeat of `hamiltonian-monte-carlo--apply-acceptance`.",
+  "hamiltonian-monte-carlo--x-explain-mass": "All three raters dropped it as a repeat of `hamiltonian-monte-carlo--x4-transfer-mass`.",
+  "hamiltonian-monte-carlo--x-explain-divergence": "All three raters dropped it as a repeat of `hamiltonian-monte-carlo--x4-transfer-funnel`.",
+  "hamiltonian-monte-carlo--x4-explain-momentum": "All three raters dropped it as a repeat of `hamiltonian-monte-carlo--explain-high-dim`.",
+  "reversible-jump-mcmc--x-transfer-alternatives": "All three raters dropped it as a repeat of `reversible-jump-mcmc--x4-explain-alternatives`.",
+  "reversible-jump-mcmc--x4-recall-what": "All three raters dropped it as a repeat of `reversible-jump-mcmc--recall-purpose`.",
+  "reversible-jump-mcmc--x-apply-jacobian": "All three raters dropped it as a repeat of `reversible-jump-mcmc--apply-jacobian`.",
+  "reversible-jump-mcmc--x4-explain-mixing": "All three raters dropped it as a repeat of `reversible-jump-mcmc--x-explain-hard`.",
+  "reversible-jump-mcmc--x4-apply-jacobian": "All three raters dropped it as a repeat of `reversible-jump-mcmc--apply-jacobian`.",
+  "reversible-jump-mcmc--x-explain-acceptance": "All three raters dropped it as a repeat of `reversible-jump-mcmc--x4-transfer-green`.",
+  "reversible-jump-mcmc--x-recall-dimension": "All three raters dropped it as a repeat of `reversible-jump-mcmc--explain-dimension-matching`.",
+  "reversible-jump-mcmc--x-recall-purpose": "All three raters dropped it as a repeat of `reversible-jump-mcmc--recall-purpose`.",
+  "dirichlet-process--x-apply-var": "All three raters dropped it as a repeat of `dirichlet-process--x4-apply-var`.",
+  "dirichlet-process--x4-explain-exch": "All three raters dropped it as a repeat of `dirichlet-process--x-transfer-exchangeable`.",
+  "stick-breaking-construction--x-explain-truncated": "All three raters dropped it as a repeat of `stick-breaking-construction--x4-explain-truncation`.",
+  "stick-breaking-construction--x4-apply-pi1": "All three raters dropped it as a repeat of `stick-breaking-construction--x-apply-first`.",
+  "gaussian-process--r1": "All three raters dropped it as a repeat of `gp--recall-definition`.",
+  "gaussian-process--r2": "All three raters dropped it as a repeat of `gp--recall-nonparametric-meaning`.",
+  "gaussian-process--x4-recall-def": "All three raters dropped it as a repeat of `gp--recall-definition`.",
+  "gaussian-process--x-apply-cov": "All three raters dropped it as a repeat of `gaussian-process--x4-apply-kxx`.",
+  "gaussian-process--e1": "All three raters dropped it as a repeat of `gp--explain-infinite-dimensional-mvn`.",
+  "gaussian-process--t1": "All three raters dropped it as a repeat of `gp--transfer-why-bayesian`.",
+  "rkhs--x4-explain-representer": "All three raters dropped it as a repeat of `rkhs--explain-representer-theorem`.",
+  "rkhs--e1": "All three raters dropped it as a repeat of `rkhs--explain-mercer-vs-rkhs`.",
+  "rkhs--r1": "All three raters dropped it as a repeat of `rkhs--recall-describe`.",
+  "rkhs--a1": "All three raters dropped it as a repeat of `rkhs--apply-reproducing-usefulness`.",
+  "rkhs--explain-why-not-every-function-space-works": "All three raters dropped it as a repeat of `rkhs--explain-point-evaluation`.",
+  "rkhs--r2": "All three raters dropped it as a repeat of `rkhs--recall-what-it-founds`.",
+  "rkhs--t1": "All three raters dropped it as a repeat of `rkhs--transfer-norm-as-penalty`.",
+  "wasserstein-distance--r2": "All three raters dropped it as a repeat of `wasserstein--recall-advantage`.",
+  "wasserstein-distance--x4-apply-diracs": "All three raters dropped it as a repeat of `wasserstein--apply-point-masses`.",
+  "wasserstein-distance--e1": "All three raters dropped it as a repeat of `wasserstein--explain-earth-mover`.",
+  "wasserstein-distance--a1": "All three raters dropped it as a repeat of `wasserstein--explain-kl-blowup`.",
+  "wasserstein-distance--r1": "All three raters dropped it as a repeat of `wasserstein--recall-describe`.",
+  "wasserstein-distance--x-transfer-kl-fail": "All three raters dropped it as a repeat of `wasserstein-distance--x4-transfer-disjoint`.",
+  "bayesian-model-averaging--x-apply-bf": "The marginal likelihoods were missing.",
+  "gp-regression--x-apply-one-point-var": "The kernel, noise and data point were missing.",
+  "gp-regression--x-apply-matrix-size": "It only asks the learner to repeat n, and renames it m.",
+  "mediation-analysis--x-apply-prop": "With its data restored it repeats 761: same total, same answer.",
+  "mediation-analysis--x-apply-total": "One addition with the formula given; 766 and 768 cover it.",
+  "mediation-analysis--x4-apply-total": "One addition; it is the first step of 766.",
+  "gaussian-graphical-models--x-apply-marginal": "The chain was not named.",
+  "gaussian-graphical-models--x-apply-edges-10pct": "$1\\%$ of $4950$ is not a whole number of edges.",
+  "joint-graphical-lasso--x4-apply-gst-zero": "Exact duplicate of 917.",
+  "joint-graphical-lasso--apply-theta-update-2": "The formula was missing.",
+  "markov-chains--apply-two-step": "A shorter version of 954 on the same chain; 958 also covers two steps.",
+  "markov-chains--x4-apply-two-step": "With its data restored it is 958 with other numbers.",
+  "gaussian-mixture-models--x-apply-diag-params": "1133 asks the same count without handing over the formula.",
+  "gaussian-mixture-models--e1": "Duplicate of 1126, which asks it more precisely.",
+  "laplace-approximation--x4-apply-var": "With its data restored it is 1221 with another constant.",
+  "laplace-approximation--x4-apply-beta-sd": "Only the square root of the answer to 1205.",
+  "prior-selection--b-uniform-var": "The stem already shows the second parameter, so only a guessable 1 is left.",
+  "conjugate-priors--x-apply-normal-var": "The stem now states the data and the noise variance.",
+  "posterior-predictive-checks--b-normal-mean": "The stem now states the posterior and the model.",
+  "hierarchical-bayesian-models--b-tau-zero": "Restores the broken LaTeX.",
+  "bayes-factors--b-jeffreys-scale": "It only asks whether 5 lies between 3 and 10.",
+  "exchangeability--b-polya-br": "By exchangeability it is the same question as 1458, with the same urn and key.",
+  "bayesian-inverse-problems--b-sensors": "It is a plain subtraction that tests nothing about inverse problems.",
+  "linear-gaussian-inverse-problems--b-filter": "Removes the reference to another question.",
+  "linear-gaussian-inverse-problems--b-postvar-weak": "The stem now defines the model and s.",
+  "linear-gaussian-inverse-problems--b-naive": "Once y = 3 is stated, only 3/2 is left to compute.",
+  "function-space-priors--b-pointvar": "The stem now states the eigenvalues and eigenfunction values.",
+  "pcn-mcmc--b-log-accept": "It repeats 1589 with different numbers.",
+  "ensemble-kalman-inversion--b-move": "Once the gain is stated it is 0.4 times 1, and 1608 already tests the full update.",
+  "ensemble-kalman-inversion--b-cpp-num": "The stem now lists the predictions and the divisor.",
+  "beta-binomial-model--b-beta": "Trivial second half of 1670 on the same prior and data.",
+  "beta-binomial-model--b-mean": "A one-step mean; 1671 asks for the mean properly from prior and data.",
+  "gamma-poisson-model--b-p1": "Posterior was missing and the key had more decimals than requested.",
+  "normal-normal-model--b-inv": "Only inverts a number.",
+  "posterior-predictive-distribution--b-wider": "Guessable recall; 1763 asks for the actual width ratio.",
+  "posterior-predictive-distribution--b-var": "Once restated it is only the first step of 1755.",
+  "empirical-bayes-rates-and-proportions--apply-inflation": "The formula was missing.",
+  "empirical-bayes-rates-and-proportions--apply-beta-post-var": "The tolerance rejected the unrounded answer 0.008929.",
+  "empirical-bayes-intervals--apply-morris-term2": "The term is now named and written out.",
+  "robbins-formula--apply-second-moment": "The same computation is a step inside 1968.",
+  "g-modeling-deconvolution--apply-em-g0": "It is one minus the answer to 2130, the same EM step.",
+  "bayesian-ab-testing--b-beta": "Trivial second half of 2187 on the same variant.",
+  "variance-reduction--x-apply-indep": "It depends on another item, and once repaired it only asks for 1 + 1.",
+  "variance-reduction--x4-apply-cv-coef": "The sign convention was not stated and conflicted with question 2322.",
+  "quasi-monte-carlo--x-apply-compare-mc": "A dangling twin of question 2351; repaired, it is only the square root of 100.",
+  "gibbs-sampling--x-apply-bvn-var": "Once the correlation is restored it duplicates question 2498.",
+  "gaussian-process--x4-apply-k01": "“Same kernel” was undefined.",
+  "wasserstein-distance--x-apply-sinkhorn": "It only tests cubing 10, not Wasserstein distance."
  }
 }
