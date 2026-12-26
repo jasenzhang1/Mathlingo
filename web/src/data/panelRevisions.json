@@ -7479,6 +7479,1529 @@
      }
     ]
    }
+  },
+  "parameter-vs-statistic--x4-apply-mse": {
+   "stem": "An estimator has bias $0.5$ and variance $0.25$. What is its mean squared error?"
+  },
+  "data-types--x4-transfer-compositional": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The parts are constrained to sum to $1$, so they cannot vary freely: a rise in one forces a fall somewhere else. This forces some negative covariances even without any real relationship, so ordinary correlations can mislead. Also accept that methods ignoring the constraint can predict impossible proportions.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Mentions a log-ratio transform (alr, clr or ilr) as the usual remedy.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "data-types--f-kaplan-meier": {
+   "stem": "Survival times are $2$, $4^+$, $5$, $7^+$ and $8$, where $a^+$ means the subject was still alive when last seen at time $a$. The Kaplan–Meier estimate $\\hat S(t)$ multiplies the factors $1 - \\frac{d}{r}$ over the death times up to and including $t$, where $d$ is the number of deaths at that time and $r$ is the number still under observation just before it. Compute $\\hat S(5)$. Give $4$ decimal places."
+  },
+  "sampling-methods--a1": {
+   "stem": "A university wants precise opinions across the whole student body, worried that opinions vary a lot by major. Should it use stratified sampling (by major) or a simple random sample, and why?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "Chooses stratified sampling by major, because it removes the differences between majors from the sampling error (or guarantees that each major is properly represented), so the overall estimate is more precise when opinions differ a lot between majors.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "sample-mean--a2": {
+   "stem": "A population has standard deviation $\\sigma = 12$. What is the smallest sample size $n$ for which $\\mathrm{SD}(\\bar{X}) \\le 1$?",
+   "format": "numeric",
+   "answerKey": 144,
+   "tolerance": 0,
+   "rubric": null
+  },
+  "sample-mean--transfer-breakdown-point": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "computes-mean",
+      "description": "Computes the new mean as $(240 + 5000)/6 \\approx 873.3$ (thousand).",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "compares-median",
+      "description": "Compares it with the new median, $(48 + 52)/2 = 50$ (it was $48$ before), so the mean is far larger.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "which-answers-what",
+      "description": "Concludes that the median describes the typical person.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "mean-role",
+      "description": "Adds that the mean is still the right summary for a question about totals.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sample-variance--transfer-ddof-mismatch": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "ddof",
+      "description": "Identifies the different divisors: NumPy divides by $n$ by default and R divides by $n - 1$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "which-larger",
+      "description": "States that R's $1.60$ is larger, because dividing the same sum of squares by a smaller number gives a larger result.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "unbiased-variance",
+      "description": "Notes that the divisor $n - 1$ makes $s^2$ unbiased for $\\sigma^2$ ($s$ itself is still biased for $\\sigma$), or that the ratio of the two SDs is $\\sqrt{(n - 1)/n}$ and so matters most for small $n$.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sample-variance--e2": {
+   "stem": "Why does the exact result $(n-1)s^2/\\sigma^2 \\sim \\chi^2_{n-1}$ specifically require the $X_i$ to be normal? What breaks if they were Exponential instead?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "why-normal",
+      "description": "The chi-square distribution is that of a sum of squares of independent standard normals. With normal data, $(n-1)s^2/\\sigma^2$ can be written as such a sum with $n - 1$ terms.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "what-breaks",
+      "description": "For Exponential data the terms are not squared normals, so the result fails. A large $n$ does not repair it: $s^2$ still has mean $\\sigma^2$, but its variance depends on the kurtosis and is much larger than the chi-square result says. Stating that the exact result fails because the terms are not normal is enough.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "sampling-distribution--a2": {
+   "stem": "A population (shape unspecified) has mean $500$ and SD $100$. For $n = 100$, state the approximate sampling distribution of $\\bar{X}$ and use it to approximate $P(\\bar{X} > 520)$.",
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "misconception",
+      "description": "forgets to divide σ by √n before standardizing",
+      "weight": 0,
+      "misconception": {
+       "id": "sampling-distribution--a2--misconception",
+       "description": "forgets to divide σ by √n before standardizing",
+       "blameConceptId": "sampling-distribution"
+      }
+     }
+    ],
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "States that $\\bar{X}$ is approximately normal with mean $500$ and standard deviation $100/\\sqrt{100} = 10$.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "element-2",
+      "description": "$P(\\bar{X} > 520) \\approx P(Z > 2) \\approx 0.0228$.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "standard-error--transfer-cost-of-precision": {
+   "stem": "An experiment resolves differences of about $0.8$ percentage points at $10{,}000$ users per arm. A manager asks what it would cost to resolve $0.2$ points instead. Work it out and state the general rule.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "factor",
+      "description": "Identifies the required improvement in precision as a factor of $4$.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "square-it",
+      "description": "Squares that factor because the standard error is proportional to $1/\\sqrt{n}$, giving $16$ times the sample: $160{,}000$ users per arm.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "general-rule",
+      "description": "States the rule: reducing the standard error by a factor $k$ takes $k^2$ times the data.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "test-statistic--a2": {
+   "stem": "A test of $H_0: \\mu = 50$ uses a sample mean with standard error $2$. One study finds $\\bar{x} = 52$ and another finds $\\bar{x} = 58$. Compute $Z$ for each study and say which gives stronger evidence against $H_0$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "$Z = (52 - 50)/2 = 1$ and $Z = (58 - 50)/2 = 4$. The second study is much stronger evidence against $H_0$: $4$ standard errors from the null value is very rare under $H_0$, while $1$ is common.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "rejection-region--t1": {
+   "stem": "A researcher gets a two-tailed $p = 0.06$ (narrowly non-significant), then switches to a one-tailed test of those data and gets $p = 0.03$ (“significant”), justified by “I always expected this direction.” Why is this switch, made after seeing the result, a serious problem, even though a genuinely pre-registered one-tailed test would have been fine?",
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "misconception",
+      "description": "argues the one-tailed test is legitimate because \"the direction really was expected\" without acknowledging the after-the-fact timing problem",
+      "weight": 0,
+      "misconception": {
+       "id": "rejection-region--t1--misconception",
+       "description": "argues the one-tailed test is legitimate because \"the direction really was expected\" without acknowledging the after-the-fact timing problem",
+       "blameConceptId": "rejection-region"
+      }
+     }
+    ],
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "The direction of the test must be chosen before seeing the data. Here it was chosen because of the result, so the reported p-value and error rate no longer mean what they claim.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "element-2",
+      "description": "Someone who picks the tail that matches the data rejects in either tail at the one-sided cutoff, so the true false-positive rate is about $0.10$ instead of $0.05$.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "hypothesis-test--explain-partition-requirement": {
+   "stem": "Explain why $H_0$ and $H_1$ must not overlap. Then consider $H_0: \\mu \\le 100$ against $H_1: \\mu \\ge 105$, which leaves a gap: is this pair forbidden, and what must you be careful about when you interpret a rejection?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "no-overlap",
+      "description": "If a parameter value belonged to both hypotheses, both claims would be true there, so rejecting $H_0$ would be an error and a correct decision at once. The test could not separate the two claims.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "gap-allowed",
+      "description": "A gap is allowed: the test still controls the Type I error under $H_0$.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "gap-care",
+      "description": "Rejecting $H_0$ does not by itself establish $H_1$, because the true mean may lie in the gap between $100$ and $105$.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "hypothesis-test--transfer-underpowered-conclusion": {
+   "stem": "An A/B test has $20{,}000$ users per arm. The old flow converts $10.0\\%$ and the new flow $10.4\\%$. The difference is not significant at $\\alpha = 0.05$, and its $95\\%$ interval runs from about $-0.2$ to $+1.0$ percentage points. One colleague concludes “no difference, keep the old flow.” Another concludes “it was up $4\\%$, ship it.” Critique both and give the defensible conclusion."
+  },
+  "hypothesis-test--a1": {
+   "stem": "A drug trial fails to reject $H_0$ (no effect) at $\\alpha = 0.05$. A headline claims “Study PROVES the drug doesn’t work.” Critique this headline."
+  },
+  "p-value--x4b-049": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The p-value is computed assuming $H_0$, so it is not $P(H_0 \\mid \\text{data})$. That probability also depends on how plausible $H_0$ was beforehand and on the power. If most tested nulls are true or power is low, many significant results are false positives. Any valid Bayes argument or numbers will do: a prior of $0.9$ on $H_0$ and power $0.5$ give about $0.47$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Notes that a p-value just below $0.05$ is weaker evidence than the event $p \\le 0.05$ as a whole.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "type-i-ii-error--x4b-types": {
+   "stem": "The true effect is $1$, its estimate is normal with standard error $1$, and a two-sided $z$-test of no effect is run at $\\alpha = 0.05$. Given that the result is significant, what is the probability that the estimate has the wrong sign? Give $3$ decimal places.",
+   "answerKey": 0.009,
+   "tolerance": 0.02
+  },
+  "type-i-ii-error--x4b-alpha-n": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "At a fixed $\\alpha$ and a fixed real effect, $\\beta$ goes to $0$ as $n$ grows, so almost all of the remaining error is Type I. Giving up a little power for a smaller $\\alpha$ then reduces the weighted sum. Equally good: the best cutoff is a fixed likelihood ratio, which sits at a $z$-value that grows with $n$, so the matching $\\alpha$ shrinks.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "So a fixed $\\alpha = 0.05$ is far from optimal for huge samples: it keeps a $5\\%$ false-positive rate that more data could have reduced (or: it rejects for trivially small effects). Lindley's paradox need not be named.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "confidence-interval--apply-proportion-halfwidth": {
+   "tolerance": 0.01
+  },
+  "confidence-interval--t1": {
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "misconception",
+      "description": "restates the commentator's claim as basically fine, just informally phrased",
+      "weight": 0,
+      "misconception": {
+       "id": "confidence-interval--t1--misconception",
+       "description": "restates the commentator's claim as basically fine, just informally phrased",
+       "blameConceptId": "confidence-interval"
+      }
+     }
+    ],
+    "elements": [
+     {
+      "id": "wrong-reading",
+      "description": "The $95\\%$ does not describe this one computed interval: the true support is fixed, so the interval from $48\\%$ to $56\\%$ either contains it or does not.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "right-reading",
+      "description": "The $95\\%$ describes the procedure: intervals built this way would contain the true support in about $95\\%$ of repeated polls.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "bayes",
+      "description": "Notes that a Bayesian credible interval would allow the commentator's reading.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "one-sample-z-test--x4b-wald": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The Wald statistic $(\\hat\\theta - \\theta_0)/\\mathrm{SE}(\\hat\\theta)$ is approximately $N(0, 1)$ for large $n$; the one-sample z-test is the special case where the estimate is a sample mean with known $\\sigma$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Adds that Wald tests are not invariant to reparameterisation or behave badly near boundaries.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "one-sample-z-test--x4b-million": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The effect is very likely non-zero but tiny. Report the effect size with a confidence interval, and decide by whether an effect that small matters in practice (cost, benefit or a practical threshold).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Also suggests checking the assumptions, for example that repeated or clustered users would make the standard error too small.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "one-sample-z-test--x4b-small-s": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "It ignores the uncertainty in $s$: the statistic follows a $t$ distribution, which has heavier tails than the normal.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "So the normal cutoff rejects too often and the true Type I error exceeds $\\alpha$. No figure is needed; it is about $12\\%$ instead of $5\\%$ when $n = 5$.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "one-sample-t-test--f-ci-upper": {
+   "stem": "A sample of $n = 16$ has mean $\\bar{x} = 23$ and standard deviation $s = 4$. Using $t_{0.975, 15} = 2.131$, find the upper end of the $95\\%$ confidence interval for $\\mu$. Give $3$ decimal places."
+  },
+  "one-sample-t-test--a1": {
+   "stem": "A sample of $n = 16$ has $\\bar{x} = 52$ and $s = 8$. Test $H_0: \\mu = 48$ against $H_1: \\mu \\ne 48$ at $\\alpha = 0.05$, using the critical value $t_{0.975, 15} = 2.131$. Give the test statistic and the decision.",
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "misconception",
+      "description": "uses z's 1.96 critical value here, concluding \"reject\"",
+      "weight": 0,
+      "misconception": {
+       "id": "one-sample-t-test--a1--misconception",
+       "description": "uses z's 1.96 critical value here, concluding \"reject\"",
+       "blameConceptId": "one-sample-t-test"
+      }
+     }
+    ],
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "Computes $t = (52 - 48)/(8/\\sqrt{16}) = 2$ and, since $2 < 2.131$, does not reject $H_0$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "z-contrast",
+      "description": "Notes that the normal cutoff $1.96$ would have led to a rejection.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "one-sample-proportions-z-test--x4c-wald": {
+   "stem": "A sample of $n = 100$ has $\\hat{p} = 0.1$, and $H_0: p = 0.2$. Compute the Wald z-statistic, which uses $\\hat{p}$ in the standard error. Give $4$ decimal places."
+  },
+  "two-sample-z-test--explain-power-shrinks-with-effect-size": {
+   "stem": "For a fixed sample size in each arm, explain what happens to the power of a two-sided z-test as the true difference in means shrinks toward zero. Can one fixed sample size give $80\\%$ power against every nonzero difference? Explain.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "expected-z-shrinks",
+      "description": "The expected test statistic is the true difference divided by the standard error, so with the standard error fixed it shrinks toward zero.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "power-falls",
+      "description": "The statistic then rarely passes the fixed critical value, so power falls toward the false-positive rate $\\alpha$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "no-single-n",
+      "description": "No: any one nonzero difference can be detected with a large enough sample, but the required size grows without bound as the difference shrinks, so no single size works for all of them.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "two-sample-z-test--x4c-ratio": {
+   "stem": "Two groups have $\\sigma_1 = 10$ and $\\sigma_2 = 20$, and the total sample is $200$. One plan splits it in proportion to $\\sigma$, so $n_1 = 66.67$ and $n_2 = 133.33$; the other uses $100$ per group. Compute the standard error of $\\bar{x}_1 - \\bar{x}_2$ under the first plan divided by the standard error under the second. Give $4$ decimal places."
+  },
+  "two-sample-t-test--explain-when-pooled-fails": {
+   "stem": "The pooled t-test misbehaves when both the variances and the group sizes differ. State which pairing of group size and variance makes it anti-conservative (rejects too often) and which makes it conservative, with a reason.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "anti-conservative",
+      "description": "When the smaller group has the larger variance, the pooled variance is dominated by the larger, less variable group, so the standard error is too small and the test rejects too often.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "conservative",
+      "description": "When the smaller group has the smaller variance, the pooled standard error is too large and the test rejects too rarely.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "equal-n-protects",
+      "description": "Notes that equal group sizes largely protect against both problems.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "two-sample-t-test--transfer-which-configuration-is-dangerous": {
+   "stem": "Group $1$ has $n_1 = 10$, $\\bar{x}_1 = 20$, $s_1 = 2$. Group $2$ has $n_2 = 30$, $\\bar{x}_2 = 22$, $s_2 = 6$. Welch’s test gives $t = -1.58$, which is not significant. Would the pooled test be more or less likely to reject here? Explain why, and say what that costs if the means really differ.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "less-likely",
+      "description": "Less likely: the pooled standard error is larger than Welch’s (about $1.95$ against $1.265$, so $t \\approx -1.03$). A correct argument without the numbers is enough.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "mechanism",
+      "description": "The large, high-variance group dominates the pooled variance, and that inflated variance is then applied to the small, low-variance group, overstating the uncertainty.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "why-it-matters",
+      "description": "The pooled test is conservative here, so it loses power and can miss a real difference.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "two-sample-t-test--f-welch-df": {
+   "stem": "Two groups have $s_1 = 3$, $n_1 = 10$ and $s_2 = 8$, $n_2 = 20$. Compute the Welch–Satterthwaite degrees of freedom. Give $2$ decimal places."
+  },
+  "paired-t-test--f-t": {
+   "stem": "The within-pair differences are $1, 3, 2, 4, 0$. Compute the paired $t$ statistic for $H_0: \\mu_d = 0$. Give $4$ decimal places."
+  },
+  "paired-t-test--explain-when-differences-badly-nonnormal": {
+   "stem": "A study has only $6$ pairs, and the within-pair differences are visibly skewed with an outlier. Name a nonparametric test that does not need the differences to be normal, state any assumption it makes about their shape, and say what it gives up against the paired t-test if the differences really were normal.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "names-alternative",
+      "description": "Names the sign test, which needs no assumption about shape, or the Wilcoxon signed-rank test together with its assumption that the differences are symmetric, which is doubtful under skew.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "gives-up-power",
+      "description": "If the differences were normal, the alternative would have less power because it discards information about their sizes, keeping only signs (or signs and ranks).",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "still-uses-pairing",
+      "description": "Notes that the pairing is kept, since the test still uses within-pair differences.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "chi-square-test-of-independence--e1": {
+   "stem": "For a joint distribution, you check independence by comparing each cell with the product of its row and column marginals. How does the chi-square test of independence use the same comparison, and what does it add when the table holds sample counts?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "The expected counts are the products of the sample marginals scaled by the total, so observed against expected is the same comparison.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "adds-null",
+      "description": "It adds a yardstick for sampling noise: the discrepancies are combined into one statistic with a known approximate chi-square distribution under independence.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "chi-square-test-of-independence--t1": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "A large statistic means that some observed counts lie far from the counts expected under independence, by more than chance usually produces.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "element-2",
+      "description": "Under independence, observed and expected counts should be close, so a large total deviation is evidence against it.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "chi-square-test-of-independence--x4b-v": {
+   "stem": "A $2 \\times 2$ table has rows $(30, 10)$ and $(20, 40)$. Compute Cramér’s $V$, without a continuity correction. Give $4$ decimal places."
+  },
+  "chi-square-test-of-independence--transfer-equals-z-squared": {
+   "stem": "In a trial, $60$ of $100$ treated patients and $40$ of $100$ controls recover. The chi-square statistic for the $2 \\times 2$ table is $8.0$, and the pooled two-proportion z-statistic is $2.83$. State how the two numbers are related and explain why.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "notices",
+      "description": "Observes that $2.83^2 \\approx 8.0$, so the chi-square statistic is the square of $z$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "chi2-1-is-z-squared",
+      "description": "Explains why, either because a chi-square variable with $1$ degree of freedom is the square of a standard normal, or by algebra showing the two statistics match for a $2 \\times 2$ table.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "Notes that the chi-square p-value equals the two-sided z p-value.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "chi-square-goodness-of-fit-test--explain-unequal-expected-counts-sensitivity": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "small-expected-more-sensitive",
+      "description": "Because each squared gap is divided by $E$, the same raw gap contributes more in a category with a small expected count.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "large-expected-need-bigger-gap",
+      "description": "A category with a large expected count needs a larger raw gap to contribute the same amount; the gap grows like $\\sqrt{E}$. Saying only that it must be larger is enough.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   },
+   "stem": "In a goodness-of-fit test the expected counts are very unequal. Suppose two categories have the same raw gap $O - E$. Explain which one adds more to the statistic and why, and what the other would need to add as much."
+  },
+  "chi-square-goodness-of-fit-test--x4c-hwe-e": {
+   "stem": "A sample of $100$ people has genotype counts AA $50$, Aa $30$ and aa $20$. Estimate the frequency $p$ of allele A from these counts. Under Hardy–Weinberg equilibrium with that $p$, what is the expected AA count?"
+  },
+  "fischers-exact-test--f-rare-events": {
+   "stem": "An A/B test sees $3$ conversions in $10{,}000$ users for A and $12$ in $10{,}000$ for B. Choose a test and justify it, state roughly what it concludes at $\\alpha = 0.05$, and say what you would report besides the p-value.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Names a defensible test with a reason and concludes that the difference is significant at $0.05$: Fisher’s exact test or the exact binomial on $15$ events ($p \\approx 0.035$), or a z or chi-square test since the expected counts of $7.5$ pass the usual rule of $5$ ($p \\approx 0.02$).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Reports an effect size with its uncertainty, such as a rate ratio near $0.25$ (or the rate difference) with a confidence interval, and says it is imprecise with so few events. Exact limits are not needed.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "fischers-exact-test--f-trial-two-sided": {
+   "stem": "A table has rows $(5, 0)$ and $(1, 4)$. Compute Fisher’s two-sided p-value by summing the probabilities of all tables with the same margins that are no more probable than the observed one. Give $4$ decimal places."
+  },
+  "fischers-exact-test--apply-exact-p-new-numbers": {
+   "stem": "A taster gets ten cups, five milk-first and five tea-first, and must name exactly five as milk-first. All five choices are correct. Compute the one-sided exact p-value. Give $4$ decimal places.",
+   "answerKey": 0.004,
+   "tolerance": 0.01
+  },
+  "fischers-exact-test--x4c-two": {
+   "stem": "A table has rows $(3, 1)$ and $(1, 3)$. Compute Fisher’s two-sided p-value by summing the probabilities of all tables with the same margins that are no more probable than the observed one. Give $4$ decimal places."
+  },
+  "fischers-exact-test--apply-one-sided-p": {
+   "stem": "A trial has $10$ treated and $10$ control patients, with $9$ recoveries and $11$ non-recoveries in total. With these margins fixed, compute the one-sided exact p-value for observing $8$ or more recoveries among the treated. Give $4$ decimal places.",
+   "tolerance": 0.02
+  },
+  "fischers-exact-test--explain-exact-still-usable-at-any-n": {
+   "stem": "Explain why Fisher’s exact test remains valid at any sample size, and why it is nonetheless not the default choice for large tables with many rows and columns.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "always-valid",
+      "description": "The null distribution given the margins is computed exactly rather than approximated, so validity does not depend on sample size or expected counts.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "computational-cost",
+      "description": "With many rows and columns, the number of tables sharing the margins explodes, so enumeration is expensive while the chi-square approximation is cheap and adequate for large counts. (A $2 \\times 2$ table is easy to enumerate.)",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wilcoxon-rank-sum-test--explain-normal-approximation-conditions": {
+   "stem": "Explain when it is reasonable to approximate the rank sum’s null distribution by a normal curve rather than using exact tables, and what could go wrong with the approximation when $n_1$ and $n_2$ are small.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "large-n-condition",
+      "description": "The approximation is reasonable once both groups are moderately large (commonly about $10$ or more each), because the rank sum adds many contributions.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "small-n-risk",
+      "description": "With small groups the exact null distribution takes only a few values with sizeable jumps, so a smooth normal curve can misstate tail probabilities and the p-value. Without ties it is symmetric, so skewness is not the reason.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wilcoxon-rank-sum-test--transfer-efficiency-tradeoff": {
+   "stem": "For large samples, the rank-sum test needs only about $5\\%$ more observations than the two-sample t-test on perfectly normal data, while on heavy-tailed data it can be arbitrarily better. Build the argument for using it as a default when normality is doubtful.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "bounded-loss",
+      "description": "On normal data, where the t-test is at its best, the cost is small, roughly $5\\%$. (For other shapes under a location shift the efficiency never falls below $0.864$; this is not required.)",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "unbounded-gain",
+      "description": "With heavy tails the gain can be very large, because extreme values inflate the variance of the means but affect only ranks here.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "asymmetry-is-the-argument",
+      "description": "Concludes that a small possible cost against a large possible gain favours the rank-sum test when normality cannot be checked.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wilcoxon-rank-sum-test--transfer-ties-correction": {
+   "stem": "Heavy rounding in the recorded data produces many tied values. Explain what ties do to the null variance of the rank sum, and whether ignoring the tie correction in the normal approximation makes the test conservative or anti-conservative.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "ties-reduce-variance",
+      "description": "Averaging ranks across ties makes the true null variance smaller than the tie-free formula $n_1 n_2 (n_1 + n_2 + 1)/12$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "conservative-if-ignored",
+      "description": "Ignoring the correction uses a variance that is too large, so $|z|$ is too small and the test is conservative: it loses power rather than making extra false positives.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "correction-subtracts-term",
+      "description": "Notes that the correction subtracts a term based on the sizes of the tied groups.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "wilcoxon-rank-sum-test--x4b-u": {
+   "stem": "Group A is $1, 4, 6$ and group B is $2, 3, 8$. With $W$ the rank sum of group A in the pooled ranking, compute the Mann–Whitney $U = W - n_1(n_1 + 1)/2$ for group A."
+  },
+  "bootstrapping--e1": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "There is no simple formula like $\\sigma/\\sqrt{n}$ for the median’s standard error; the large-sample one needs the unknown density at the median.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "element-2",
+      "description": "The bootstrap estimates the spread by recomputing the median on resamples, and the same recipe works for many other statistics, though not all (it fails for the maximum).",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bootstrapping--x4b-max": {
+   "stem": "Why does the naive bootstrap fail for the sample maximum? Name one method you could use instead.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The bootstrap maximum can never exceed the sample maximum and equals it with probability $1 - (1 - 1/n)^n \\to 1 - e^{-1} \\approx 0.632$, so the bootstrap distribution has a large spike and does not match the true sampling distribution. The exact probability is not required.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Names one valid alternative, such as the $m$-out-of-$n$ bootstrap, a parametric bootstrap, or extreme-value theory.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "bootstrapping--x4b-limit": {
+   "stem": "A bootstrap resample draws $n$ values with replacement from $n$ observations. What does the probability that a given observation is absent from the resample tend to as $n \\to \\infty$? Give $4$ decimal places."
+  },
+  "bootstrapping--x4b-student": {
+   "stem": "Explain how a bootstrap-t (studentised) interval is built, and why its one-sided coverage error is of smaller order than that of a percentile interval.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Bootstraps the pivot $(\\hat\\theta^* - \\hat\\theta)/\\widehat{\\mathrm{SE}}^*$ and uses its quantiles with $\\hat\\theta$ and $\\widehat{\\mathrm{SE}}$ to form the interval.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Studentising makes the pivot’s distribution depend much less on unknown parameters, so the bootstrap also captures its skewness correction; one-sided coverage error is $O(1/n)$ against $O(1/\\sqrt{n})$ for percentile intervals.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "cost",
+      "description": "Notes that each resample needs its own standard error.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "two-sample-proportions-z-test--apply-ci-unpooled": {
+   "stem": "A campaign has $\\hat{p}_A = 0.095$ and $\\hat{p}_B = 0.115$, with $4{,}000$ users in each arm. Compute the margin of error of the $95\\%$ confidence interval for $p_B - p_A$, using the unpooled standard error $\\sqrt{\\hat{p}_A(1 - \\hat{p}_A)/n_A + \\hat{p}_B(1 - \\hat{p}_B)/n_B}$. Give $4$ decimal places.",
+   "answerKey": 0.0134,
+   "tolerance": 0.005
+  },
+  "two-sample-proportions-z-test--apply-allocation-effect-on-se": {
+   "stem": "With $p_A = 0.10$, $p_B = 0.13$ and $8{,}000$ users in total, compute the unpooled standard error $\\sqrt{p_A(1 - p_A)/n_A + p_B(1 - p_B)/n_B}$ for a split with $n_A = 6{,}000$ and $n_B = 2{,}000$. Give $4$ decimal places.",
+   "tolerance": 0.01
+  },
+  "two-sample-proportions-z-test--x4d-unpooled": {
+   "stem": "Group $1$ has $60$ successes out of $200$ and group $2$ has $40$ out of $200$. Compute the unpooled standard error used for the confidence interval for $p_1 - p_2$. Give $5$ decimal places.",
+   "tolerance": 0.002
+  },
+  "two-sample-proportions-z-test--x4d-z": {
+   "stem": "Group $1$ has $60$ successes out of $200$ and group $2$ has $40$ out of $200$. Compute the pooled z-statistic for $H_0: p_1 = p_2$. Give $4$ decimal places."
+  },
+  "effect-size--transfer-d-to-log-odds": {
+   "stem": "A meta-analyst needs to combine one study reporting Cohen's $d = 0.5$ (a continuous outcome) with others reporting odds ratios (a dichotomised outcome). One common conversion is $\\ln(\\text{OR}) \\approx d\\pi/\\sqrt{3}$. Find the approximate odds ratio equivalent to $d = 0.5$, and explain one reason this conversion is only approximate.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "computes-or",
+      "description": "$\\ln(\\text{OR}) \\approx 0.5\\pi/\\sqrt{3} \\approx 0.907$, so $\\text{OR} \\approx 2.48$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "reason-approximate",
+      "description": "Gives one valid reason. The factor $\\pi/\\sqrt{3}$ is the SD of a logistic distribution, so the conversion is exact only if the outcome is logistic with the same spread in both groups. For other shapes (including the normal) or unequal spreads, the odds ratio depends on where the outcome is cut. Accept any one of these.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "effect-size--f-design-sd": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "$d$ divides by a standard deviation, and the designs use different ones: the between-person SD for independent groups, and often the SD of the within-person differences for paired data.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "With equal SDs $\\sigma$ and correlation $\\rho$, the SD of the differences is $\\sigma\\sqrt{2(1 - \\rho)}$. It is smaller than $\\sigma$, making the paired $d$ larger, only when $\\rho > 0.5$; it is larger when $\\rho < 0.5$.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "effect-size--explain-nnt-vs-p-value": {
+   "stem": "A trial with $1{,}000{,}000$ patients per arm finds that a new drug cuts an adverse event from $0.10\\%$ to $0.08\\%$, with $p < 0.001$ and a number needed to treat (NNT) of $5{,}000$. Explain why a tiny p-value and a huge NNT can both be true, and which one a doctor deciding whether to prescribe the drug should weigh more heavily."
+  },
+  "effect-size--transfer-meta-analysis-weighting": {
+   "stem": "A colleague summarises five studies by averaging their five p-values and reporting the average as the overall result. Explain why this average doesn't tell you how large the effect is, and what a meta-analysis does instead using effect sizes.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "p-values-not-effect",
+      "description": "A p-value mixes the size of an effect with the precision of that study, so an average of p-values does not estimate the effect. (Valid tests that combine p-values exist, but they only test whether there is any effect.)",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "meta-analysis-method",
+      "description": "A meta-analysis averages the studies' effect size estimates, giving more precise studies more weight, typically by inverse variance.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "multiple-testing--explain-bh-dependence-assumption": {
+   "stem": "The standard Benjamini–Hochberg guarantee needs an assumption about the dependence between tests. Name an assumption that is enough, say how Bonferroni differs, and say what can go wrong when the assumption fails badly.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "assumption",
+      "description": "Names independence of the tests, or a form of positive dependence (positive regression dependence, PRDS). Either is enough.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "contrast-bonferroni",
+      "description": "Bonferroni rests on the union bound, which needs no dependence assumption.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "failure-mode",
+      "description": "Under other dependence the FDR can exceed the target $q$. Naming the more conservative Benjamini–Yekutieli version is a bonus.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "neyman-pearson-lemma--x4b-exp-c": {
+   "stem": "One observation $X$ is exponential with rate $\\lambda$. The most powerful size-$0.05$ test of $H_0: \\lambda = 1$ against $H_1: \\lambda = 2$ rejects when $x < c$. Compute $c$. Give $5$ decimal places."
+  },
+  "neyman-pearson-lemma--x4b-exp-power": {
+   "stem": "One observation $X$ is exponential with rate $\\lambda$. The most powerful size-$0.05$ test of $H_0: \\lambda = 1$ against $H_1: \\lambda = 2$ rejects when $x < c = -\\ln 0.95$. Compute its power. Give $4$ decimal places."
+  },
+  "neyman-pearson-lemma--x-apply-randomise": {
+   "stem": "$X \\sim \\text{Binomial}(5, p)$, testing $H_0: p = 0.5$ against $H_1: p = 0.8$. Rejecting only when $X = 5$ has size $1/32$. To reach size exactly $0.05$, also reject with probability $\\gamma$ when $X = 4$, which has probability $5/32$ under $H_0$. Find $\\gamma$."
+  },
+  "neyman-pearson-lemma--x4b-c9": {
+   "stem": "$n = 9$ observations come from $\\mathcal{N}(\\mu, 1)$. The most powerful size-$0.05$ test of $\\mu = 0$ against $\\mu = 1$ rejects when $\\bar{x} > c$. Compute $c$. Give $4$ decimal places."
+  },
+  "neyman-pearson-lemma--f-spam-threshold": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Neyman–Pearson says to flag the messages with the highest likelihood ratio $P(x \\mid \\text{spam})/P(x \\mid \\text{ham})$. A good classifier's score rises with that ratio, so thresholding the score gives the most powerful filter at a fixed false-positive rate.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "threshold",
+      "description": "Set the threshold from legitimate mail alone, so that only $0.1\\%$ of it scores higher: the $99.9$th percentile of scores on held-out legitimate mail.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "extras",
+      "description": "Notes that the share of spam does not affect the threshold, or that it needs rechecking as mail changes.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "uniformly-most-powerful-test--x-apply-poisson-size": {
+   "stem": "$10$ independent Poisson($\\lambda$) observations are used to test $\\lambda \\le 1$ against $\\lambda > 1$, rejecting when $\\sum x_i \\ge c$. For a Poisson($10$) variable $S$, $P(S \\ge 14) = 0.1355$, $P(S \\ge 15) = 0.0835$, $P(S \\ge 16) = 0.0487$ and $P(S \\ge 17) = 0.0270$. Without randomising, which whole number $c$ gives the most powerful test of level $0.05$?",
+   "answerKey": 16,
+   "tolerance": 0.001,
+   "expectedSeconds": 75
+  },
+  "uniformly-most-powerful-test--x4b-unif-pow": {
+   "stem": "$5$ observations come from $\\mathrm{Uniform}(0, \\theta)$. The UMP size-$0.05$ test of $\\theta \\le 1$ against $\\theta > 1$ rejects when $\\max_i x_i > 0.95^{1/5}$. Compute its power at $\\theta = 1.2$. Give $4$ decimal places."
+  },
+  "uniformly-most-powerful-test--f-inside-null": {
+   "stem": "$36$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.2742$. Find the rejection probability at $\\mu = -0.1$, inside the null. Give $5$ decimal places."
+  },
+  "uniformly-most-powerful-test--x4b-pow": {
+   "stem": "$16$ observations come from $\\mathcal{N}(\\mu, 4)$, so $\\sigma = 2$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.8225$. Compute its power at $\\mu = 1$. Give $4$ decimal places."
+  },
+  "uniformly-most-powerful-test--f-power": {
+   "stem": "$36$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.2742$. Find the power at $\\mu = 0.5$. Give $4$ decimal places."
+  },
+  "uniformly-most-powerful-test--x-apply-null-size": {
+   "stem": "$25$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.329$. What is the rejection probability at $\\mu = -0.2$, inside the null? Give $4$ decimal places."
+  },
+  "family-wise-error-rate--x4d-holm": {
+   "stem": "Three tests give p-values $0.02$, $0.03$ and $0.04$. How many hypotheses does Holm's procedure reject at $\\alpha = 0.05$?"
+  },
+  "family-wise-error-rate--f-holm-adjusted": {
+   "stem": "Sorted p-values are $0.004, 0.011, 0.013, 0.04$ ($m = 4$). Compute the Holm-adjusted p-value of the second smallest, $\\max(4p_{(1)}, 3p_{(2)})$. Give $3$ decimal places."
+  },
+  "false-discovery-rate--x-apply-qvalue-third": {
+   "stem": "Sorted p-values are $0.001, 0.01, 0.02, 0.2$ ($m = 4$). What is the Benjamini–Hochberg adjusted p-value of $0.02$? Give $4$ decimal places."
+  },
+  "false-discovery-rate--x4d-adj": {
+   "stem": "Sorted p-values are $0.001, 0.008, 0.039, 0.041, 0.2$ ($m = 5$). Compute the Benjamini–Hochberg adjusted p-value of the smallest, $\\min_{k \\ge 1} m\\,p_{(k)}/k$. Give $3$ decimal places."
+  },
+  "false-discovery-rate--f-q-value": {
+   "stem": "Sorted p-values are $0.001, 0.006, 0.019, 0.022, 0.07$ ($m = 5$). Compute the Benjamini–Hochberg adjusted p-value of $0.019$, $\\min_{j \\ge 3} m\\,p_{(j)}/j$. Give $4$ decimal places."
+  },
+  "equivalence-testing--transfer-vs-mcnemar-paired-design": {
+   "stem": "The same people answer two survey instruments, and each instrument classifies them as support or oppose. A McNemar test of the paired results is not significant, and the team concludes that the instruments are equivalent. Explain what the McNemar test compares, why this conclusion doesn't follow, and how to set up an equivalence test instead.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "mcnemar-target",
+      "description": "McNemar compares the two kinds of disagreement, $b$ (support then oppose) and $c$ (oppose then support). It tests whether the two instruments have the same overall support rate, not how often they disagree.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "does-not-follow",
+      "description": "A non-significant result is not evidence of equivalence: the study may be too small. Also accept that $b$ and $c$ can be equal while both are large, so many individuals are classified differently.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "equivalence-setup",
+      "description": "Fix a margin in advance and bound a suitable quantity. Either run two one-sided tests on the paired difference in support rates $(b - c)/n$ against $\\pm\\Delta$, or show that an upper confidence bound on the disagreement rate $(b + c)/n$ is below a tolerable level. Accept either.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "equivalence-testing--x4c-conclude": {
+   "stem": "An equivalence test has margin $\\Delta = 2$, estimate $0.5$ and standard error $0.6$. Using two one-sided $z$-tests at $\\alpha = 0.05$, what is the conclusion?"
+  },
+  "equivalence-testing--f-plan-n": {
+   "stem": "Two groups with $\\sigma = 2$ are compared with margin $\\Delta = 0.5$ and $\\alpha = 0.05$. When the true difference is $0$, the power of the two one-sided tests is $2\\Phi(\\Delta/\\mathrm{SE} - 1.645) - 1$, where $\\mathrm{SE} = \\sigma\\sqrt{2/n}$. Find the smallest $n$ per group that gives $90\\%$ power.",
+   "answerKey": 347,
+   "tolerance": 0.002
+  },
+  "equivalence-testing--apply-decide-with-margin": {
+   "stem": "An equivalence test at $\\alpha = 0.05$ has margin $0.15$. The estimated difference is $-0.10$ and its $90\\%$ interval is $[-0.18, -0.02]$. Does the two one-sided tests procedure (TOST) conclude equivalence?"
+  },
+  "sequential-testing--explain-martingale-intuition": {
+   "stem": "The null hypothesis is true, and an analyst recomputes the p-value after every new observation. Explain, without formulas, why the p-value keeps wandering instead of settling near $1$, and why this makes repeated checking dangerous.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "no-settling",
+      "description": "Under a true null the p-value is spread evenly between $0$ and $1$ at every sample size, so more data does not push it towards $1$. Equivalently, the test statistic is rescaled by its own standard error, so its spread stays the same as data arrives.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "why-it-matters",
+      "description": "Each look is another chance for the wandering p-value to dip below the cutoff, so stopping at the first dip gives far more than $5\\%$ false positives. With unlimited looks a dip is certain.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "mechanism",
+      "description": "Notes that the running sum is a random walk with no drift, or names the law of the iterated logarithm.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sequential-testing--f-policy": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Proposes one valid policy: a fixed horizon with daily dashboards used for monitoring only; a group-sequential plan with adjusted boundaries for the planned looks; or always-valid methods (mSPRT, confidence sequences) that allow continuous checking.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Adds sensible safeguards, such as a maximum sample size, a minimum duration covering weekly cycles, futility rules, or bias-adjusted estimates after early stopping.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sequential-testing--explain-fixed-schedule-requirement": {
+   "stem": "A group sequential design's error-rate guarantee assumes that the timing of the looks doesn't depend on the interim results. Explain what goes wrong if the team adds an extra look partway through because the trend “looks promising”.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "data-driven-look",
+      "description": "The look was triggered by the results, so it happens mostly when chance has already pushed the data towards significance. The boundaries were calculated without allowing for this.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "inflation",
+      "description": "The extra chance to reject at a favourable moment can push the overall Type I error above the nominal level.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "spending-flexibility",
+      "description": "Notes that an alpha-spending function does allow unplanned looks, provided their timing is independent of the results and the alpha is recalculated.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sequential-testing--x4d-pocock": {
+   "tolerance": 0.005,
+   "stem": "Pocock's boundary for $5$ looks at overall $\\alpha = 0.05$ is about $z = 2.413$. What nominal two-sided p-value is used at each look? Give $4$ decimal places."
+  },
+  "prediction-interval--transfer-model-accuracy": {
+   "stem": "A team reports “model accuracy $87\\%$, $95\\%$ CI $[82\\%, 91\\%]$”. A stakeholder looks at one particular case and says, “We are $82$–$91\\%$ likely to be right on this one.” Diagnose the misreading, and say what would tell them how confident to be about a particular case.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "ci-is-about-the-rate",
+      "description": "The interval describes uncertainty about the model's average accuracy over all cases, which is a parameter.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "cases-differ",
+      "description": "The chance of being right differs from case to case, so an average does not carry over to this case. Also accept that a single prediction is simply right or wrong, and that the interval's width reflects test-set size, not this case.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "what-would-help",
+      "description": "A calibrated predicted probability for that case, or the accuracy on similar cases.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "prediction-interval--transfer-equivalence-margin-precision": {
+   "stem": "An equivalence trial compares the mean responses to two drugs, using a margin set for the difference in means. One analyst checks a confidence interval for that difference against the margin. Another checks a prediction interval for the difference between two individual patients. Say who is right and why, what the other choice does to the chance of concluding equivalence, and what question a prediction interval does answer.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "different-targets",
+      "description": "The confidence interval is right, because the margin concerns the difference in means and a confidence interval estimates exactly that.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "pi-not-for-margin-check",
+      "description": "The prediction interval is much wider, since it includes the variation between patients, and it does not shrink to zero as the sample grows. Using it would make equivalence very hard or impossible to conclude.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "when-pi-is-right",
+      "description": "A prediction interval says what to expect for new individual patients, for example when counselling one.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "prediction-interval--x4c-reg-ci": {
+   "stem": "A regression has $s = 2$, $n = 20$, $(x_0 - \\bar{x})^2/S_{xx} = 0.15$ and $t = 2.101$. Compute the half-width of the confidence interval for the mean response at $x_0$. Give $4$ decimal places."
+  },
+  "selection-bias--apply-truncation-ipw": {
+   "stem": "$Y \\sim \\mathcal{N}(0, 1)$ in the population, but a unit is observed only when $Y > 0$. Can inverse probability weighting (IPW) recover $\\mathbb{E}[Y]$ from the observed units?"
+  },
+  "prediction-powered-inference--apply-plain-ratio": {
+   "stem": "$\\text{Var}(Y) = 0.09$, $\\text{Var}(f) = 0.04$ and $\\text{Cov}(f, Y) = 0.05$. With unlimited unlabeled data, find the ratio of plain PPI's variance, $\\frac{\\text{Var}(f - Y)}{n}$, to the classical $\\frac{\\text{Var}(Y)}{n}$. Give $4$ decimal places."
+  },
+  "active-statistical-inference--apply-extra-optimal": {
+   "stem": "$80\\%$ of points have $\\mathbb{E}[(Y - f)^{2} \\mid X] = 0.01$ and $20\\%$ have $0.16$. You can label $10\\%$ of points on average and use the optimal rule $\\pi \\propto \\sqrt{\\text{error}}$. Find the extra variance term $\\mathbb{E}\\left[(Y - f)^{2}\\left(\\frac{1}{\\pi} - 1\\right)\\right]$. Give $3$ decimal places."
+  },
+  "active-statistical-inference--apply-extra-uniform-two": {
+   "stem": "$80\\%$ of points have $\\mathbb{E}[(Y - f)^{2} \\mid X] = 0.01$ and $20\\%$ have $0.16$. Labels are requested uniformly with $\\pi = 0.1$. Find the extra variance term $\\mathbb{E}\\left[(Y - f)^{2}\\left(\\frac{1}{\\pi} - 1\\right)\\right]$."
+  },
+  "active-statistical-inference--apply-uniform-match": {
+   "stem": "An active labeling rule that labels $10\\%$ of points has extra variance term $0.216$. Over all points, $\\mathbb{E}[(Y - f)^{2}] = 0.04$. With uniform labeling at fraction $b$, the extra term is $0.04\\left(\\frac{1}{b} - 1\\right)$. What $b$ matches the active rule? Give $3$ decimal places."
+  },
+  "missing-data-mechanisms--apply-mar-mean": {
+   "stem": "Half of units have $X = 1$. Response rates are $0.9$ for $X = 0$ and $0.5$ for $X = 1$. Respondent means are $4$ ($X = 0$) and $8$ ($X = 1$). Assuming the data are MAR given $X$, estimate $\\mathbb{E}[Y]$."
+  },
+  "missing-data-mechanisms--apply-missing-share": {
+   "stem": "Half of units have $X = 1$. Response rates are $0.9$ for $X = 0$ and $0.5$ for $X = 1$. What fraction of all outcomes is missing?"
+  },
+  "missing-data-mechanisms--apply-mnar-bias": {
+   "stem": "Binary $Y$ has $\\mathbb{P}(Y = 1) = 0.5$. Units with $Y = 1$ respond with probability $0.4$ and units with $Y = 0$ with probability $0.8$. Find the bias of the respondent mean as an estimate of $\\mathbb{P}(Y = 1)$ (respondent mean minus truth). Give $4$ decimal places."
+  },
+  "missing-data-mechanisms--apply-delta": {
+   "stem": "Half of units have $X = 1$. Response rates are $0.9$ for $X = 0$ and $0.5$ for $X = 1$, and respondent means are $4$ and $8$. In a pattern-mixture model, non-respondents average $1$ lower than respondents with the same $X$. Find $\\mathbb{E}[Y]$."
+  },
+  "missing-data-mechanisms--apply-manski-lower": {
+   "stem": "An outcome $Y$ lies in $[0, 1]$. $30\\%$ of outcomes are missing and the observed mean is $0.6$. With no assumption about the missing values, what is the smallest possible value of $\\mathbb{E}[Y]$?"
+  },
+  "potential-outcomes--apply-naive-confounded": {
+   "stem": "$\\mathbb{P}(X = 1) = 0.3$. Mean outcomes are $6$ ($X = 0$) and $10$ ($X = 1$) if treated, and $4$ ($X = 0$) and $5$ ($X = 1$) if untreated. The propensity scores are $e(0) = 0.2$ and $e(1) = 0.8$. Find the naive difference $\\mathbb{E}[Y \\mid A = 1] - \\mathbb{E}[Y \\mid A = 0]$. Give $4$ decimal places."
+  },
+  "doubly-robust-estimation--apply-bias-halved": {
+   "stem": "For AIPW, the bias contribution at a covariate value is $\\frac{(e - \\bar{e})(\\mu_1 - \\bar{\\mu}_1)}{\\bar{e}}$. At first $e - \\bar{e} = 0.1$, $\\mu_1 - \\bar{\\mu}_1 = 2$ and $\\bar{e} = 0.5$. Better models halve both errors, with $\\bar{e}$ unchanged. Find the new bias contribution."
+  },
+  "doubly-robust-estimation--apply-ipw-four": {
+   "stem": "Four units have $(A, Y, \\hat{\\mu}_1, \\hat{e})$: $(1, 10, 8, 0.5)$, $(0, \\cdot, 6, 0.5)$, $(1, 4, 6, 0.4)$, $(0, \\cdot, 5, 0.2)$. Find the IPW estimate of $\\mathbb{E}[Y(1)]$, $\\frac{1}{n}\\sum \\frac{A_i Y_i}{\\hat{e}_i}$."
+  },
+  "doubly-robust-estimation--apply-reg-four": {
+   "stem": "Four units have $(A, Y, \\hat{\\mu}_1, \\hat{e})$: $(1, 10, 8, 0.5)$, $(0, \\cdot, 6, 0.5)$, $(1, 4, 6, 0.4)$, $(0, \\cdot, 5, 0.2)$. Find the outcome-regression estimate of $\\mathbb{E}[Y(1)]$."
+  },
+  "double-sampling-mnar--apply-halve-se": {
+   "stem": "$40\\%$ of outcomes are missing. The non-respondents’ mean is estimated from $100$ followed-up units with standard deviation $10$, which contributes $0.4 \\times \\frac{10}{\\sqrt{100}}$ to the standard error of the overall mean. How many followed-up units would halve this contribution?"
+  },
+  "double-sampling-mnar--apply-bias": {
+   "stem": "$700$ of $1{,}000$ patients have a recorded outcome averaging $20$. Of the $300$ missing, a random $60$ are followed up and average $14$. By how much does the complete-case mean exceed the double-sampling estimate?"
+  },
+  "double-sampling-mnar--apply-aipw-unsampled": {
+   "stem": "Use $\\varphi_a = \\mu_a + \\frac{\\mathbb{I}\\lbrace A = a \\rbrace}{\\mathbb{P}(A = a \\mid X)}\\left[RY + (1 - R)\\left(m_0 + \\frac{S(Y - m_0)}{\\rho}\\right) - \\mu_a\\right]$ for a unit with $A = a$ whose outcome is missing and who was not followed up ($R = 0$, $S = 0$). Here $\\mathbb{P}(A = a \\mid X) = 0.5$, $m_0 = 22$, $\\rho = 0.25$ and $\\mu_a = 26.8$. Find $\\varphi_a$."
+  },
+  "double-sampling-mnar--apply-wald": {
+   "stem": "Followed-up non-respondents average $8$ kg less weight loss than respondents with the same covariates. The standard error of the difference is $2$. Taking the difference as non-respondents minus respondents, find the Wald statistic for $H_0$: MAR."
+  },
+  "wilcoxon-signed-rank-test--f-model-comparison": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "pairing",
+      "description": "Pairs the losses by example and tests the per-example differences, rather than treating the two sets of losses as independent samples.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "when",
+      "description": "Says when the signed-rank test fits: the question is about a typical (median-like) shift and the differences are roughly symmetric, possibly with heavy tails. Also accept the converse: with skewed differences it does not test the mean or the median, so another test is needed.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "mean-loss",
+      "description": "If average loss is what matters, uses a paired $t$-test or a paired bootstrap on the differences.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "wilcoxon-signed-rank-test--transfer-why-not-sign-test": {
+   "stem": "Ten pairs all move in the same direction, nine barely and one enormously. What does the sign test use from these data, and what does the signed-rank test use? Do their exact two-sided p-values differ here? For what kind of data would the extra information change the result?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "what-each-sees",
+      "description": "The sign test uses only the ten signs. The signed-rank test also uses the order of the magnitudes, but not how enormous the largest one is.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "same-p",
+      "description": "With all ten signs equal, both statistics are at their extreme, so both exact two-sided p-values are $2/2^{10} \\approx 0.002$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "when-it-matters",
+      "description": "The ranks matter when signs are mixed: a few small negative differences among large positive ones count for less in the signed-rank test than in the sign test.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wilcoxon-signed-rank-test--transfer-outlier": {
+   "stem": "In a paired study, the largest difference in magnitude is $+6$. It turns out to be a typing error, and the correct value is $+600$. Explain what happens to the signed-rank statistic and to the paired $t$ statistic, and which test better describes the shift in a typical pair.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "rank-unchanged",
+      "description": "The signed-rank statistic is unchanged: $+6$ already had the top rank and a positive sign, and $+600$ keeps both.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "t-moves",
+      "description": "The mean difference rises, but the standard deviation of the differences rises too, so the $t$ statistic is dominated by one pair (it is pulled toward $1$) and can fall.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "typical-pair",
+      "description": "Says the signed-rank test better describes a typical pair, because one extreme value cannot dominate it. Accept any sound reason.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "wilcoxon-signed-rank-test--transfer-repeated-measures-design-choice": {
+   "stem": "A researcher measures the same twelve patients before and after a treatment. The differences are heavy-tailed but roughly symmetric around a nonzero center. Argue for the signed-rank test over (a) a paired $t$-test and (b) a rank-sum test that treats the before and after measurements as independent samples.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "vs-paired-t",
+      "description": "Over the paired $t$-test: with $n = 12$ and heavy tails, normality is doubtful and a few extreme differences inflate the standard deviation and cost power. The signed-rank test needs only symmetry, which holds here.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "vs-rank-sum",
+      "description": "Over the rank-sum test: it ignores the pairing, so its independence assumption fails and the variation between patients hides the change within patients.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "conclusion",
+      "description": "Concludes that the signed-rank test both respects the pairing and tolerates the heavy tails.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "kruskal-wallis-test--transfer-connects-to-multiple-testing": {
+   "stem": "Five diet groups are compared with a Kruskal–Wallis test, and $H$ is significant. The researcher now runs all ten pairwise comparisons to find which diets differ. What correction do these comparisons need, and why doesn’t the significant $H$ make it unnecessary?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "correction-needed",
+      "description": "The ten comparisons need a multiplicity correction, for example Dunn’s test with a Holm or Bonferroni adjustment, because testing every pair at the full level inflates the chance of at least one false positive.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "omnibus-not-enough",
+      "description": "A significant $H$ says only that some difference exists. If one diet differs, the pairs among the other diets are still true nulls, and uncorrected tests can wrongly reject them.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "no-gate-needed",
+      "description": "Notes that Holm- or Bonferroni-adjusted comparisons control the family-wise error rate even without a Kruskal–Wallis test first.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "kruskal-wallis-test--transfer-power-at-small-n": {
+   "stem": "Three groups of three that are perfectly separated give $H = 7.2$, against a $5\\%$ critical value of $5.99$. What does this narrow margin tell you about how to read a non-significant result with groups this small?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "most-extreme",
+      "description": "Perfect separation gives the largest $H$ possible at this size, and it clears the threshold only narrowly.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "implication",
+      "description": "So only perfect or near-perfect separation can be significant. Power is very low, and a non-significant result says almost nothing about whether the groups differ. Do not credit the claim that only perfect separation can be significant.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "design",
+      "description": "Concludes that larger groups are needed before a non-significant result means much.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "mcnemar-test--f-sensitivity": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Sensitivity is defined among diseased patients only, so restrict to them and form the paired $2 \\times 2$ table of test A versus test B results. McNemar's test on the discordant pairs compares the sensitivities.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Mentions a useful extra: specificities need a separate McNemar test among non-diseased patients, or the difference in sensitivity should be reported with a paired confidence interval.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "mcnemar-test--apply-continuity-corrected": {
+   "answerKey": 2.025,
+   "tolerance": 0.002,
+   "stem": "Of $150$ paired surveys, $70$ support both times, $40$ oppose both times, $25$ switch to support and $15$ switch to oppose. Compute the continuity-corrected McNemar statistic $\\frac{(|b - c| - 1)^{2}}{b + c}$. Give $3$ decimal places."
+  },
+  "mcnemar-test--f-se": {
+   "answerKey": 0.0327,
+   "stem": "Of $N = 200$ pairs, $b = 30$ are discordant one way and $c = 14$ the other. Compute the standard error of the difference in marginal proportions, $\\frac{\\sqrt{b + c - (b - c)^{2}/N}}{N}$. Give $4$ decimal places."
+  },
+  "kolmogorov-smirnov-test--apply-compute-d-six-points": {
+   "answerKey": 0.1333,
+   "tolerance": 0.005,
+   "stem": "Observations $0.05, 0.30, 0.40, 0.60, 0.75, 0.95$ are tested against $\\mathrm{Uniform}(0, 1)$, whose CDF is $F(x) = x$. Compute $D$, checking both sides of every jump. Give $4$ decimal places."
+  },
+  "kolmogorov-smirnov-test--explain-consistency-property": {
+   "stem": "The KS test is “consistent against any alternative”. Explain why any difference between the true distribution of the data and the continuous reference distribution $F$, however small, is eventually detected as $n$ grows."
+  },
+  "qq-plots--f-intercept": {
+   "stem": "On a normal Q-Q plot (sample quantiles vertical), the reference line passes through $(-1, 20)$ and $(2, 35)$. What mean does the line imply for the data?"
+  },
+  "type-i-ii-error--apply-sample-size": {
+   "tolerance": 0.02
+  },
+  "confidence-interval--apply-sample-size-for-width": {
+   "tolerance": 0.02
+  },
+  "one-sample-z-test--apply-required-sample-size": {
+   "tolerance": 0.0081
+  },
+  "one-sample-t-test--recall-degrees-of-freedom": {
+   "tolerance": 0.0067
+  },
+  "two-sample-t-test--apply-welch-df-worked": {
+   "tolerance": 0.02
+  },
+  "paired-t-test--recall-what-n-counts": {
+   "tolerance": 0.0026
+  },
+  "chi-square-test-of-independence--apply-df-5x4": {
+   "tolerance": 0.0083
+  },
+  "chi-square-test-of-independence--apply-compute-statistic-new-numbers": {
+   "tolerance": 0.017
+  },
+  "chi-square-test-of-independence--apply-df-larger-table": {
+   "tolerance": 0.0083
+  },
+  "chi-square-test-of-independence--apply-compute-statistic": {
+   "tolerance": 0.013
+  },
+  "chi-square-test-of-independence--apply-df": {
+   "tolerance": 0.017
+  },
+  "chi-square-goodness-of-fit-test--recall-df-with-estimation": {
+   "tolerance": 0.02
+  },
+  "chi-square-goodness-of-fit-test--apply-df-with-one-estimated-parameter": {
+   "tolerance": 0.017
+  },
+  "chi-square-goodness-of-fit-test--apply-compute-new-numbers": {
+   "tolerance": 0.02
+  },
+  "chi-square-goodness-of-fit-test--apply-df-poisson-fit": {
+   "tolerance": 0.02
+  },
+  "chi-square-goodness-of-fit-test--recall-df-no-estimation": {
+   "tolerance": 0.02
+  },
+  "chi-square-goodness-of-fit-test--recall-general-df-formula": {
+   "tolerance": 0.014
+  },
+  "fischers-exact-test--apply-count-tables": {
+   "tolerance": 0.0071
+  },
+  "fischers-exact-test--apply-count-tables-new-numbers": {
+   "tolerance": 0.004
+  },
+  "fischers-exact-test--apply-odds-ratio": {
+   "tolerance": 0.014
+  },
+  "wilcoxon-rank-sum-test--apply-rank-sum-new-numbers": {
+   "tolerance": 0.02
+  },
+  "wilcoxon-rank-sum-test--apply-null-variance": {
+   "tolerance": 0.006
+  },
+  "wilcoxon-rank-sum-test--apply-u-statistic": {
+   "tolerance": 0.02
+  },
+  "wilcoxon-rank-sum-test--apply-expected-rank-sum": {
+   "tolerance": 0.0036
+  },
+  "wilcoxon-rank-sum-test--apply-variance-of-w": {
+   "tolerance": 0.017
+  },
+  "wilcoxon-rank-sum-test--apply-ties-rank-sum": {
+   "tolerance": 0.02
+  },
+  "wilcoxon-rank-sum-test--apply-rank-sum": {
+   "tolerance": 0.02
+  },
+  "bootstrapping--apply-expected-distinct-observations": {
+   "tolerance": 0.0079
+  },
+  "bootstrapping--apply-distinct-resamples-small-n": {
+   "tolerance": 0.004
+  },
+  "two-sample-proportions-z-test--apply-sample-size-alt-scenario": {
+   "tolerance": 0.02
+  },
+  "two-sample-proportions-z-test--apply-sample-size": {
+   "tolerance": 0.02
+  },
+  "effect-size--apply-number-needed-to-treat": {
+   "tolerance": 0.02
+  },
+  "effect-size--apply-relative-lift": {
+   "tolerance": 0.02
+  },
+  "multiple-testing--apply-bh-procedure": {
+   "tolerance": 0.02
+  },
+  "multiple-testing--apply-holm-reject-count": {
+   "tolerance": 0.02
+  },
+  "multiple-testing--apply-bh-reject-count-eight": {
+   "tolerance": 0.02
+  },
+  "prediction-interval--apply-ratio-n16": {
+   "tolerance": 0.02
+  },
+  "prediction-interval--apply-ratio": {
+   "tolerance": 0.02
+  },
+  "prediction-interval--apply-halfwidth-n16": {
+   "tolerance": 0.018
+  },
+  "permutation-test--apply-count-relabellings": {
+   "tolerance": 0.017
+  },
+  "permutation-test--apply-count-relabellings-3-4": {
+   "tolerance": 0.014
+  },
+  "permutation-test--apply-count-relabellings-4-4": {
+   "tolerance": 0.0071
+  },
+  "wilcoxon-signed-rank-test--apply-compute-w-no-ties": {
+   "tolerance": 0.0043
+  },
+  "wilcoxon-signed-rank-test--apply-compute-w": {
+   "tolerance": 0.0057
+  },
+  "wilcoxon-signed-rank-test--apply-compute-w-with-ties": {
+   "tolerance": 0.013
+  },
+  "kruskal-wallis-test--apply-compute-h-with-ties": {
+   "tolerance": 0.02
+  },
+  "kruskal-wallis-test--apply-rank-sums": {
+   "tolerance": 0.02
+  },
+  "kruskal-wallis-test--apply-rank-sums-interleaved": {
+   "tolerance": 0.019
   }
  },
  "difficulty": {
@@ -10974,7 +12497,1286 @@
   "distribution-transformations--e3": 2.5,
   "modes-of-convergence--e6": 2.5,
   "conditional-multivariate-normal--x4-apply-var2": -3.5,
-  "law-of-total-variance--e3": -1.5
+  "law-of-total-variance--e3": -1.5,
+  "population-vs-sample--transfer-surviving-manuscripts": -0.5,
+  "population-vs-sample--x4-apply-fpc-se": -2.5,
+  "population-vs-sample--x-transfer-city-country": 0.5,
+  "population-vs-sample--f-fpc": -3.5,
+  "population-vs-sample--x4-transfer-bigdata": 2.0,
+  "population-vs-sample--apply-undercoverage": -3.5,
+  "population-vs-sample--x4-transfer-weights": 0.0,
+  "population-vs-sample--f-n-with-fpc": -3.0,
+  "population-vs-sample--x4-explain-superpop": 0.5,
+  "population-vs-sample--explain-logical-structure": -3.0,
+  "population-vs-sample--f-fraction": -4.0,
+  "population-vs-sample--x-explain-survivorship": -1.5,
+  "population-vs-sample--f-process": -2.5,
+  "population-vs-sample--x-explain-literary-digest": -1.5,
+  "population-vs-sample--x-apply-fpc": -3.5,
+  "population-vs-sample--f-dataset-shift": 1.5,
+  "population-vs-sample--recall-which-is-observed": -4.5,
+  "population-vs-sample--recall-define-census": -4.5,
+  "population-vs-sample--f-se-fpc": -2.5,
+  "population-vs-sample--x4-apply-size": -4.5,
+  "population-vs-sample--explain-nonhuman-population": -1.5,
+  "population-vs-sample--x-transfer-superpopulation": 1.5,
+  "population-vs-sample--x4-transfer-transport": 2.5,
+  "population-vs-sample--r1": -3.5,
+  "population-vs-sample--x-recall-frame": -4.5,
+  "population-vs-sample--x4-explain-frame": -2.0,
+  "parameter-vs-statistic--x4-transfer-mse": 1.0,
+  "parameter-vs-statistic--x-explain-bayesian": -1.5,
+  "parameter-vs-statistic--apply-ml-error-rate": -3.5,
+  "parameter-vs-statistic--x-transfer-pivot-ci": 0.5,
+  "parameter-vs-statistic--recall-which-is-fixed": -3.5,
+  "parameter-vs-statistic--apply-xbar-before-after": -2.0,
+  "parameter-vs-statistic--x4-apply-mse": -3.5,
+  "parameter-vs-statistic--transfer-poll-no-margin": -2.0,
+  "parameter-vs-statistic--apply-classify": -3.5,
+  "parameter-vs-statistic--transfer-two-polls-same-parameter": -1.5,
+  "parameter-vs-statistic--f-dashboard": -0.5,
+  "parameter-vs-statistic--e1": -1.5,
+  "parameter-vs-statistic--f-census": -0.5,
+  "parameter-vs-statistic--x4-recall-stat": -4.5,
+  "parameter-vs-statistic--recall-hat-notation": -4.5,
+  "parameter-vs-statistic--e2": -2.0,
+  "parameter-vs-statistic--transfer-sample-equals-population": -0.5,
+  "parameter-vs-statistic--x4-transfer-ls": 2.5,
+  "parameter-vs-statistic--x4-transfer-plugin": 1.5,
+  "parameter-vs-statistic--apply-symbol-pairs": -3.5,
+  "parameter-vs-statistic--f-median": -4.5,
+  "parameter-vs-statistic--f-plugin-bias": -2.5,
+  "parameter-vs-statistic--x-explain-estimator": -3.0,
+  "parameter-vs-statistic--x4-apply-mean": -4.5,
+  "parameter-vs-statistic--r1": -3.5,
+  "parameter-vs-statistic--explain-why-randomness-matters": -1.5,
+  "parameter-vs-statistic--x-explain-pivot": -2.0,
+  "parameter-vs-statistic--explain-close-vs-equal": -2.0,
+  "parameter-vs-statistic--f-proportion": -4.0,
+  "parameter-vs-statistic--recall-notation": -4.5,
+  "parameter-vs-statistic--explain-full-response-still-a-sample": -1.5,
+  "parameter-vs-statistic--x4-apply-bias": -3.5,
+  "parameter-vs-statistic--f-within-one": -1.0,
+  "data-types--x-apply-summary": -4.5,
+  "data-types--apply-average-zip-code": -2.5,
+  "data-types--x4-recall-nominal": -4.5,
+  "data-types--apply-classify-four": -3.5,
+  "data-types--x4-transfer-circular": 1.5,
+  "data-types--x-transfer-ordinal-regression": 0.5,
+  "data-types--explain-ordinal-middle-ground": -2.0,
+  "data-types--x4-recall-likert": -4.5,
+  "data-types--x4-transfer-compositional": 1.5,
+  "data-types--f-ordinal-median": -3.5,
+  "data-types--recall-shared-summaries": -3.5,
+  "data-types--explain-type-drives-method": -1.5,
+  "data-types--x-recall-discrete": -4.5,
+  "data-types--recall-four-types": -3.5,
+  "data-types--x4-transfer-stevens": 0.5,
+  "data-types--apply-star-rating-vs-child-count": -3.0,
+  "data-types--recall-which-is-ordinal": -4.5,
+  "data-types--f-interval-only": -3.0,
+  "data-types--x4-explain-censored": 1.5,
+  "data-types--x4-explain-ordinal": -0.5,
+  "data-types--transfer-continuous-recorded-discretely": -0.5,
+  "data-types--f-log-ratio": -3.5,
+  "data-types--f-encodings": 2.0,
+  "data-types--apply-test-selection-mapping": -2.5,
+  "data-types--x-transfer-zip": -1.0,
+  "sampling-methods--x-recall-convenience": -4.0,
+  "sampling-methods--x4-apply-proportional": -3.5,
+  "sampling-methods--f-proportional": -3.5,
+  "sampling-methods--x-apply-neyman": -1.5,
+  "sampling-methods--x4-transfer-rds": 1.5,
+  "sampling-methods--recall-simple-random-sample": -4.0,
+  "sampling-methods--f-stratified-mean": -3.0,
+  "sampling-methods--x-recall-systematic": -4.5,
+  "sampling-methods--x4-transfer-nonresponse": 0.0,
+  "sampling-methods--x-explain-periodic": -1.5,
+  "sampling-methods--x4-explain-pps": 0.5,
+  "sampling-methods--x4-transfer-ht": 0.5,
+  "sampling-methods--r2": -3.5,
+  "sampling-methods--apply-voluntary-response-app-reviews": -3.5,
+  "sampling-methods--x4-explain-cluster": -0.5,
+  "sampling-methods--x-transfer-horvitz-thompson": 1.0,
+  "sampling-methods--x-apply-deff": -3.5,
+  "sampling-methods--f-stratified-se": -1.5,
+  "sampling-methods--recall-stratified-vs-cluster": -3.5,
+  "sampling-methods--explain-undercoverage-vs-nonresponse": -1.5,
+  "sampling-methods--f-icc": -2.5,
+  "sampling-methods--x4-apply-deff": -3.5,
+  "sampling-methods--x-apply-proportional": -3.5,
+  "sampling-methods--f-horvitz-thompson": -2.5,
+  "sampling-methods--recall-systematic-definition": -4.5,
+  "sampling-methods--transfer-convenience-sample-honest": -0.5,
+  "sample-mean--x4-apply-pooled": -2.5,
+  "sample-mean--recall-variance-of-xbar": -4.0,
+  "sample-mean--transfer-when-mean-is-right": -1.5,
+  "sample-mean--apply-missing-observation": -3.0,
+  "sample-mean--a2": -2.5,
+  "sample-mean--f-unbiased-condition": -2.5,
+  "sample-mean--x-explain-breakdown": -1.5,
+  "sample-mean--x4-explain-breakdown": -1.5,
+  "sample-mean--apply-compute": -4.5,
+  "sample-mean--r2": -4.0,
+  "sample-mean--f-sections": -2.5,
+  "sample-mean--transfer-average-of-averages": -1.5,
+  "sample-mean--x4-explain-cauchy": 1.5,
+  "sample-mean--a1": -3.0,
+  "sample-mean--apply-shift-and-scale": -3.5,
+  "sample-mean--f-running": -2.5,
+  "sample-mean--x4-apply-unbiased": -4.5,
+  "sample-mean--x-apply-pooled": -3.0,
+  "sample-mean--x4-apply-var": -3.5,
+  "sample-mean--f-trimmed": 1.0,
+  "sample-mean--e2": -2.0,
+  "sample-mean--x4-transfer-lln": 0.5,
+  "sample-mean--x-explain-least-squares": -1.5,
+  "sample-mean--r1": -3.5,
+  "sample-mean--transfer-breakdown-point": -1.5,
+  "sample-mean--x4-transfer-efficient": 1.5,
+  "sample-mean--t1": -1.5,
+  "sample-mean--recall-unbiased": -2.5,
+  "sample-mean--f-correlated": -2.5,
+  "sample-mean--f-n-for-se": -2.5,
+  "sample-variance--x4-transfer-kurtosis": 2.5,
+  "sample-variance--recall-computational-shortcut": -3.0,
+  "sample-variance--x-transfer-robust": -0.5,
+  "sample-variance--x4-apply-bias": -3.5,
+  "sample-variance--recall-divisor": -3.5,
+  "sample-variance--x4-explain-chisq": 1.5,
+  "sample-variance--f-shortcut": -2.5,
+  "sample-variance--x-transfer-cancellation": 1.0,
+  "sample-variance--f-var-of-s2": -3.5,
+  "sample-variance--x-apply-pooled": -2.5,
+  "sample-variance--a1": -2.5,
+  "sample-variance--x4-explain-s-bias": 1.0,
+  "sample-variance--f-scale": -3.0,
+  "sample-variance--apply-smallest-defined-sample": -1.5,
+  "sample-variance--r2": -4.0,
+  "sample-variance--x4-apply-var-s2": -3.5,
+  "sample-variance--x-apply-constant": -4.5,
+  "sample-variance--apply-compute": -3.0,
+  "sample-variance--apply-both-divisors": -4.0,
+  "sample-variance--e1": -1.5,
+  "sample-variance--x4-transfer-pooled": -0.5,
+  "sample-variance--f-pooled": -2.5,
+  "sample-variance--transfer-pooling-does-not-average-variances": -0.5,
+  "sample-variance--x-apply-var-of-s2": -3.5,
+  "sample-variance--recall-residuals-sum-to-zero": -3.5,
+  "sample-variance--f-unbiased-condition": -2.0,
+  "sample-variance--explain-scaling-under-units": -2.0,
+  "sample-variance--apply-shortcut-computation": -2.5,
+  "sampling-distribution--x-apply-proportion-sd": -3.0,
+  "sampling-distribution--t1": -0.5,
+  "sampling-distribution--r1": -3.5,
+  "sampling-distribution--apply-standardise-observed-mean": -2.5,
+  "sampling-distribution--x-explain-simulation": -1.5,
+  "sampling-distribution--apply-compute-spread": -3.5,
+  "sampling-distribution--x-explain-median": 0.5,
+  "sampling-distribution--recall-what-varies": -4.5,
+  "sampling-distribution--f-simulate": -0.5,
+  "sampling-distribution--f-median-normal": -3.5,
+  "sampling-distribution--x-transfer-delta": 1.5,
+  "sampling-distribution--x-apply-probability": -2.5,
+  "sampling-distribution--a2": -1.5,
+  "sampling-distribution--x4-explain-exact": 0.0,
+  "sampling-distribution--e1": -1.0,
+  "sampling-distribution--x4-transfer-delta": 1.0,
+  "sampling-distribution--x4-explain-vs-sample": -2.0,
+  "sampling-distribution--x4-transfer-boot": -0.5,
+  "sampling-distribution--f-delta-sqrt": -1.0,
+  "sampling-distribution--x4-apply-max": -0.5,
+  "sampling-distribution--apply-solve-for-n": -2.5,
+  "sampling-distribution--apply-sample-vs-population-size": -2.5,
+  "sampling-distribution--x4-transfer-edgeworth": 2.5,
+  "sampling-distribution--recall-centre-and-spread": -2.5,
+  "sampling-distribution--x4-apply-half": -4.0,
+  "sampling-distribution--x-apply-max": -2.0,
+  "sampling-distribution--f-heavy-revenue": 1.5,
+  "sampling-distribution--a1": -2.0,
+  "standard-error--x-apply-delta": -3.0,
+  "standard-error--x4-apply-quadruple": -3.5,
+  "standard-error--a2": -1.5,
+  "standard-error--x4-apply-delta-log": -2.5,
+  "standard-error--f-paired": -3.5,
+  "standard-error--recall-never-exactly-zero": -3.0,
+  "standard-error--apply-difference-in-quadrature": -2.5,
+  "standard-error--apply-compute-from-raw-data": -2.0,
+  "standard-error--x4-explain-sd-se": -1.5,
+  "standard-error--x-apply-difference": -2.5,
+  "standard-error--f-delta-odds": -1.5,
+  "standard-error--f-bootstrap": -3.5,
+  "standard-error--r2": -3.5,
+  "standard-error--f-proportion": -3.5,
+  "standard-error--e1": -1.5,
+  "standard-error--apply-proportion-se": -3.0,
+  "standard-error--x4-transfer-robust": 1.5,
+  "standard-error--r1": -2.5,
+  "standard-error--t1": -1.5,
+  "standard-error--x4-transfer-median": 2.0,
+  "standard-error--f-overlap": 1.5,
+  "standard-error--x4-apply-diff": -2.5,
+  "standard-error--recall-sd-vs-se": -4.0,
+  "standard-error--f-deff": -2.5,
+  "standard-error--apply-proportion-formula-derivation": -2.0,
+  "standard-error--x4-explain-cluster": 0.0,
+  "standard-error--x-transfer-clustered": 0.0,
+  "standard-error--transfer-unlabelled-error-bars": -0.5,
+  "standard-error--e2": -1.5,
+  "standard-error--recall-behaviour-in-n": -2.5,
+  "test-statistic--x4-apply-chisq": -3.0,
+  "test-statistic--f-chi-square": -2.5,
+  "test-statistic--e2": -1.0,
+  "test-statistic--f-lr": -3.0,
+  "test-statistic--transfer-report-df": -1.5,
+  "test-statistic--r1": -3.5,
+  "test-statistic--x4-transfer-power": 1.0,
+  "test-statistic--a2": -3.0,
+  "test-statistic--x-transfer-trinity": 1.5,
+  "test-statistic--x4-apply-lr": -3.5,
+  "test-statistic--apply-units-cancel": -3.0,
+  "test-statistic--x4-apply-t": -3.5,
+  "test-statistic--x-transfer-wilks": 1.0,
+  "test-statistic--apply-what-the-raw-value-tells-you": -3.5,
+  "test-statistic--t1": -1.0,
+  "test-statistic--x-apply-wald": -3.5,
+  "test-statistic--recall-why-null-distribution": -2.5,
+  "test-statistic--x4-transfer-slutsky": 1.0,
+  "test-statistic--x4-explain-pivot": 0.5,
+  "test-statistic--e1": -1.5,
+  "test-statistic--apply-compute-with-estimated-se": -2.5,
+  "test-statistic--f-wald": -2.0,
+  "test-statistic--apply-compute-z": -3.5,
+  "test-statistic--f-units": -3.0,
+  "test-statistic--x-explain-pivot": -0.5,
+  "test-statistic--a1": -4.0,
+  "test-statistic--recall-what-z-equals-zero-means": -4.0,
+  "test-statistic--transfer-same-data-different-null": -1.5,
+  "test-statistic--recall-general-form": -4.0,
+  "rejection-region--transfer-alpha-010-vs-005": -1.5,
+  "rejection-region--r1": -3.5,
+  "rejection-region--x4-apply-t10": -3.5,
+  "rejection-region--f-enlarge": -3.0,
+  "rejection-region--f-t-cutoff": -2.5,
+  "rejection-region--x4-apply-z2": -4.5,
+  "rejection-region--x4-apply-xbar": -1.5,
+  "rejection-region--x4-transfer-pvalue": 1.5,
+  "rejection-region--x4-explain-duality": -0.5,
+  "rejection-region--r2": -4.0,
+  "rejection-region--x4-transfer-np": -0.5,
+  "rejection-region--mcq-lower-tail": -3.5,
+  "rejection-region--a1": -3.5,
+  "rejection-region--numeric-alpha-01-critical": -3.5,
+  "rejection-region--f-exponential-lr": -1.0,
+  "rejection-region--apply-one-sided-critical-value": -4.0,
+  "rejection-region--e2": -0.5,
+  "rejection-region--x-explain-discrete": -0.5,
+  "rejection-region--f-variance-cutoff": -1.5,
+  "rejection-region--recall-two-sided-critical-value": -4.5,
+  "rejection-region--x-apply-in-xbar": -2.5,
+  "rejection-region--x4-explain-discrete": -0.5,
+  "rejection-region--x4-transfer-twosided": 2.0,
+  "rejection-region--f-non-inferiority": 1.5,
+  "rejection-region--explain-why-alpha-over-two": -1.5,
+  "rejection-region--mcq-t-based-decision": -3.5,
+  "rejection-region--apply-decide": -3.5,
+  "rejection-region--x-apply-binomial-size": -2.0,
+  "rejection-region--t1": -0.5,
+  "rejection-region--e1": -1.0,
+  "hypothesis-test--x4b-power": -1.5,
+  "hypothesis-test--recall-steps-order": -2.5,
+  "hypothesis-test--mcq-one-sided-setup": -3.5,
+  "hypothesis-test--x4b-n": -2.5,
+  "hypothesis-test--x-transfer-forking": 0.5,
+  "hypothesis-test--x-explain-ci-equivalence": -1.5,
+  "hypothesis-test--apply-ab-test-statistic": -3.5,
+  "hypothesis-test--x4b-p23": -3.0,
+  "hypothesis-test--mcq-decision-from-p-020": -3.5,
+  "hypothesis-test--a2": -3.5,
+  "hypothesis-test--r1": -3.5,
+  "hypothesis-test--x4b-min-post": -1.5,
+  "hypothesis-test--x4b-fisher-np": 0.5,
+  "hypothesis-test--e2": -1.0,
+  "hypothesis-test--x4b-lrt": 0.5,
+  "hypothesis-test--recall-which-gets-equality": -3.5,
+  "hypothesis-test--f-bayes-bound": -1.5,
+  "hypothesis-test--e1": -0.5,
+  "hypothesis-test--apply-pooled-proportion": -3.5,
+  "hypothesis-test--x-explain-alpha-first": -1.0,
+  "hypothesis-test--t1": 0.0,
+  "hypothesis-test--f-ci-duality": -3.0,
+  "hypothesis-test--f-exact-binom": -2.0,
+  "hypothesis-test--a1": -1.5,
+  "hypothesis-test--f-lr-chi2": -2.5,
+  "hypothesis-test--x4b-big-n": -1.5,
+  "hypothesis-test--f-peeking": 0.5,
+  "hypothesis-test--apply-calibration-drift-setup": -3.0,
+  "hypothesis-test--f-absence-evidence": 0.0,
+  "p-value--f-false-positive-risk": -1.0,
+  "p-value--a1": -3.0,
+  "p-value--f-gwas": 1.5,
+  "p-value--x4b-hacking": -1.5,
+  "p-value--mcq-smaller-p-meaning": -3.5,
+  "p-value--f-bonferroni": -3.5,
+  "p-value--x4b-z21": -3.0,
+  "p-value--recall-definition": -3.5,
+  "p-value--t1": -1.5,
+  "p-value--recall-null-distribution-of-p": -3.5,
+  "p-value--numeric-two-tailed-z150": -3.0,
+  "p-value--f-chance-alone": -1.5,
+  "p-value--r1": -4.0,
+  "p-value--e2": -1.5,
+  "p-value--x-transfer-bayes-bound": 1.5,
+  "p-value--x4b-fpr": -1.0,
+  "p-value--x-explain-threshold": -1.0,
+  "p-value--x4b-sbb": -2.5,
+  "p-value--x4b-049": 1.0,
+  "p-value--apply-two-sided-from-tail": -4.0,
+  "p-value--f-lower": -3.5,
+  "p-value--apply-multiplicity-arithmetic": -2.5,
+  "p-value--numeric-one-tailed-z175": -3.5,
+  "p-value--f-large-p": -3.0,
+  "p-value--x4b-fisher": -2.5,
+  "p-value--e1": -1.5,
+  "type-i-ii-error--mcq-alpha-010-effect-on-beta": -3.5,
+  "type-i-ii-error--apply-halving-effect": -2.5,
+  "type-i-ii-error--f-sum-alpha-beta": 3.5,
+  "type-i-ii-error--t1": -0.5,
+  "type-i-ii-error--apply-sample-size": -1.5,
+  "type-i-ii-error--f-false-share": -1.5,
+  "type-i-ii-error--x4b-tradeoff": -3.5,
+  "type-i-ii-error--x-apply-beta-calc": -1.5,
+  "type-i-ii-error--x-transfer-false-discovery": -1.5,
+  "type-i-ii-error--x4b-mult": -2.0,
+  "type-i-ii-error--recall-power-definition": -3.0,
+  "type-i-ii-error--f-n-per-group": -2.0,
+  "type-i-ii-error--x-transfer-type-s-m": 0.5,
+  "type-i-ii-error--recall-which-is-which": -3.5,
+  "type-i-ii-error--f-no-fp": -2.5,
+  "type-i-ii-error--a2": -2.5,
+  "type-i-ii-error--x-apply-beta": -4.5,
+  "type-i-ii-error--f-regulator": 0.5,
+  "type-i-ii-error--x-explain-screening": -1.5,
+  "type-i-ii-error--x4b-lowpower": -0.5,
+  "type-i-ii-error--apply-airport-screening": -2.5,
+  "type-i-ii-error--x-apply-fwer": -2.5,
+  "type-i-ii-error--x4b-beta": -1.5,
+  "type-i-ii-error--x4b-types": 0.5,
+  "type-i-ii-error--e2": -0.5,
+  "type-i-ii-error--transfer-blackstone-ratio": -1.5,
+  "type-i-ii-error--explain-which-error-worse": -1.5,
+  "type-i-ii-error--r1": -3.5,
+  "type-i-ii-error--f-larger-n": -3.5,
+  "confidence-interval--f-includes-zero": -2.5,
+  "confidence-interval--recall-critical-values": -4.5,
+  "confidence-interval--f-credible": 1.5,
+  "confidence-interval--x4b-wilson": -2.5,
+  "confidence-interval--x-apply-wald-zero": -2.5,
+  "confidence-interval--f-variance-upper": -2.0,
+  "confidence-interval--apply-proportion-halfwidth": -2.0,
+  "confidence-interval--x4b-winner": 2.5,
+  "confidence-interval--a2": -3.0,
+  "confidence-interval--recall-what-is-random": -2.5,
+  "confidence-interval--transfer-quadrupling-sample-size": -1.0,
+  "confidence-interval--x4b-delta": -3.0,
+  "confidence-interval--x-transfer-duality": -1.5,
+  "confidence-interval--mcq-interval-includes-zero": -3.0,
+  "confidence-interval--x-apply-sample-size": -2.0,
+  "confidence-interval--t1": -1.0,
+  "confidence-interval--x4b-rule3": -3.5,
+  "confidence-interval--numeric-90pct-upper-endpoint": -2.5,
+  "confidence-interval--x4b-duality": 2.0,
+  "confidence-interval--x4b-moe": -2.5,
+  "confidence-interval--mcq-width-vs-confidence-level": -3.5,
+  "confidence-interval--apply-sample-size-for-width": -1.5,
+  "confidence-interval--x-explain-wald-undercovers": 0.0,
+  "confidence-interval--x4b-halve": -3.5,
+  "confidence-interval--a1": -3.5,
+  "confidence-interval--f-ninety-nine": -3.5,
+  "confidence-interval--r1": -2.5,
+  "confidence-interval--e1": -0.5,
+  "confidence-interval--f-wilson-centre": -2.5,
+  "confidence-interval--e2": -0.5,
+  "confidence-interval--x4b-wald": 0.0,
+  "one-sample-z-test--x4b-p": -3.5,
+  "one-sample-z-test--x4b-wald": 1.5,
+  "one-sample-z-test--f-p-one-sided": -3.5,
+  "one-sample-z-test--t1": -1.5,
+  "one-sample-z-test--f-many-machines": 1.5,
+  "one-sample-z-test--a1": -2.0,
+  "one-sample-z-test--apply-one-sided-p-value": -3.0,
+  "one-sample-z-test--f-sample-size": -1.5,
+  "one-sample-z-test--mcq-when-exact": -2.5,
+  "one-sample-z-test--x4b-size5": 0.5,
+  "one-sample-z-test--apply-required-sample-size": -1.5,
+  "one-sample-z-test--x4b-power": -0.5,
+  "one-sample-z-test--e1": -0.5,
+  "one-sample-z-test--apply-interval-endpoint": -2.5,
+  "one-sample-z-test--numeric-compute-z-n49": -3.5,
+  "one-sample-z-test--f-ci99": -2.5,
+  "one-sample-z-test--numeric-ci-lower-endpoint-n49": -2.5,
+  "one-sample-z-test--x4b-million": -0.5,
+  "one-sample-z-test--numeric-critical-value-alpha01": -4.0,
+  "one-sample-z-test--f-true-size": -0.5,
+  "one-sample-z-test--transfer-many-machines-inflate-error": 0.5,
+  "one-sample-z-test--numeric-pvalue-from-z150": -3.0,
+  "one-sample-z-test--f-one-vs-two": -3.5,
+  "one-sample-z-test--apply-compute": -3.5,
+  "one-sample-z-test--recall-reference-distribution": -4.5,
+  "one-sample-z-test--x4b-n": -1.0,
+  "one-sample-z-test--r1": -4.0,
+  "one-sample-z-test--mcq-decision-one-tailed-n49": -3.5,
+  "one-sample-z-test--x4b-small-s": -0.5,
+  "one-sample-z-test--recall-formula": -4.5,
+  "one-sample-t-test--x4c-power": -2.5,
+  "one-sample-t-test--transfer-cost-of-using-z": -0.5,
+  "one-sample-t-test--apply-interval-halfwidth": -2.5,
+  "one-sample-t-test--mcq-critical-value-vs-n": -3.5,
+  "one-sample-t-test--a1": -1.5,
+  "one-sample-t-test--apply-compute-t": -3.0,
+  "one-sample-t-test--r1": -3.5,
+  "one-sample-t-test--recall-degrees-of-freedom": -4.5,
+  "one-sample-t-test--recall-formula": -4.0,
+  "one-sample-t-test--x4c-half": -3.5,
+  "one-sample-t-test--x4c-derive": 1.5,
+  "one-sample-t-test--f-log-scale": -1.5,
+  "one-sample-t-test--x4c-robust": -0.5,
+  "one-sample-t-test--numeric-compute-t-onetailed-n9": -3.0,
+  "one-sample-t-test--transfer-skewed-small-sample-mitigation": -0.5,
+  "one-sample-t-test--apply-interval-upper-endpoint": -3.0,
+  "one-sample-t-test--f-moe": -2.5,
+  "one-sample-t-test--f-pilot-outlier": 1.5,
+  "one-sample-t-test--apply-compute-t-new-numbers": -3.0,
+  "one-sample-t-test--e1": -0.5,
+  "one-sample-t-test--f-plan-n": -2.5,
+  "one-sample-t-test--transfer-outlier-hits-both-ends": -0.5,
+  "one-sample-t-test--x4c-p": -1.5,
+  "one-sample-t-test--recall-what-changes": -3.0,
+  "one-sample-t-test--transfer-peeking-inflates-error": -0.5,
+  "one-sample-t-test--mcq-decision-n25": -3.5,
+  "one-sample-proportions-z-test--numeric-compute-z-n150": -2.5,
+  "one-sample-proportions-z-test--recall-continuity-correction": -3.5,
+  "one-sample-proportions-z-test--apply-compute-z": -2.5,
+  "one-sample-proportions-z-test--f-srm": 1.0,
+  "one-sample-proportions-z-test--transfer-small-count-remedy": -1.5,
+  "one-sample-proportions-z-test--x4c-why-score": 0.5,
+  "one-sample-proportions-z-test--f-exact-all": -2.5,
+  "one-sample-proportions-z-test--f-continuity": -2.5,
+  "one-sample-proportions-z-test--r2": -2.0,
+  "one-sample-proportions-z-test--numeric-onetailed-decision": -3.5,
+  "one-sample-proportions-z-test--r1": -3.5,
+  "one-sample-proportions-z-test--recall-which-p-in-se": -4.0,
+  "one-sample-proportions-z-test--x4c-wald": -2.5,
+  "one-sample-proportions-z-test--apply-compute-z-new-numbers": -3.0,
+  "one-sample-proportions-z-test--mcq-decision-n150": -3.5,
+  "one-sample-proportions-z-test--f-small-np": -3.0,
+  "one-sample-proportions-z-test--x4c-n": -2.0,
+  "one-sample-proportions-z-test--f-sample-size": -1.5,
+  "one-sample-proportions-z-test--x4c-score": -3.0,
+  "one-sample-proportions-z-test--transfer-many-segments-inflate-error": 0.0,
+  "one-sample-proportions-z-test--recall-adequacy-check": -4.0,
+  "one-sample-proportions-z-test--recall-formula": -4.5,
+  "one-sample-proportions-z-test--mcq-adequacy-rare-event": -3.5,
+  "one-sample-proportions-z-test--explain-discreteness-does-not-block-clt": -1.0,
+  "one-sample-proportions-z-test--numeric-se-n150": -3.5,
+  "one-sample-proportions-z-test--t1": 0.0,
+  "one-sample-proportions-z-test--x4c-midp-calc": -1.5,
+  "one-sample-proportions-z-test--x4c-midp": 0.0,
+  "one-sample-proportions-z-test--f-p-value": -3.5,
+  "one-sample-proportions-z-test--x4c-cond": -4.0,
+  "one-sample-proportions-z-test--f-statistic": -3.0,
+  "one-sample-proportions-z-test--a1": -1.5,
+  "two-sample-z-test--x4c-eff21": -1.0,
+  "two-sample-z-test--x4c-npg": -1.5,
+  "two-sample-z-test--numeric-nonzero-delta0": -2.5,
+  "two-sample-z-test--recall-formula": -4.0,
+  "two-sample-z-test--a1": -1.5,
+  "two-sample-z-test--apply-compute-z-new-numbers": -3.5,
+  "two-sample-z-test--f-difference-of-significance": 1.5,
+  "two-sample-z-test--x4c-paired": 1.0,
+  "two-sample-z-test--t1": -0.5,
+  "two-sample-z-test--mcq-nonzero-delta0-numerator": -3.5,
+  "two-sample-z-test--f-prop-se": -2.5,
+  "two-sample-z-test--f-prop-ci": -3.0,
+  "two-sample-z-test--numeric-compute-z": -3.5,
+  "two-sample-z-test--recall-null-hypothesis-form": -4.0,
+  "two-sample-z-test--apply-compute-se": -3.5,
+  "two-sample-z-test--f-prop-z": -3.5,
+  "two-sample-z-test--x4c-ratio": -1.5,
+  "two-sample-z-test--x4c-neyman": -2.5,
+  "two-sample-z-test--numeric-compute-se": -3.0,
+  "two-sample-z-test--f-ab-size": -1.5,
+  "two-sample-z-test--r1": -1.5,
+  "two-sample-z-test--x4c-alloc": 1.0,
+  "two-sample-z-test--e1": -1.5,
+  "two-sample-z-test--apply-compute-se-new-numbers": -3.0,
+  "two-sample-z-test--apply-compute-z": -3.5,
+  "two-sample-t-test--apply-welch-df-worked": -1.0,
+  "two-sample-t-test--recall-behrens-fisher": -2.5,
+  "two-sample-t-test--x4c-se": -3.5,
+  "two-sample-t-test--f-heavy-tails": 2.0,
+  "two-sample-t-test--f-equal-n": -2.0,
+  "two-sample-t-test--e1": -0.5,
+  "two-sample-t-test--f-pooled-t": -3.0,
+  "two-sample-t-test--f-power": -2.5,
+  "two-sample-t-test--apply-welch-se": -2.5,
+  "two-sample-t-test--x4c-d": -3.5,
+  "two-sample-t-test--x4c-mismatch": -0.5,
+  "two-sample-t-test--a1": -1.5,
+  "two-sample-t-test--t1": -1.5,
+  "two-sample-t-test--r1": -3.5,
+  "two-sample-t-test--apply-pooled-se-new-numbers": -2.5,
+  "two-sample-t-test--apply-welch-statistic": -3.5,
+  "two-sample-t-test--recall-welch-default": -3.5,
+  "two-sample-t-test--apply-pooled-decision": -3.5,
+  "two-sample-t-test--x4c-behrens": -0.5,
+  "two-sample-t-test--x4c-default": -0.5,
+  "two-sample-t-test--apply-pooled-statistic": -4.0,
+  "two-sample-t-test--explain-directional-hypotheses": -1.5,
+  "two-sample-t-test--x4c-welch": -1.0,
+  "two-sample-t-test--x4c-pretest": 0.5,
+  "two-sample-t-test--recall-pooled-variance": -3.5,
+  "two-sample-t-test--f-welch-se": -2.5,
+  "paired-t-test--f-t": -2.5,
+  "paired-t-test--f-var-diff": -2.5,
+  "paired-t-test--apply-compute-t-new-numbers": -2.5,
+  "paired-t-test--recall-more-than-two-timepoints": -2.5,
+  "paired-t-test--recall-null-hypothesis-form": -4.0,
+  "paired-t-test--x4c-crossover": 1.5,
+  "paired-t-test--f-efficiency": -1.5,
+  "paired-t-test--apply-full-worked-decision": -3.5,
+  "paired-t-test--transfer-cost-of-ignoring-pairing": -0.5,
+  "paired-t-test--apply-full-worked-example": -1.5,
+  "paired-t-test--x4c-anova": 2.5,
+  "paired-t-test--recall-reduction": -4.5,
+  "paired-t-test--apply-se-ratio": -1.5,
+  "paired-t-test--t1": -0.5,
+  "paired-t-test--x4c-hurt": 0.5,
+  "paired-t-test--f-reduction": -0.5,
+  "paired-t-test--x4c-ci": -2.5,
+  "paired-t-test--recall-parameter-tested": -3.5,
+  "paired-t-test--f-bland-altman": 2.0,
+  "paired-t-test--r2": -3.5,
+  "paired-t-test--apply-paired-se": -3.5,
+  "paired-t-test--transfer-dropout-breaks-pairing": 0.5,
+  "paired-t-test--a1": -1.5,
+  "paired-t-test--recall-what-n-counts": -3.5,
+  "paired-t-test--f-ci-upper": -2.5,
+  "chi-square-test-of-independence--e1": -1.5,
+  "chi-square-test-of-independence--f-cramers-v": -3.5,
+  "chi-square-test-of-independence--transfer-significance-vs-effect-size": -0.5,
+  "chi-square-test-of-independence--x4b-g2": -1.5,
+  "chi-square-test-of-independence--apply-decision-from-summary": -3.5,
+  "chi-square-test-of-independence--recall-adequacy-rule": -4.0,
+  "chi-square-test-of-independence--x4b-z2": 2.5,
+  "chi-square-test-of-independence--apply-df-5x4": -4.0,
+  "chi-square-test-of-independence--recall-expected-counts": -4.5,
+  "chi-square-test-of-independence--t1": -1.5,
+  "chi-square-test-of-independence--recall-formula": -4.5,
+  "chi-square-test-of-independence--apply-compute-statistic-new-numbers": -1.5,
+  "chi-square-test-of-independence--x4b-five": -0.5,
+  "chi-square-test-of-independence--apply-df-larger-table": -4.0,
+  "chi-square-test-of-independence--x4b-v": -2.5,
+  "chi-square-test-of-independence--x4b-df": -4.0,
+  "chi-square-test-of-independence--transfer-equals-z-squared": -0.5,
+  "chi-square-test-of-independence--a1": -1.5,
+  "chi-square-test-of-independence--apply-3x2-table": -1.0,
+  "chi-square-test-of-independence--apply-compute-statistic": -1.5,
+  "chi-square-test-of-independence--apply-df": -4.0,
+  "chi-square-test-of-independence--f-df": -4.0,
+  "chi-square-test-of-independence--apply-residual": -3.0,
+  "chi-square-test-of-independence--x4b-cell": -3.5,
+  "chi-square-test-of-independence--r1": -3.5,
+  "chi-square-test-of-independence--f-g-squared": -1.5,
+  "chi-square-test-of-independence--recall-yates-correction": -3.5,
+  "chi-square-test-of-independence--x4b-chi": -1.5,
+  "chi-square-test-of-independence--f-percentages": -2.5,
+  "chi-square-test-of-independence--x4b-simpson": 1.5,
+  "chi-square-test-of-independence--f-residual": -3.5,
+  "chi-square-goodness-of-fit-test--f-huge-n": -2.5,
+  "chi-square-goodness-of-fit-test--x4c-hwe-p": -2.5,
+  "chi-square-goodness-of-fit-test--recall-df-with-estimation": -3.0,
+  "chi-square-goodness-of-fit-test--f-df-estimated": -3.0,
+  "chi-square-goodness-of-fit-test--apply-decide": -3.0,
+  "chi-square-goodness-of-fit-test--apply-df-with-one-estimated-parameter": -3.0,
+  "chi-square-goodness-of-fit-test--apply-compute-new-numbers": -2.5,
+  "chi-square-goodness-of-fit-test--x4c-die": -4.5,
+  "chi-square-goodness-of-fit-test--x4c-huge": -0.5,
+  "chi-square-goodness-of-fit-test--f-mendel": -2.0,
+  "chi-square-goodness-of-fit-test--r1": -2.5,
+  "chi-square-goodness-of-fit-test--f-expected": -4.0,
+  "chi-square-goodness-of-fit-test--recall-multinomial-model": -2.0,
+  "chi-square-goodness-of-fit-test--a1": -1.5,
+  "chi-square-goodness-of-fit-test--f-statistic": -3.0,
+  "chi-square-goodness-of-fit-test--e1": -0.5,
+  "chi-square-goodness-of-fit-test--x4c-df-est": -3.0,
+  "chi-square-goodness-of-fit-test--x4c-hwe-e": -2.5,
+  "chi-square-goodness-of-fit-test--explain-combining-sparse-categories": -1.5,
+  "chi-square-goodness-of-fit-test--x4c-chi": -2.0,
+  "chi-square-goodness-of-fit-test--r2": -4.5,
+  "chi-square-goodness-of-fit-test--t1": -0.5,
+  "chi-square-goodness-of-fit-test--apply-compute": -2.5,
+  "chi-square-goodness-of-fit-test--recall-formula": -4.5,
+  "chi-square-goodness-of-fit-test--apply-df-poisson-fit": -3.0,
+  "chi-square-goodness-of-fit-test--f-pooling-bins": -0.5,
+  "chi-square-goodness-of-fit-test--f-mendel-p": -2.5,
+  "chi-square-goodness-of-fit-test--transfer-combining-categories-changes-answer": 0.5,
+  "chi-square-goodness-of-fit-test--apply-mendelian-ratio": -1.5,
+  "chi-square-goodness-of-fit-test--f-poisson-zero": -2.0,
+  "chi-square-goodness-of-fit-test--f-benford": 1.5,
+  "chi-square-goodness-of-fit-test--recall-df-no-estimation": -4.0,
+  "chi-square-goodness-of-fit-test--recall-general-df-formula": -4.0,
+  "chi-square-goodness-of-fit-test--x4c-cell": -4.0,
+  "chi-square-goodness-of-fit-test--transfer-one-statistic-two-tests": -1.0,
+  "chi-square-goodness-of-fit-test--apply-candy-colors": -1.5,
+  "chi-square-goodness-of-fit-test--explain-binning-arbitrary": -0.5,
+  "fischers-exact-test--x4c-count": -3.0,
+  "fischers-exact-test--t1": -1.5,
+  "fischers-exact-test--f-or-corrected": -3.0,
+  "fischers-exact-test--f-rare-events": 0.5,
+  "fischers-exact-test--x4c-conserv": 0.0,
+  "fischers-exact-test--recall-when-to-use": -3.5,
+  "fischers-exact-test--apply-count-tables": -3.5,
+  "fischers-exact-test--apply-count-tables-new-numbers": -3.5,
+  "fischers-exact-test--f-trial-two-sided": -1.5,
+  "fischers-exact-test--x4c-barnard": 0.5,
+  "fischers-exact-test--apply-odds-ratio": -3.5,
+  "fischers-exact-test--recall-which-distribution": -4.0,
+  "fischers-exact-test--apply-exact-p-new-numbers": -2.5,
+  "fischers-exact-test--x4c-tea": -2.5,
+  "fischers-exact-test--recall-two-sided-p-value": -3.5,
+  "fischers-exact-test--x4c-ancillary": 2.5,
+  "fischers-exact-test--recall-mid-p-purpose": -2.0,
+  "fischers-exact-test--f-count-tables": -3.0,
+  "fischers-exact-test--r1": -2.5,
+  "fischers-exact-test--a1": -2.0,
+  "fischers-exact-test--apply-mid-p": -3.0,
+  "fischers-exact-test--x4c-two": -1.0,
+  "fischers-exact-test--x4c-or": -3.5,
+  "fischers-exact-test--f-conservative": -2.5,
+  "fischers-exact-test--apply-one-sided-p": -1.5,
+  "wilcoxon-rank-sum-test--f-hodges-lehmann": -0.5,
+  "wilcoxon-rank-sum-test--apply-rank-sum-new-numbers": -3.0,
+  "wilcoxon-rank-sum-test--x4b-ew": -3.5,
+  "wilcoxon-rank-sum-test--f-shift": -3.5,
+  "wilcoxon-rank-sum-test--r2": -3.5,
+  "wilcoxon-rank-sum-test--apply-null-variance": -3.5,
+  "wilcoxon-rank-sum-test--explain-normal-approximation-continuity": -1.0,
+  "wilcoxon-rank-sum-test--explain-not-about-medians": -0.5,
+  "wilcoxon-rank-sum-test--apply-u-statistic": -2.0,
+  "wilcoxon-rank-sum-test--x4b-u": -3.0,
+  "wilcoxon-rank-sum-test--x4b-cles": -3.5,
+  "wilcoxon-rank-sum-test--x4b-ties": -1.5,
+  "wilcoxon-rank-sum-test--x4b-are": 1.0,
+  "wilcoxon-rank-sum-test--apply-expected-rank-sum": -3.5,
+  "wilcoxon-rank-sum-test--recall-u-bounds": -2.5,
+  "wilcoxon-rank-sum-test--recall-u-formula": -4.0,
+  "wilcoxon-rank-sum-test--r1": -3.5,
+  "wilcoxon-rank-sum-test--f-exact": -1.5,
+  "wilcoxon-rank-sum-test--f-big-n": 0.5,
+  "wilcoxon-rank-sum-test--x4b-what": 0.0,
+  "wilcoxon-rank-sum-test--recall-variance-formula": -4.0,
+  "wilcoxon-rank-sum-test--apply-variance-of-w": -3.5,
+  "wilcoxon-rank-sum-test--recall-ties": -4.0,
+  "wilcoxon-rank-sum-test--apply-ties-rank-sum": -2.0,
+  "wilcoxon-rank-sum-test--f-u": -3.5,
+  "wilcoxon-rank-sum-test--t1": -1.0,
+  "wilcoxon-rank-sum-test--apply-rank-sum": -3.5,
+  "bootstrapping--x4b-block": 0.5,
+  "bootstrapping--apply-probability-specific-observation-included": -2.5,
+  "bootstrapping--a1": -3.5,
+  "bootstrapping--x4b-distinct": -2.5,
+  "bootstrapping--apply-expected-distinct-observations": -3.5,
+  "bootstrapping--f-normal-ci": -3.0,
+  "bootstrapping--f-clusters": -2.5,
+  "bootstrapping--recall-se-formula": -4.0,
+  "bootstrapping--apply-distinct-resamples-small-n": -3.0,
+  "bootstrapping--r2": -4.5,
+  "bootstrapping--recall-what-it-estimates": -3.5,
+  "bootstrapping--f-basic": -3.0,
+  "bootstrapping--f-auc-ci": 2.0,
+  "bootstrapping--t1": -1.5,
+  "bootstrapping--apply-percentile-indices": -3.0,
+  "bootstrapping--f-bias-correct": -3.0,
+  "bootstrapping--apply-percentile-endpoints": -3.0,
+  "bootstrapping--f-parametric": -0.5,
+  "bootstrapping--r1": -4.0,
+  "bootstrapping--explain-when-bootstrap-is-worth-it": -1.0,
+  "bootstrapping--f-multisets": -2.5,
+  "bootstrapping--apply-probability-max-appears": -2.5,
+  "bootstrapping--x4b-size": -4.5,
+  "bootstrapping--x4b-max-atom": -2.0,
+  "bootstrapping--x4b-student": 2.5,
+  "bootstrapping--recall-what-stays-fixed": -3.5,
+  "two-sample-proportions-z-test--f-novelty": 1.5,
+  "two-sample-proportions-z-test--apply-sample-size-alt-scenario": -2.5,
+  "two-sample-proportions-z-test--f-odds-ratio": -2.5,
+  "two-sample-proportions-z-test--apply-pooled-rate": -4.0,
+  "two-sample-proportions-z-test--recall-pooled-or-not": -3.5,
+  "two-sample-proportions-z-test--apply-ci-unpooled": -2.0,
+  "two-sample-proportions-z-test--x4d-n": -1.5,
+  "two-sample-proportions-z-test--x4d-why-pool": -0.5,
+  "two-sample-proportions-z-test--apply-allocation-effect-on-se": -2.5,
+  "two-sample-proportions-z-test--x-apply-ci-upper": -2.5,
+  "two-sample-proportions-z-test--recall-adequacy-rule": -3.5,
+  "two-sample-proportions-z-test--x4d-selrr": -2.5,
+  "two-sample-proportions-z-test--apply-sample-size": -2.5,
+  "two-sample-proportions-z-test--f-se-log-or": -2.5,
+  "two-sample-proportions-z-test--x-transfer-berkeley": 0.5,
+  "two-sample-proportions-z-test--x-apply-z": -4.5,
+  "two-sample-proportions-z-test--x4d-pool": -4.0,
+  "two-sample-proportions-z-test--x4d-unpooled": -2.5,
+  "two-sample-proportions-z-test--f-chi-square-link": -2.5,
+  "two-sample-proportions-z-test--recall-continuity-correction": -3.0,
+  "two-sample-proportions-z-test--transfer-mcnemar-contrast": -0.5,
+  "effect-size--x-apply-d-from-t": -3.0,
+  "effect-size--x4c-r2": 1.5,
+  "effect-size--f-eta-squared": -3.5,
+  "effect-size--apply-hedges-g": -2.5,
+  "effect-size--x-explain-hedges": -1.5,
+  "effect-size--apply-cramers-v": -3.0,
+  "effect-size--x4c-std-mislead": 0.5,
+  "effect-size--recall-r-squared-interpretation": -4.0,
+  "effect-size--recall-hedges-g": -3.5,
+  "effect-size--f-translate": 1.5,
+  "effect-size--recall-what-it-does-not-do": -3.5,
+  "effect-size--x4c-or-d": -3.0,
+  "effect-size--x4c-ps": -3.0,
+  "effect-size--f-d-to-r": -3.0,
+  "effect-size--x-apply-odds-ratio": -3.5,
+  "effect-size--apply-odds-ratio": -3.0,
+  "effect-size--x4c-omega": -2.0,
+  "effect-size--recall-cohens-d": -4.0,
+  "effect-size--apply-r-from-t-and-df": -2.5,
+  "effect-size--apply-compute-d": -3.5,
+  "effect-size--x-transfer-superiority": -2.5,
+  "effect-size--apply-number-needed-to-treat": -3.0,
+  "effect-size--f-odds-ratio": -3.5,
+  "effect-size--apply-relative-lift": -3.5,
+  "effect-size--f-not-es": -4.0,
+  "effect-size--x4c-inflate": 1.0,
+  "effect-size--x-transfer-standardised": 0.5,
+  "effect-size--f-nnt": -3.0,
+  "effect-size--x4c-large": -4.5,
+  "effect-size--f-superiority": -3.0,
+  "multiple-testing--apply-bh-procedure": -1.5,
+  "multiple-testing--apply-holm-reject-count": -1.5,
+  "multiple-testing--x4d-bonf-count": -3.0,
+  "multiple-testing--recall-qvalue": -1.5,
+  "multiple-testing--recall-bonferroni-threshold": -3.5,
+  "multiple-testing--recall-fwer-vs-fdr": -3.5,
+  "multiple-testing--x-transfer-dashboard": -1.5,
+  "multiple-testing--x4d-sidak": -3.5,
+  "multiple-testing--x4d-goal": 0.5,
+  "multiple-testing--x4d-conservative": 1.5,
+  "multiple-testing--transfer-kruskal-wallis-posthoc": -0.5,
+  "multiple-testing--recall-fwer-definition": -4.0,
+  "multiple-testing--x4d-holm": -2.0,
+  "multiple-testing--recall-holm-vs-bonferroni": -2.5,
+  "multiple-testing--x-explain-power-cost": -1.5,
+  "multiple-testing--apply-bh-reject-count-eight": -1.5,
+  "multiple-testing--f-preregistered": -3.5,
+  "multiple-testing--x-transfer-partial-pooling": 1.5,
+  "multiple-testing--f-fdp": -1.0,
+  "multiple-testing--x4d-expected": -3.5,
+  "multiple-testing--f-bh": -2.0,
+  "multiple-testing--apply-family-wise-rate": -2.5,
+  "neyman-pearson-lemma--transfer-bernoulli": -2.5,
+  "neyman-pearson-lemma--x4b-thresh": -3.5,
+  "neyman-pearson-lemma--x-recall-sufficient": -3.5,
+  "neyman-pearson-lemma--recall-simple": -4.0,
+  "neyman-pearson-lemma--x4b-exp-c": -1.5,
+  "neyman-pearson-lemma--x4b-exp-power": -1.5,
+  "neyman-pearson-lemma--f-exponential": -2.0,
+  "neyman-pearson-lemma--x-apply-randomise": -1.5,
+  "neyman-pearson-lemma--apply-single-obs-power": -2.5,
+  "neyman-pearson-lemma--x-apply-poisson-lr": -3.5,
+  "neyman-pearson-lemma--x4b-c9": -2.5,
+  "neyman-pearson-lemma--x4b-gamma": -1.5,
+  "neyman-pearson-lemma--x-explain-composite": -1.5,
+  "neyman-pearson-lemma--recall-statement": -3.5,
+  "neyman-pearson-lemma--apply-sample-power": -1.5,
+  "neyman-pearson-lemma--x-apply-discrete-size": -3.5,
+  "neyman-pearson-lemma--f-variance-test": -1.0,
+  "neyman-pearson-lemma--explain-randomisation": -1.5,
+  "neyman-pearson-lemma--f-spam-threshold": 1.5,
+  "neyman-pearson-lemma--x4b-randomise": -0.5,
+  "neyman-pearson-lemma--f-randomise": -1.5,
+  "neyman-pearson-lemma--explain-proof": 3.0,
+  "uniformly-most-powerful-test--x-apply-binomial-size": -2.5,
+  "uniformly-most-powerful-test--x4b-cut": -2.5,
+  "uniformly-most-powerful-test--recall-definition": -3.5,
+  "uniformly-most-powerful-test--recall-karlin-rubin": -3.5,
+  "uniformly-most-powerful-test--f-cauchy": -2.5,
+  "uniformly-most-powerful-test--x-apply-uniform-c": -3.5,
+  "uniformly-most-powerful-test--x-apply-poisson-size": -1.5,
+  "uniformly-most-powerful-test--x4b-unif-pow": -1.5,
+  "uniformly-most-powerful-test--transfer-cauchy": -2.5,
+  "uniformly-most-powerful-test--x4b-expfam": -1.5,
+  "uniformly-most-powerful-test--explain-mlr": -3.5,
+  "uniformly-most-powerful-test--x4b-unif-c": -2.5,
+  "uniformly-most-powerful-test--apply-exponential": -1.5,
+  "uniformly-most-powerful-test--x4b-kr": -3.5,
+  "uniformly-most-powerful-test--f-binomial-size": -2.5,
+  "uniformly-most-powerful-test--f-uniform-cutoff": -3.0,
+  "uniformly-most-powerful-test--x-apply-uniform-region": -0.5,
+  "uniformly-most-powerful-test--x4b-pow": -2.5,
+  "uniformly-most-powerful-test--x4b-nuisance": 2.5,
+  "uniformly-most-powerful-test--x-transfer-umpu": 0.5,
+  "uniformly-most-powerful-test--x4b-karlin": 1.5,
+  "uniformly-most-powerful-test--x4b-not-ump": 0.5,
+  "uniformly-most-powerful-test--f-one-sided-shipping": 0.0,
+  "uniformly-most-powerful-test--x-explain-t-test": -1.5,
+  "uniformly-most-powerful-test--x-apply-exponential": -1.0,
+  "family-wise-error-rate--x4d-holm": -2.5,
+  "family-wise-error-rate--f-hochberg": -1.5,
+  "family-wise-error-rate--x-apply-holm-adjusted": -3.5,
+  "family-wise-error-rate--x4d-hoch-assume": 1.5,
+  "family-wise-error-rate--x4d-hochberg": -2.5,
+  "family-wise-error-rate--f-fixed-sequence": -3.5,
+  "family-wise-error-rate--f-uncorrected": -3.0,
+  "family-wise-error-rate--x4d-pairs-alpha": -2.5,
+  "family-wise-error-rate--x-apply-gwas": -3.5,
+  "family-wise-error-rate--explain-hochberg-assumption": -2.5,
+  "family-wise-error-rate--f-holm-adjusted": -2.5,
+  "family-wise-error-rate--x4d-fwer10": -3.0,
+  "family-wise-error-rate--x4d-fixed-seq": -1.0,
+  "family-wise-error-rate--x4d-pairs": -4.0,
+  "family-wise-error-rate--x4d-sidak10": -3.0,
+  "family-wise-error-rate--apply-sidak-level": -3.0,
+  "family-wise-error-rate--x4d-closed": 0.5,
+  "family-wise-error-rate--f-dunnett": 1.5,
+  "family-wise-error-rate--f-bonferroni": -4.0,
+  "family-wise-error-rate--recall-definition": -4.0,
+  "family-wise-error-rate--apply-holm-count": -2.0,
+  "family-wise-error-rate--x-recall-closed": -3.5,
+  "family-wise-error-rate--x-apply-hochberg": -2.5,
+  "family-wise-error-rate--x4d-weak": -0.5,
+  "family-wise-error-rate--x-apply-intersections": -3.5,
+  "family-wise-error-rate--explain-holm-still-controls": 3.0,
+  "family-wise-error-rate--x-apply-expected-v": -2.0,
+  "family-wise-error-rate--x-transfer-gatekeeping": 0.5,
+  "false-discovery-rate--x4d-bh": -2.0,
+  "false-discovery-rate--transfer-dependence": -2.0,
+  "false-discovery-rate--f-local-fdr": -2.5,
+  "false-discovery-rate--x-transfer-online": 1.5,
+  "false-discovery-rate--x4d-adaptive": -4.0,
+  "false-discovery-rate--x-explain-fdp": -1.5,
+  "false-discovery-rate--x-apply-storey": -3.5,
+  "false-discovery-rate--x4d-dependence": 0.5,
+  "false-discovery-rate--x4d-adj": -2.5,
+  "false-discovery-rate--x-recall-by": -3.5,
+  "false-discovery-rate--apply-bh-count": -1.5,
+  "false-discovery-rate--x4d-by": -3.0,
+  "false-discovery-rate--f-by-factor": -3.5,
+  "false-discovery-rate--f-q-value": -2.0,
+  "false-discovery-rate--explain-step-up": -1.5,
+  "false-discovery-rate--x4d-local": 1.5,
+  "false-discovery-rate--x4d-vs-fwer": -3.5,
+  "false-discovery-rate--x-apply-adaptive": -4.0,
+  "false-discovery-rate--f-q-value-meaning": -0.5,
+  "false-discovery-rate--f-winners-curse": 2.0,
+  "false-discovery-rate--x4d-lfdr": -2.5,
+  "false-discovery-rate--x-transfer-knockoffs": 1.5,
+  "false-discovery-rate--x4d-pi0": 1.5,
+  "false-discovery-rate--x4d-storey": -3.5,
+  "false-discovery-rate--f-threshold": -3.5,
+  "equivalence-testing--x4c-tost": -4.0,
+  "equivalence-testing--x4c-biocreep": 0.5,
+  "equivalence-testing--x4c-p": -2.5,
+  "equivalence-testing--explain-one-sided-tests-mechanics": -1.5,
+  "equivalence-testing--recall-alternative-hypothesis": -4.0,
+  "equivalence-testing--recall-hypotheses": -4.0,
+  "equivalence-testing--x4c-upper": -3.5,
+  "equivalence-testing--recall-what-tost-stands-for": -4.5,
+  "equivalence-testing--x4c-conclude": -2.5,
+  "equivalence-testing--x-apply-log-margin": -4.5,
+  "equivalence-testing--apply-interval-check": -3.5,
+  "equivalence-testing--x4c-power": -1.5,
+  "equivalence-testing--f-ci-upper": -3.5,
+  "equivalence-testing--f-bioequivalence": -1.0,
+  "equivalence-testing--apply-decide": -3.5,
+  "equivalence-testing--x-explain-margin": -1.5,
+  "equivalence-testing--x4c-margin": -1.5,
+  "equivalence-testing--apply-decide-with-margin": -3.0,
+  "equivalence-testing--x-transfer-bioequivalence": 0.5,
+  "equivalence-testing--f-criterion": -3.5,
+  "sequential-testing--f-bonferroni-looks": -2.5,
+  "sequential-testing--f-bernoulli-lr": -4.0,
+  "sequential-testing--x-apply-sprt-upper": -3.5,
+  "sequential-testing--x4d-sprt": 0.5,
+  "sequential-testing--x-apply-sprt-lower": -3.5,
+  "sequential-testing--f-sprt-a": -3.5,
+  "sequential-testing--recall-what-peeking-does": -3.5,
+  "sequential-testing--x4d-peek": -4.0,
+  "sequential-testing--x4d-obf": -3.5,
+  "sequential-testing--apply-equal-split-approximation": -3.5,
+  "sequential-testing--f-stopped-early": -2.5,
+  "sequential-testing--apply-independence-bound": -3.0,
+  "sequential-testing--f-obf-spend": -2.0,
+  "sequential-testing--f-policy": 0.5,
+  "sequential-testing--recall-group-sequential-definition": -3.5,
+  "sequential-testing--recall-unlimited-looks": -3.0,
+  "sequential-testing--x-explain-obf": 0.0,
+  "sequential-testing--x4d-bias": 0.5,
+  "sequential-testing--x-recall-optional-stopping": -2.5,
+  "sequential-testing--recall-sprt": -1.5,
+  "sequential-testing--x4d-always": 1.5,
+  "sequential-testing--x-transfer-bayes": 1.5,
+  "sequential-testing--x4d-looks": -3.0,
+  "prediction-interval--recall-formula-structure": -3.5,
+  "prediction-interval--apply-ratio-n16": -2.5,
+  "prediction-interval--f-inventory": 0.5,
+  "prediction-interval--apply-ratio": -3.5,
+  "prediction-interval--x4c-wider": -3.5,
+  "prediction-interval--x4c-np": -1.5,
+  "prediction-interval--x4c-limit": -0.5,
+  "prediction-interval--apply-halfwidth-n16": -2.5,
+  "prediction-interval--x4c-conformal": 1.0,
+  "prediction-interval--recall-the-extra-one": -2.5,
+  "prediction-interval--f-regression": -2.0,
+  "prediction-interval--x4c-conformal-k": -2.5,
+  "prediction-interval--x4c-reg-ci": -2.5,
+  "prediction-interval--x-transfer-conformal": 1.0,
+  "prediction-interval--x-explain-ci-vs-pi": 0.0,
+  "prediction-interval--x4c-skew": 0.5,
+  "prediction-interval--recall-t-vs-z-choice": -2.5,
+  "conformal-prediction--apply-new-hospital": -0.5,
+  "conformal-prediction--apply-small-n-coverage": -2.5,
+  "conformal-prediction--apply-rank-999": -3.0,
+  "conformal-prediction--apply-mondrian": -2.5,
+  "conformal-prediction--apply-test-fraction": -0.5,
+  "conformal-prediction--explain-conditional-impossible": 2.5,
+  "conformal-prediction--explain-full-vs-split": 0.5,
+  "conformal-prediction--apply-ties-discrete": -0.5,
+  "conformal-prediction--apply-class-pipeline": -1.0,
+  "conformal-prediction--apply-time-series": -2.5,
+  "conformal-prediction--apply-n-beta-variance": -1.0,
+  "conformal-prediction--explain-rank-argument": 1.0,
+  "conformal-prediction--apply-cqr-width": -3.0,
+  "conformal-prediction--apply-jackknife": -1.5,
+  "conformal-prediction--transfer-design-check": 1.5,
+  "conformal-prediction--transfer-heteroskedastic": 0.5,
+  "conformal-prediction--apply-cqr-negative": -2.5,
+  "conformal-prediction--apply-exact-coverage": -2.5,
+  "conformal-prediction--apply-beta-sd": -1.0,
+  "conformal-prediction--recall-guarantee": -3.0,
+  "conformal-prediction--apply-n-for-tight-upper": -2.5,
+  "selection-bias--apply-hajek-invariance": -1.0,
+  "selection-bias--derive-hajek-ratio": 2.5,
+  "selection-bias--apply-pps-total": -1.0,
+  "selection-bias--apply-ht-variance": -2.5,
+  "selection-bias--apply-hajek-vs-ht": -2.5,
+  "selection-bias--transfer-audit-flagged": 1.0,
+  "selection-bias--apply-surv-direction": -1.5,
+  "selection-bias--apply-ipw-unit-variance": -1.0,
+  "selection-bias--transfer-ml-labels": 1.5,
+  "selection-bias--apply-ht-constant": -2.5,
+  "selection-bias--transfer-design-weighting": 1.0,
+  "selection-bias--apply-truncated-normal": -0.5,
+  "selection-bias--apply-trimming": -2.5,
+  "selection-bias--apply-truncation-ipw": -1.5,
+  "selection-bias--explain-propensity-extremes": 1.5,
+  "selection-bias--apply-ignorable": -3.5,
+  "selection-bias--apply-correct-on-y": -1.5,
+  "selection-bias--apply-berkson-prob": -1.5,
+  "selection-bias--apply-design-effect": -2.0,
+  "selection-bias--apply-estimated-pi": -3.5,
+  "selection-bias--apply-pps-zero": 0.0,
+  "prediction-powered-inference--apply-cross-prediction": -1.5,
+  "prediction-powered-inference--apply-variances-add": -2.5,
+  "prediction-powered-inference--apply-lower-bound": -3.5,
+  "prediction-powered-inference--apply-model-trained-on-labels": -1.5,
+  "prediction-powered-inference--apply-nonrandom-labels": -1.5,
+  "prediction-powered-inference--apply-plain-ratio": -2.0,
+  "prediction-powered-inference--apply-optimal-ratio": -2.0,
+  "prediction-powered-inference--apply-lambda-zero": -3.5,
+  "prediction-powered-inference--transfer-llm-annotation": 2.0,
+  "prediction-powered-inference--apply-coverage-claim": -3.5,
+  "prediction-powered-inference--apply-se-from-cov": -2.0,
+  "prediction-powered-inference--apply-var-diff": -2.5,
+  "prediction-powered-inference--apply-power-tuning-guarantee": -0.5,
+  "prediction-powered-inference--apply-lambda-star": -2.5,
+  "prediction-powered-inference--transfer-alphafold": 1.5,
+  "prediction-powered-inference--apply-effective-labels": -0.5,
+  "prediction-powered-inference--apply-match-n": -2.0,
+  "prediction-powered-inference--derive-lambda-star": 2.5,
+  "prediction-powered-inference--apply-lambda-equal-sizes": -2.5,
+  "prediction-powered-inference--recall-unbiased": -1.5,
+  "prediction-powered-inference--apply-budget": -2.5,
+  "active-statistical-inference--apply-extra-uniform": -3.0,
+  "active-statistical-inference--apply-extra-optimal": -0.5,
+  "active-statistical-inference--apply-optimal-hard": -1.0,
+  "active-statistical-inference--apply-cap": -2.5,
+  "active-statistical-inference--apply-deterministic": -2.0,
+  "active-statistical-inference--apply-ci": -2.5,
+  "active-statistical-inference--recall-known-pi": -2.5,
+  "active-statistical-inference--apply-misestimated": -1.5,
+  "active-statistical-inference--apply-regression-uncertainty": -3.0,
+  "active-statistical-inference--apply-reduction": -4.5,
+  "active-statistical-inference--apply-mean-pi": -4.5,
+  "active-statistical-inference--apply-m-estimation": -1.5,
+  "active-statistical-inference--apply-vs-ppi": -3.0,
+  "active-statistical-inference--apply-mixing": -3.5,
+  "active-statistical-inference--explain-mixing": 0.5,
+  "active-statistical-inference--apply-four-groups": -1.0,
+  "active-statistical-inference--apply-ci-halfwidth": -2.5,
+  "active-statistical-inference--apply-extra-uniform-two": -2.5,
+  "active-statistical-inference--derive-variance": 2.5,
+  "active-statistical-inference--transfer-survey-llm": 1.5,
+  "active-statistical-inference--apply-uniform-match": -1.5,
+  "active-statistical-inference--transfer-design-comparison": 1.5,
+  "missing-data-mechanisms--apply-mar-ipw-binary": -0.5,
+  "missing-data-mechanisms--apply-locf": -2.5,
+  "missing-data-mechanisms--apply-multiple-imputation": -3.5,
+  "missing-data-mechanisms--apply-mar-plausible": -2.5,
+  "missing-data-mechanisms--apply-flip-delta": -2.5,
+  "missing-data-mechanisms--explain-not-actionable": 0.5,
+  "missing-data-mechanisms--apply-identify-mnar": -1.5,
+  "missing-data-mechanisms--apply-mean-imputation": -3.0,
+  "missing-data-mechanisms--explain-mi-vs-weighting": 1.5,
+  "missing-data-mechanisms--apply-manski-width": -3.0,
+  "missing-data-mechanisms--transfer-bariatric": -0.5,
+  "missing-data-mechanisms--apply-mnar-bias": -2.5,
+  "missing-data-mechanisms--apply-manski-lower": -3.5,
+  "missing-data-mechanisms--apply-mnar-respondent-mean": -2.0,
+  "missing-data-mechanisms--apply-fmi": -3.5,
+  "missing-data-mechanisms--apply-auxiliary": -2.5,
+  "missing-data-mechanisms--apply-tipping": -3.0,
+  "missing-data-mechanisms--apply-rubin-total": -3.5,
+  "missing-data-mechanisms--derive-mar-mnar-equivalence": 2.5,
+  "potential-outcomes--transfer-qte-estimation": 2.5,
+  "potential-outcomes--apply-manski-ate": -0.5,
+  "potential-outcomes--explain-unmeasured-sensitivity": -0.5,
+  "potential-outcomes--apply-stabilized": -3.5,
+  "potential-outcomes--apply-confounding-bias": -0.5,
+  "potential-outcomes--derive-ipw": 1.5,
+  "potential-outcomes--apply-e-value": -3.5,
+  "potential-outcomes--apply-positivity-violation": -2.5,
+  "potential-outcomes--apply-ipw-y0": -2.5,
+  "potential-outcomes--explain-g-formula": 1.5,
+  "potential-outcomes--transfer-bariatric-design": 2.0,
+  "potential-outcomes--apply-post-treatment": -1.0,
+  "potential-outcomes--apply-unmeasured": -3.5,
+  "potential-outcomes--apply-manski-width": -0.5,
+  "potential-outcomes--apply-att": -3.5,
+  "potential-outcomes--apply-diff-means": -4.5,
+  "potential-outcomes--apply-qte": -4.0,
+  "potential-outcomes--apply-qte-meaning": -2.0,
+  "potential-outcomes--apply-ipw-ate": -4.0,
+  "potential-outcomes--apply-att-weight": -3.5,
+  "potential-outcomes--apply-ipw-misspec": -2.5,
+  "potential-outcomes--apply-ipw-weight-control": -4.0,
+  "potential-outcomes--apply-ipw-weight-treated": -4.0,
+  "potential-outcomes--apply-trimming": -1.5,
+  "doubly-robust-estimation--apply-aipw-missing": -1.5,
+  "doubly-robust-estimation--apply-extreme-ps": -2.0,
+  "doubly-robust-estimation--apply-missing-version": -3.5,
+  "doubly-robust-estimation--apply-bias-halved": -2.5,
+  "doubly-robust-estimation--explain-eif-variance": 0.5,
+  "doubly-robust-estimation--apply-veff-se": -3.5,
+  "doubly-robust-estimation--apply-rate-dr": -2.5,
+  "doubly-robust-estimation--apply-veff-balanced": -2.5,
+  "doubly-robust-estimation--apply-quarter-rate": -1.5,
+  "doubly-robust-estimation--apply-bias-product": -3.5,
+  "doubly-robust-estimation--apply-perfect-outcome": -2.0,
+  "doubly-robust-estimation--transfer-dml-ehr": 1.5,
+  "doubly-robust-estimation--explain-crossfit-validity": 2.5,
+  "doubly-robust-estimation--apply-veff-imbalanced": -2.5,
+  "doubly-robust-estimation--apply-reg-four": -3.0,
+  "doubly-robust-estimation--apply-rate-check": -1.5,
+  "doubly-robust-estimation--apply-veff-ratio": -4.0,
+  "doubly-robust-estimation--apply-rate-product": -3.0,
+  "doubly-robust-estimation--explain-robust-vs-efficient": 1.0,
+  "doubly-robust-estimation--apply-tmle": -2.5,
+  "doubly-robust-estimation--apply-ate-pieces": -1.5,
+  "double-sampling-mnar--apply-halve-se": -2.5,
+  "double-sampling-mnar--apply-mar-efficient": -1.5,
+  "double-sampling-mnar--apply-neyman": -1.5,
+  "double-sampling-mnar--explain-identification": 1.5,
+  "double-sampling-mnar--apply-aipw-unsampled": -0.5,
+  "double-sampling-mnar--apply-ds-qte-tails": -2.5,
+  "double-sampling-mnar--explain-test-limits": 0.5,
+  "double-sampling-mnar--apply-rho-known": -2.5,
+  "double-sampling-mnar--apply-mar-bias-num": -3.0,
+  "double-sampling-mnar--apply-weighted-proportion": -1.5,
+  "double-sampling-mnar--recall-assumption": -2.0,
+  "double-sampling-mnar--apply-followup-nonresponse": -2.5,
+  "double-sampling-mnar--transfer-cost-tradeoff": 2.5,
+  "double-sampling-mnar--apply-wald": -3.0,
+  "double-sampling-mnar--apply-adaptive": -2.5,
+  "double-sampling-mnar--recall-random": -2.5,
+  "double-sampling-mnar--transfer-design-bariatric": 1.5,
+  "double-sampling-mnar--apply-ate": -4.0,
+  "double-sampling-mnar--apply-wald-meaning": -3.0,
+  "double-sampling-mnar--apply-aipw-followed": -0.5,
+  "double-sampling-mnar--explain-mar-bias": 0.5,
+  "double-sampling-mnar--apply-ds-vs-sensitivity": -1.5,
+  "double-sampling-mnar--apply-component-se": -3.5,
+  "permutation-test--recall-test-statistic-choice": -2.5,
+  "permutation-test--apply-count-relabellings": -3.5,
+  "permutation-test--apply-count-relabellings-3-4": -3.5,
+  "permutation-test--apply-exact-p": -3.5,
+  "permutation-test--x4d-signflip": -3.5,
+  "permutation-test--x4d-mcse": -2.5,
+  "permutation-test--apply-count-relabellings-4-4": -3.5,
+  "permutation-test--x-explain-invalid": 0.5,
+  "permutation-test--recall-what-is-shuffled": -4.0,
+  "permutation-test--f-exact": -2.5,
+  "permutation-test--recall-null-hypothesis-content": -1.5,
+  "permutation-test--x4d-mc": -4.0,
+  "permutation-test--f-mc-se": -2.5,
+  "permutation-test--x4d-exact": 0.5,
+  "permutation-test--x-recall-monte-carlo": -4.0,
+  "permutation-test--apply-exact-p-3-2": -2.5,
+  "permutation-test--x4d-exch": -1.5,
+  "permutation-test--f-feature-importance": 1.5,
+  "permutation-test--f-min-p": -3.5,
+  "permutation-test--x4d-randomisation": 1.5,
+  "permutation-test--recall-minimum-p-shrinks-with-n": -3.0,
+  "permutation-test--explain-two-sided-p-value": -1.0,
+  "permutation-test--f-monte-carlo": -4.0,
+  "wilcoxon-signed-rank-test--f-exact": -1.5,
+  "wilcoxon-signed-rank-test--apply-compute-w-no-ties": -2.5,
+  "wilcoxon-signed-rank-test--x-explain-zeros": -1.0,
+  "wilcoxon-signed-rank-test--x4d-transform": 2.0,
+  "wilcoxon-signed-rank-test--x4d-zeros": -4.0,
+  "wilcoxon-signed-rank-test--x4d-z": -1.5,
+  "wilcoxon-signed-rank-test--explain-relationship-to-mann-whitney": -1.5,
+  "wilcoxon-signed-rank-test--x4d-var": -3.5,
+  "wilcoxon-signed-rank-test--f-mean": -3.5,
+  "wilcoxon-signed-rank-test--x-apply-variance": -3.5,
+  "wilcoxon-signed-rank-test--f-rank-total": -4.0,
+  "wilcoxon-signed-rank-test--recall-what-is-ranked": -3.5,
+  "wilcoxon-signed-rank-test--x4d-symmetry": -0.5,
+  "wilcoxon-signed-rank-test--apply-compute-w": -2.0,
+  "wilcoxon-signed-rank-test--f-z": -1.5,
+  "wilcoxon-signed-rank-test--f-model-comparison": 1.5,
+  "wilcoxon-signed-rank-test--f-variance": -3.5,
+  "wilcoxon-signed-rank-test--apply-compute-w-with-ties": -2.0,
+  "wilcoxon-signed-rank-test--x4d-vs-sign": -0.5,
+  "wilcoxon-signed-rank-test--x4d-hl": -1.5,
+  "wilcoxon-signed-rank-test--x-transfer-hodges-lehmann": 0.0,
+  "wilcoxon-signed-rank-test--x4d-exact": -2.0,
+  "wilcoxon-signed-rank-test--x-transfer-exact": 0.0,
+  "wilcoxon-signed-rank-test--recall-t-statistic-convention": -1.5,
+  "kruskal-wallis-test--x-recall-ties": -3.5,
+  "kruskal-wallis-test--x4d-H": -2.5,
+  "kruskal-wallis-test--f-h": -2.5,
+  "kruskal-wallis-test--f-tie-factor": -2.5,
+  "kruskal-wallis-test--recall-rank-sum-invariant": -3.5,
+  "kruskal-wallis-test--x4d-anova-calc": -2.5,
+  "kruskal-wallis-test--x4d-anova": 1.5,
+  "kruskal-wallis-test--apply-h-when-interleaved": -2.5,
+  "kruskal-wallis-test--x4d-medians": 0.5,
+  "kruskal-wallis-test--x4d-two": -3.5,
+  "kruskal-wallis-test--apply-compute-h-with-ties": -2.0,
+  "kruskal-wallis-test--f-epsilon": -3.5,
+  "kruskal-wallis-test--apply-rank-sums": -3.5,
+  "kruskal-wallis-test--f-h-four-groups": -2.5,
+  "kruskal-wallis-test--f-likert-regions": 1.5,
+  "kruskal-wallis-test--x4d-posthoc": -1.5,
+  "kruskal-wallis-test--x4d-ties": -2.5,
+  "kruskal-wallis-test--apply-rank-sums-interleaved": -3.5,
+  "kruskal-wallis-test--apply-compute-h-unequal-sizes": -2.0,
+  "kruskal-wallis-test--x4d-meanrank": -3.5,
+  "kruskal-wallis-test--recall-null-distribution": -4.0,
+  "kruskal-wallis-test--x-transfer-medians": -0.5,
+  "kruskal-wallis-test--x4d-df": -4.5,
+  "kruskal-wallis-test--x-apply-h": -2.5,
+  "mcnemar-test--x4d-se": -2.5,
+  "mcnemar-test--x4d-uses": -4.5,
+  "mcnemar-test--x-apply-exact": -2.5,
+  "mcnemar-test--f-sensitivity": -0.5,
+  "mcnemar-test--recall-underlying-distribution": -1.5,
+  "mcnemar-test--x-apply-corrected": -3.5,
+  "mcnemar-test--x4d-or": -4.0,
+  "mcnemar-test--f-difference": -3.5,
+  "mcnemar-test--apply-continuity-corrected": -3.0,
+  "mcnemar-test--x-explain-wrong-chisq": -0.5,
+  "mcnemar-test--x4d-exact": -2.5,
+  "mcnemar-test--recall-odds-ratio-interpretation": -2.5,
+  "mcnemar-test--x-explain-example": -1.5,
+  "mcnemar-test--apply-compute": -3.0,
+  "mcnemar-test--apply-compute-new-table": -3.0,
+  "mcnemar-test--f-exact": -2.5,
+  "mcnemar-test--x-recall-df": -4.5,
+  "mcnemar-test--x4d-diff": -3.5,
+  "mcnemar-test--apply-compute-new-table-300": -3.0,
+  "mcnemar-test--apply-exact-binomial-small-discordant": -1.5,
+  "mcnemar-test--f-se": -2.5,
+  "mcnemar-test--recall-null-hypothesis": -3.5,
+  "mcnemar-test--f-or": -4.0,
+  "mcnemar-test--f-classifiers": -3.0,
+  "mcnemar-test--x-transfer-extensions": -1.5,
+  "mcnemar-test--x4d-cor": -1.5,
+  "kolmogorov-smirnov-test--apply-step-height": -4.0,
+  "kolmogorov-smirnov-test--apply-compute-d-six-points": -1.5,
+  "kolmogorov-smirnov-test--f-two-sample": -3.5,
+  "kolmogorov-smirnov-test--f-drift": 1.5,
+  "kolmogorov-smirnov-test--f-jump": -4.0,
+  "kolmogorov-smirnov-test--x-apply-two-sample-critical": -3.5,
+  "kolmogorov-smirnov-test--x4d-lilliefors": 0.5,
+  "kolmogorov-smirnov-test--x4d-tails": 0.5,
+  "kolmogorov-smirnov-test--x4d-two": -4.5,
+  "kolmogorov-smirnov-test--f-critical": -3.5,
+  "kolmogorov-smirnov-test--x4d-discrete": 0.5,
+  "kolmogorov-smirnov-test--x4d-crit2": -3.5,
+  "kolmogorov-smirnov-test--f-sensitivity": -3.5,
+  "kolmogorov-smirnov-test--transfer-versus-chi-square": -0.5,
+  "kolmogorov-smirnov-test--recall-critical-value-scaling": -1.0,
+  "kolmogorov-smirnov-test--f-dkw-n": -1.5,
+  "kolmogorov-smirnov-test--apply-step-height-five": -4.0,
+  "kolmogorov-smirnov-test--x-explain-anderson-darling": -0.5,
+  "kolmogorov-smirnov-test--x4d-free": -3.5,
+  "kolmogorov-smirnov-test--x4d-crit1": -4.0,
+  "kolmogorov-smirnov-test--f-dkw": -3.0,
+  "kolmogorov-smirnov-test--x4d-gap": -3.5,
+  "kolmogorov-smirnov-test--explain-both-sides-of-jump": -1.0,
+  "kolmogorov-smirnov-test--recall-lilliefors-name": -4.5,
+  "qq-plots--f-quantile": -3.5,
+  "qq-plots--x4d-envelope": 2.5,
+  "qq-plots--x-explain-residuals": -0.5,
+  "qq-plots--recall-axes": -4.5,
+  "qq-plots--f-light-tails": -2.5,
+  "qq-plots--x4d-heavy": -2.5,
+  "qq-plots--recall-line": -3.5,
+  "qq-plots--x-transfer-tail-variability": 1.5,
+  "qq-plots--apply-plotting-position": -2.5,
+  "qq-plots--f-bimodal-residuals": 1.5,
+  "qq-plots--x4d-lambda": -3.5,
+  "qq-plots--f-exponential": -3.5,
+  "qq-plots--f-intercept": -2.5,
+  "qq-plots--x-transfer-shapiro": -0.5,
+  "qq-plots--apply-s-shape": -2.5,
+  "qq-plots--x-apply-outlier": -3.5,
+  "qq-plots--x4d-vs-test": -0.5,
+  "qq-plots--f-position": -4.0,
+  "qq-plots--x-transfer-worm": 0.5,
+  "qq-plots--x-recall-two-sample": -3.5,
+  "qq-plots--f-slope": -2.5,
+  "qq-plots--f-read-line": -0.5,
+  "qq-plots--transfer-exponential": -1.5,
+  "qq-plots--x4d-skew": -2.5,
+  "qq-plots--x4d-gwas": 1.5,
+  "qq-plots--explain-right-skew": -3.0,
+  "qq-plots--x4d-slope": -3.5,
+  "qq-plots--x-apply-exponential-quantile": -3.5,
+  "qq-plots--x4d-pos": -4.5,
+  "qq-plots--f-lambda": -3.5,
+  "qq-plots--x-transfer-heavy-tails": 0.5,
+  "data-types--f-kaplan-meier": -1.5,
+  "sampling-methods--a1": -2.5,
+  "standard-error--transfer-cost-of-precision": -1.5,
+  "type-i-ii-error--x4b-alpha-n": 2.5,
+  "bootstrapping--e1": -0.5,
+  "effect-size--transfer-d-to-log-odds": -0.5,
+  "effect-size--explain-nnt-vs-p-value": -0.5,
+  "effect-size--transfer-meta-analysis-weighting": -1.5,
+  "multiple-testing--explain-bh-dependence-assumption": -0.5,
+  "sequential-testing--x4d-pocock": -3.5,
+  "potential-outcomes--apply-naive-confounded": -0.5,
+  "kruskal-wallis-test--transfer-connects-to-multiple-testing": -0.5
  },
  "retired": {
   "basis--x4l-same-size": "Same question as `basis--x-transfer-exchange` in the same lesson.",
@@ -11622,6 +14424,281 @@
   "copula-estimation--b-aic2": "Restored the data.",
   "copula-estimation--b-aic-choice": "Restored the two AIC values.",
   "covariance-shrinkage--apply-off": "An off-diagonal entry must be specified, because a variance shrinks toward a different value.",
-  "distribution-of-beta-hat--x-apply-variance": "Said which coefficient belongs to which entry."
+  "distribution-of-beta-hat--x-apply-variance": "Said which coefficient belongs to which entry.",
+  "sequential-testing--f-sprt-b": "All three raters dropped it as a repeat of `sequential-testing--x4d-B`.",
+  "one-sample-proportions-z-test--e1": "All three raters dropped it as a repeat of `one-sample-proportions-z-test--explain-extreme-p-needs-larger-n`.",
+  "paired-t-test--x4c-eff": "All three raters dropped it as a repeat of `paired-t-test--f-efficiency`.",
+  "neyman-pearson-lemma--x4b-power9": "All three raters dropped it as a repeat of `neyman-pearson-lemma--x-apply-power-n9`.",
+  "equivalence-testing--apply-upper-endpoint-wide-margin": "All three raters dropped it as a repeat of `equivalence-testing--apply-lower-endpoint-fails`.",
+  "sequential-testing--x4d-B": "All three raters dropped it as a repeat of `sequential-testing--x-apply-sprt-lower`.",
+  "sample-variance--r1": "All three raters voted to drop it.",
+  "rejection-region--a2": "All three raters voted to drop it.",
+  "one-sample-t-test--t1": "All three raters voted to drop it.",
+  "wilcoxon-rank-sum-test--e1": "All three raters voted to drop it.",
+  "wilcoxon-rank-sum-test--transfer-outlier-robustness": "All three raters voted to drop it.",
+  "equivalence-testing--x4c-lower": "All three raters voted to drop it.",
+  "missing-data-mechanisms--apply-rubin-se": "All three raters voted to drop it.",
+  "wilcoxon-signed-rank-test--apply-null-variance": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--x4d-var`.",
+  "wilcoxon-signed-rank-test--apply-null-variance-n10": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--x4d-var`.",
+  "kolmogorov-smirnov-test--apply-step-height-eight": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--apply-step-height`.",
+  "population-vs-sample--r2": "All three raters dropped it as a repeat of `population-vs-sample--recall-define-census`.",
+  "parameter-vs-statistic--x-apply-identify": "All three raters dropped it as a repeat of `parameter-vs-statistic--x-recall-parameter`.",
+  "parameter-vs-statistic--f-symbols": "All three raters dropped it as a repeat of `parameter-vs-statistic--apply-symbol-pairs`.",
+  "parameter-vs-statistic--x-recall-statistic": "All three raters dropped it as a repeat of `parameter-vs-statistic--x-recall-parameter`.",
+  "sample-mean--f-basic": "All three raters dropped it as a repeat of `sample-mean--x-apply-basic`.",
+  "sample-variance--x4-recall-bessel": "All three raters dropped it as a repeat of `sample-variance--recall-divisor`.",
+  "sample-variance--explain-s-not-unbiased-for-sigma": "All three raters dropped it as a repeat of `sample-variance--x4-explain-s-bias`.",
+  "standard-error--a1": "All three raters dropped it as a repeat of `standard-error--x-apply-mean`.",
+  "rejection-region--x-recall-one-sided": "All three raters dropped it as a repeat of `rejection-region--apply-one-sided-critical-value`.",
+  "p-value--x-apply-25": "All three raters dropped it as a repeat of `p-value--a1`.",
+  "type-i-ii-error--e1": "All three raters dropped it as a repeat of `type-i-ii-error--explain-tradeoff-at-fixed-n`.",
+  "type-i-ii-error--mcq-what-increases-beta": "All three raters dropped it as a repeat of `type-i-ii-error--mcq-alpha-010-effect-on-beta`.",
+  "confidence-interval--r2": "All three raters dropped it as a repeat of `confidence-interval--x-recall-definition`.",
+  "one-sample-z-test--x4b-req": "All three raters dropped it as a repeat of `one-sample-z-test--f-sigma-known`.",
+  "one-sample-z-test--recall-when-applicable": "All three raters dropped it as a repeat of `one-sample-z-test--f-sigma-known`.",
+  "one-sample-t-test--x4c-t": "All three raters dropped it as a repeat of `one-sample-t-test--apply-compute-t`.",
+  "one-sample-t-test--numeric-compute-t-n25": "All three raters dropped it as a repeat of `one-sample-t-test--apply-compute-t`.",
+  "paired-t-test--transfer-when-pairing-does-not-pay": "All three raters dropped it as a repeat of `paired-t-test--x4c-hurt`.",
+  "paired-t-test--f-mean": "All three raters dropped it as a repeat of `paired-t-test--x-apply-mean-diff`.",
+  "chi-square-goodness-of-fit-test--x4c-what": "All three raters dropped it as a repeat of `chi-square-goodness-of-fit-test--f-null`.",
+  "chi-square-goodness-of-fit-test--x4c-df": "All three raters dropped it as a repeat of `chi-square-goodness-of-fit-test--x-apply-df`.",
+  "wilcoxon-rank-sum-test--recall-what-it-uses": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--x4b-ranks`.",
+  "wilcoxon-rank-sum-test--a1": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--f-rank-sum`.",
+  "wilcoxon-rank-sum-test--transfer-exact-vs-approximate-tradeoff": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--explain-normal-approximation-conditions`.",
+  "bootstrapping--x4b-resample": "All three raters dropped it as a repeat of `bootstrapping--x-recall-definition`.",
+  "bootstrapping--recall-with-replacement": "All three raters dropped it as a repeat of `bootstrapping--x-recall-definition`.",
+  "effect-size--f-d": "All three raters dropped it as a repeat of `effect-size--x-apply-cohens-d`.",
+  "effect-size--x4c-d": "All three raters dropped it as a repeat of `effect-size--x-apply-cohens-d`.",
+  "equivalence-testing--x4c-ci-level": "All three raters dropped it as a repeat of `equivalence-testing--apply-interval-check`.",
+  "equivalence-testing--recall-where-margin-comes-from": "All three raters dropped it as a repeat of `equivalence-testing--x-explain-margin`.",
+  "sequential-testing--f-optional-stopping": "All three raters dropped it as a repeat of `sequential-testing--recall-what-peeking-does`.",
+  "sequential-testing--apply-independence-bound-ten-looks": "All three raters dropped it as a repeat of `sequential-testing--f-four-looks`.",
+  "sequential-testing--apply-independence-bound-twenty-looks": "All three raters dropped it as a repeat of `sequential-testing--f-four-looks`.",
+  "prediction-interval--recall-what-it-covers": "All three raters dropped it as a repeat of `prediction-interval--f-covers`.",
+  "permutation-test--f-count": "All three raters dropped it as a repeat of `permutation-test--apply-count-relabellings-3-4`.",
+  "permutation-test--recall-exchangeability": "All three raters dropped it as a repeat of `permutation-test--recall-null-hypothesis-content`.",
+  "permutation-test--x-recall-definition": "All three raters dropped it as a repeat of `permutation-test--f-null-distribution`.",
+  "permutation-test--x-apply-add-one": "All three raters dropped it as a repeat of `permutation-test--x4d-mc`.",
+  "wilcoxon-signed-rank-test--apply-null-mean": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--f-mean`.",
+  "wilcoxon-signed-rank-test--f-w-plus": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--x-apply-w-plus`.",
+  "mcnemar-test--recall-which-cells": "All three raters dropped it as a repeat of `mcnemar-test--x-recall-discordant`.",
+  "mcnemar-test--f-concordant": "All three raters dropped it as a repeat of `mcnemar-test--x-recall-why-discordant`.",
+  "kolmogorov-smirnov-test--explain-estimated-parameters": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--x-explain-estimated`.",
+  "kolmogorov-smirnov-test--recall-two-sample-variant": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--x4d-two`.",
+  "population-vs-sample--f-identify": "All three raters dropped it as a repeat of `population-vs-sample--x-recall-sample`.",
+  "population-vs-sample--e2": "All three raters dropped it as a repeat of `population-vs-sample--explain-logical-structure`.",
+  "population-vs-sample--t1": "All three raters dropped it as a repeat of `population-vs-sample--transfer-ab-test-population`.",
+  "population-vs-sample--x4-apply-fpc": "All three raters dropped it as a repeat of `population-vs-sample--x-apply-fpc`.",
+  "population-vs-sample--a1": "All three raters dropped it as a repeat of `population-vs-sample--apply-destructive-testing`.",
+  "population-vs-sample--e1": "All three raters dropped it as a repeat of `population-vs-sample--explain-nonhuman-population`.",
+  "population-vs-sample--x4-recall-subset": "All three raters dropped it as a repeat of `population-vs-sample--x-recall-sample`.",
+  "population-vs-sample--recall-frame-vs-population": "All three raters dropped it as a repeat of `population-vs-sample--x-recall-frame`.",
+  "parameter-vs-statistic--a1": "All three raters dropped it as a repeat of `parameter-vs-statistic--apply-classify`.",
+  "parameter-vs-statistic--a2": "All three raters dropped it as a repeat of `parameter-vs-statistic--apply-xbar-before-after`.",
+  "parameter-vs-statistic--x-recall-random": "All three raters dropped it as a repeat of `parameter-vs-statistic--recall-which-is-fixed`.",
+  "parameter-vs-statistic--x-apply-sampling-error": "All three raters dropped it as a repeat of `parameter-vs-statistic--f-sampling-error`.",
+  "parameter-vs-statistic--t1": "All three raters dropped it as a repeat of `parameter-vs-statistic--transfer-poll-no-margin`.",
+  "parameter-vs-statistic--r2": "All three raters dropped it as a repeat of `parameter-vs-statistic--recall-notation`.",
+  "data-types--a1": "All three raters dropped it as a repeat of `data-types--apply-classify-four`.",
+  "data-types--x-apply-kelvin": "All three raters dropped it as a repeat of `data-types--f-kelvin`.",
+  "data-types--e2": "All three raters dropped it as a repeat of `data-types--explain-type-drives-method`.",
+  "data-types--r2": "All three raters dropped it as a repeat of `data-types--recall-which-is-ordinal`.",
+  "data-types--e1": "All three raters dropped it as a repeat of `data-types--explain-ordinal-middle-ground`.",
+  "data-types--x4-apply-dummies": "All three raters dropped it as a repeat of `data-types--f-dummies`.",
+  "data-types--a2": "All three raters dropped it as a repeat of `data-types--apply-average-zip-code`.",
+  "data-types--r1": "All three raters dropped it as a repeat of `data-types--recall-four-types`.",
+  "data-types--x-recall-ordinal": "All three raters dropped it as a repeat of `data-types--x4-recall-likert`.",
+  "data-types--t1": "All three raters dropped it as a repeat of `data-types--transfer-average-opinion`.",
+  "data-types--x-explain-ordinal-mean": "All three raters dropped it as a repeat of `data-types--x4-explain-ordinal`.",
+  "data-types--x4-apply-median": "All three raters dropped it as a repeat of `data-types--f-ordinal-median`.",
+  "sampling-methods--x4-apply-interval": "All three raters dropped it as a repeat of `sampling-methods--f-interval`.",
+  "sampling-methods--x4-recall-strat": "All three raters dropped it as a repeat of `sampling-methods--x-recall-stratified`.",
+  "sampling-methods--x4-recall-srs": "All three raters dropped it as a repeat of `sampling-methods--recall-simple-random-sample`.",
+  "sampling-methods--x-recall-srs": "All three raters dropped it as a repeat of `sampling-methods--recall-simple-random-sample`.",
+  "sampling-methods--f-stratified": "All three raters dropped it as a repeat of `sampling-methods--x-recall-stratified`.",
+  "sampling-methods--r1": "All three raters dropped it as a repeat of `sampling-methods--recall-simple-random-sample`.",
+  "sample-mean--x4-apply-mean": "All three raters dropped it as a repeat of `sample-mean--x-apply-basic`.",
+  "sample-mean--x-apply-variance": "All three raters dropped it as a repeat of `sample-mean--x4-apply-var`.",
+  "sample-mean--recall-definition": "All three raters dropped it as a repeat of `sample-mean--x-recall-definition`.",
+  "sample-variance--x4-transfer-welford": "All three raters dropped it as a repeat of `sample-variance--x-transfer-cancellation`.",
+  "sample-variance--x-explain-s-biased": "All three raters dropped it as a repeat of `sample-variance--x4-explain-s-bias`.",
+  "sample-variance--x-apply-basic": "All three raters dropped it as a repeat of `sample-variance--x-apply-sd`.",
+  "sampling-distribution--e2": "All three raters dropped it as a repeat of `sampling-distribution--a1`.",
+  "sampling-distribution--x4-apply-tail": "All three raters dropped it as a repeat of `sampling-distribution--x-apply-probability`.",
+  "sampling-distribution--x-apply-sd": "All three raters dropped it as a repeat of `sampling-distribution--apply-compute-spread`.",
+  "sampling-distribution--f-sd": "All three raters dropped it as a repeat of `sampling-distribution--apply-compute-spread`.",
+  "sampling-distribution--x-recall-definition": "All three raters dropped it as a repeat of `sampling-distribution--recall-what-varies`.",
+  "sampling-distribution--r2": "All three raters dropped it as a repeat of `sampling-distribution--r1`.",
+  "sampling-distribution--x4-apply-sd": "All three raters dropped it as a repeat of `sampling-distribution--apply-compute-spread`.",
+  "standard-error--x4-apply-basic": "All three raters dropped it as a repeat of `standard-error--x-apply-mean`.",
+  "standard-error--x-apply-proportion": "All three raters dropped it as a repeat of `standard-error--x4-apply-prop`.",
+  "standard-error--x-explain-sd-vs-se": "All three raters dropped it as a repeat of `standard-error--x4-explain-sd-se`.",
+  "standard-error--f-basic": "All three raters dropped it as a repeat of `standard-error--x-apply-mean`.",
+  "test-statistic--r2": "All three raters dropped it as a repeat of `test-statistic--apply-what-the-raw-value-tells-you`.",
+  "test-statistic--x-apply-chi-square": "All three raters dropped it as a repeat of `test-statistic--x4-apply-chisq`.",
+  "test-statistic--x4-explain-trinity": "All three raters dropped it as a repeat of `test-statistic--x-transfer-trinity`.",
+  "rejection-region--x-apply-two-sided-05": "All three raters dropped it as a repeat of `rejection-region--x4-apply-z2`.",
+  "hypothesis-test--x-recall-fail": "All three raters dropped it as a repeat of `hypothesis-test--x4b-fail`.",
+  "hypothesis-test--r2": "All three raters dropped it as a repeat of `hypothesis-test--x4b-fail`.",
+  "hypothesis-test--x-recall-null": "All three raters dropped it as a repeat of `hypothesis-test--x4b-null`.",
+  "p-value--x4b-uniform": "All three raters dropped it as a repeat of `p-value--recall-null-distribution-of-p`.",
+  "p-value--x-apply-196": "All three raters dropped it as a repeat of `p-value--x-apply-one-sided`.",
+  "p-value--r2": "All three raters dropped it as a repeat of `p-value--r1`.",
+  "type-i-ii-error--r2": "All three raters dropped it as a repeat of `type-i-ii-error--x-recall-tradeoff`.",
+  "type-i-ii-error--x4b-type-sm": "All three raters dropped it as a repeat of `type-i-ii-error--x-transfer-type-s-m`.",
+  "type-i-ii-error--a1": "All three raters dropped it as a repeat of `type-i-ii-error--f-court`.",
+  "one-sample-z-test--r2": "All three raters dropped it as a repeat of `one-sample-z-test--x4b-small-s`.",
+  "one-sample-z-test--x4b-crit": "All three raters dropped it as a repeat of `one-sample-z-test--numeric-critical-value-alpha01`.",
+  "one-sample-t-test--x4c-df": "All three raters dropped it as a repeat of `one-sample-t-test--recall-degrees-of-freedom`.",
+  "one-sample-t-test--numeric-ci-halfwidth-n25": "All three raters dropped it as a repeat of `one-sample-t-test--apply-interval-halfwidth`.",
+  "one-sample-proportions-z-test--f-score-se": "All three raters dropped it as a repeat of `one-sample-proportions-z-test--x4c-se`.",
+  "one-sample-proportions-z-test--f-below": "All three raters dropped it as a repeat of `one-sample-proportions-z-test--x-apply-statistic`.",
+  "one-sample-proportions-z-test--apply-null-se": "All three raters dropped it as a repeat of `one-sample-proportions-z-test--numeric-se-n150`.",
+  "one-sample-proportions-z-test--x-recall-statistic": "All three raters dropped it as a repeat of `one-sample-proportions-z-test--recall-formula`.",
+  "two-sample-z-test--f-z": "All three raters dropped it as a repeat of `two-sample-z-test--numeric-compute-z`.",
+  "two-sample-z-test--r2": "All three raters dropped it as a repeat of `two-sample-z-test--f-independence`.",
+  "two-sample-t-test--f-cohens-d": "All three raters dropped it as a repeat of `two-sample-t-test--x4c-d`.",
+  "two-sample-t-test--x4c-df": "All three raters dropped it as a repeat of `two-sample-t-test--x-apply-df`.",
+  "two-sample-t-test--recall-pooled-assumption": "All three raters dropped it as a repeat of `two-sample-t-test--x4c-assume`.",
+  "two-sample-t-test--r2": "All three raters dropped it as a repeat of `two-sample-t-test--x4c-default`.",
+  "two-sample-t-test--f-pooled-df": "All three raters dropped it as a repeat of `two-sample-t-test--x-apply-df`.",
+  "paired-t-test--apply-variance-of-difference": "All three raters dropped it as a repeat of `paired-t-test--f-var-diff`.",
+  "paired-t-test--x4c-vardiff": "All three raters dropped it as a repeat of `paired-t-test--f-var-diff`.",
+  "paired-t-test--e1": "All three raters dropped it as a repeat of `paired-t-test--explain-covariance-term`.",
+  "paired-t-test--x-recall-idea": "All three raters dropped it as a repeat of `paired-t-test--recall-reduction`.",
+  "paired-t-test--apply-variance-of-difference-new-numbers": "All three raters dropped it as a repeat of `paired-t-test--f-var-diff`.",
+  "paired-t-test--x4c-mean": "All three raters dropped it as a repeat of `paired-t-test--x-apply-mean-diff`.",
+  "paired-t-test--r1": "All three raters dropped it as a repeat of `paired-t-test--f-reduction`.",
+  "paired-t-test--x4c-what": "All three raters dropped it as a repeat of `paired-t-test--recall-reduction`.",
+  "chi-square-test-of-independence--f-expected": "All three raters dropped it as a repeat of `chi-square-test-of-independence--x4b-e`.",
+  "chi-square-test-of-independence--recall-null-hypothesis": "All three raters dropped it as a repeat of `chi-square-test-of-independence--x-recall-null`.",
+  "chi-square-test-of-independence--r2": "All three raters dropped it as a repeat of `chi-square-test-of-independence--x4b-expected`.",
+  "chi-square-goodness-of-fit-test--transfer-large-n-rejects-everything": "All three raters dropped it as a repeat of `chi-square-goodness-of-fit-test--x4c-huge`.",
+  "fischers-exact-test--r2": "All three raters dropped it as a repeat of `fischers-exact-test--f-distribution`.",
+  "wilcoxon-rank-sum-test--x4b-var": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--apply-variance-of-w`.",
+  "wilcoxon-rank-sum-test--x4b-zval": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--f-z`.",
+  "wilcoxon-rank-sum-test--x4b-w": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--f-rank-sum`.",
+  "wilcoxon-rank-sum-test--f-auc": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--x4b-cles`.",
+  "wilcoxon-rank-sum-test--x-apply-rank-total": "All three raters dropped it as a repeat of `wilcoxon-rank-sum-test--f-rank-total`.",
+  "bootstrapping--x-apply-size": "All three raters dropped it as a repeat of `bootstrapping--x4b-size`.",
+  "bootstrapping--f-absent": "All three raters dropped it as a repeat of `bootstrapping--x4b-absent`.",
+  "two-sample-proportions-z-test--f-plan": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--apply-sample-size-alt-scenario`.",
+  "two-sample-proportions-z-test--x4d-clusters": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--explain-unit-of-analysis`.",
+  "two-sample-proportions-z-test--f-difference": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--x-apply-difference`.",
+  "two-sample-proportions-z-test--x-explain-pooled": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--x4d-why-pool`.",
+  "two-sample-proportions-z-test--apply-baseline-affects-required-n": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--apply-sample-size-alt-scenario`.",
+  "two-sample-proportions-z-test--x-transfer-sample-size": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--x4d-n`.",
+  "two-sample-proportions-z-test--f-ci-upper": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--x-apply-ci-upper`.",
+  "two-sample-proportions-z-test--x-transfer-chi-square": "All three raters dropped it as a repeat of `two-sample-proportions-z-test--transfer-z-squared-equals-chi-square`.",
+  "effect-size--x4c-r": "All three raters dropped it as a repeat of `effect-size--f-d-to-r`.",
+  "effect-size--x4c-hedges": "All three raters dropped it as a repeat of `effect-size--apply-hedges-g`.",
+  "multiple-testing--x4d-minp": "All three raters dropped it as a repeat of `multiple-testing--x4d-sidak`.",
+  "multiple-testing--apply-bonferroni-eight-tests": "All three raters dropped it as a repeat of `multiple-testing--recall-bonferroni-threshold`.",
+  "multiple-testing--x-apply-three": "All three raters dropped it as a repeat of `multiple-testing--f-fwer`.",
+  "multiple-testing--x4d-bonf": "All three raters dropped it as a repeat of `multiple-testing--recall-bonferroni-threshold`.",
+  "multiple-testing--f-bonferroni": "All three raters dropped it as a repeat of `multiple-testing--recall-bonferroni-threshold`.",
+  "multiple-testing--apply-fwer-eight-tests": "All three raters dropped it as a repeat of `multiple-testing--f-fwer`.",
+  "multiple-testing--x-apply-bonf-50": "All three raters dropped it as a repeat of `multiple-testing--recall-bonferroni-threshold`.",
+  "multiple-testing--x4d-bh": "All three raters dropped it as a repeat of `multiple-testing--f-bh`.",
+  "multiple-testing--x4d-forking": "All three raters dropped it as a repeat of `multiple-testing--x-explain-forking`.",
+  "neyman-pearson-lemma--x4b-simple": "All three raters dropped it as a repeat of `neyman-pearson-lemma--recall-simple`.",
+  "neyman-pearson-lemma--f-poisson-lr": "All three raters dropped it as a repeat of `neyman-pearson-lemma--x-apply-poisson-lr`.",
+  "neyman-pearson-lemma--f-form": "All three raters dropped it as a repeat of `neyman-pearson-lemma--recall-statement`.",
+  "neyman-pearson-lemma--x-apply-exponential-lr": "All three raters dropped it as a repeat of `neyman-pearson-lemma--x-apply-normal-lr`.",
+  "family-wise-error-rate--f-pairwise": "All three raters dropped it as a repeat of `family-wise-error-rate--x4d-pairs-alpha`.",
+  "family-wise-error-rate--x-apply-sidak": "All three raters dropped it as a repeat of `family-wise-error-rate--x4d-sidak10`.",
+  "false-discovery-rate--x-apply-expected-false": "All three raters dropped it as a repeat of `false-discovery-rate--f-expected-false`.",
+  "equivalence-testing--x4c-neither": "All three raters dropped it as a repeat of `equivalence-testing--explain-both-fail`.",
+  "equivalence-testing--f-not-significant": "All three raters dropped it as a repeat of `equivalence-testing--explain-both-fail`.",
+  "equivalence-testing--x-recall-tost": "All three raters dropped it as a repeat of `equivalence-testing--recall-what-tost-stands-for`.",
+  "equivalence-testing--f-power": "All three raters dropped it as a repeat of `equivalence-testing--x4c-power`.",
+  "equivalence-testing--apply-upper-endpoint": "All three raters dropped it as a repeat of `equivalence-testing--apply-lower-endpoint-fails`.",
+  "equivalence-testing--x-apply-tost-p": "All three raters dropped it as a repeat of `equivalence-testing--f-tost-p`.",
+  "equivalence-testing--f-upper-stat": "All three raters dropped it as a repeat of `equivalence-testing--x4c-upper`.",
+  "sequential-testing--f-sprt": "All three raters dropped it as a repeat of `sequential-testing--x4d-sprt`.",
+  "sequential-testing--x4d-spend": "All three raters dropped it as a repeat of `sequential-testing--f-obf-spend`.",
+  "sequential-testing--x4d-A": "All three raters dropped it as a repeat of `sequential-testing--x-apply-sprt-upper`.",
+  "sequential-testing--x-recall-peeking": "All three raters dropped it as a repeat of `sequential-testing--recall-what-peeking-does`.",
+  "prediction-interval--apply-halfwidth-n25": "All three raters dropped it as a repeat of `prediction-interval--apply-halfwidth-n16`.",
+  "prediction-interval--x4c-reg-pi": "All three raters dropped it as a repeat of `prediction-interval--f-regression`.",
+  "prediction-interval--x-explain-normality": "All three raters dropped it as a repeat of `prediction-interval--explain-normality-matters-more`.",
+  "prediction-interval--f-known": "All three raters dropped it as a repeat of `prediction-interval--x-apply-known`.",
+  "prediction-interval--f-conformal": "All three raters dropped it as a repeat of `prediction-interval--x4c-conformal-k`.",
+  "prediction-interval--apply-compute-halfwidth": "All three raters dropped it as a repeat of `prediction-interval--apply-halfwidth-n16`.",
+  "prediction-interval--x4c-t": "All three raters dropped it as a repeat of `prediction-interval--apply-halfwidth-n16`.",
+  "prediction-interval--x-transfer-order-stat": "All three raters dropped it as a repeat of `prediction-interval--x4c-np`.",
+  "prediction-interval--x-apply-regression": "All three raters dropped it as a repeat of `prediction-interval--apply-halfwidth-n16`.",
+  "prediction-interval--x4c-known": "All three raters dropped it as a repeat of `prediction-interval--x-apply-known`.",
+  "prediction-interval--x-recall-wider": "All three raters dropped it as a repeat of `prediction-interval--x4c-wider`.",
+  "prediction-interval--apply-halfwidth-n50": "All three raters dropped it as a repeat of `prediction-interval--apply-halfwidth-n16`.",
+  "prediction-interval--f-estimated": "All three raters dropped it as a repeat of `prediction-interval--apply-halfwidth-n16`.",
+  "double-sampling-mnar--apply-weight-respondent": "All three raters dropped it as a repeat of `double-sampling-mnar--apply-weight-followed`.",
+  "double-sampling-mnar--apply-arm-control": "All three raters dropped it as a repeat of `double-sampling-mnar--apply-arm-surgery`.",
+  "permutation-test--x-apply-splits": "All three raters dropped it as a repeat of `permutation-test--x4d-splits`.",
+  "permutation-test--x4d-plus1": "All three raters dropped it as a repeat of `permutation-test--explain-add-one`.",
+  "permutation-test--x-apply-sign-flips": "All three raters dropped it as a repeat of `permutation-test--x4d-signflip`.",
+  "permutation-test--f-sign-flips": "All three raters dropped it as a repeat of `permutation-test--x4d-signflip`.",
+  "permutation-test--f-blocked": "All three raters dropped it as a repeat of `permutation-test--transfer-stratified-permutation`.",
+  "permutation-test--x4d-regression": "All three raters dropped it as a repeat of `permutation-test--x-transfer-regression`.",
+  "wilcoxon-signed-rank-test--x4d-ew": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--f-mean`.",
+  "wilcoxon-signed-rank-test--recall-zero-differences": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--x4d-zeros`.",
+  "wilcoxon-signed-rank-test--x-apply-total": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--f-rank-total`.",
+  "wilcoxon-signed-rank-test--f-use": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--x-recall-purpose`.",
+  "wilcoxon-signed-rank-test--x-apply-mean": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--f-mean`.",
+  "wilcoxon-signed-rank-test--f-symmetry": "All three raters dropped it as a repeat of `wilcoxon-signed-rank-test--x-recall-symmetry`.",
+  "kruskal-wallis-test--recall-what-it-generalizes": "All three raters dropped it as a repeat of `kruskal-wallis-test--x-recall-extends`.",
+  "kruskal-wallis-test--apply-compute-h": "All three raters dropped it as a repeat of `kruskal-wallis-test--x4d-H`.",
+  "kruskal-wallis-test--x-transfer-anova-ranks": "All three raters dropped it as a repeat of `kruskal-wallis-test--x4d-anova`.",
+  "kruskal-wallis-test--f-rank-total": "All three raters dropped it as a repeat of `kruskal-wallis-test--x-apply-rank-sum`.",
+  "kruskal-wallis-test--x-explain-posthoc": "All three raters dropped it as a repeat of `kruskal-wallis-test--x4d-posthoc`.",
+  "kruskal-wallis-test--f-what": "All three raters dropped it as a repeat of `kruskal-wallis-test--x-recall-purpose`.",
+  "mcnemar-test--f-statistic": "All three raters dropped it as a repeat of `mcnemar-test--x4d-chi`.",
+  "mcnemar-test--x4d-why": "All three raters dropped it as a repeat of `mcnemar-test--f-sign-test`.",
+  "mcnemar-test--x-apply-statistic": "All three raters dropped it as a repeat of `mcnemar-test--x4d-chi`.",
+  "mcnemar-test--x4d-ext": "All three raters dropped it as a repeat of `mcnemar-test--x-transfer-extensions`.",
+  "kolmogorov-smirnov-test--x-apply-critical": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--x4d-crit1`.",
+  "kolmogorov-smirnov-test--x4d-calc": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--f-d`.",
+  "kolmogorov-smirnov-test--apply-compute-d-five-points": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--apply-compute-d-six-points`.",
+  "kolmogorov-smirnov-test--recall-what-d-measures": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--f-statistic`.",
+  "kolmogorov-smirnov-test--explain-continuous-distribution-requirement": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--x4d-discrete`.",
+  "kolmogorov-smirnov-test--recall-why-universal": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--f-distribution-free`.",
+  "kolmogorov-smirnov-test--x-recall-tails": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--f-sensitivity`.",
+  "kolmogorov-smirnov-test--apply-compute-d": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--apply-compute-d-six-points`.",
+  "kolmogorov-smirnov-test--x-recall-statistic": "All three raters dropped it as a repeat of `kolmogorov-smirnov-test--f-statistic`.",
+  "population-vs-sample--x4-apply-fraction": "Its poll data is missing, and with the data restored it duplicates the one-step sampling fraction in question 16.",
+  "population-vs-sample--f-coverage-bias": "The unit of the bias was not stated.",
+  "sample-variance--x4-apply-sd": "The data is missing, and once restored it only repeats questions 266 and 282.",
+  "p-value--a2": "The stem cited a p-value by an internal label.",
+  "type-i-ii-error--x4b-atleast": "Its data is missing, and with the data restored it duplicates question 639 with a different count.",
+  "confidence-interval--transfer-prediction-interval": "It tests prediction intervals and duplicates question 1739 in the prediction-interval lesson.",
+  "one-sample-t-test--r2": "Trivial fill-in blank that duplicates 756.",
+  "one-sample-proportions-z-test--apply-two-sided-p-value": "Positional reference, and the rounded key rejected 0.0455.",
+  "two-sample-z-test--x4c-p": "The tolerance rejected the more precise answer 0.01242.",
+  "two-sample-z-test--x4c-z": "With the standard error filled in it is the same one-step division as 879.",
+  "paired-t-test--x4c-t": "With its data restored it repeats 951: five differences, one t statistic.",
+  "paired-t-test--x4c-sd": "Pure duplicate of 964, which uses the same differences.",
+  "fischers-exact-test--apply-exact-p": "Duplicate of 1127, the same eight-cup experiment.",
+  "fischers-exact-test--e1": "Duplicate of 1121 with internal course labels in the stem.",
+  "bootstrapping--x4b-bca": "The correct option explained itself and was the only long one.",
+  "two-sample-proportions-z-test--apply-p-value-from-z": "Three decimals left one significant figure, and the key rejected 0.0035.",
+  "two-sample-proportions-z-test--x4d-se": "With its data restored it repeats 1254 and is a step inside 1299.",
+  "two-sample-proportions-z-test--x-apply-pooled": "Trivial, and a duplicate of 1292.",
+  "two-sample-proportions-z-test--x4d-rr": "With its data restored it is only 0.30 divided by 0.20.",
+  "multiple-testing--f-bh-adjusted": "The p-values were missing.",
+  "neyman-pearson-lemma--x4b-power1": "Once its missing test is restored it is identical to question 1412: same test, same key.",
+  "uniformly-most-powerful-test--f-uniform-power": "The cutoff and test were not stated.",
+  "equivalence-testing--apply-lower-endpoint-fails": "The tolerance rejected the unrounded answer of -0.18225.",
+  "active-statistical-inference--apply-optimal-easy": "Same calculation as 1873 for the other group, and 1872 already needs both probabilities.",
+  "active-statistical-inference--apply-n-var": "The key 0.32 is 0.2 + 0.12 (uniform labeling at 0.25), not the 0.216 the notes suggest; that data is now in the stem.",
+  "potential-outcomes--apply-ate-strata": "With its data restored both strata have effect 1, a sub-step of 1961; 1955 asks the same skill properly.",
+  "double-sampling-mnar--apply-cc": "The answer, 20, is stated in the data it needs (2068), so nothing is left to work out.",
+  "permutation-test--x4d-minp": "The key 1/20 belongs to two groups of 3, not two per group as the notes suggest; repaired, it repeats 2073 and 2087.",
+  "wilcoxon-signed-rank-test--recall-what-w-tests": "The garbled correct option is reworded.",
+  "kruskal-wallis-test--x4d-eps": "With H = 7.2 and N = 9 restored it is the same one-step division as 2196.",
+  "mcnemar-test--apply-how-many-informative": "Once the four counts are given it is only 20 + 10, a sub-step of 2245.",
+  "mcnemar-test--x4d-cc": "With b = 15 and c = 5 restored it is identical to 2230.",
+  "mcnemar-test--f-corrected": "With b = 12 and c = 4 restored it is the same one-step formula as 2230 and 2237.",
+  "qq-plots--x4d-int": "Its data is “mean 50, SD 10” (2363), so the answer is stated; 2330 and 2339 test the idea.",
+  "qq-plots--x4d-quant": "With position 0.25 restored it is the same calculation as 2334."
  }
 }

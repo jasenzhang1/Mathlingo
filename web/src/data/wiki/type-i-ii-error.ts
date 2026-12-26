@@ -64,7 +64,7 @@ export const typeIIIErrorWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "n ≈ 16σ² / δ²   per group  (α = 0.05, 80% power, two-sided)",
-          caption: "The standard two-group sizing rule",
+          caption: "The standard two-group sizing rule (σ is the standard deviation of one observation, δ is the difference to detect)",
         },
         {
           kind: "prose",

@@ -57,7 +57,7 @@ export const multipleTestingWiki: WikiArticle = {
               term: "False discovery rate (FDR)",
               description:
                 "The expected proportion of your rejections that are false. Controlled by " +
-                "Benjamini–Hochberg: sort the p-values and reject the largest k with p₍ₖ₎ ≤ (k/m)α.",
+                "Benjamini–Hochberg: sort the p-values, find the largest k with p₍ₖ₎ ≤ (k/m)α, and reject the k smallest.",
             },
           ],
         },

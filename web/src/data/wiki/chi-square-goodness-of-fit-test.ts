@@ -40,8 +40,8 @@ export const chiSquareGoodnessOfFitTestWiki: WikiArticle = {
           title: "Estimating parameters costs degrees of freedom",
           text:
             "Fitting λ or (μ, σ) to the same data you then test against makes the fit look better than " +
-            "it is. Failing to subtract for those parameters inflates the df, which inflates the " +
-            "critical value's tail area and makes the test too willing to accept the model.",
+            "it is. Failing to subtract for those parameters inflates the df, which raises the " +
+            "critical value and makes the test too willing to accept the model.",
         },
       ],
     },

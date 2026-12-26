@@ -19,8 +19,8 @@ export const selectionBiasWiki: WikiArticle = {
           kind: "prose",
           text:
             "Attach to every unit a selection indicator $R_i \\in \\lbrace 0, 1 \\rbrace$: $Y_i$ is observed only when $R_i = 1$. The naive " +
-            "estimate is the mean over selected units, which targets $\\mathbb{E}[Y \\mid R = 1]$, not $\\mathbb{E}[Y]$. They agree only when " +
-            "selection is independent of $Y$.",
+            "estimate is the mean over selected units, which targets $\\mathbb{E}[Y \\mid R = 1]$, not $\\mathbb{E}[Y]$. They agree exactly when " +
+            "$\\text{Cov}(R, Y) = 0$, for instance when selection is independent of $Y$.",
         },
         {
           kind: "formula",

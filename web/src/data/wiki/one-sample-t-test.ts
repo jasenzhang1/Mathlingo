@@ -93,7 +93,7 @@ export const oneSampleTTestWiki: WikiArticle = {
           text:
             "Had we wrongly used z = 1.96, the interval would have been [48.08, 55.92] — narrower, " +
             "and still containing 50 here, but systematically overconfident. At n = 5 the same " +
-            "shortcut understates the interval width by more than 40%.",
+            "shortcut makes the interval about 29% too narrow.",
         },
       ],
     },

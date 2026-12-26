@@ -33,8 +33,9 @@ export const sequentialTestingWiki: WikiArticle = {
           tone: "warning",
           title: "With unlimited looks the false positive rate goes to 1",
           text:
-            "Under the null the test statistic behaves like a random walk with no drift, and such a " +
-            "walk crosses any fixed boundary eventually with probability one. \"Run it until it's " +
+            "Under the null the running sum is a random walk with no drift. By the law of the iterated " +
+            "logarithm it eventually exceeds any fixed multiple of √n with probability one, so the test " +
+            "statistic crosses any fixed cutoff. \"Run it until it's " +
             "significant\" is guaranteed to succeed on data with no effect whatsoever, given enough " +
             "patience.",
         },
@@ -73,7 +74,7 @@ export const sequentialTestingWiki: WikiArticle = {
           tone: "insight",
           title: "You pay for optionality, and it is often worth it",
           text:
-            "Sequential designs are less efficient than a fixed-n test at the same power, because " +
+            "Sequential designs need a larger maximum sample size than a fixed-n test at the same power (though often a smaller expected one), because " +
             "the thresholds must be stricter to cover the extra looks. What they buy is the ability " +
             "to stop a harmful treatment early, or to cut a losing experiment short — which is " +
             "frequently worth more than the lost efficiency, and in clinical settings is an ethical " +
@@ -93,7 +94,7 @@ export const sequentialTestingWiki: WikiArticle = {
             "the null, how often does this procedure reject? Bound it two ways.",
           steps: [
             "Independence bound (an over-estimate, since looks are correlated): 1 − 0.95¹⁴ ≈ 0.51.",
-            "Bonferroni-style floor if each look were tested at 0.05/14 ≈ 0.0036, the rate would be ≤ 0.05.",
+            "Floor: the first look alone rejects 5% of the time, so the rate is at least 0.05. (Testing each look at 0.05/14 ≈ 0.0036 would keep it at most 0.05.)",
             "The truth lies between: correlated looks give roughly 0.20–0.30 in simulation.",
           ],
           answer:

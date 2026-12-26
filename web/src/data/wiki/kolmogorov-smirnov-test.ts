@@ -65,7 +65,7 @@ export const kolmogorovSmirnovTestWiki: WikiArticle = {
             "the data and then test normality against the fitted curve, and the test becomes far too " +
             "conservative — the fitted distribution tracks the data by construction. The Lilliefors " +
             "correction exists precisely for that case, and the Anderson–Darling test is the usual " +
-            "modern choice.",
+            "modern choice, also with critical values adjusted for the estimated parameters.",
         },
         {
           kind: "prose",

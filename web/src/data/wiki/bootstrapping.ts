@@ -37,7 +37,7 @@ export const bootstrappingWiki: WikiArticle = {
           title: "With replacement, and at the original size n",
           text:
             "Sampling without replacement just returns the original dataset permuted, so every " +
-            "replicate is identical and the estimated spread is zero. Resampling at a size other than " +
+            "replicate of a statistic that ignores the order of the data is identical and the estimated spread is zero. Resampling at a size other than " +
             "n estimates the sampling distribution for that other size, since the spread depends on n.",
         },
       ],

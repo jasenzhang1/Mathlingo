@@ -1,0 +1,32 @@
+# Other courses: simulated panel review
+
+The same review as `probability-panel.md`, course by course. AI students answered every question blind, three per
+question; AI writers repaired what they flagged and wrote two new questions per lesson; new voters answered and
+voted on every change.
+
+**No real person took part**, and the agents share a model family. Treat the new levels as better starting points,
+not measurements. Nothing was posted to the live site.
+
+| Course | Lessons | Questions | Average level, before → after | Levels corrected | Repaired | Retired | New | Wiki fixes |
+|---|---|---|---|---|---|---|---|---|
+| Statistics | 49 | 2,370 | 5.7 → 3.9 | 1,279 | 167 | 275 | 98 | 29 |
+
+“Repaired” includes 48 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
+looked like absolute tolerances entered by mistake; they were converted and capped at 2% (5% where the question asks for an estimate).
+
+Every lesson keeps at least 36 counted questions. In each course the three raters were within one level of each other
+on 90–90% of questions.
+
+The rules:
+
+- **Levels** moved when all three raters were on the same side of the label and their median was at least 1.5 away.
+- **Retired** means that all three raters voted to drop it and a named twin stays (or the stem was broken), that a writer
+  found it beyond repair, or that at least two of three voters rejected the repaired version.
+- **New questions** needed two of three votes and no agreed fault. They don’t count towards a student’s bar until 30 people
+  have answered them.
+
+
+## Before this goes live
+
+Deploy, then run `supabase/migrations/0024_relabel_other_courses.sql`. It covers every course in the table and is safe to
+run again when more are added. It touches no student progress.

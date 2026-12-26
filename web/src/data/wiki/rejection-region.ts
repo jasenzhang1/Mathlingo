@@ -56,8 +56,8 @@ export const rejectionRegionWiki: WikiArticle = {
           kind: "prose",
           text:
             "A one-sided test is legitimate when the opposite direction is genuinely irrelevant to the " +
-            "decision — testing whether a new drug is worse than placebo may have no action attached " +
-            "to it. It is illegitimate when the other direction would have interested you.",
+            "decision. If a costlier process is tested for an improvement, “worse” and “no different” lead " +
+            "to the same action: keep the current one. It is illegitimate when the other direction would have interested you.",
         },
       ],
     },

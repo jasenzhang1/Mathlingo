@@ -56,7 +56,7 @@ export const activeStatisticalInferenceWiki: WikiArticle = {
           kind: "prose",
           text:
             "The conditional error is unknown, so in practice it is replaced by an uncertainty score $u(x)$: for a classifier with predicted " +
-            "probability $p$, $u(x) = \\sqrt{p(1-p)}$ is natural; for a language model it can be its own confidence. Mixing with the uniform rule, " +
+            "probability $p$, $u(x) = \\sqrt{p(1-p)}$ is natural; for a language model it can be its own confidence. Mixing the uncertainty-based rule $\\pi_u \\propto u(x)$ with the uniform rule, " +
             "$\\pi = (1 - \\tau)\\pi_u + \\tau \\frac{n_b}{N}$, guards against a badly calibrated $u$ and keeps $\\pi$ away from $0$.",
         },
         {

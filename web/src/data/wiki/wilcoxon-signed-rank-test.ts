@@ -33,7 +33,7 @@ export const wilcoxonSignedRankTestWiki: WikiArticle = {
             "Under the null of a symmetric distribution centred at zero, each difference is equally " +
             "likely to be positive or negative regardless of its magnitude. So every assignment of " +
             "signs to the ranks is equally likely, and the null distribution follows from counting — " +
-            "no distributional assumption enters.",
+            "symmetry is the only assumption about the shape of the distribution.",
         },
       ],
     },

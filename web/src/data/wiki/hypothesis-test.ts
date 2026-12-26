@@ -88,7 +88,7 @@ export const hypothesisTestWiki: WikiArticle = {
             "1.32 does not exceed 1.96, so we fail to reject.",
           ],
           answer:
-            "Not significant. The 95% interval for the difference is 0.004 ± 1.96(0.00303) = " +
+            "Not significant. The 95% interval for the difference uses the separate proportions, whose SE also rounds to 0.00303: 0.004 ± 1.96(0.00303) = " +
             "[−0.0019, 0.0099] — anywhere from a small loss to a full point of gain.",
         },
         {

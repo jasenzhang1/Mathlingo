@@ -89,8 +89,8 @@ export const twoSampleTTestWiki: WikiArticle = {
           ],
           answer:
             "No significant difference. Note the configuration — the smaller group has the smaller " +
-            "variance — is exactly the one where the pooled test would have been anti-conservative, " +
-            "returning a smaller p-value than it should.",
+            "variance — is exactly the one where the pooled test would have been conservative, " +
+            "returning a larger p-value than it should.",
         },
       ],
     },

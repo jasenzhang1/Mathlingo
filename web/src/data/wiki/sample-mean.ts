@@ -83,9 +83,9 @@ export const sampleMeanWiki: WikiArticle = {
           title: "One outlier, two summaries",
           problem: "Incomes (in thousands): 40, 45, 48, 52, 55. Then a sixth person earns 5,000.",
           steps: [
-            "Original: X̄ = 48, median = 50.",
+            "Original: X̄ = 48, median = 48.",
             "With the sixth value: X̄ = (240 + 5000)/6 = 873.3.",
-            "Median moves from 50 to 51.5.",
+            "Median moves from 48 to 50.",
           ],
           answer:
             "The mean rises to a value larger than five of the six observations. It remains the correct " +

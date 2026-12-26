@@ -40,7 +40,7 @@ export const falseDiscoveryRateWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "It is a step-up procedure: scan from the largest p-value down and stop at the first one under its line. Under independence (or positive regression dependence, PRDS) it guarantees $\\text{FDR} = \\frac{m_0}{m}\\,q \\le q$. Plotting $p_{(k)}$ against $k$ and drawing the line of slope $q/m$ through the origin shows it at a glance: reject everything to the left of the last point under the line.",
+          text: "It is a step-up procedure: scan from the largest p-value down and stop at the first one under its line. Under independence, with uniform null p-values, it gives $\\text{FDR} = \\frac{m_0}{m}\\,q \\le q$. Under positive regression dependence (PRDS) it still guarantees $\\text{FDR} \\le \\frac{m_0}{m}\\,q$. Plotting $p_{(k)}$ against $k$ and drawing the line of slope $q/m$ through the origin shows it at a glance: reject everything to the left of the last point under the line.",
         },
         {
           kind: "callout",

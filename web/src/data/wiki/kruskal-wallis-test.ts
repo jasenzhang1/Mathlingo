@@ -86,7 +86,7 @@ export const kruskalWallisTestWiki: WikiArticle = {
           text:
             "That last point is worth dwelling on. With complete separation and still only marginal " +
             "significance, a non-significant Kruskal-Wallis on small groups tells you almost nothing " +
-            "— the test simply cannot resolve anything less than total separation at that size.",
+            "— the test simply cannot resolve anything short of near-total separation at that size.",
         },
       ],
     },

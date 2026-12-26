@@ -55,7 +55,7 @@ export const potentialOutcomesWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Compare with missing data: $Y(1)$ is “observed” exactly when $A = 1$, and no unmeasured confounding is MAR for that missingness. " +
+            "Compare with missing data: $Y(1)$ is “observed” exactly when $A = 1$, and no unmeasured confounding means that $Y(1)$ is missing at random (MAR) given $X$. " +
             "In a randomized trial $e(X)$ is a known constant, so the difference in group means is unbiased.",
         },
       ],

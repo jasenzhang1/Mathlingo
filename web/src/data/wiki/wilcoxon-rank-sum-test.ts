@@ -31,7 +31,7 @@ export const wilcoxonRankSumTestWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Under H₀ the group labels are exchangeable, so every assignment of ranks to groups is " +
+            "If H₀ says that both groups have the same distribution, the group labels can be swapped freely, so every assignment of ranks to groups is " +
             "equally likely — which is what makes the null distribution computable from combinatorics " +
             "alone, with no assumption about the shape of the underlying population.",
         },
@@ -47,8 +47,8 @@ export const wilcoxonRankSumTestWiki: WikiArticle = {
           title: "It is not a test of medians in general",
           text:
             "The general null is that a random draw from one group is equally likely to exceed a draw " +
-            "from the other — P(X > Y) = ½ — which is a statement about stochastic ordering, not " +
-            "medians. It becomes a test of medians only under the additional assumption that the two " +
+            "from the other — P(X > Y) = ½ — which is a statement about which group tends to give the larger " +
+            "value in a random pair, not about medians. It becomes a test of medians only under the additional assumption that the two " +
             "distributions have the same shape and differ by a location shift.",
         },
         {

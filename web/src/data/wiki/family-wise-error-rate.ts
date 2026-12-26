@@ -4,7 +4,7 @@ export const familyWiseErrorRateWiki: WikiArticle = {
   conceptId: "family-wise-error-rate",
   summary:
     "The family-wise error rate is the probability of making at least one false rejection among $m$ tests. " +
-    "Controlling it at $\\alpha$ means that, with probability $1 - \\alpha$, every hypothesis you reject is a real " +
+    "Controlling it at $\\alpha$ means that, with probability at least $1 - \\alpha$, every hypothesis you reject is a real " +
     "effect. Bonferroni does this with no assumptions at all; Šidák, Holm and Hochberg each buy back power, and " +
     "each costs something different — an independence assumption, a sequential procedure, or both.",
   sections: [

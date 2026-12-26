@@ -97,8 +97,8 @@ export const equivalenceTestingWiki: WikiArticle = {
           kind: "example",
           title: "Establishing that a change did no harm",
           problem:
-            "A refactor is expected to leave conversion unchanged; anything worse than a 0.5 " +
-            "percentage point drop would matter. The observed difference is −0.05 points with a " +
+            "A refactor is expected to leave conversion unchanged; a change of 0.5 " +
+            "percentage points in either direction would matter. The observed difference is −0.05 points with a " +
             "standard error of 0.15. Can we claim equivalence at α = 0.05?",
           steps: [
             "Margin Δ = 0.5 points, set before the experiment.",

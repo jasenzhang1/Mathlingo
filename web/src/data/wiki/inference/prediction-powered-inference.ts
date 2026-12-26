@@ -71,7 +71,7 @@ export const predictionPoweredInferenceWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "PPI++ adds a tuning weight $\\lambda$ so the method can never do worse than the classical estimator:",
+            "PPI++ adds a tuning weight $\\lambda$ so that, asymptotically, the method does no worse than the classical estimator:",
         },
         {
           kind: "formula",
@@ -92,7 +92,7 @@ export const predictionPoweredInferenceWiki: WikiArticle = {
           text:
             "The rectifier estimates the model's bias on the whole population only if the labeled $X_i$ are drawn from the same distribution " +
             "as the unlabeled $\\tilde{X}_j$. If labels were collected where the model looked shaky, use inverse probability weights — that is " +
-            "active statistical inference.",
+            "active statistical inference: choosing which points to label with known probabilities, then weighting by their inverses.",
         },
         {
           kind: "callout",

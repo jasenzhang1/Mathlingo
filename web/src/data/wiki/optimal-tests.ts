@@ -167,7 +167,7 @@ export const qqPlotsWiki: WikiArticle = {
           items: [
             "Sort the data: $x_{(1)} \\le \\cdots \\le x_{(n)}$.",
             "Assign plotting positions $p_i = \\dfrac{i - 0.5}{n}$ (other conventions, such as $\\tfrac{i - 3/8}{n + 1/4}$, differ only slightly).",
-            "Plot the points $\\big(\\Phi^{-1}(p_i),\\, x_{(i)}\\big)$: theoretical quantiles on the horizontal axis, sample quantiles on the vertical.",
+            "Plot the points $\\big(\\Phi^{-1}(p_i),\\, x_{(i)}\\big)$: theoretical quantiles on the horizontal axis, sample quantiles on the vertical. Here $\\Phi^{-1}$ is the standard normal quantile function.",
           ],
         },
         {

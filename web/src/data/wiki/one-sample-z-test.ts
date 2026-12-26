@@ -54,7 +54,7 @@ export const oneSampleZTestWiki: WikiArticle = {
           title: "Independence is the assumption that actually fails",
           text:
             "Non-normality is handled by the CLT at moderate n. Dependence is not handled by anything: " +
-            "clustered or time-series data has an effective sample size well below n, so σ/√n " +
+            "positively correlated data, such as clusters and most time series, has an effective sample size well below n, so σ/√n " +
             "understates the true standard error and every p-value is too small.",
         },
         {

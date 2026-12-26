@@ -118,7 +118,7 @@ export const doubleSamplingMnarWiki: WikiArticle = {
           title: "Design matters",
           text:
             "Follow-up is costly, so $\\rho$ is small and the $\\frac{1}{\\rho}$ weights are large. The variance of the nonparametric estimator falls " +
-            "roughly in proportion to the number followed up; budgets can be targeted (larger $\\rho$ in strata where non-respondents are most uncertain) as long as $\\rho$ is recorded.",
+            "roughly in inverse proportion to the number followed up; budgets can be targeted (larger $\\rho$ in strata where non-respondents are most uncertain) as long as $\\rho$ is recorded.",
         },
       ],
     },
