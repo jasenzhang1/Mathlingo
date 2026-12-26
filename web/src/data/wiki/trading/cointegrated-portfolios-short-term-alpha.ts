@@ -30,7 +30,7 @@ export const cointegratedPortfoliosShortTermAlphaWiki: WikiArticle = {
           answer: "The full solution adds a hedge term from $\\partial_\\alpha h$, because changes in $\\alpha$ alter future opportunities.",
           steps: [
             "$\\Sigma^{-1}\\boldsymbol{\\mu} = \\frac{1}{0.0012}[0.0012, -0.0012] = [1, -1]$.",
-            "Dividing by $\\gamma$: positions of \\$1{,}000 and $-\\$1{,}000$.",
+            "The myopic position is $\\frac{1}{\\gamma}\\Sigma^{-1}\\boldsymbol{\\mu}$. Dividing by $\\gamma$: positions of \\$1{,}000 and $-\\$1{,}000$.",
           ],
         },
         {

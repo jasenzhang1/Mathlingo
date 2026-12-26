@@ -73,7 +73,7 @@ export const factorHedgingWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "**Priced factors**: hedging a factor with premium $\\mu$ gives up $\\mu$ per unit of exposure; with risk aversion $\\lambda$ the optimal residual exposure is $\\frac{\\mu}{\\lambda\\sigma_f^{2}}$, not zero. Unpriced factors are the natural ones to hedge.",
+            "**Priced factors**: hedging a factor with premium $\\mu$ gives up $\\mu$ per unit of exposure; with risk aversion $\\lambda$ and a hedge that adds no idiosyncratic risk, the optimal residual exposure is $\\frac{\\mu}{\\lambda\\sigma_f^{2}}$, not zero. Unpriced factors are the natural ones to hedge.",
             "**Orthogonal alpha**: the hedge holds stocks and may short the very names whose idiosyncratic alpha the strategy lives on.",
             "**Trading costs**: include impact (square-root or quadratic); with quadratic costs the hedge becomes a multiperiod, LQR-type problem with partial adjustment.",
             "**Risk aversion matters**: in the simple beta hedge, variance reduction was free; here hedging trades volatility against expected PnL, and risk aversion picks the point.",

@@ -99,7 +99,7 @@ export const stylizedFactsOfReturnsWiki: WikiArticle = {
           rows: [
             ["No autocorrelation of returns", "Yes", "Yes"],
             ["Heavy tails", "No — Gaussian log returns", "Yes, unconditionally (Pareto tails)"],
-            ["Clustering of $|r_t|$, $r_t^{2}$", "No — constant volatility", "Yes, though often too strong for the observed kurtosis"],
+            ["Clustering of $|r_t|$, $r_t^{2}$", "No — constant volatility", "Yes, though it is often hard to fit both the clustering and the observed kurtosis at once"],
             ["Aggregational Gaussianity", "Trivially", "In simulations"],
           ],
         },

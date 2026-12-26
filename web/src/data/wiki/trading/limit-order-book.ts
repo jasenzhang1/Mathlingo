@@ -18,7 +18,7 @@ export const limitOrderBookWiki: WikiArticle = {
           kind: "definitions",
           items: [
             { term: "Tick", description: "The minimum price increment, one cent for US stocks above \\$1; one tick is about $0.22$ bps for a \\$450 stock but $5$ bps for a \\$20 stock." },
-            { term: "Depth", description: "Volume available at a price level; at the touch it is the size an MO can trade without moving price." },
+            { term: "Depth", description: "Volume available at a price level; at the touch it is the size a market order (MO) can trade without moving price." },
             { term: "Locked market", description: "Bid equals ask; it rarely lasts." },
           ],
         },
@@ -54,7 +54,7 @@ export const limitOrderBookWiki: WikiArticle = {
             ["Immediate-or-cancel","Executes what it can at the best price, cancels the rest"],
             ["Fill-or-kill","Executes in full at the best price or not at all"],
             ["Iceberg","Shows only part of its size, replenishing it"],
-            ["Hidden","Shows nothing; may fill ahead of displayed orders at the same or better price"],
+            ["Hidden","Shows nothing; ranks behind displayed orders at the same price, but ahead of displayed orders at worse prices"],
             ["Pegged / discretionary","Moves with the midpoint or best price, or trades at a better hidden price, inside the matching engine"],
           ],
         },

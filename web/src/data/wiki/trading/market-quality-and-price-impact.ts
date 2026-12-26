@@ -31,7 +31,7 @@ export const marketQualityAndPriceImpactWiki: WikiArticle = {
         {
           kind: "example",
           title: "Two impact channels",
-          problem: "With $k = 3 \\times 10^{-6}$, $b = 6 \\times 10^{-6}$ dollars per share and a half-spread of $0.5$ cents, a seller sends one $10{,}000$-share MO and still holds $50{,}000$ shares.",
+          problem: "With $k = 3 \\times 10^{-6}$, $b = 6 \\times 10^{-6}$ (both in dollars per share for each share traded) and a half-spread of $0.5$ cents, a seller sends one $10{,}000$-share MO and still holds $50{,}000$ shares.",
           answer: "Total \\$3{,}350: the permanent part, paid on the whole remaining position, can dominate.",
           steps: [
             "Immediate cost: $(0.005 + 3 \\times 10^{-6} \\times 10{,}000) \\times 10{,}000 = \\$350$.",

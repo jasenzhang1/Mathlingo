@@ -86,8 +86,8 @@ export const kellyCriterionWiki: WikiArticle = {
           tone: "warning",
           title: "What Kelly doesn't promise",
           text:
-            "It does not maximize Sharpe and gives no drawdown protection: at full Kelly the chance of ever losing half your " +
-            "peak wealth is about $50\\%$. And it assumes you know the Sharpe ratio. If you think it is $1$ but it is $0.5$, " +
+            "It does not maximize Sharpe and gives no drawdown protection: at full Kelly the chance of ever falling to half your " +
+            "starting wealth is about $50\\%$. And it assumes you know the Sharpe ratio. If you think it is $1$ but it is $0.5$, " +
             "you bet twice the true Kelly and your growth is zero. These are the reasons for the next lesson.",
         },
       ],

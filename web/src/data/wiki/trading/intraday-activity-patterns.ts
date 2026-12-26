@@ -16,7 +16,7 @@ export const intradayActivityPatternsWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\text{RV}_t = \\sqrt{\\sum_j r_{t,j}^2}",
-          caption: "Realised volatility over a window from intraday returns $r_{t,j}$; microstructure noise biases it upward by about $2n\\omega^2$ for $n$ returns with noise variance $\\omega^2$.",
+          caption: "Realised volatility over a window from intraday returns $r_{t,j}$; microstructure noise biases the sum of squares $\\text{RV}_t^2$ upward by about $2n\\omega^2$ for $n$ returns with noise variance $\\omega^2$.",
         },
       ],
     },

@@ -30,7 +30,7 @@ export const pairsTradingOptimalBandsWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Each value function solves $\\rho H = \\kappa(\\theta - \\varepsilon)H' + \\tfrac{1}{2}\\sigma^2H''$ in its continuation region, with value matching and smooth pasting at the threshold, so $F(\\varepsilon^{*}) = (\\varepsilon^{*} - c)F'(\\varepsilon^{*})$ for the increasing solution $F$.",
+          text: "Each value function solves $\\rho H = \\kappa(\\theta - \\varepsilon)H' + \\tfrac{1}{2}\\sigma^2H''$ in its continuation region, with value matching and smooth pasting at the threshold, so $F(\\varepsilon^{*}) = (\\varepsilon^{*} - c)F'(\\varepsilon^{*})$ where $F$ is the increasing solution of the same equation.",
         },
         {
           kind: "example",

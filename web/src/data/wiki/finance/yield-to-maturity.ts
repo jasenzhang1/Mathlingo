@@ -17,7 +17,7 @@ export const yieldToMaturityWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "P = \\sum_{k=1}^{N} \\frac{CF_k}{(1 + y)^{t_k}} \\quad\\text{solved for } y",
-          caption: "One equation, one unknown — but for a coupon bond, no closed-form solution",
+          caption: "One equation, one unknown — but for a coupon bond with many payments, no simple closed-form solution",
         },
         {
           kind: "prose",

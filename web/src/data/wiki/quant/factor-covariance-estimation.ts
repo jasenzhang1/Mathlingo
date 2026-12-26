@@ -6,7 +6,7 @@ export const factorCovarianceEstimationWiki: WikiArticle = {
   summary:
     "The cross-sectional regressions produce a time series of estimated factor returns; the factor covariance " +
     "$\\boldsymbol{\\Omega}_f$ is estimated from it. With tens of factors and a few hundred days the sample covariance is " +
-    "a reasonable start, but four problems need fixing: estimation noise inflates it, $m$ is not tiny relative to $T$, " +
+    "a reasonable start, but four problems need fixing: estimation noise inflates it, the number of factors $m$ is not tiny relative to the number of days $T$, " +
     "volatility jumps faster than long-memory averages can follow, and factor returns are mildly autocorrelated. The " +
     "remedies — debiasing, shrinkage, separate volatility and correlation half-lives, short-term updating and " +
     "Newey–West — draw on the Covariance Shrinkage, EWMA & State-Space Volatility and Newey–West lessons.",
@@ -96,7 +96,7 @@ export const factorCovarianceEstimationWiki: WikiArticle = {
             "**Global models.** Markets close at different times, so same-day returns are asynchronous: contemporaneous " +
             "correlations are understated and lagged ones appear (aggregate over several days or apply Newey–West). " +
             "Holidays leave gaps; pairwise estimates may not be positive definite. To link separately built local models, " +
-            "rotate each diagonal block of an integrated covariance to match the local model, " +
+            "rotate each diagonal block $\\mathbf{V}_{ii}$ of an integrated covariance (not the volatility matrix $\\mathbf{V}$ above) to match the local model, " +
             "$\\mathbf{C}^{(i)} = \\mathbf{V}_{ii}^{-1/2}\\left(\\hat{\\boldsymbol{\\Omega}}_f^{(i)}\\right)^{1/2}$, apply the same " +
             "rotations to the cross-blocks, and optionally shrink them.",
         },

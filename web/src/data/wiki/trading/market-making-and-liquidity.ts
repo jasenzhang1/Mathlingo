@@ -37,7 +37,7 @@ export const marketMakingAndLiquidityWiki: WikiArticle = {
           kind: "list",
           items: [
             "**Participation costs** reduce the number of market makers and so raise the discount.",
-            "**Per-share fees** are mostly borne by the liquidity trader: $S_1$ falls by an extra $\\frac{2n}{n + 1}\\eta$.",
+            "**Per-share fees** are mostly borne by the liquidity trader: with a fee of $\\eta$ per share, $S_1$ falls by an extra $\\frac{2n}{n + 1}\\eta$.",
             "**Price impact** $\\lambda$ measures how far prices move per share traded.",
             "**Autocovariance of price changes** is $-\\lambda^2\\text{Var}(q)$: temporary discounts reverse, so illiquid markets show negative autocorrelation.",
           ],

@@ -44,7 +44,7 @@ export const performanceMetricsWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\text{SE}\\left(\\widehat{\\text{SR}}\\right) \\approx \\sqrt{\\frac{1 + \\text{SR}^{2}/2}{T}}",
-          caption: "Lo (2002), i.i.d. returns: the $1$ is from estimating the mean, $\\frac{\\text{SR}^{2}}{2}$ from estimating the volatility",
+          caption: "Lo (2002), i.i.d. returns, with $\\text{SR}$ and $T$ both measured in the sampling period: the $1$ is from estimating the mean, $\\frac{\\text{SR}^{2}}{2}$ from estimating the volatility",
         },
         {
           kind: "example",
@@ -54,7 +54,7 @@ export const performanceMetricsWiki: WikiArticle = {
             "$\\text{SE} \\approx \\sqrt{\\frac{1 + 2}{3}} = 1$.",
             "The estimate is one standard error above $1$.",
           ],
-          answer: "Weak evidence — before even accounting for survivorship (you only see the managers who did well). Distinguishing a Sharpe of $1$ from $0.5$ at two standard errors takes about $16$ years.",
+          answer: "Weak evidence — before even accounting for survivorship (you only see the managers who did well). Even with the simpler $\\text{SE} \\approx \\frac{1}{\\sqrt{T}}$, distinguishing a Sharpe of $1$ from $0.5$ at two standard errors takes about $16$ years.",
         },
       ],
     },

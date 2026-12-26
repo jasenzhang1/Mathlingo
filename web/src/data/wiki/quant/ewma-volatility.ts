@@ -84,8 +84,8 @@ export const ewmaVolatilityWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "**Mean reversion.** Let $x_{t+1} = x_t - \\kappa(x_t - \\mu) + \\eta_{t+1}$, stationary with standard deviation " +
-            "$\\frac{\\sigma_\\eta}{\\sqrt{2\\kappa - \\kappa^{2}}}$. The optimal filter is still an EWMA (of deviations from " +
+            "**Mean reversion.** Let $x_{t+1} = x_t - a(x_t - \\mu) + \\eta_{t+1}$, stationary with standard deviation " +
+            "$\\frac{\\sigma_\\eta}{\\sqrt{2a - a^{2}}}$. The optimal filter is still an EWMA (of deviations from " +
             "$\\mu$), but with a **smaller** gain: a concentrated variance makes old data more informative. With " +
             "$\\sigma_\\epsilon^{2} = 81\\sigma_\\eta^{2}$, the gain falls from $0.105$ (random walk) to $0.071$ at AR " +
             "coefficient $0.95$ and $0.051$ at $0.9$.",

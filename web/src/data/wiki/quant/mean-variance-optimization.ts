@@ -5,7 +5,7 @@ export const meanVarianceOptimizationWiki: WikiArticle = {
 
   summary:
     "Given expected returns $\\boldsymbol{\\alpha}$ and a covariance $\\boldsymbol{\\Omega}$ from a factor model, " +
-    "mean-variance optimization turns them into a portfolio: maximize expected PnL subject to a volatility budget. The " +
+    "mean-variance optimization turns them into a portfolio (assuming a positive definite covariance matrix): maximize expected PnL subject to a volatility budget. The " +
     "answer is strikingly simple — $\\mathbf{w} \\propto \\boldsymbol{\\Omega}^{-1}\\boldsymbol{\\alpha}$, with Sharpe ratio " +
     "$\\sqrt{\\boldsymbol{\\alpha}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{\\alpha}}$ — and almost everything in " +
     "portfolio construction is a variation on it. It rests on Lagrange Multipliers and Positive Definite Matrices.",
@@ -21,7 +21,7 @@ export const meanVarianceOptimizationWiki: WikiArticle = {
             "$V'(W_0)\\,\\boldsymbol{\\alpha}^{\\top}\\mathbf{w} + \\frac{V''(W_0)}{2}\\,\\mathbf{w}^{\\top}\\boldsymbol{\\Omega}\\mathbf{w}$ " +
             "— a trade-off between mean and variance with risk aversion $\\lambda = -\\frac{V''}{V'}$. Exponential utility " +
             "has constant $\\lambda$; log utility has $\\lambda = \\frac{1}{W_0}$, so positions grow with wealth. Conversely, " +
-            "choosing on mean and variance alone implies quadratic utility, which is unsatisfying globally but fine as a " +
+            "choosing on mean and variance alone, whatever the return distribution, implies quadratic utility, which is unsatisfying globally but fine as a " +
             "local approximation — and higher moments can't be estimated well anyway.",
         },
         {
@@ -48,7 +48,7 @@ export const meanVarianceOptimizationWiki: WikiArticle = {
           items: [
             "**Scale-free in alpha**: doubling every alpha gives the same portfolio. With a good risk model and accurate relative alphas, miscalibrating their overall size is not catastrophic.",
             "**Equivalent forms**: maximize $\\boldsymbol{\\alpha}^{\\top}\\mathbf{w} - \\frac{\\lambda}{2}\\mathbf{w}^{\\top}\\boldsymbol{\\Omega}\\mathbf{w}$ (solution $\\frac{1}{\\lambda}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{\\alpha}$, matching the budget when $\\lambda = \\frac{\\text{SR}^{*}}{\\sigma}$), or minimize variance subject to a return target. A penalty equal to a constraint's shadow price reproduces the constrained solution.",
-            "**Maximizing Sharpe directly** is ill-posed: $\\text{SR}(t\\mathbf{w}) = \\text{SR}(\\mathbf{w})$, so the size must be pinned by a budget.",
+            "**Maximizing Sharpe directly** is ill-posed: $\\text{SR}(t\\mathbf{w}) = \\text{SR}(\\mathbf{w})$ for every $t > 0$, so the size must be pinned by a budget.",
           ],
         },
         {

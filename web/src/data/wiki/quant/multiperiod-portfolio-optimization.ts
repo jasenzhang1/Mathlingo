@@ -45,7 +45,7 @@ export const multiperiodPortfolioOptimizationWiki: WikiArticle = {
         {
           kind: "example",
           title: "Liquidating with no alpha",
-          problem: "A position $x(0) = 100$, $\\kappa\\sigma^{2} = 0.0008$, cost coefficient $c = 0.08$, no forecast.",
+          problem: "A position $x(0) = 100$, $\\kappa\\sigma^{2} = 0.0008$, cost coefficient $c = 0.08$, no forecast. Costs are $\\int c\\dot{x}^{2}\\,dt$ and $\\int \\kappa\\sigma^{2}x^{2}\\,dt$, dropping the common factor $\\frac{1}{2}$ of the model.",
           steps: [
             "Optimal path: $x(t) = e^{-\\gamma t}x(0)$ with $\\gamma = \\sqrt{\\frac{\\kappa\\sigma^{2}}{c}} = 0.1$ per day — a half-life of $6.9$ days.",
             "Trading cost $\\frac{c\\gamma x(0)^{2}}{2} = 40$; risk cost $\\frac{\\kappa\\sigma^{2}x(0)^{2}}{2\\gamma} = 40$.",

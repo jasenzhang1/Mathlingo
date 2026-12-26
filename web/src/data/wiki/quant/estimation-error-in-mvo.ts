@@ -18,7 +18,7 @@ export const estimationErrorInMvoWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\text{SRE} = \\frac{\\text{SR}(\\hat{\\boldsymbol{\\alpha}}, \\hat{\\boldsymbol{\\Omega}})}{\\text{SR}(\\boldsymbol{\\alpha}, \\boldsymbol{\\Omega})} = \\frac{\\mathbf{a}^{\\top}\\mathbf{b}}{\\|\\mathbf{a}\\|\\|\\mathbf{b}\\|}, \\qquad \\mathbf{a} = \\boldsymbol{\\Omega}^{-1/2}\\boldsymbol{\\alpha}, \\ \\mathbf{b} = \\boldsymbol{\\Omega}^{1/2}\\hat{\\boldsymbol{\\Omega}}^{-1}\\hat{\\boldsymbol{\\alpha}}",
-          caption: "By Cauchy–Schwarz, $\\text{SRE} \\le 1$, with equality only when the two whitened vectors are collinear",
+          caption: "By Cauchy–Schwarz, $\\text{SRE} \\le 1$, with equality only when the two whitened vectors point in the same direction",
         },
         {
           kind: "example",
@@ -99,7 +99,7 @@ export const estimationErrorInMvoWiki: WikiArticle = {
           kind: "prose",
           text:
             "Let $V(r)$ be the smallest volatility achievable under the constraints with return on GMV at least $r$. $V$ is " +
-            "increasing and convex, so the Sharpe ratio $\\frac{r}{V(r)}$ is non-increasing: higher return per dollar of GMV, " +
+            "increasing and convex, so beyond the maximum-Sharpe point the ratio $\\frac{r}{V(r)}$ is non-increasing: higher return per dollar of GMV, " +
             "or more absolute PnL, costs risk-adjusted performance. The MVO portfolio may have the best Sharpe but a low " +
             "return on GMV; a constrained version can earn more at a lower Sharpe. Which point to choose is a business " +
             "decision.",

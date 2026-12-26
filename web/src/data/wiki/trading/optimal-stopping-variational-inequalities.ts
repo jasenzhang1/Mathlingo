@@ -32,7 +32,7 @@ export const optimalStoppingVariationalInequalitiesWiki: WikiArticle = {
           kind: "example",
           title: "A two-period American put",
           problem: "$S_0 = 100$, up factor $1.2$, down $0.8$, risk-neutral up probability $0.5$, no discounting, strike $110$.",
-          answer: "The value is $18.5$, with exercise optimal at the down node.",
+          answer: "The value is $18.5$, with the holder indifferent between exercising and continuing at the down node.",
           steps: [
             "At $t = 2$ the payoffs are $0$, $14$ and $46$ at $144$, $96$ and $64$.",
             "At $t = 1$, up ($120$): continue $7$ versus exercise $0$, so $7$; down ($80$): continue $30$ versus exercise $30$, so $30$.",

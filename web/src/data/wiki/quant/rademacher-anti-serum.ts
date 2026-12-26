@@ -84,7 +84,7 @@ export const rademacherAntiSerumWiki: WikiArticle = {
             "$\\sqrt{\\frac{2\\log(2 \\times 10^{8})}{2{,}500}} = 0.124$.",
             "Total $\\approx 0.32$ per day, or about $5$ annualised (multiply by $\\sqrt{252}$).",
           ],
-          answer: "A loose bound — Lo's standard error for a single strategy with Sharpe $3$ is about $1.7$ at a comparable confidence — but one that holds uniformly over a million selections.",
+          answer: "A loose bound — Lo's standard error for a single strategy with Sharpe $3$ is about $0.32$, a $99\\%$ half-width of about $0.8$ — but one that holds uniformly over a million selections.",
         },
       ],
     },

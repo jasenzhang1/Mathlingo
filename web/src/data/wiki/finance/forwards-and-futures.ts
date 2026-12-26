@@ -52,7 +52,7 @@ export const forwardsAndFuturesWiki: WikiArticle = {
             ["No income", "$S_0 e^{rT}$", "Pure cost of financing"],
             ["Known cash income, PV $I$", "$(S_0 - I)\\,e^{rT}$", "Holder of the asset receives the income; forward holder does not"],
             ["Continuous yield $q$ (index, currency)", "$S_0 e^{(r - q)T}$", "For a currency, $q$ is the foreign interest rate"],
-            ["Commodity with storage cost $u$", "$S_0 e^{(r + u)T}$", "Holding the physical asset costs money (upper bound if there is a convenience yield)"],
+            ["Commodity with storage cost $u$", "$S_0 e^{(r + u)T}$", "Holding the physical asset costs money (upper bound if there is a convenience yield, the benefit of having the physical asset at hand)"],
           ],
         },
         {

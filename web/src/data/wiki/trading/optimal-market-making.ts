@@ -21,7 +21,7 @@ export const optimalMarketMakingWiki: WikiArticle = {
         {
           kind: "example",
           title: "Skewed quotes",
-          problem: "With $\\kappa = 100$ per dollar, $h(q - 1) - h(q) = 0.3$ cents and $h(q + 1) - h(q) = -0.4$ cents, and $\\lambda = 1$ per second each side:",
+          problem: "With $\\kappa = 100$ per dollar, $h(q - 1) - h(q) = 0.3$ cents and $h(q + 1) - h(q) = -0.4$ cents, $\\lambda = 1$ per second each side, and positive inventory $q$:",
           answer: "Her inventory reverts toward zero.",
           steps: [
             "Sell depth $1 - 0.3 = 0.7$ cents; buy depth $1 + 0.4 = 1.4$ cents.",

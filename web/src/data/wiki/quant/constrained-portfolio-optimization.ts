@@ -84,7 +84,7 @@ export const constrainedPortfolioOptimizationWiki: WikiArticle = {
             ["Uncertain alpha", "$\\boldsymbol{\\alpha} \\sim \\mathcal{N}(\\hat{\\boldsymbol{\\alpha}}, \\tau^{2}\\mathbf{I})$", "Covariance $\\boldsymbol{\\Omega} + \\tau^{2}\\mathbf{I}$ (ridge)"],
             ["Robust alpha", "$\\|\\boldsymbol{\\alpha} - \\hat{\\boldsymbol{\\alpha}}\\| \\le d$, worst case", "$-d\\|\\mathbf{w}\\|$"],
             ["Robust factor", "A missing factor of volatility $\\nu$, orthogonal to $\\mathbf{B}$", "$\\nu^{2}\\|\\mathbf{w}_\\perp\\|^{2}$"],
-            ["Robust correlations", "$|\\rho_{ij} - \\hat{\\rho}_{ij}| \\le d$", "$d^{2}\\left(\\sum_i|w_i|\\sigma_i\\right)^{2}$ (squared $L_1$)"],
+            ["Robust correlations", "$|\\rho_{ij} - \\hat{\\rho}_{ij}| \\le d$", "$d\\sum_{i \\ne j}|w_i||w_j|\\sigma_i\\sigma_j$ (an $L_1$-type penalty)"],
             ["Robust covariance", "Frobenius error $\\le d$", "$d\\|\\mathbf{w}\\|^{2}$"],
           ],
         },

@@ -54,7 +54,7 @@ export const eigenvalueShrinkageWiki: WikiArticle = {
           items: [
             "**The loss matters.** Donoho, Gavish and Johnstone derive optimal shrinkers for many losses; for an optimizer, the loss on the precision matrix is the relevant one, and bulk eigenvalues should be set to the noise level.",
             "**Heavy tails change the picture.** In Paleologo's simulations with $t_5$ returns, the offset rule fails and scaling all factor eigenvalues by a common factor works better; a fitted linear rule $\\tilde{\\lambda} = a\\hat{\\lambda} + b$ covers both.",
-            "**Frobenius (Ledoit–Wolf) shrinkage is not recommended here**: it assumes $n$ fixed with $T \\to \\infty$, restricts the estimate to a blend of the sample matrix and the identity, and doesn't match the optimal spike shrinkage.",
+            "**Frobenius (Ledoit–Wolf) shrinkage is not recommended here**: it targets a Frobenius loss rather than portfolio risk, restricts the estimate to a blend of the sample matrix and the identity, and doesn't match the optimal spike shrinkage.",
           ],
         },
       ],

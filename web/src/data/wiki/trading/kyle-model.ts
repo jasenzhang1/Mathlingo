@@ -12,7 +12,7 @@ export const kyleModelWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "x^{*} = \\beta(v - \\mu),\\quad S = \\mu + \\lambda(x + u),\\quad \\lambda = \\frac{\\sigma_v}{2\\sigma_u},\\quad \\beta = \\frac{\\sigma_u}{\\sigma_v}",
-          caption: "$v \\sim \\mathcal{N}(\\mu, \\sigma_v^2)$ is the value, $u \\sim \\mathcal{N}(0, \\sigma_u^2)$ the noise traders’ net order.",
+          caption: "$v \\sim \\mathcal{N}(\\mu, \\sigma_v^2)$ is the value, $u \\sim \\mathcal{N}(0, \\sigma_u^2)$, independent of $v$, the noise traders’ net order.",
         },
         {
           kind: "prose",

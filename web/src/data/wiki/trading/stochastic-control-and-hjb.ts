@@ -32,7 +32,7 @@ export const stochasticControlAndHjbWiki: WikiArticle = {
           kind: "example",
           title: "Exponential utility",
           problem: "Wealth $X$ is invested in a stock with drift $\\mu$, volatility $\\sigma$ and a bank account at rate $r$; utility is $-e^{-\\gamma X_T}$.",
-          answer: "With $\\mu - r = 0.08$, $\\sigma = 0.2$ and $\\gamma = 10^{-4}$ (and $r = 0$), she invests \\$20{,}000 regardless of her wealth; with CRRA utility the fraction $(\\mu - r)/(\\gamma\\sigma^2)$ of wealth is fixed instead.",
+          answer: "With $\\mu - r = 0.08$, $\\sigma = 0.2$ and $\\gamma = 10^{-4}$ (and $r = 0$), she invests \\$20{,}000 regardless of her wealth; with CRRA utility and relative risk aversion $\\gamma_R$, the fraction $(\\mu - r)/(\\gamma_R\\sigma^2)$ of wealth is fixed instead.",
           steps: [
             "The HJB is quadratic in the dollar investment $\\pi$: maximising gives $\\pi^{*} = -\\frac{(\\mu - r)\\partial_x H}{\\sigma^2\\partial_{xx}H}$.",
             "The ansatz $H = -\\exp\\{-\\gamma xe^{r(T - t)} - \\beta(t)\\}$ removes $S$ and wealth from the problem.",

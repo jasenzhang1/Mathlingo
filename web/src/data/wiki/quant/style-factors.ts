@@ -66,7 +66,7 @@ export const styleFactorsWiki: WikiArticle = {
           items: [
             "**Risk**: stocks with similar loadings co-move, so leaving a style out leaves correlated residuals and understated risk.",
             "**Exposure control**: a stock picker can measure, hedge and attribute unintended style tilts.",
-            "**Premia**: “smart beta” products sell factor exposure itself — spanned alpha, with its factor risk.",
+            "**Premia**: “smart beta” products sell factor exposure itself — spanned alpha (return that factor exposures explain), with its factor risk.",
             "**Diversification**: value and momentum are negatively correlated. Two factors with Sharpe $0.4$ and correlation $-0.5$ combine to Sharpe $\\frac{0.8}{\\sqrt{2 - 1}} = 0.8$; three uncorrelated ones to $0.4\\sqrt{3} \\approx 0.69$.",
           ],
         },

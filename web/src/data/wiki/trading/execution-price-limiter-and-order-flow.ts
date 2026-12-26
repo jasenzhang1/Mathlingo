@@ -11,7 +11,7 @@ export const executionPriceLimiterAndOrderFlowWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "The agent stops when she reaches her target, when time runs out, or when the midprice hits the cap $\\bar{S}$; in the last two cases she buys the remainder at $S + \\alpha Y$ per share. Ignoring permanent impact, the value separates as $y^2h(t, S)$, and $h$ solves a Fisher-type PDE in $(t, S)$ with $h = \\alpha$ on the cap.",
+          text: "The agent stops when she reaches her target, when time runs out, or when the midprice hits the cap $\\bar{S}$; in the last two cases she buys the remaining $Y$ shares at $S + \\alpha Y$ per share, where $\\alpha$ is the penalty coefficient. Ignoring permanent impact, the value separates as $y^2h(t, S)$, and $h$ solves a Fisher-type PDE in $(t, S)$ with $h = \\alpha$ on the cap.",
         },
         {
           kind: "list",
@@ -34,7 +34,7 @@ export const executionPriceLimiterAndOrderFlowWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\nu^{*}_t = \\nu^{\\text{AC}}_t - \\frac{b}{2k}\\int_t^T\\frac{\\sinh(\\gamma(T - u))}{\\sinh(\\gamma(T - t))}\\mathbb{E}_t[\\mu_u]\\,du",
-          caption: "With full liquidation, the speed is the AC speed adjusted by a weighted average of expected future net flow.",
+          caption: "With full liquidation, the speed is the AC speed adjusted by a weighted average of expected future net flow. Here $\\gamma = \\sqrt{\\phi/k}$, with running penalty $\\phi$ and temporary impact $k$.",
         },
         {
           kind: "example",

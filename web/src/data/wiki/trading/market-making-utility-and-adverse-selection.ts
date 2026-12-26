@@ -37,7 +37,7 @@ export const marketMakingUtilityAndAdverseSelectionWiki: WikiArticle = {
           answer: "Toxicity must be priced into the quotes, exactly as Glosten–Milgrom predicts.",
           steps: [
             "Her expected marked-to-market P&L per fill is $1 - 1.4 = -0.4$ cents.",
-            "Posting at $1/\\kappa + \\varepsilon = 1 + 0.4 = 1.4$ cents restores break-even per fill, before the inventory term.",
+            "Posting at $\\varepsilon = 1.4$ cents breaks even per fill; the optimal depth $1/\\kappa + \\varepsilon = 2.4$ cents earns $1$ cent per fill, before the inventory term.",
           ],
         },
         {

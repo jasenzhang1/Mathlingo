@@ -10,12 +10,14 @@ not measurements. Nothing was posted to the live site.
 | Course | Lessons | Questions | Average level, before → after | Levels corrected | Repaired | Retired | New | Wiki fixes |
 |---|---|---|---|---|---|---|---|---|
 | Statistics | 49 | 2,370 | 5.7 → 3.9 | 1,279 | 167 | 275 | 98 | 29 |
+| Quantitative Finance | 73 | 2,920 | 5.6 → 3.4 | 1,755 | 161 | 172 | 143 | 44 |
+| **Total** | 122 | 5,290 | | 3,034 | 328 | 447 | 241 | 73 |
 
-“Repaired” includes 48 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
+“Repaired” includes 94 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
 looked like absolute tolerances entered by mistake; they were converted and capped at 2% (5% where the question asks for an estimate).
 
-Every lesson keeps at least 36 counted questions. In each course the three raters were within one level of each other
-on 90–90% of questions.
+Every lesson keeps at least 29 counted questions. In each course the three raters were within one level of each other
+on 90–91% of questions.
 
 The rules:
 

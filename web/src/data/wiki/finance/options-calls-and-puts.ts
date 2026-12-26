@@ -81,8 +81,9 @@ export const optionsCallsAndPutsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Intrinsic value is what exercising right now would be worth. Time value is the extra the market " +
-            "pays for the chance that things improve before expiry. It is largest for at-the-money options " +
+            "Intrinsic value is what exercising right now would be worth. Time value is the price minus intrinsic " +
+            "value. It is usually positive, because things may improve before expiry, but it can be negative for a " +
+            "deep in-the-money European put. It is largest for at-the-money options " +
             "with a long time left and in a volatile stock, and it decays to zero at expiry. A call at $\\$7$ " +
             "with $K = \\$50$ on a $\\$55$ stock has $\\$5$ of intrinsic value and $\\$2$ of time value.",
         },

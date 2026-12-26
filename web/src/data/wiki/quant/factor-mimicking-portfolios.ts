@@ -19,7 +19,7 @@ export const factorMimickingPortfoliosWiki: WikiArticle = {
           text:
             "Stocks' betas to the hedge instrument are estimated as $\\hat{\\boldsymbol{\\beta}} = \\boldsymbol{\\beta} + " +
             "\\boldsymbol{\\eta}$, with error covariance $\\boldsymbol{\\Sigma}$ (from standard errors). Hedging the full " +
-            "estimated exposure, $x_h = -\\hat{\\boldsymbol{\\beta}}^{\\top}\\mathbf{w}$, gives expected variance",
+            "estimated exposure, $x_h = -\\hat{\\boldsymbol{\\beta}}^{\\top}\\mathbf{w}$, gives expected variance (asset covariance $\\boldsymbol{\\Omega}$, hedge variance $\\sigma_h^{2}$)",
         },
         {
           kind: "formula",

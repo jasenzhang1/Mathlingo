@@ -70,7 +70,7 @@ export const evaluatingRiskModelsWiki: WikiArticle = {
             "Model A: $w_1 = \\frac{1/0.04}{1/0.04 + 1/0.09} = 0.692$; realized variance $\\frac{1}{25 + 11.1} = 0.0277$.",
             "Model B: equal weights; realized variance $0.25(0.04) + 0.25(0.09) = 0.0325$.",
           ],
-          answer: "B's portfolio is $17\\%$ riskier than necessary — the test ranks A above B.",
+          answer: "B's portfolio has $17\\%$ more variance than necessary — the test ranks A above B.",
         },
         {
           kind: "formula",
@@ -81,7 +81,7 @@ export const evaluatingRiskModelsWiki: WikiArticle = {
           kind: "prose",
           text:
             "Small dispersion means $\\hat{\\boldsymbol{\\Omega}}^{-1/2}$ whitens returns well — the quantity that also " +
-            "controls the Sharpe loss from risk-model error later in the course. The test ignores an overall scale factor, " +
+            "controls the Sharpe loss from risk-model error later in the course. Dividing the dispersion by the mean of $\\frac{d_t^{2}}{n}$ removes an overall scale factor, " +
             "which the volatility tests cover.",
         },
       ],

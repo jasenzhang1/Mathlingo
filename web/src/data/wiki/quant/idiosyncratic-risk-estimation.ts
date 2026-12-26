@@ -71,7 +71,7 @@ export const idiosyncraticRiskEstimationWiki: WikiArticle = {
             "True variance: $2\\sigma^{2}(1 - \\rho) = 2(0.04)(0.02) = 0.0016$, volatility $4\\%$.",
             "Diagonal model: $2\\sigma^{2} = 0.08$, volatility $28\\%$.",
           ],
-          answer: "Risk overstated sevenfold. Five clustered stocks held long with residual correlation $0.5$ show the opposite error: the true variance is three times the diagonal model's.",
+          answer: "Volatility overstated sevenfold (variance fiftyfold). Five clustered stocks held long with residual correlation $0.5$ show the opposite error: the true variance is three times the diagonal model's.",
         },
       ],
     },

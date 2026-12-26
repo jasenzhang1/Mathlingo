@@ -86,7 +86,7 @@ export const marketImpactWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Gross alpha PnL grows linearly with size, $aQ$; square-root impact costs grow like $kQ^{3/2}$. Net PnL peaks at " +
+            "Gross alpha PnL grows linearly with size, $aQ$; square-root impact costs grow like $kQ^{3/2}$, with $k = \\frac{Y\\sigma}{\\sqrt{V}}$. Net PnL peaks at " +
             "$Q^{*} = \\left(\\frac{2a}{3k}\\right)^{2}$, where a third of gross alpha is kept and two thirds go to impact. " +
             "Halving the alpha quarters the optimal size. Slow, low-turnover signals support far more capital than fast ones.",
         },

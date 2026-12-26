@@ -97,7 +97,7 @@ export const backtestingProtocolWiki: WikiArticle = {
             "The expected maximum of $1{,}000$ independent standard normals is about $3.24$.",
             "Best estimate $\\approx 3.24 \\times 0.45 \\approx 1.46$.",
           ],
-          answer: "A Sharpe of nearly $1.5$ from pure noise. A real winner must clear that bar — the problem the Rademacher Anti-Serum solves while also accounting for correlation between strategies.",
+          answer: "A Sharpe of nearly $1.5$ from pure noise. A real winner must clear that bar — the problem the Rademacher Anti-Serum (a haircut on backtested Sharpe ratios, covered in the next lesson) addresses while also accounting for correlation between strategies.",
         },
         {
           kind: "callout",

@@ -27,7 +27,7 @@ export const hftDataAndReturnsWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Returns computed from the microprice avoid bid–ask bounce; for AAPL a one-bp move is about $4.5$ cents and one tick is $0.22$ bps.",
+            "Returns computed from the microprice (the average of the best bid and ask, each weighted by the queue size on the other side) avoid bid–ask bounce; for AAPL a one-bp move is about $4.5$ cents and one tick is $0.22$ bps.",
             "About $33\\%$ of one-second returns are exactly zero, so continuous models fit poorly at this scale.",
             "Tails follow a power law, $\\Pr(X > x) \\propto x^{-(\\alpha - 1)}$ with $\\hat{\\alpha} \\approx 3.35$, far heavier than Normal.",
             "The first-lag autocorrelation is significantly negative, a short-horizon mean-reversion that Roll’s bid–ask-bounce model also produces in trade prices.",

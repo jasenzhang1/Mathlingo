@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const optimalExecutionContinuousTradingWiki: WikiArticle = {
   conceptId: "optimal-execution-continuous-trading",
 
-  summary: "A trader who must sell a large block faces a trade-off: selling fast walks the book (temporary impact) and pushes the price down (permanent impact), while selling slowly leaves her exposed to price moves. Posed as a control problem with linear impacts and quadratic penalties, it has a closed-form solution. Without urgency the answer is TWAP; with a running inventory penalty it is the Almgren–Chriss schedule, which front-loads trading along a sinh curve governed by the urgency $\\gamma = \\sqrt{\\phi/k}$.",
+  summary: "A trader who must sell a large block faces a trade-off: selling fast walks the book (temporary impact) and pushes the price down (permanent impact), while selling slowly leaves her exposed to price moves. Posed as a control problem with linear impacts and quadratic penalties, it has a closed-form solution. Without urgency and with full liquidation forced, the answer is TWAP; with a running inventory penalty it is the Almgren–Chriss schedule, which front-loads trading along a sinh curve governed by the urgency $\\gamma = \\sqrt{\\phi/k}$.",
 
   sections: [
     {
@@ -21,7 +21,7 @@ export const optimalExecutionContinuousTradingWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "With the ansatz $H = x + qS + h_2(t)q^2$ the HJB reduces to a Riccati ODE for $h_2$, and the optimal speed is $\\nu^{*} = -\\frac{1}{k}(h_2 + \\tfrac{b}{2})\\cdot 2q$-type feedback, linear in remaining inventory.",
+          text: "With the ansatz $H = x + qS + h_2(t)q^2$ the HJB reduces to a Riccati ODE for $h_2$, and the optimal speed is $\\nu^{*} = -\\frac{1}{k}(h_2 + \\tfrac{b}{2})\\,q$, linear in remaining inventory.",
         },
       ],
     },
