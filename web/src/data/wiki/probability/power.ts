@@ -89,7 +89,7 @@ export const power: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "The *power function* $\\beta(\\theta) = P(\\text{reject} \\mid \\theta)$ treats power as a function of the whole parameter space. It equals $\\alpha$ at the null value and rises away from it. Comparing tests means comparing their power functions, and the Neyman–Pearson lemma identifies the likelihood ratio test as the most powerful one for a simple hypothesis against a simple alternative at a given $\\alpha$.",
+          text: "The *power function* $\\pi(\\theta) = P(\\text{reject} \\mid \\theta)$ treats power as a function of the whole parameter space. It equals $\\alpha$ at the null value and rises away from it. Comparing tests means comparing their power functions, and the Neyman–Pearson lemma identifies the likelihood ratio test as the most powerful one for a simple hypothesis against a simple alternative at a given $\\alpha$.",
         },
         {
           kind: "callout",

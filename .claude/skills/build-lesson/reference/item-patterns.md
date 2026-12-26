@@ -63,6 +63,14 @@ num(m(XX, "apply-sqrt", "apply", 3, 25, "… Give $4$ decimal places."), 1.4167)
 
 Integers or short decimals need no rounding instruction; anything with more than 2 decimals must say "Give $N$ decimal places." with a key of exactly N decimals.
 
+## Faults to avoid in every format
+
+These came up most often in the linear algebra and probability reviews:
+
+- **The stem stands alone.** Students see one question at a time: no “same model”, “as above”, item labels (A3, E1) or lesson ids.
+- **The stem never contains the answer**, not even in a `[check: …]` note.
+- **`tolerance` is relative**, so `0.01` means 1%. A tolerance of `0.5` accepts anything within half of the key.
+
 ## Short answer (rubric-graded)
 
 **A rubric marks only what the stem asks for, and accepts any correct argument.** If an element needs

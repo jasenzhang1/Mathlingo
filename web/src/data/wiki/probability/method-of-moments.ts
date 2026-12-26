@@ -37,7 +37,7 @@ export const methodOfMoments: WikiArticle = {
           kind: "example",
           title: "Two parameters, two moments",
           problem:
-            "Estimate $\\alpha$ and $\\beta$ for a Gamma$(\\alpha, \\beta)$ distribution, which has mean $\\alpha\\beta$ and variance $\\alpha\\beta^{2}$.",
+            "Estimate $\\alpha$ and $\\beta$ for a Gamma$(\\alpha, \\beta)$ distribution with shape $\\alpha$ and scale $\\beta$, which has mean $\\alpha\\beta$ and variance $\\alpha\\beta^{2}$. (If $\\beta$ is a rate, the mean is $\\alpha/\\beta$.)",
           steps: [
             "First moment: $\\alpha\\beta = \\bar{X}$.",
             "Second central moment: $\\alpha\\beta^{2} = \\hat{\\sigma}^{2}$, the sample variance.",

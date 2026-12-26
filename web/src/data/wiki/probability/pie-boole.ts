@@ -41,7 +41,7 @@ export const pieBoole: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Equality holds exactly when the events are pairwise disjoint, since then there is nothing to correct for. The more the events overlap, the looser the bound becomes — and once the right-hand side exceeds 1 the statement is true but empty.",
+          text: "Equality holds exactly when every pairwise intersection has probability zero (for instance, when the events are disjoint), since then there is nothing to correct for. The more the events overlap, the looser the bound becomes — and once the right-hand side exceeds 1 the statement is true but empty.",
         },
         {
           kind: "callout",

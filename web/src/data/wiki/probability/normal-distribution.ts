@@ -79,7 +79,7 @@ export const normalDistribution: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "The CLT is about sums, not about data",
-          text: "It says the *sampling distribution of an average* becomes normal, regardless of the distribution being averaged. It does not say your data are normal, and it does not make them so. Heights are roughly normal because many small genetic and environmental contributions add up; incomes are not, because they compound multiplicatively rather than adding — which produces a log-normal shape instead.",
+          text: "It says the *sampling distribution of an average* becomes normal, whatever the distribution being averaged, provided its variance is finite. It does not say your data are normal, and it does not make them so. Heights are roughly normal because many small genetic and environmental contributions add up; incomes are not, because they compound multiplicatively rather than adding — which produces a log-normal shape instead.",
         },
         {
           kind: "prose",
@@ -99,7 +99,7 @@ export const normalDistribution: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Thin tails understate extreme events",
-          text: "A $5\\sigma$ event has normal probability about $3 \\times 10^{-7}$ — roughly once in 7,000 years of daily observations. Financial returns produce such moves far more often, because volatility clusters and shocks are not independent. Assuming normality in the tails is not a small approximation error; it can understate catastrophic risk by orders of magnitude. Heavier-tailed alternatives such as the $t$ distribution exist for this reason.",
+          text: "A move beyond $\\pm 5\\sigma$ has normal probability about $6 \\times 10^{-7}$ — roughly once in 7,000 years of trading days. Financial returns produce such moves far more often, because volatility clusters and shocks are not independent. Assuming normality in the tails is not a small approximation error; it can understate catastrophic risk by orders of magnitude. Heavier-tailed alternatives such as the $t$ distribution exist for this reason.",
         },
         {
           kind: "list",

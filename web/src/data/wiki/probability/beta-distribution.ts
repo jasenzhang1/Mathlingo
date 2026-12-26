@@ -33,7 +33,7 @@ export const betaDistribution: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "The parameters count pseudo-observations",
-          text: "Read $\\alpha$ as a number of prior successes and $\\beta$ as prior failures. Then the mean $\\alpha/(\\alpha+\\beta)$ is just the implied success rate, and $\\alpha + \\beta$ is the effective sample size of the prior — how much data it is worth. Beta$(1,1)$ is one imaginary success and one failure, which is genuinely uninformative; Beta$(50,50)$ asserts a fair coin about as firmly as 100 real flips would.",
+          text: "Read $\\alpha$ as a number of prior successes and $\\beta$ as prior failures. Then the mean $\\alpha/(\\alpha+\\beta)$ is just the implied success rate, and $\\alpha + \\beta$ is the effective sample size of the prior — how much data it is worth. Beta$(1,1)$ is one imaginary success and one failure, which is a weak, flat prior; Beta$(50,50)$ asserts a fair coin about as firmly as 100 real flips would.",
         },
       ],
     },

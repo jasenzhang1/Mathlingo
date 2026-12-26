@@ -108,8 +108,8 @@ export const modesOfConvergence: WikiArticle = {
           ordered: false,
           items: [
             "**Slutsky's theorem.** If $X_n \\xrightarrow{d} X$ and $Y_n \\xrightarrow{P} c$ for a constant $c$, then $X_n + Y_n \\xrightarrow{d} X + c$ and $X_nY_n \\xrightarrow{d} cX$. This is what licenses replacing $\\sigma$ by a consistent estimate $s$ inside a CLT statement — the workhorse behind every $t$-based confidence interval.",
-            "**Continuous mapping theorem.** Convergence in any of these modes is preserved by continuous functions: $X_n \\to X$ implies $g(X_n) \\to g(X)$.",
-            "**Borel–Cantelli.** If $\\sum_n P(|X_n - X| > \\varepsilon) < \\infty$ then convergence is almost sure — the standard route for upgrading from in-probability.",
+            "**Continuous mapping theorem.** Almost sure, in-probability and in-distribution convergence are preserved by continuous functions ($L^p$ convergence need not be): $X_n \\to X$ implies $g(X_n) \\to g(X)$.",
+            "**Borel–Cantelli.** If $\\sum_n P(|X_n - X| > \\varepsilon) < \\infty$ for every $\\varepsilon > 0$, then convergence is almost sure — the standard route for upgrading from in-probability.",
             "**Delta method.** Combines the CLT with a Taylor expansion to get the limiting distribution of $g(\\hat{\\theta}_n)$ from that of $\\hat{\\theta}_n$.",
           ],
         },

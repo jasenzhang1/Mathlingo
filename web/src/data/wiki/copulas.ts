@@ -160,8 +160,8 @@ export const archimedeanCopulasWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Clayton suits variables that crash together (joint losses); Gumbel suits joint extremes on the upside (floods at " +
-            "neighbouring rivers); Frank is symmetric with light tails and, unlike the other two, allows negative dependence.",
+            "Clayton suits returns that crash together (joint low values); Gumbel suits joint extremes on the upside (floods at " +
+            "neighbouring rivers); Frank is symmetric with light tails and, unlike Gumbel and the $\\theta > 0$ Clayton used here, allows negative dependence.",
         },
       ],
     },
@@ -214,7 +214,7 @@ export const copulaRankCorrelationWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Both equal $1$ for $M$, $-1$ for $W$ and $0$ for $\\Pi$ — but zero rank correlation does not imply independence.",
+            "Both equal $1$ for the comonotone copula $M(u, v) = \\min(u, v)$, $-1$ for the countermonotone copula $W(u, v) = \\max(u + v - 1, 0)$ and $0$ for the independence copula $\\Pi(u, v) = uv$ — but zero rank correlation does not imply independence.",
             "Sample $\\tau$: (concordant pairs $-$ discordant pairs)$/\\binom{n}{2}$. Sample $\\rho_S$: Pearson correlation of the ranks.",
             "Both are unchanged by strictly increasing transformations of either variable.",
           ],
@@ -289,7 +289,7 @@ export const tailDependenceWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Asymptotic independence isn't independence",
-          text: "A Gaussian copula with $\\rho = 0.9$ has $\\lambda_U = 0$, yet at any finite threshold joint exceedances are much more common than under independence. They just become rare relative to single exceedances in the limit. Finite-threshold measures (or the coefficient $\\bar{\\chi}$) capture this.",
+          text: "A Gaussian copula with $\\rho = 0.9$ has $\\lambda_U = 0$, yet at any finite threshold joint exceedances are much more common than under independence. They just become rare relative to single exceedances in the limit. Finite-threshold measures capture this, as does $\\bar{\\chi} = \\lim_{u \\to 1} \\frac{2\\log P(U > u)}{\\log P(U > u, V > u)} - 1$, which equals $\\rho$ for a Gaussian copula.",
         },
       ],
     },
@@ -313,7 +313,7 @@ export const copulaEstimationWiki: WikiArticle = {
           kind: "definitions",
           items: [
             { term: "Pseudo-observations", description: "$\\hat{U}_i = R_i/(n + 1)$, with $R_i$ the rank of $X_i$ — the empirical CDF rescaled to stay inside $(0, 1)$." },
-            { term: "Inversion of Kendall's $\\tau$", description: "Match $\\hat{\\tau}$ to the family's formula: Gaussian $\\rho = \\sin(\\pi\\tau/2)$; Clayton $\\theta = 2\\tau/(1 - \\tau)$; Gumbel $\\theta = 1/(1 - \\tau)$." },
+            { term: "Inversion of Kendall's $\\tau$", description: "Match $\\hat{\\tau}$ to the family's formula: Gaussian $\\rho = \\sin(\\pi\\tau/2)$; Clayton $\\theta = 2\\tau/(1 - \\tau)$ (for $\\tau > 0$); Gumbel $\\theta = 1/(1 - \\tau)$ (for $\\tau \\ge 0$)." },
             { term: "Maximum pseudo-likelihood", description: "Maximise $\\sum_i \\log c_\\theta(\\hat{U}_i, \\hat{V}_i)$ — semiparametric, robust to marginal misspecification." },
             { term: "IFM (inference functions for margins)", description: "Fit parametric marginals first, transform with the fitted CDFs, then maximise the copula likelihood. Efficient if the marginals are right, biased if not." },
             { term: "Full MLE", description: "Maximise the joint likelihood in all parameters at once — most efficient, most fragile." },

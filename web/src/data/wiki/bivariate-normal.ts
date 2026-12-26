@@ -3,8 +3,8 @@ import type { WikiArticle } from "./types";
 export const bivariateNormalWiki: WikiArticle = {
   conceptId: "bivariate-normal",
   summary:
-    "The bivariate normal is the joint distribution of two variables that are individually Normal " +
-    "and linearly related through a single correlation parameter ρ. Five numbers — two means, two " +
+    "The bivariate normal is the joint distribution of two jointly Normal variables (every " +
+    "linear combination of them is Normal) with a single correlation parameter ρ. Five numbers — two means, two " +
     "standard deviations, and ρ — fix it completely. It is worth studying on its own, before the " +
     "general k-dimensional case, because every structural feature of the multivariate Normal is " +
     "already visible in two dimensions where you can still draw the picture.",

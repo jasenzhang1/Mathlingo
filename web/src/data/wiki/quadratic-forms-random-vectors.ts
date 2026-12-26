@@ -23,8 +23,8 @@ export const quadraticFormsRandomVectorsWiki: WikiArticle = {
           text:
             "A can always be taken symmetric. Since Q is a scalar, Q = Qᵀ = XᵀAᵀX, so " +
             "Q = Xᵀ((A + Aᵀ)/2)X — replacing A by its symmetric part changes nothing about the " +
-            "random variable. Every theorem below assumes that replacement has been made, and none " +
-            "of them is true for a general non-symmetric A.",
+            "random variable. The chi-square and independence criteria below " +
+            "assume that replacement has been made; the expectation formula holds for any square A.",
         },
         {
           kind: "table",

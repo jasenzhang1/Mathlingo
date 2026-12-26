@@ -58,7 +58,7 @@ export const pdf: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The CDF is the more fundamental object — it exists for every random variable, while a density exists only when $F$ is differentiable. In practice the CDF is often the easier route: to find the distribution of a transformed variable, computing $P(g(X) \\le y)$ and then differentiating usually beats manipulating densities directly.",
+          text: "The CDF is the more fundamental object — it exists for every random variable, while a density exists only when $F$ is the integral of some function (is *absolutely continuous*). In practice the CDF is often the easier route: to find the distribution of a transformed variable, computing $P(g(X) \\le y)$ and then differentiating usually beats manipulating densities directly.",
         },
         {
           kind: "example",

@@ -90,13 +90,13 @@ export const mgfProperties: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The characteristic function $\\varphi_X(t) = \\mathbb{E}[e^{itX}]$ repairs this: $|e^{itX}| = 1$, so it always exists and always determines the distribution. It has the same four properties and is what rigorous proofs of the CLT actually use; the MGF is preferred in teaching only because it avoids complex analysis.",
+          text: "The characteristic function $\\varphi_X(t) = \\mathbb{E}[e^{itX}]$ repairs this: $|e^{itX}| = 1$, so it always exists and always determines the distribution. It has analogous properties (it gives moments only when they exist) and is what rigorous proofs of the CLT actually use; the MGF is preferred in teaching only because it avoids complex analysis.",
         },
         {
           kind: "callout",
           tone: "insight",
           title: "How the CLT falls out",
-          text: "Standardise the sum, expand its MGF as $1 + t^{2}/(2n) + o(1/n)$ using the first two moments, raise to the $n$th power by independence, and let $n \\to \\infty$. The limit is $e^{t^{2}/2}$ — the standard normal MGF. Uniqueness (strictly, Lévy's continuity theorem for characteristic functions) then delivers convergence in distribution. Three of the four properties are used in one argument.",
+          text: "Standardise the sum, expand its MGF as $1 + t^{2}/(2n) + o(1/n)$ using the first two moments, raise to the $n$th power by independence, and let $n \\to \\infty$. The limit is $e^{t^{2}/2}$ — the standard normal MGF. Uniqueness (strictly, Lévy's continuity theorem for characteristic functions) then delivers convergence in distribution. All four properties are used in one argument.",
         },
       ],
     },

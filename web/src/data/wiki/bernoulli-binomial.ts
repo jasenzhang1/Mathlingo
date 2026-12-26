@@ -73,7 +73,7 @@ export const bernoulliBinomialWiki: WikiArticle = {
           title: "The checklist is the whole subject in miniature",
           text:
             "Drop “fixed n” and you get the geometric or negative binomial (keep going until you " +
-            "hit r successes). Drop “same p / independent” by sampling without replacement and you get " +
+            "hit r successes). Drop “independent” by sampling without replacement and you get " +
             "the hypergeometric. Let n grow while p shrinks with np fixed and you get the Poisson. " +
             "Knowing which condition broke tells you which distribution to reach for instead.",
         },
@@ -198,9 +198,9 @@ export const bernoulliBinomialWiki: WikiArticle = {
             "Bernoulli(p) = Binomial(1, p) — the n = 1 case, which licenses the sum decomposition.",
             "If X ~ Bin(n₁, p) and Y ~ Bin(n₂, p) are independent and share the same p, then " +
               "X + Y ~ Bin(n₁ + n₂, p). If their p differ, the sum is not binomial.",
-            "The distribution is symmetric only when p = ½; otherwise it is skewed toward the more " +
+            "The distribution is symmetric only when p = ½; otherwise it is skewed, with its longer tail toward the less " +
               "likely outcome.",
-            "The mode is ⌊(n + 1)p⌋, which need not equal the mean np — the mean of a " +
+            "For 0 < p < 1 the mode is ⌊(n + 1)p⌋ (if (n + 1)p is an integer, one less is also a mode), which need not equal the mean np — the mean of a " +
               "discrete distribution need not be an attainable value.",
             "The MLE of p from an observed count k is simply k/n, the sample proportion.",
           ],

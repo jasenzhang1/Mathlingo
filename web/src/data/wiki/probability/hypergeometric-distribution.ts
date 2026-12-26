@@ -32,7 +32,7 @@ export const hypergeometricDistribution: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Identical means, smaller variance",
-          text: "Writing $p = K/N$, the hypergeometric mean $np$ is *exactly* the binomial mean — sampling without replacement does not bias the count. Only the variance differs, by the factor $(N-n)/(N-1) < 1$. Sampling without replacement is strictly more informative: you never waste a draw re-examining an item, so the estimate is more precise. Linearity of expectation is what makes the means agree despite the draws being dependent.",
+          text: "Writing $p = K/N$, the hypergeometric mean $np$ is *exactly* the binomial mean — sampling without replacement does not bias the count. Only the variance differs, by the factor $(N-n)/(N-1)$, which is below $1$ when $n > 1$. Sampling without replacement is strictly more informative: you never waste a draw re-examining an item, so the estimate is more precise. Linearity of expectation is what makes the means agree despite the draws being dependent.",
         },
         {
           kind: "table",
@@ -47,7 +47,7 @@ export const hypergeometricDistribution: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The correction factor vanishes when $n = 1$ (one draw cannot deplete anything) and equals zero when $n = N$ (drawing the whole population leaves no randomness — you get exactly $K$ successes with certainty). The usual rule of thumb is that the binomial approximation is adequate when $n < 0.05N$.",
+          text: "The correction factor equals $1$ when $n = 1$ (one draw cannot deplete anything) and equals zero when $n = N$ (drawing the whole population leaves no randomness — you get exactly $K$ successes with certainty). The usual rule of thumb is that the binomial approximation is adequate when $n < 0.05N$.",
         },
       ],
     },
@@ -78,7 +78,7 @@ export const hypergeometricDistribution: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "**Card and lottery problems.** Any \"draw $n$ from a deck\" question is hypergeometric; the earlier five-card-two-hearts calculation is exactly this distribution.",
+            "**Card and lottery problems.** Any \"draw $n$ from a deck\" question is hypergeometric; the probability that a five-card hand has two hearts is exactly this distribution.",
             "**Acceptance sampling.** Inspecting a finite lot without replacement is the textbook industrial application.",
             "**Fisher's exact test.** The null distribution of a $2\\times2$ table with fixed margins is hypergeometric — which is why the test is exact rather than approximate, and why it is preferred to chi-square when expected counts are small.",
             "**Capture–recapture.** Estimating a population size from a marked sample inverts the hypergeometric likelihood.",

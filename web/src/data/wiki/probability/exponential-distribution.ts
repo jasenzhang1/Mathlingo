@@ -83,7 +83,7 @@ export const exponentialDistribution: WikiArticle = {
             ["How many events in a fixed window?", "Poisson$(\\lambda t)$"],
             ["How long until the next event?", "Exponential$(\\lambda)$"],
             ["How long until the $k$th event?", "Gamma$(k, \\lambda)$"],
-            ["Minimum of $n$ independent waits", "Exponential$(n\\lambda)$"],
+            ["Minimum of $n$ independent Exponential$(\\lambda)$ waits", "Exponential$(n\\lambda)$"],
           ],
         },
       ],

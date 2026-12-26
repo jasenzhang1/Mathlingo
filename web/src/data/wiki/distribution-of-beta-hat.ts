@@ -250,7 +250,7 @@ export const distributionOfBetaHatWiki: WikiArticle = {
               "β̂ is still BLUE by Gauss–Markov, and still asymptotically normal by the CLT, so t-tests are approximately valid in large samples",
             ],
             [
-              "Homoskedasticity (Σ = σ²Ω)",
+              "Homoskedasticity (Σ = σ²I)",
               "Cov(β̂) = σ²(XᵀX)⁻¹ and the chi-square for RSS",
               "β̂ stays unbiased; the true covariance is (XᵀX)⁻¹XᵀΣX(XᵀX)⁻¹, estimated by sandwich (robust) standard errors, or fixed by weighted least squares",
             ],

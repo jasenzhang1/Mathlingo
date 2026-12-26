@@ -124,7 +124,7 @@ const randomMatrixTheory: WikiArticle = {
             "The eigenvalues still average $\\sigma^{2}$ (the trace is unbiased) but spread with variance about " +
             "$\\gamma\\sigma^{4}$ over $[\\lambda_-, \\lambda_+]$. For $\\gamma > 1$ a fraction $1 - \\frac{1}{\\gamma}$ of them " +
             "is exactly zero. At finite size, the largest noise eigenvalue fluctuates around $\\lambda_+$ on a small " +
-            "(Tracy–Widom) scale, so barely exceeding the edge proves little.",
+            "scale of order $T^{-2/3}$ (described by the Tracy–Widom distribution), so barely exceeding the edge proves little.",
         },
         {
           kind: "example",

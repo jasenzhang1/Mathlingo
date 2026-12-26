@@ -236,7 +236,7 @@ export const covarianceMatrixWiki: WikiArticle = {
           text:
             "Σ records linear association only. The standard counterexample carries over verbatim: " +
             "with X symmetric about 0, Cov(X, X²) = 0 even though X² is a deterministic function of " +
-            "X. A diagonal Σ rules out linear dependence and nothing more — the one family where it " +
+            "X. A diagonal Σ rules out linear dependence and nothing more — the best-known family where it " +
             "does imply independence is the multivariate Normal.",
         },
       ],

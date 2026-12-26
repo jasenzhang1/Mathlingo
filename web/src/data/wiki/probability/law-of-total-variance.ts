@@ -69,7 +69,7 @@ export const lawOfTotalVariance: WikiArticle = {
             [
               "Machine learning",
               "training set drawn",
-              "variance of the predictor / squared bias",
+              "irreducible noise / variance of the predictor",
             ],
             [
               "Finance",

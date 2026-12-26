@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const jointDistribution: WikiArticle = {
   conceptId: "joint-distribution",
   summary:
-    "A joint distribution describes two or more random variables together, including how they relate. It carries strictly more information than the individual distributions do: the marginals can always be recovered from the joint, but the joint can never be reconstructed from the marginals alone.",
+    "A joint distribution describes two or more random variables together, including how they relate. It carries strictly more information than the individual distributions do: the marginals can always be recovered from the joint, but the joint cannot in general be reconstructed from the marginals alone.",
   sections: [
     {
       heading: "Definition",
@@ -46,7 +46,7 @@ export const jointDistribution: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Marginalising and conditioning give different answers",
-          text: "The average height of everyone is not the average height of basketball players. Marginalising over occupation averages across all of them; conditioning on \"plays basketball\" restricts to one slice. Confusing the two is Simpson's paradox in miniature — a relationship that holds in every subgroup can reverse in the pooled margin.",
+          text: "The average height of everyone is not the average height of basketball players. Marginalising over occupation averages across all of them; conditioning on \"plays basketball\" restricts to one slice. The distinction matters in Simpson's paradox, where a relationship that holds in every subgroup reverses in the pooled margin.",
         },
       ],
     },

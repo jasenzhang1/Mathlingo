@@ -22,7 +22,7 @@ export const uniformDistribution: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Where the 12 comes from",
-          text: "It is not arbitrary. Computing $\\mathbb{E}[X^2] - (\\mathbb{E}[X])^2$ for Uniform$(0,1)$ gives $1/3 - 1/4 = 1/12$, and scaling to width $b-a$ multiplies variance by $(b-a)^2$. The practical consequence: the standard deviation is $(b-a)/\\sqrt{12} \\approx 0.289(b-a)$, noticeably smaller than a quarter of the range — uniform mass is more concentrated than intuition suggests, because there are no tails.",
+          text: "It is not arbitrary. Computing $\\mathbb{E}[X^2] - (\\mathbb{E}[X])^2$ for Uniform$(0,1)$ gives $1/3 - 1/4 = 1/12$, and scaling to width $b-a$ multiplies variance by $(b-a)^2$. The practical consequence: the standard deviation is $(b-a)/\\sqrt{12} \\approx 0.289(b-a)$, a little more than a quarter of the range.",
         },
         {
           kind: "prose",

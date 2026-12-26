@@ -261,7 +261,7 @@ export const multivariateNormalWiki: WikiArticle = {
             "The MVN maximises entropy among all distributions on ℝᵏ with a given mean and " +
               "covariance — the formal sense in which it assumes nothing beyond the first two " +
               "moments.",
-            "The multivariate central limit theorem says a standardised sample mean vector converges " +
+            "The multivariate central limit theorem says that √n(X̄ − μ) converges in distribution " +
               "to N_k(0, Σ), which is why so many asymptotic procedures land in this family whatever " +
               "the data looked like.",
           ],

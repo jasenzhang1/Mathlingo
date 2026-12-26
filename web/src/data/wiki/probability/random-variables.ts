@@ -21,7 +21,7 @@ export const randomVariables: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Why the function view earns its keep",
-          text: "Because $X$ and $Y$ are functions on the *same* $\\Omega$, $X + Y$ is just pointwise addition — no new machinery needed. It also explains dependence: two random variables are dependent exactly when they read overlapping information out of the same underlying outcome. And it is why $\\{X \\le x\\}$ is an event — it is the preimage $\\{\\omega : X(\\omega) \\le x\\}$, a subset of $\\Omega$ we can assign probability to.",
+          text: "Because $X$ and $Y$ are functions on the *same* $\\Omega$, $X + Y$ is just pointwise addition — no new machinery needed. It also explains dependence: dependence can only arise because two random variables read the same underlying outcome, though sharing an outcome does not force it. And it is why $\\{X \\le x\\}$ is an event — it is the preimage $\\{\\omega : X(\\omega) \\le x\\}$, a subset of $\\Omega$ we can assign probability to.",
         },
         {
           kind: "prose",

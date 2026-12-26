@@ -24,7 +24,7 @@ export const correlation: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The extremes are attained exactly when $Y = aX + b$ for constants with $a \\neq 0$: $\\rho = +1$ when $a > 0$ and $\\rho = -1$ when $a < 0$. Perfect correlation means an exact linear relationship, not merely a strong one.",
+          text: "The extremes are attained exactly when $Y = aX + b$ with probability $1$, for constants with $a \\neq 0$: $\\rho = +1$ when $a > 0$ and $\\rho = -1$ when $a < 0$. Perfect correlation means an exact linear relationship, not merely a strong one.",
         },
       ],
     },

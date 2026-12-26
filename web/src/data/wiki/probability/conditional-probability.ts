@@ -15,7 +15,7 @@ export const conditionalProbability: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Read the formula geometrically. $B$ becomes the new sample space; $A \\cap B$ is the part of $A$ that survives inside it; dividing by $P(B)$ rescales so the restricted space has total probability 1. The requirement $P(B) > 0$ is not a technicality — conditioning on something impossible has no meaning, and the expression is genuinely undefined.",
+          text: "Read the formula geometrically. $B$ becomes the new sample space; $A \\cap B$ is the part of $A$ that survives inside it; dividing by $P(B)$ rescales so the restricted space has total probability 1. The requirement $P(B) > 0$ is not a technicality — when $P(B) = 0$ the ratio is $0/0$, which is undefined. Conditioning on the exact value of a continuous variable needs a separate definition, through densities.",
         },
         {
           kind: "callout",

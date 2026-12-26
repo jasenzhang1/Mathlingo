@@ -82,7 +82,7 @@ export const orderStatistics: WikiArticle = {
           items: [
             "**Robustness.** The median is an order statistic and has a breakdown point of 50% — half the data can be arbitrarily corrupted before it moves. The mean's breakdown point is 0: one bad value moves it anywhere.",
             "**Non-parametric inference.** Rank-based tests, the sign test, and distribution-free confidence intervals for quantiles are all built from order statistics, and they require no distributional assumption at all.",
-            "**Extreme value theory.** The maximum's limiting distribution, suitably normalised, is one of only three types — Gumbel, Fréchet, or Weibull. This is the extremal analogue of the CLT, and it governs flood levels, insurance losses, and structural loads.",
+            "**Extreme value theory.** If the suitably normalised maximum has a non-degenerate limiting distribution, it is one of only three types — Gumbel, Fréchet, or Weibull. This is the extremal analogue of the CLT, and it governs flood levels, insurance losses, and structural loads.",
             "**Estimating a bound.** For Uniform$(0,\\theta)$ the MLE is $X_{(n)}$, and its variance shrinks like $1/n^{2}$ rather than the usual $1/n$ — one of the few settings where estimation is faster than the root-$n$ rate.",
           ],
         },

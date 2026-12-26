@@ -29,7 +29,7 @@ export const sigmaAlgebra: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "The conditions are exactly what probability needs",
-          text: "They are not arbitrary axioms — each corresponds to a rule we want. Complements give $P(A^{c}) = 1 - P(A)$. Countable unions give countable additivity, which is what supports limits. And $\\Omega \\in \\mathcal{F}$ gives normalisation. A collection failing any of them would leave some perfectly natural probability question undefined.",
+          text: "They are not arbitrary axioms — each corresponds to a rule we want. Complements give $P(A^{c}) = 1 - P(A)$. Countable unions let us state countable additivity, which is what supports limits. And $\\Omega \\in \\mathcal{F}$ gives normalisation. A collection failing any of them would leave some perfectly natural probability question undefined.",
         },
       ],
     },

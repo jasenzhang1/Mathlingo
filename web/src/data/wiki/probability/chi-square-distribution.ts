@@ -40,7 +40,7 @@ export const chiSquareDistribution: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "This is obvious from the definition — a sum of $m$ squared normals plus a sum of $n$ more is a sum of $m+n$ — and it is why degrees of freedom behave like a count of independent squared quantities. Which, being what they are, they are.",
+          text: "This is obvious from the definition — a sum of $m$ squared normals plus a sum of $n$ more is a sum of $m+n$ — and it is why degrees of freedom behave like a count of independent squared quantities.",
         },
         {
           kind: "callout",
@@ -112,7 +112,7 @@ export const chiSquareDistribution: WikiArticle = {
           ordered: false,
           items: [
             "**The normality assumption is real.** $(n-1)s^{2}/\\sigma^{2} \\sim \\chi^{2}_{n-1}$ requires normal data, and unlike the CLT-backed $t$-test for means, this does *not* become robust with large $n$. Variance tests are notoriously sensitive to non-normality.",
-            "**Expected counts must not be too small.** The usual rule is $E_i \\ge 5$ in every cell; below that the chi-square approximation to the discrete statistic degrades and Fisher's exact test is preferable.",
+            "**Expected counts must not be too small.** The usual rule is $E_i \\ge 5$ in every cell; below that the chi-square approximation to the discrete statistic degrades. Merge categories or use an exact test (multinomial for goodness of fit, Fisher's for a contingency table).",
             "**Degrees of freedom must account for estimation.** Fitting a Poisson to a table and then testing fit costs a degree of freedom for the estimated $\\lambda$. Forgetting this makes the test too conservative.",
             "**As $k$ grows it becomes normal.** $\\chi^{2}_{k} \\approx \\mathcal{N}(k, 2k)$ for large $k$, which follows from the CLT applied to the sum of squares.",
           ],

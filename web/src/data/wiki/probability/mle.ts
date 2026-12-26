@@ -64,7 +64,7 @@ export const mle: WikiArticle = {
           rows: [
             [
               "Consistency",
-              "$\\hat{\\theta}_n \\to \\theta_0$ as $n \\to \\infty$ — with enough data you converge on the truth.",
+              "$\\hat{\\theta}_n \\to \\theta_0$ as $n \\to \\infty$ — with enough data you converge on the truth, if the model is identifiable and the number of parameters stays fixed.",
             ],
             [
               "Asymptotic normality",
@@ -72,7 +72,7 @@ export const mle: WikiArticle = {
             ],
             [
               "Asymptotic efficiency",
-              "It attains the Cramér–Rao lower bound — no consistent estimator has smaller asymptotic variance.",
+              "It attains the Cramér–Rao lower bound — no regular estimator has smaller asymptotic variance.",
             ],
             [
               "Invariance",

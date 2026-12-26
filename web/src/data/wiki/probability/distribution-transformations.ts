@@ -56,7 +56,7 @@ export const distributionTransformations: WikiArticle = {
           headers: ["Transform", "Result", "Use"],
           rows: [
             ["$aX + b$", "location–scale shift of the same family", "standardisation"],
-            ["$F_X(X)$", "Uniform$(0,1)$", "probability integral transform; p-values"],
+            ["$F_X(X)$", "Uniform$(0,1)$", "probability integral transform (continuous $X$ only); p-values"],
             ["$F^{-1}(U)$", "any target distribution", "inverse transform sampling"],
             ["$Z^{2}$", "$\\chi^{2}_{1}$", "sums of squares"],
             ["$-\\ln U$", "Exponential$(1)$", "simulation"],

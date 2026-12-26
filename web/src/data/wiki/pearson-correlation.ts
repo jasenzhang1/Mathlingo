@@ -5,7 +5,7 @@ export const pearsonCorrelationWiki: WikiArticle = {
   summary:
     "The sample Pearson correlation r estimates the population correlation ρ from data, by " +
     "substituting sample moments for population ones term by term. It measures linear association " +
-    "only, always lands in [−1, 1], and is unchanged by any linear rescaling of either variable. " +
+    "only, always lands in [−1, 1], and is unchanged by any positive linear rescaling of either variable. " +
     "Because it is a statistic rather than a parameter, it carries sampling variability — which is " +
     "why an r reported without a sample size is close to uninterpretable.",
 
@@ -22,8 +22,8 @@ export const pearsonCorrelationWiki: WikiArticle = {
           kind: "prose",
           text:
             "Compare it to the population definition ρ = Cov(X, Y)/(σ_X σ_Y). The numerator is the " +
-            "sample covariance's sum of cross-products; each denominator factor is the sample " +
-            "standard deviation's sum of squares. Every population quantity in ρ has been replaced " +
+            "sample covariance's sum of cross-products; each denominator factor is the square " +
+            "root of the sum of squared deviations in the sample standard deviation. Every population quantity in ρ has been replaced " +
             "by its sample analogue, and the (n − 1) divisors cancel between numerator and " +
             "denominator, so they never need to be written.",
         },
@@ -188,8 +188,8 @@ export const pearsonCorrelationWiki: WikiArticle = {
           tone: "warning",
           title: "An r with no n attached is not a finding",
           text:
-            "The r ≈ 0.98 from the worked example above came from four points; the table says the " +
-            "threshold at n = 5 is 0.878, so even that impressive-looking value is thin evidence. " +
+            "The r ≈ 0.98 from the worked example above came from four points; the " +
+            "threshold at n = 4 is 0.950, so even that impressive-looking value is thin evidence. " +
             "Small samples produce large |r| by chance routinely. Report r with n and an interval, " +
             "and read the interval rather than the point estimate — at the bottom of the table, the " +
             "opposite failure appears, where a significant r = 0.07 explains half a percent of the " +

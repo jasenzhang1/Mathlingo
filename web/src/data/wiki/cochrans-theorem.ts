@@ -55,7 +55,7 @@ export const cochransTheoremWiki: WikiArticle = {
           kind: "prose",
           text:
             "Two facts about N_n(0, σ²I) do all the work. First, it is rotation-invariant: for any " +
-            "orthogonal Q, QᵀX has covariance QᵀσIQ = σ²I, the same distribution. Second, its " +
+            "orthogonal Q, QᵀX has covariance Qᵀ(σ²I)Q = σ²I, the same distribution. Second, its " +
             "coordinates in any orthonormal basis are therefore independent N(0, σ²).",
         },
         {
@@ -205,11 +205,11 @@ export const cochransTheoremWiki: WikiArticle = {
               "heteroskedasticity or correlated errors the pieces are weighted sums of chi-squares, " +
               "the F-ratio is not F, and the nominal degrees of freedom overstate the information " +
               "available — the motivation for the Satterthwaite and Welch corrections.",
-            "Ranks that do not add up. If Σr_i < n the pieces do not exhaust the space and the " +
-              "equivalence fails; if a stated 'decomposition' has ranks summing to more than n, some " +
-              "pair of subspaces overlaps and the pieces are dependent. This is the real content of " +
-              "the warning that sequential (Type I) sums of squares in an unbalanced design are not " +
-              "independent of one another.",
+            "Ranks that do not add up. When the pieces add up to XᵀX, the ranks can never sum to less than n, so a smaller " +
+              "sum means a piece has been left out. If the ranks sum to more than n, some pieces overlap " +
+              "and are dependent. Sequential (Type I) sums of squares in an unbalanced design depend on " +
+              "the order of the terms but stay independent; partial (Type III) sums of squares need not " +
+              "be orthogonal or add up to the total.",
             "Non-normal data. Everything here is exact normal theory. Without normality the pieces " +
               "are still uncorrelated and still have the right expectations, but they are not " +
               "independent and not chi-square, and the tests are asymptotic at best.",

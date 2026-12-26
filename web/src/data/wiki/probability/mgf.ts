@@ -31,7 +31,7 @@ export const mgf: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "The MGF need not exist",
-          text: "$\\mathbb{E}[e^{tX}]$ can be infinite for every $t \\neq 0$ — this happens whenever the tails are heavy enough, as for the log-normal and the Cauchy. The MGF must be finite in some open interval around 0 for the theory to apply. The *characteristic function* $\\varphi_X(t) = \\mathbb{E}[e^{itX}]$ always exists, which is why measure-theoretic treatments prefer it, at the cost of complex arithmetic.",
+          text: "$\\mathbb{E}[e^{tX}]$ can be infinite arbitrarily close to $0$ when the tails are heavy enough: for every $t \\neq 0$ for the Cauchy, and for every $t > 0$ for the log-normal. The MGF must be finite in some open interval around 0 for the theory to apply. The *characteristic function* $\\varphi_X(t) = \\mathbb{E}[e^{itX}]$ always exists, which is why measure-theoretic treatments prefer it, at the cost of complex arithmetic.",
         },
       ],
     },

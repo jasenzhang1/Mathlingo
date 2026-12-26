@@ -10,7 +10,7 @@ export const lawOfTotalExpectation: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "\\mathbb{E}[X] = \\mathbb{E}\\big[\\,\\mathbb{E}[X \\mid Y]\\,\\big]",
+          latex: "\\mathbb{E}[X] = \\mathbb{E}\\big[\\,\\mathbb{E}[X \\mid Y]\\,\\big] \\quad \\text{whenever } \\mathbb{E}|X| < \\infty",
           caption: "The tower property",
         },
         {
@@ -75,7 +75,7 @@ export const lawOfTotalExpectation: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Variance does not simply average",
-          text: "The naive analogue $\\operatorname{Var}(X) = \\mathbb{E}[\\operatorname{Var}(X \\mid Y)]$ is wrong, and always understates the truth. Averaging the within-group variances ignores the fact that the groups have *different means*, and that spread between the group means is real variation in $X$. The second term is exactly that missing piece, and dropping it is a common source of standard errors that are too small in hierarchical and clustered data.",
+          text: "The naive analogue $\\operatorname{Var}(X) = \\mathbb{E}[\\operatorname{Var}(X \\mid Y)]$ is wrong in general: it never overstates the truth, and understates it unless $\\mathbb{E}[X \\mid Y]$ is constant. Averaging the within-group variances ignores the fact that the groups have *different means*, and that spread between the group means is real variation in $X$. The second term is exactly that missing piece, and dropping it is a common source of standard errors that are too small in hierarchical and clustered data.",
         },
         {
           kind: "prose",

@@ -265,8 +265,8 @@ export const centralLimitTheoremWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "z-tests and t-tests: the test statistic is Normal (or t) because the CLT makes the " +
-              "numerator's sampling distribution Normal.",
+            "z-tests and t-tests: the CLT makes the z statistic approximately Normal. The t distribution is " +
+              "exact for Normal data and approximate otherwise.",
             "Confidence intervals for a mean or a proportion, including the Normal approximation to " +
               "the binomial, which is the CLT applied to a sum of Bernoulli trials.",
             "The bootstrap's Normal-interval variant, and the delta method, which pushes the CLT " +

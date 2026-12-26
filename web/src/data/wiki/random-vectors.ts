@@ -35,7 +35,7 @@ export const randomVectorsWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "The marginals do not determine the vector",
-          text: "Knowing the distribution of every $X_i$ separately is $\textbf{NOT}$ the same as knowing the distribution of $\\mathbf{X}$. If $X_1 \\sim \\mathcal{N}(0, 1)$, both $[X_1, X_1]^\\top$ and $[X_1, -X_1]^\\top$ have two standard normal marginals, yet one lives on the line $x_2 = x_1$ and the other on $x_2 = -x_1$. The joint law carries the dependence; the marginals throw it away.",
+          text: "Knowing the distribution of every $X_i$ separately is $\\textbf{NOT}$ the same as knowing the distribution of $\\mathbf{X}$. If $X_1 \\sim \\mathcal{N}(0, 1)$, both $[X_1, X_1]^\\top$ and $[X_1, -X_1]^\\top$ have two standard normal marginals, yet one lives on the line $x_2 = x_1$ and the other on $x_2 = -x_1$. The joint law carries the dependence; the marginals throw it away.",
         },
       ],
     },

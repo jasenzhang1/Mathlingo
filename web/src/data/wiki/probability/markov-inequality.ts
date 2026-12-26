@@ -30,7 +30,7 @@ export const markovInequality: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Both inequalities need $X \\ge 0$: the first to discard the low part without the total falling, the second to replace $X$ by the smaller value $a$ on the event where $X \\ge a$.",
+          text: "The first inequality needs $X \\ge 0$, to discard the low part without the total rising. The second does not: it only replaces $X$ by the smaller value $a$ on the event where $X \\ge a$.",
         },
       ],
     },

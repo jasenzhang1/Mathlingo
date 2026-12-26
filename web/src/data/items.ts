@@ -135,6 +135,7 @@ import { dlSixty06Items } from "./items/dl-sixty-06";
 import { dlEvseq01Items } from "./items/dl-evseq-01";
 import { dlJepa01Items } from "./items/dl-jepa-01";
 import { laPanelItems } from "./items/la-panel";
+import { probabilityPanelItems } from "./items/probability-panel";
 import { opt01Items } from "./items/opt-01";
 import { opt02Items } from "./items/opt-02";
 import { opt03Items } from "./items/opt-03";
@@ -5332,6 +5333,7 @@ export const items: Item[] = [
   ...dlEvseq01Items,
   ...dlJepa01Items,
   ...laPanelItems,
+  ...probabilityPanelItems,
   // Optimization course (root finding through ADMM).
   ...opt01Items,
   ...opt02Items,

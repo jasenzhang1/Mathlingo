@@ -13,12 +13,12 @@ export const discreteVsContinuous: WikiArticle = {
           headers: ["", "Discrete", "Continuous"],
           rows: [
             ["Values", "countable: $\\{x_1, x_2, \\ldots\\}$", "uncountable, e.g. an interval"],
-            ["Described by", "pmf $p_X(x) = P(X = x)$", "density $f_X(x)$"],
+            ["Described by", "pmf $p_X(x) = P(X = x)$", "density $f_X(x)$ (when one exists)"],
             ["Is that a probability?", "**yes**, in $[0,1]$", "**no** — can exceed 1"],
             ["$P(X = a)$", "$p_X(a)$, often positive", "**always 0**"],
             ["Normalisation", "$\\sum_x p_X(x) = 1$", "$\\int f_X(x)\\,dx = 1$"],
             ["CDF shape", "step function", "continuous"],
-            ["$P(a \\le X \\le b)$ vs $P(a < X < b)$", "**differ**", "identical"],
+            ["$P(a \\le X \\le b)$ vs $P(a < X < b)$", "**can differ**", "identical"],
           ],
         },
         {

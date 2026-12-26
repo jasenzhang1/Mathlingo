@@ -20,7 +20,7 @@ export const mutualIndependence: WikiArticle = {
         {
           kind: "callout",
           tone: "warning",
-          title: "Neither condition implies the other",
+          title: "Pairwise independence and the triple rule do not imply each other",
           text: "Pairwise independence does not imply mutual independence — the example below shows why. And the triple condition alone does not imply the pairwise ones either: it is possible to construct events with $P(ABC) = P(A)P(B)P(C)$ while some pair is dependent. All the conditions have to be checked, which is why the definition quantifies over every subset rather than listing a few.",
         },
       ],

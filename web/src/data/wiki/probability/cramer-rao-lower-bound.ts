@@ -70,7 +70,7 @@ export const cramerRaoLowerBound: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The bound is also not always attainable even when the conditions hold. It is achieved exactly when the model is an exponential family and the parameter is estimated in its natural form. Otherwise there may be a genuine gap between the bound and the best possible unbiased variance, in which case the bound is a valid floor that nothing reaches.",
+          text: "The bound is also not always attainable even when the conditions hold. It is achieved exactly when the model is an exponential family and the quantity estimated is the mean of its sufficient statistic (or a linear function of that mean). Otherwise there may be a genuine gap between the bound and the best possible unbiased variance, in which case the bound is a valid floor that nothing reaches.",
         },
       ],
     },

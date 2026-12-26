@@ -37,7 +37,7 @@ export const variance: WikiArticle = {
           kind: "table",
           headers: ["Property", "Statement", "Condition"],
           rows: [
-            ["Non-negative", "$\\operatorname{Var}(X) \\ge 0$, with equality iff $X$ is constant", "always"],
+            ["Non-negative", "$\\operatorname{Var}(X) \\ge 0$, with equality iff $X$ is constant with probability $1$", "always"],
             ["Shift invariance", "$\\operatorname{Var}(X + c) = \\operatorname{Var}(X)$", "always"],
             ["Scaling", "$\\operatorname{Var}(aX) = a^2 \\operatorname{Var}(X)$", "always"],
             ["Sum", "$\\operatorname{Var}(X+Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$", "**uncorrelated**"],

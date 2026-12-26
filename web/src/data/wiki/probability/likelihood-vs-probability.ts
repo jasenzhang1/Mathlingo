@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const likelihoodVsProbability: WikiArticle = {
   conceptId: "likelihood-vs-probability",
   summary:
-    "Probability and likelihood are the same formula read in opposite directions. Probability fixes the parameter and asks about data; likelihood fixes the data and asks about the parameter. The distinction sounds pedantic and is not — it is why likelihoods do not integrate to 1, why \"the likelihood that $\\theta = 0.6$\" is a category error, and why frequentist and Bayesian answers differ.",
+    "Probability and likelihood are the same formula read in opposite directions. Probability fixes the parameter and asks about data; likelihood fixes the data and asks about the parameter. The distinction sounds pedantic and is not — it is why likelihoods need not integrate to 1, why \"the likelihood that $\\theta = 0.6$\" is a category error, and why frequentist and Bayesian answers differ.",
   sections: [
     {
       heading: "One formula, two readings",
@@ -69,7 +69,7 @@ export const likelihoodVsProbability: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "This is the frequentist–Bayesian fault line",
-          text: "A frequentist treats $\\theta$ as fixed and unknown, so probability statements about it are meaningless — only the likelihood exists, and inference means finding the $\\theta$ that best explains the data. A Bayesian treats $\\theta$ as uncertain, supplies a prior, and obtains a genuine probability distribution over it. Both use the identical likelihood function; they disagree about whether $\\theta$ is the kind of thing that can have a distribution.",
+          text: "A frequentist treats $\\theta$ as fixed and unknown, so probability statements about it are meaningless — inference rests on the likelihood and on how procedures behave over repeated data, as with maximum likelihood and confidence intervals. A Bayesian treats $\\theta$ as uncertain, supplies a prior, and obtains a genuine probability distribution over it. Both use the identical likelihood function; they disagree about whether $\\theta$ is the kind of thing that can have a distribution.",
         },
         {
           kind: "prose",

@@ -73,8 +73,8 @@ export const exponentialFamily: WikiArticle = {
           items: [
             "**Fixed-dimension sufficiency.** The sufficient statistic has the same dimension however large $n$ grows — the Pitman–Koopman–Darmois theorem says exponential families are the *only* families with this property (given a support free of $\\theta$). It is why $\\sum X_i$ suffices for a million Poisson observations.",
             "**Conjugate priors always exist**, and have a closed form obtained by reading off the same structure. Beta–binomial and gamma–Poisson are the familiar instances.",
-            "**The MLE is well behaved.** The log-likelihood is concave in the natural parameter, so there is a unique maximum and no local optima — which is why logistic and Poisson regression fit reliably while neural networks do not.",
-            "**Cramér–Rao is attained.** Efficient unbiased estimators exist exactly in this setting, estimating the natural parameter.",
+            "**The MLE is well behaved.** The log-likelihood is concave in the natural parameter, so there are no spurious local optima, and in a minimal family the maximum is unique when it exists — which is why logistic and Poisson regression fit reliably while neural networks do not.",
+            "**Cramér–Rao is attained.** Efficient unbiased estimators exist exactly in this setting, for the mean parameter $\\mathbb{E}[T(X)] = A^{\\prime}(\\eta)$ and its linear functions.",
           ],
         },
       ],

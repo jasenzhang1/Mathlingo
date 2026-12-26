@@ -65,7 +65,7 @@ export const expectation: WikiArticle = {
             ["Constant", "$\\mathbb{E}[c] = c$", "always"],
             ["Linearity", "$\\mathbb{E}[aX + bY] = a\\mathbb{E}[X] + b\\mathbb{E}[Y]$", "always"],
             ["Monotonicity", "$X \\le Y \\Rightarrow \\mathbb{E}[X] \\le \\mathbb{E}[Y]$", "always"],
-            ["Product", "$\\mathbb{E}[XY] = \\mathbb{E}[X]\\,\\mathbb{E}[Y]$", "**independence** (uncorrelated suffices)"],
+            ["Product", "$\\mathbb{E}[XY] = \\mathbb{E}[X]\\,\\mathbb{E}[Y]$", "$X$, $Y$ uncorrelated (independence is sufficient)"],
             ["Jensen", "$\\mathbb{E}[g(X)] \\ge g(\\mathbb{E}[X])$", "$g$ convex"],
             ["Tail formula", "$\\mathbb{E}[X] = \\int_0^{\\infty} P(X > x)\\,dx$", "$X \\ge 0$"],
           ],
