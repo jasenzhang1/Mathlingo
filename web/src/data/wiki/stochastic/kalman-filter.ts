@@ -20,7 +20,7 @@ export const kalmanFilterWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "y_t = C x_t + v_t, \\qquad v_t \\sim \\mathcal{N}(0, R)",
-          caption: "Observation",
+          caption: "Observation (the exercises write F for A and H for C)",
         },
         {
           kind: "prose",

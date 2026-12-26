@@ -48,7 +48,7 @@ export const chapmanKolmogorovWiki: WikiArticle = {
           kind: "list",
           items: [
             "Diagonalise: if $P = V\\Lambda V^{-1}$ then $P^n = V\\Lambda^nV^{-1}$; the eigenvalue $1$ gives the long-run part and $|\\lambda_2|^n$ controls how fast the rest dies out.",
-            "For a two-state chain with $P_{12} = a$ and $P_{21} = b$, the second eigenvalue is $1 - a - b$ and $P^n \\to \\frac{1}{a + b}\\begin{bmatrix}b & a\\\\b & a\\end{bmatrix}$.",
+            "For a two-state chain with $P_{12} = a$ and $P_{21} = b$, the second eigenvalue is $1 - a - b$ and, if $0 < a + b < 2$, $P^n \\to \\frac{1}{a + b}\\begin{bmatrix}b & a\\\\b & a\\end{bmatrix}$.",
             "Repeated squaring computes $P^n$ in $O(\\log n)$ matrix products.",
           ],
         },
@@ -254,14 +254,14 @@ export const hittingTimesWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\mathbb{E}_i[T_i^+] = \\frac{1}{\\pi_i}",
-          caption: "Kac's formula for an irreducible positive-recurrent chain with stationary distribution $\\pi$",
+          caption: "Kac's formula for an irreducible positive-recurrent chain with stationary distribution $\\pi$, where $T_i^+ = \\min\\{n \\ge 1 : X_n = i\\}$ is the first return time",
         },
         {
           kind: "list",
           items: [
             "Minimality matters: for an infinite chain the equations can have several solutions, and the hitting probability is the smallest non-negative one.",
             "For a random walk on a graph, the stationary probability is $\\deg(v)/2|E|$, so the expected return time to $v$ is $2|E|/\\deg(v)$.",
-            "Commute time between $u$ and $v$ equals $2|E|$ times the effective resistance between them.",
+            "On a connected undirected graph, the commute time (the expected time to go from $u$ to $v$ and back) equals $2|E|$ times the effective resistance between them.",
           ],
         },
       ],

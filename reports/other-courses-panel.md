@@ -12,9 +12,10 @@ not measurements. Nothing was posted to the live site.
 | Statistics | 49 | 2,370 | 5.7 → 3.9 | 1,279 | 167 | 275 | 98 | 29 |
 | Quantitative Finance | 73 | 2,920 | 5.6 → 3.4 | 1,755 | 161 | 172 | 143 | 44 |
 | Bayesian Statistics, Graphical Models and Information Theory | 75 | 2,820 | 5.5 → 3.6 | 1,593 | 168 | 332 | 149 | 44 |
-| **Total** | 197 | 8,110 | | 4,627 | 496 | 779 | 390 | 117 |
+| Stochastic Processes, Stochastic Calculus and Time Series | 66 | 2,470 | 5.5 → 3.3 | 1,575 | 148 | 211 | 132 | 45 |
+| **Total** | 263 | 10,580 | | 6,202 | 644 | 990 | 522 | 162 |
 
-“Repaired” includes 96 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
+“Repaired” includes 101 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
 looked like absolute tolerances entered by mistake; they were converted and capped at 2% (5% where the question asks for an estimate).
 
 Every lesson keeps at least 27 counted questions. In each course the three raters were within one level of each other

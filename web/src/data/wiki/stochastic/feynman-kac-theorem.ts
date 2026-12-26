@@ -104,7 +104,7 @@ export const feynmanKacTheoremWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "It is the theorem that justifies Monte Carlo pricing: simulating paths and averaging discounted payoffs is not a heuristic approximation to 'the real answer' from a PDE — both are exact routes to the same u, useful in different regimes (Monte Carlo scales better in many dimensions; PDEs scale better in one or two).",
+            "It is the theorem that justifies Monte Carlo pricing: simulating paths and averaging discounted payoffs is not a heuristic approximation to 'the real answer' from a PDE — both converge to the same u, useful in different regimes (Monte Carlo scales better in many dimensions; PDEs scale better in one or two).",
             "It generalizes past option pricing to any problem of the form 'expected discounted future value of a diffusion' — bond pricing, insurance reserving, and physical diffusion problems (the theorem predates finance, going back to Kac's 1949 work connecting Brownian motion to the heat equation) all take this shape.",
             "It closes the loop this whole chapter has been building toward: simple-random-walk gave the discrete process, Brownian motion its continuous limit, Itô's lemma the calculus to differentiate through it, Girsanov the change of measure to remove drift, and Feynman-Kac the final identity connecting the resulting expectation back to the PDE that started this thread with Black-Scholes-Merton.",
           ],

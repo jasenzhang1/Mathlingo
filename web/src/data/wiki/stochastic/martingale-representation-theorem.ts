@@ -79,7 +79,7 @@ export const martingaleRepresentationTheoremWiki: WikiArticle = {
             "$\\Delta = \\partial V/\\partial S$ shares of stock was constructed by differentiating a " +
             "known closed-form price $V(S,t)$. That works because Black-Scholes happens to have a " +
             "closed form. The martingale representation theorem removes that dependence entirely: for " +
-            "*any* attainable claim, not just ones with closed-form prices, the discounted price process " +
+            "*any* claim with a square-integrable payoff, not just ones with closed-form prices, the discounted price process " +
             "$e^{-rt}V_t$ is a martingale under the risk-neutral measure, so this theorem guarantees some " +
             "adapted $\\Delta_t$ exists with $e^{-rt}V_t = V_0 + \\int_0^t \\Delta_s\\, d(e^{-rs}S_s)$ — " +
             "a replicating trading strategy, whether or not anyone can write $V$ down in closed form.",
@@ -98,7 +98,7 @@ export const martingaleRepresentationTheoremWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Market completeness — every contingent claim can be replicated by trading the underlying and a bond — is, in a single-Brownian-driver model, literally this theorem plus the existence of the risk-neutral measure from Girsanov's theorem: together they are the two halves of the Fundamental Theorem of Asset Pricing's completeness half.",
+            "Market completeness — every contingent claim can be replicated by trading the underlying and a bond — is, in a single-Brownian-driver model, literally this theorem plus the existence of the risk-neutral measure from Girsanov's theorem: together they give the completeness part of the Fundamental Theorem of Asset Pricing.",
             "It fails when the filtration carries more randomness than the traded assets span — e.g. a jump-diffusion model driven by a Poisson process nobody can trade directly — which is exactly why jump-diffusion and stochastic-volatility markets are typically incomplete, and why 'the' hedge stops being unique.",
             "Combined with Girsanov, it is the standard route to proving completeness rigorously in continuous-time finance, rather than assuming it as Black-Scholes does implicitly.",
           ],

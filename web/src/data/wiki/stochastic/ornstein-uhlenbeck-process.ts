@@ -4,8 +4,8 @@ export const ornsteinUhlenbeckProcessWiki: WikiArticle = {
   conceptId: "ornstein-uhlenbeck-process",
   summary:
     "The Ornstein-Uhlenbeck (OU) process is the SDE dX = θ(μ − X) dt + σ dW: a pull back toward a " +
-    "long-run mean μ, at a rate θ, plus constant Gaussian noise. Where geometric Brownian motion grows " +
-    "without bound and never comes back, OU is built to *not* wander off — the standard model for " +
+    "long-run mean μ, at a rate θ, plus constant Gaussian noise. Where geometric Brownian motion has " +
+    "no level it returns to, OU is built to *not* wander off — the standard model for " +
     "anything that oscillates around a resting level, from interest rates to a physical particle in " +
     "a fluid.",
 

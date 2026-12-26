@@ -6,8 +6,8 @@ export const unitRootTestsWiki: WikiArticle = {
   summary:
     "Whether a series has a unit root decides almost everything downstream: whether to difference it, whether a " +
     "regression on it is spurious, and which asymptotics apply. The augmented Dickey–Fuller (ADF) test takes a unit " +
-    "root as its null; KPSS takes stationarity as its null. Both are low-powered against persistent stationary " +
-    "alternatives, so they are best read together, and neither can use normal critical values.",
+    "root as its null; KPSS takes stationarity as its null. ADF has low power against persistent stationary " +
+    "alternatives, and KPSS over-rejects for such series, so they are best read together, and neither can use normal critical values.",
 
   sections: [
     {

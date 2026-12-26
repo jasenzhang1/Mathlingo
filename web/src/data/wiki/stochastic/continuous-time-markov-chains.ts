@@ -13,7 +13,7 @@ export const continuousTimeMarkovChainsWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "In state i, the chain waits an Exponential(qᵢ) amount of time — memoryless, so 'how long have I been here' never matters, exactly as in `poisson-process`. When it jumps, it moves to state j with probability qᵢⱼ/qᵢ. Packaging this as a matrix Q with off-diagonal entries qᵢⱼ ≥ 0 and diagonal entries qᵢᵢ = −Σⱼ≠ᵢ qᵢⱼ gives every row sum zero — the generator.",
+          text: "In state i, with total exit rate qᵢ = Σⱼ≠ᵢ qᵢⱼ, the chain waits an Exponential(qᵢ) amount of time — memoryless, so 'how long have I been here' never matters, exactly as in `poisson-process`. When it jumps, it moves to state j with probability qᵢⱼ/qᵢ. Packaging this as a matrix Q with off-diagonal entries qᵢⱼ ≥ 0 and diagonal entries qᵢᵢ = −Σⱼ≠ᵢ qᵢⱼ gives every row sum zero — the generator.",
         },
         {
           kind: "formula",

@@ -38,7 +38,7 @@ export const brownianMotionWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "These four properties are not independent axioms chosen for convenience — they are exactly " +
+            "These four properties are not independent axioms chosen for convenience — they are the limiting form of " +
             "the properties the simple random walk has, translated into continuous time: zero-mean steps, " +
             "independence across non-overlapping time intervals, and (via the Central Limit Theorem) a " +
             "normal limit for any sum of many small steps.",
@@ -128,7 +128,7 @@ export const brownianMotionWiki: WikiArticle = {
           text:
             "Non-differentiability is not a technicality to work around; it is the reason this entire " +
             "domain exists as a separate subject from ordinary calculus. You cannot write $dW_t / dt$ and " +
-            "expect it to mean anything pointwise, and you cannot integrate against $dW_t$ using " +
+            "expect it to mean anything pointwise, and you cannot integrate general adapted processes against $dW_t$ using " +
             "Riemann-Stieltjes theory, because that theory needs bounded variation, which Brownian motion " +
             "does not have. Every tool built in the rest of this chapter — the Itô integral, Itô's lemma, " +
             "the $dW \\cdot dW = dt$ heuristic — exists specifically to make sense of calculus against a " +

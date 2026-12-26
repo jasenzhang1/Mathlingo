@@ -12074,6 +12074,1351 @@
   },
   "elbo--apply-gap-arithmetic-two": {
    "tolerance": 0.001
+  },
+  "stochastic-processes--x-explain-nonergodic": {
+   "stem": "Give an example of a stationary but non-ergodic process, and explain why it is not ergodic.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "example",
+      "description": "Gives any valid stationary, non-ergodic process, for example $X_t = Z$ for all $t$ with $Z \\sim N(0, 1)$ drawn once, or $X_t = Z + \\varepsilon_t$ with $\\varepsilon_t$ independent noise.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "lesson",
+      "description": "Explains that the time average of a single path does not converge to the population mean (in the first example it equals $Z$, not $\\mathbb{E}[Z] = 0$).",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "stochastic-processes--x-apply-rw-cov": {
+   "stem": "A random walk $X_t = X_{t-1} + \\varepsilon_t$ starts at $X_0 = 0$ and has i.i.d. zero-mean steps with $\\operatorname{Var}(\\varepsilon_t) = 2$. What is $\\operatorname{Cov}(X_3, X_5)$?"
+  },
+  "stationarity-white-noise--x4-explain-product": {
+   "stem": "Let $\\varepsilon_t$ be i.i.d. $N(0, 1)$. Show that $X_t = \\varepsilon_t\\varepsilon_{t-1}$ is white noise but not i.i.d.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "white",
+      "description": "Shows $\\mathbb{E}[X_t] = 0$, constant finite variance ($1$), and $\\operatorname{Cov}(X_t, X_{t-h}) = 0$ for $h \\ne 0$, because each product contains an unpaired zero-mean factor.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "dependent",
+      "description": "Shows that neighbouring values are dependent by any valid argument, for example $\\operatorname{Cov}(X_t^2, X_{t-1}^2) = 2 \\ne 0$ because both share $\\varepsilon_{t-1}$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "stationarity-white-noise--x4-apply-product-sq": {
+   "stem": "Let $X_t = \\varepsilon_t\\varepsilon_{t-1}$ with $\\varepsilon_t$ i.i.d. $N(0, 1)$. What is $\\operatorname{Cov}(X_t^2, X_{t-1}^2)$?"
+  },
+  "stationarity-white-noise--x-explain-iid-vs-wn": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "diff",
+      "description": "White noise requires only zero mean, constant variance and zero autocorrelation; i.i.d. noise requires full independence and identical distributions.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "example",
+      "description": "Gives any valid process that is uncorrelated but dependent, for example an ARCH/GARCH process, or $\\varepsilon_t\\varepsilon_{t-1}$ with $\\varepsilon_t$ i.i.d. $N(0, 1)$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "acf--x-apply-sample-1": {
+   "stem": "For the series $1, 3, 5$ (mean $3$), compute the sample autocovariance $\\hat{\\gamma}(1) = \\frac{1}{n}\\sum_{t=1}^{n-1}(x_t - \\bar{x})(x_{t+1} - \\bar{x})$."
+  },
+  "acf--x-apply-ar2-rho2": {
+   "stem": "For the AR($2$) $X_t = 0.5X_{t-1} + 0.2X_{t-2} + \\varepsilon_t$, $\\rho(1) = 0.625$. What is $\\rho(2)$? Give $4$ decimal places."
+  },
+  "ar-models--x-apply-period": {
+   "stem": "The AR($2$) $X_t = X_{t-1} - 0.5X_{t-2} + \\varepsilon_t$ has a damped cycle whose frequency satisfies $\\cos\\omega = \\phi_1/(2\\sqrt{-\\phi_2})$. What is the period $2\\pi/\\omega$?"
+  },
+  "ma-models--x-apply-ma2-cov1": {
+   "stem": "For the MA($2$) $X_t = \\varepsilon_t + 0.5\\varepsilon_{t-1} + 0.3\\varepsilon_{t-2}$ with $\\operatorname{Var}(\\varepsilon_t) = 1$, what is $\\gamma(1)$?"
+  },
+  "ma-models--x-apply-forecast2": {
+   "stem": "An MA($1$) is $X_t = 5 + \\varepsilon_t + 0.4\\varepsilon_{t-1}$ and the last shock was $\\varepsilon_t = 2$. What is the two-step forecast $\\hat{X}_{t+2}$?"
+  },
+  "ma-models--x-apply-cov1": {
+   "stem": "For the MA($1$) $X_t = \\varepsilon_t + 0.5\\varepsilon_{t-1}$ with $\\operatorname{Var}(\\varepsilon_t) = 4$, what is $\\gamma(1)$?"
+  },
+  "ma-models--x4-apply-ma2-fev2": {
+   "stem": "For the MA($2$) $X_t = \\varepsilon_t + 0.5\\varepsilon_{t-1} + 0.3\\varepsilon_{t-2}$ with $\\operatorname{Var}(\\varepsilon_t) = 1$, what is the $2$-step forecast error variance?"
+  },
+  "ma-models--x4-apply-specpi": {
+   "stem": "An MA($1$) has spectral density $f(\\omega) = \\frac{\\sigma^2}{2\\pi}(1 + \\theta^2 + 2\\theta\\cos\\omega)$. With $\\theta = 0.5$ and $\\sigma^2 = 2\\pi$, what is $f(\\pi)$?"
+  },
+  "wold-decomposition--x-apply-forecast-var3": {
+   "stem": "The $h$-step forecast error variance is $\\sigma^2\\sum_{j=0}^{h-1}\\psi_j^2$. For $\\psi = (1, 0.5, 0.25, \\ldots)$ and $\\sigma^2 = 1$, compute it for $h = 3$. Give $4$ decimal places."
+  },
+  "wold-decomposition--x4-apply-fev3": {
+   "stem": "For the AR($2$) $X_t = 0.5X_{t-1} + 0.2X_{t-2} + \\varepsilon_t$ with $\\operatorname{Var}(\\varepsilon_t) = 1$, what is the $3$-step forecast error variance? Give $4$ decimal places."
+  },
+  "wold-decomposition--x4-apply-fev-arma": {
+   "stem": "For the ARMA($1, 1$) $X_t = 0.5X_{t-1} + \\varepsilon_t + 0.3\\varepsilon_{t-1}$ with $\\operatorname{Var}(\\varepsilon_t) = 1$, the first Wold weights are $\\psi_1 = 0.8$ and $\\psi_2 = 0.4$. What is the $3$-step forecast error variance?"
+  },
+  "arma--x-apply-forecast2": {
+   "stem": "For the ARMA($1, 1$) $X_t = 0.5X_{t-1} + \\varepsilon_t + 0.3\\varepsilon_{t-1}$, the one-step forecast is $\\hat{X}_{t+1} = 2.3$. What is the two-step forecast $\\hat{X}_{t+2}$?"
+  },
+  "arma--x4-apply-fev2": {
+   "stem": "For the ARMA($1, 1$) $X_t = 0.5X_{t-1} + \\varepsilon_t + 0.3\\varepsilon_{t-1}$ with $\\operatorname{Var}(\\varepsilon_t) = 1$, what is the $2$-step forecast error variance?"
+  },
+  "arma--x-apply-attenuation": {
+   "stem": "An AR($1$) process $Y_t$ with $\\phi = 0.8$ and $\\operatorname{Var}(Y_t) = 3$ is observed as $X_t = Y_t + \\eta_t$, where $\\eta_t$ is white noise independent of $Y$ with $\\operatorname{Var}(\\eta_t) = 1$. What is $\\rho_X(1)$?"
+  },
+  "arma--x-apply-rho1": {
+   "stem": "For an ARMA($1, 1$), $\\rho(1) = \\frac{(1 + \\phi\\theta)(\\phi + \\theta)}{1 + 2\\phi\\theta + \\theta^2}$. Compute it for $X_t = 0.5X_{t-1} + \\varepsilon_t + 0.3\\varepsilon_{t-1}$. Give $4$ decimal places."
+  },
+  "arima--x-apply-forecast-arima110-2": {
+   "stem": "An ARIMA($1, 1, 0$) is $\\nabla X_t = 0.5\\nabla X_{t-1} + \\varepsilon_t$. With $X_t = 100$ and $X_{t-1} = 96$, what is the two-step forecast $\\hat{X}_{t+2}$?"
+  },
+  "garch--x4-apply-rv": {
+   "stem": "A day has $78$ five-minute returns, each of size $\\pm 0.001$. What is the realised volatility $\\sqrt{\\sum r_i^2}$, in percent? Give $3$ decimal places.",
+   "answerKey": 0.883,
+   "tolerance": 0.002
+  },
+  "exponential-smoothing--judge-mean-reverting-gain": {
+   "choices": [
+    {
+     "id": "b",
+     "text": "Rises",
+     "correct": false,
+     "misconception": {
+      "id": "mr-rises",
+      "description": "Mean reversion concentrates the state, making old observations more informative.",
+      "blameConceptId": "exponential-smoothing"
+     }
+    },
+    {
+     "id": "a",
+     "text": "Falls",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Becomes $1$",
+     "correct": false,
+     "misconception": {
+      "id": "mr-one",
+      "description": "Mean reversion makes the state more predictable, not less.",
+      "blameConceptId": "exponential-smoothing"
+     }
+    },
+    {
+     "id": "c",
+     "text": "Is unchanged",
+     "correct": false,
+     "misconception": {
+      "id": "mr-unchanged",
+      "description": "The Riccati equation depends on the state dynamics.",
+      "blameConceptId": "exponential-smoothing"
+     }
+    }
+   ]
+  },
+  "exponential-smoothing--judge-when-suboptimal": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "kinds",
+      "description": "Names any two valid kinds of series and says why simple smoothing fails, such as stationary mean-reverting series (it ignores the pull to the mean), series with trend or seasonality (it lags or misses the pattern), or series with heavy-tailed noise (one outlier moves the average a lot).",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "remedies",
+      "description": "Gives a suitable alternative for each kind named, such as an AR model for mean reversion, Holt, Holt–Winters or ARIMA for trend or seasonality, and a robust filter or winsorizing for outliers.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "cointegration--x-transfer-i2": {
+   "stem": "What is polynomial (multi-)cointegration, and when does it arise? Give an example.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "def",
+      "description": "Says that a cointegrating combination needs a second layer to reach $I(0)$: a combination of $I(2)$ variables is only $I(1)$ and must be combined with first differences. Equivalently, the cumulated $I(0)$ error of $I(1)$ variables is $I(1)$ and cointegrates with the original variables.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "example",
+      "description": "Gives any valid stock-flow example, such as production and sales, both $I(1)$: production $-$ sales is the change in inventory, which is $I(0)$, while the inventory stock is $I(1)$ and cointegrates with sales.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "cointegration--x4-apply-rank": {
+   "stem": "A VECM $\\Delta\\mathbf{Y}_t = \\mathbf{\\Pi}\\mathbf{Y}_{t-1} + \\boldsymbol{\\varepsilon}_t$ has $\\mathbf{\\Pi} = \\begin{bmatrix} -0.2 & 0.2 \\\\ 0.1 & -0.1 \\end{bmatrix}$. What is the rank of $\\mathbf{\\Pi}$?"
+  },
+  "cointegration--x4-apply-z-coef": {
+   "stem": "A VECM without noise is $\\Delta\\mathbf{Y}_t = \\boldsymbol{\\alpha}\\boldsymbol{\\beta}^\\top\\mathbf{Y}_{t-1}$ with $\\boldsymbol{\\alpha} = [-0.2, 0.1]^\\top$ and $\\boldsymbol{\\beta} = [1, -1]^\\top$. The deviation $z_t = \\boldsymbol{\\beta}^\\top\\mathbf{Y}_t$ follows $z_t = c\\,z_{t-1}$. What is $c$?"
+  },
+  "predictive-regression-stambaugh-bias--apply-null-mean": {
+   "stem": "There is no true predictability ($\\beta = 0$), $\\frac{\\sigma_{\\varepsilon\\eta}}{\\sigma_\\eta^2} = -20$, $\\phi = 0.95$ and $T = 40$. Approximately what is $\\mathbb{E}[\\hat{\\beta}]$? Give $3$ decimal places.",
+   "answerKey": 1.925,
+   "tolerance": 0.002
+  },
+  "fama-macbeth-regression--apply-sharpe": {
+   "stem": "A characteristic's monthly Fama–MacBeth slopes average $0.4\\%$ with standard deviation $2\\%$. Find the annualized Sharpe ratio of the implied zero-cost portfolio, treating months as uncorrelated. Give $2$ decimal places."
+  },
+  "path-signatures--explain-universality": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "statement",
+      "description": "Linear functionals of the signature uniformly approximate any continuous function on a compact set of paths, where paths are told apart by their signatures (for example time-augmented paths with a common start, or paths up to tree-like equivalence)",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "caveat",
+      "description": "Any one valid practical caveat: truncation at a low level, exponential growth in the number of terms, no guide to the level needed, approximation only on compact sets, or the need for time augmentation",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "path-signatures--apply-square-diag": {
+   "stem": "A path runs along straight segments $(0, 0) \\to (1, 0) \\to (1, 1) \\to (0, 1)$. Find $S^{1,1}$."
+  },
+  "signature-methods-time-series--transfer-icu": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "prep",
+      "description": "Turns the irregular records into a path in a way that handles uneven timing or missing values, for example a sliding window with time augmentation, observation-count channels or a basepoint",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "features",
+      "description": "Uses truncated signature or log-signature features, or a signature kernel",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "model",
+      "description": "Fits a suitable regularised or otherwise justified classifier (sparse logistic regression, trees, a kernel method, and so on) and validates it without leaking future data or the same patient across splits",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "signature-methods-time-series--apply-tx-area": {
+   "stem": "A series takes values $x = 0, 1, 3$ at times $t = 0, 1, 2$, joined by straight lines. For the time-augmented path $(t, x)$, find the Lévy area $A^{t,x} = \\frac{1}{2}(S^{t,x} - S^{x,t})$."
+  },
+  "signature-methods-time-series--apply-ll-shuffle": {
+   "stem": "A lead–lag path has $S^{\\text{lead},\\text{lag}} = 7$ and $S^{\\text{lag},\\text{lead}} = -1$. What is the product of the lead and lag increments, $S^{\\text{lead}} S^{\\text{lag}}$?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "$0$",
+     "correct": false,
+     "misconception": {
+      "id": "signature-methods-time-series--apply-ll-shuffle--panel-1",
+      "description": "Assumes a closed path; the product vanishes only if an increment is zero."
+     }
+    },
+    {
+     "id": "choice-2",
+     "text": "$-7$",
+     "correct": false,
+     "misconception": {
+      "id": "signature-methods-time-series--apply-ll-shuffle--panel-2",
+      "description": "Multiplies the two level-$2$ terms instead of adding them."
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "$6$",
+     "correct": true
+    },
+    {
+     "id": "choice-4",
+     "text": "$8$",
+     "correct": false,
+     "misconception": {
+      "id": "signature-methods-time-series--apply-ll-shuffle--panel-4",
+      "description": "Takes the difference, which is the quadratic variation, not the sum."
+     }
+    }
+   ]
+  },
+  "simple-random-walk--x-transfer-reflection": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "principle",
+      "description": "For $a, b > 0$, the number of paths from $a$ to $b$ that touch $0$ equals the number of all paths from $-a$ to $b$, by reflecting the segment before the first hit (or any equivalent version, such as reflecting after the first hit of a level)",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "States any one correct consequence, such as the ballot theorem, the law of the maximum $P(\\max_{k \\le n}S_k \\ge m) = P(S_n \\ge m) + P(S_n > m)$, or a first-passage probability",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "poisson-thinning-superposition--apply-none-escalated": {
+   "stem": "A call centre receives calls at rate $3$ per minute from customers and $1$ per minute from partners, as independent Poisson processes. Each call is escalated with probability $0.4$, independently. What is the probability that no escalated call arrives in a $2$-minute window? Give $4$ decimal places."
+  },
+  "poisson-thinning-superposition--x-apply-gamma-var": {
+   "stem": "Keeping every second event of a Poisson process with rate $\\lambda = 2$ gives Gamma$(2, 2)$ gaps (shape $2$, rate $2$). What is the coefficient of variation (standard deviation divided by mean) of a gap? Give $4$ decimal places."
+  },
+  "nonhomogeneous-poisson-process--x-apply-ks": {
+   "stem": "Event times are transformed with the fitted cumulative intensity, so under a correct model the transformed gaps should be Exponential($1$). The mean transformed gap turns out to be $1.6$. By what factor is the fitted intensity too high on average?"
+  },
+  "nonhomogeneous-poisson-process--x4-apply-first-tail": {
+   "tolerance": 0.01
+  },
+  "compound-poisson-process--x-transfer-heavy": {
+   "stem": "How does the ruin probability decay with initial capital when claims are heavy-tailed (subexponential), compared with the light-tailed case? What typically causes ruin in each case?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "heavy",
+      "description": "With subexponential claims the ruin probability decays more slowly than any exponential, following the integrated tail of the claim distribution (polynomially only when the tail itself is a power law), while light tails give exponential decay",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "intuition",
+      "description": "Heavy-tailed ruin is typically caused by one huge claim, light-tailed ruin by an unlucky run of many moderate claims",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "levy-processes--transfer-insurance": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "structure",
+      "description": "$U_t - u$ is drift $ct$ minus a compound Poisson process of claims, so it is a Lévy process that jumps only downwards",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "easy",
+      "description": "Explains any one quantity made easy by independent stationary increments, such as the mean $u + (c - \\lambda\\mathbb{E}[Y])t$, the variance $\\lambda t\\,\\mathbb{E}[Y^2]$, the characteristic function, or an exponential martingale for ruin bounds",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "levy-processes--explain-not-ou": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "dependence",
+      "description": "Gives a valid reason: the future increment depends on the current value $X_t$, which is pulled back toward $0$, so increments are not independent. Another correct argument also counts, for example that the variance stays bounded instead of growing linearly in $t$",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "levy-khintchine-formula--explain-self-decomposable": {
+   "stem": "Let $0 < \\alpha < 2$. Explain why the $\\alpha$-stable distributions are exactly the infinitely divisible laws with no Brownian part whose Lévy measure has density $C_{\\pm}|x|^{-1-\\alpha}$, with constants $C_+, C_- \\ge 0$ (not both zero) on the two half-lines.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "scaling",
+      "description": "Stability means that, up to a deterministic drift, $X_{ct}$ has the law of $c^{1/\\alpha}X_t$, so scaling space by $c^{1/\\alpha}$ must match multiplying the triplet by $c$",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "measure",
+      "description": "This scaling forces $\\nu$ to be homogeneous with density $C_{\\pm}|x|^{-1-\\alpha}$ and rules out a Brownian part, which scales with exponent $2$; conversely such a $\\nu$ scales correctly, so the law is stable",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "conditional-intensity--x-apply-hazard-survival": {
+   "stem": "After its last event, a point process has constant conditional intensity $\\lambda^* = 0.5$ until the next event. What is the probability of no event in the next $4$ time units? Give $4$ decimal places."
+  },
+  "conditional-intensity--x4-apply-compensator": {
+   "stem": "A self-exciting process has $\\lambda^*(t) = 1 + \\sum_{t_i < t}e^{-(t - t_i)}$, with events at $t = 1$ and $t = 2$. Compute the compensator $\\int_0^3\\lambda^*(t)\\,dt$. Give $4$ decimal places."
+  },
+  "hawkes-process--x4-explain-stationarity": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "branching",
+      "description": "Each event triggers $n$ direct offspring on average, so the mean cluster size $1 + n + n^2 + \\cdots$ is finite, equal to $1/(1 - n)$, only if $n < 1$. The equivalent rate equation $\\bar{\\lambda} = \\mu + n\\bar{\\lambda}$, solvable with a positive finite rate only if $n < 1$, also counts",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "explode",
+      "description": "Separates the cases: for $n > 1$ clusters are infinite with positive probability, while at $n = 1$ they are finite but have infinite mean size, so a baseline $\\mu > 0$ gives no finite stationary rate",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "hawkes-process--x4-apply-compensator": {
+   "stem": "A Hawkes process has $\\lambda^*(t) = \\mu + \\sum_{t_i < t}\\alpha e^{-\\beta(t - t_i)}$ with $\\mu = 1$, $\\alpha = 0.6$, $\\beta = 1$ and a single event at $t = 0$. Compute $\\int_0^2\\lambda^*(t)\\,dt$. Give $4$ decimal places."
+  },
+  "campbell-theorem--hawkes-vs-cox": {
+   "stem": "A Hawkes process and a Cox process can both show $g > 1$ and overdispersed counts. What can second-order statistics alone tell you about which model fits, and what extra information would help you tell them apart?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Both can produce $\\rho_2(s, t) > \\rho(s)\\rho(t)$, so $\\rho$ and $\\rho_2$ cannot always distinguish self-excitation (spikes cause spikes) from a hidden fluctuating intensity (a common cause).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Names one valid kind of extra information, such as the conditional intensity given the history, repeated trials under different covariates, a measurement of the hidden driver, or an intervention that adds or removes events.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "campbell-theorem--cox-variance": {
+   "stem": "A Cox process on $[0, 2]$ has an intensity $\\Lambda$ that is random but constant in time, with $\\mathbb{E}\\Lambda = 3$ and $\\operatorname{Var}\\Lambda = 4$. Find $\\operatorname{Var}N$ for the total count $N$."
+  },
+  "campbell-theorem--cox-factorial": {
+   "stem": "A Cox process on $[0, 2]$ has an intensity $\\Lambda$ that is random but constant in time, with $\\mathbb{E}\\Lambda = 3$ and $\\operatorname{Var}\\Lambda = 4$. Find $\\mathbb{E}[N(N - 1)]$ for the total count $N$."
+  },
+  "campbell-theorem--kernel-estimator": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Taking $f(x, y) = K_h(s - x)K_h(t - y)$ gives $\\mathbb{E}\\hat\\rho_2(s, t) = \\iint K_h(s - u)K_h(t - v)\\rho_2(u, v)\\,du\\,dv \\approx \\rho_2(s, t)$ for small $h$, when $\\rho_2$ is continuous at $(s, t)$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Adds that averaging over $n$ independent trials reduces the variance, or that a small $h$ reduces smoothing bias but increases variance.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "cox-process--x4-apply-var": {
+   "stem": "A count $N$ satisfies $N \\mid \\Lambda \\sim \\mathrm{Poisson}(\\Lambda)$, where the random rate has $\\mathbb{E}[\\Lambda] = 2$ and $\\operatorname{Var}(\\Lambda) = 4$. What is $\\operatorname{Var}(N)$?"
+  },
+  "cox-process--x4-apply-dispersion": {
+   "stem": "A count $N$ satisfies $N \\mid \\Lambda \\sim \\mathrm{Poisson}(\\Lambda)$, where the random rate has $\\mathbb{E}[\\Lambda] = 2$ and $\\operatorname{Var}(\\Lambda) = 4$. What is the dispersion index $\\operatorname{Var}(N)/\\mathbb{E}[N]$?"
+  },
+  "cox-process--apply-void-poisson": {
+   "stem": "A mixed Poisson process has a random rate $L$ equal to $1$ or $3$, each with probability $\\tfrac12$. A Poisson process has the same mean rate $2$. By how much does $P(N(0, 1] = 0)$ for the mixed process exceed the value for the Poisson process? Give $4$ decimal places.",
+   "answerKey": 0.0735,
+   "tolerance": 0.005,
+   "expectedSeconds": 90
+  },
+  "log-pair-correlation-estimator--psd-check": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "At one time $t$, separate estimates for two neurons give $\\hat G = \\begin{bmatrix}1 & 1.2\\\\1.2 & 1\\end{bmatrix}$. Can this be the covariance matrix of the log-intensities $(X_1(t), X_2(t))$?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "No: some combination of $X_1$ and $X_2$ would have negative variance",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "No: a covariance can never be larger than $1$ in absolute value",
+     "correct": false,
+     "misconception": {
+      "id": "log-pair-correlation-estimator--psd-check--panel-2",
+      "description": "Applies the bound for correlations to covariances, which have no fixed upper limit.",
+      "blameConceptId": "log-pair-correlation-estimator"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Yes: the matrix is symmetric and its diagonal entries are positive",
+     "correct": false,
+     "misconception": {
+      "id": "log-pair-correlation-estimator--psd-check--panel-3",
+      "description": "Treats two necessary conditions as sufficient and forgets positive semidefiniteness.",
+      "blameConceptId": "log-pair-correlation-estimator"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Yes: an entry of $1.2$ just means that the two neurons are strongly linked",
+     "correct": false,
+     "misconception": {
+      "id": "log-pair-correlation-estimator--psd-check--panel-4",
+      "description": "Reads the entry on its own, although it implies a correlation of 1.2.",
+      "blameConceptId": "log-gaussian-cox-process"
+     }
+    }
+   ],
+   "expectedSeconds": 75,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "continuous-time-markov-chains--x4-apply-mm1-mean": {
+   "stem": "An $M/M/1$ queue has arrival rate $2$ and service rate $3$. What is the long-run mean number of customers in the system, including the one being served?"
+  },
+  "kalman-filter--x4-transfer-mle": {
+   "stem": "Describe one way to estimate unknown noise covariances $Q$ and $R$ in a linear-Gaussian state-space model from the observations alone.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "method",
+      "description": "Describes one valid method and what it optimises or matches. Examples: maximise the likelihood $\\log L = -\\frac{1}{2}\\sum_t(\\log\\det S_t + v_t^\\top S_t^{-1}v_t) + c$ built from the Kalman filter's innovations; EM, with a smoother in the E-step and updates of $Q$ and $R$ in the M-step; Bayesian sampling; or matching innovation covariances.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "second",
+      "description": "Mentions a second valid method, or that $Q$ and $R$ may not be identifiable in some models.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "kalman-filter--x4-apply-steady-k": {
+   "stem": "A scalar random-walk state with process noise variance $Q = 1$ is observed directly with noise variance $R = 1$. In steady state the filtered variance $P$ and the predicted variance $P_{\\text{pred}} = P + Q$ no longer change. What is the steady-state gain $K = P_{\\text{pred}}/(P_{\\text{pred}} + R)$? Give $3$ decimal places."
+  },
+  "kalman-filter--x4-apply-post-mean": {
+   "stem": "A scalar Kalman filter predicts a state with mean $10$ and variance $4$. The state is observed directly as $y = 12$, with noise variance $1$. What is the posterior mean?"
+  },
+  "chapman-kolmogorov--c-ab2": {
+   "stem": "Firms are rated A or B, or are in default (D). With the states in the order A, B, D, the one-year transition matrix is $P = \\begin{bmatrix}0.9 & 0.08 & 0.02\\\\0.1 & 0.8 & 0.1\\\\0 & 0 & 1\\end{bmatrix}$. What is the probability that an A-rated firm is B-rated after $2$ years? Give $3$ decimal places."
+  },
+  "chapman-kolmogorov--c-limit": {
+   "stem": "A two-state chain has $P_{12} = 0.2$ and $P_{21} = 0.4$. Compute $\\lim_{n\\to\\infty}P^{(n)}_{11}$. Give $4$ decimal places."
+  },
+  "state-classification--c-stirling": {
+   "stem": "A symmetric simple random walk on $\\mathbb{Z}$ starts at $0$. Use $P^{(2n)}_{00} \\approx 1/\\sqrt{\\pi n}$ to estimate the probability that it is at $0$ after $200$ steps. Give $4$ decimal places.",
+   "answerKey": 0.0564,
+   "tolerance": 0.005
+  },
+  "state-classification--c-visits": {
+   "stem": "A walk on $\\mathbb{Z}$ starts at $0$ and steps up with probability $p = 0.6$ and down with probability $q = 0.4$. Its probability of ever returning to $0$ is $f = 1 - |p - q|$. What is the expected number of visits to $0$, counting time $0$?"
+  },
+  "state-classification--c-reflect-classify": {
+   "stem": "A walk on $\\lbrace 0, 1, 2, \\ldots\\rbrace$ steps up with probability $p$ and down with probability $q = 1 - p$, where $0 < p < 1$. At $0$ it stays put instead of stepping down. For which $p$ is it positive recurrent, null recurrent or transient? Explain what decides each case.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "$p < \\tfrac12$: positive recurrent. $p = \\tfrac12$: null recurrent. $p > \\tfrac12$: transient.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "reason",
+      "description": "Gives a valid reason for the split, such as: $\\pi_n \\propto (p/q)^n$ can be normalised only for $p < q$, while for $p > q$ the upward drift leaves a positive probability of never returning; or an equivalent drift or hitting-probability argument.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "state-classification--c-classify-long": {
+   "stem": "A chain on $\\lbrace 1, 2, 3, 4\\rbrace$ moves as follows. From $1$ it goes to $2$. From $2$ it goes to $1$ or $3$, each with probability $\\tfrac12$. From $3$ it stays or goes to $4$, each with probability $\\tfrac12$. From $4$ it goes to $3$. Starting from $1$, what long-run fraction of time does it spend in state $3$? Give $4$ decimal places."
+  },
+  "absorbing-markov-chains--c-default-b": {
+   "stem": "Firms are rated A or B until they default, which is permanent. Each year an A-rated firm stays at A with probability $0.9$, moves to B with $0.08$ and defaults with $0.02$. A B-rated firm moves to A with probability $0.1$, stays at B with $0.8$ and defaults with $0.1$. What is the expected number of years until a B-rated firm defaults? Give $2$ decimal places.",
+   "answerKey": 16.67,
+   "tolerance": 0.001
+  },
+  "absorbing-markov-chains--c-walk-b": {
+   "stem": "A fair random walk on $\\lbrace 0, 1, 2, 3\\rbrace$ is absorbed at $0$ and $3$. Starting from $1$, what is the probability that it is absorbed at $3$? Give $4$ decimal places."
+  },
+  "first-passage-hitting-times--c-star-leaf": {
+   "stem": "A star graph has one centre joined to $5$ leaves. A random walk moves to a uniformly random neighbour at each step. Starting from a given leaf, what is the expected number of steps until it returns to that leaf?"
+  },
+  "first-passage-hitting-times--c-drift-time": {
+   "stem": "A walk on $\\mathbb{Z}$ steps up with probability $0.6$ and down with probability $0.4$. What is the expected number of steps to first hit $5$, starting from $0$?"
+  },
+  "ergodicity--c-gap": {
+   "stem": "A two-state chain has transition matrix $P = \\begin{bmatrix}0.8 & 0.2\\\\0.4 & 0.6\\end{bmatrix}$. What is its spectral gap $1 - |\\lambda_2|$, where $\\lambda_2$ is the eigenvalue other than $1$?"
+  },
+  "detailed-balance-reversibility--c-biased-rev": {
+   "stem": "A chain on a $3$-cycle moves clockwise with probability $0.9$ and anticlockwise with probability $0.1$. This chain is:"
+  },
+  "detailed-balance-reversibility--c-bd-pi0": {
+   "stem": "A birth–death chain on $\\lbrace 0, 1, 2\\rbrace$ moves up with probability $0.4$ and down with probability $0.6$. At $0$ it stays put instead of moving down, and at $2$ it stays put instead of moving up. Compute $\\pi_0$. Give $4$ decimal places."
+  },
+  "detailed-balance-reversibility--c-cycle-ratio": {
+   "stem": "A chain on a $3$-cycle moves clockwise with probability $0.9$ and anticlockwise with probability $0.1$. For Kolmogorov’s criterion, compute the product of the transition probabilities once round the cycle clockwise, divided by the product once round anticlockwise."
+  },
+  "stopping-times-strong-markov--t-tau2-4": {
+   "stem": "For a symmetric simple random walk started at $0$, let $\\tau_m$ be the first time it hits $m$. Given $P(\\tau_1 = 1) = \\tfrac12$ and $P(\\tau_1 = 3) = \\tfrac18$, compute $P(\\tau_2 = 4)$. Give $3$ decimal places."
+  },
+  "gamblers-ruin--t-roulette-timid": {
+   "stem": "At roulette you win each even-money bet with probability $18/38$. You bet $\\$1$ at a time, starting with $\\$10$, and stop at $\\$0$ or $\\$20$. What is the probability of reaching $\\$20$? Give $4$ decimal places."
+  },
+  "ballot-theorem--t-t0-4": {
+   "stem": "Let $T_0$ be the first time a symmetric simple random walk started at $0$ returns to $0$. Compute $P(T_0 = 4)$. Give $3$ decimal places."
+  },
+  "ballot-theorem--t-positive": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "A positive path starts with an up-step, then goes from $1$ without touching $0$; by reflection, the number ending at $2k$ is $N_{2n-1}(1 \\to 2k) - N_{2n-1}(-1 \\to 2k)$. Any other valid argument also earns this.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Summing over $k \\ge 1$ telescopes to $N_{2n-1}(1 \\to 2) = N_{2n-1}(0 \\to 1) = \\binom{2n - 1}{n} = \\tfrac12\\binom{2n}{n}$, which divided by $2^{2n}$ is $\\tfrac12P(S_{2n} = 0)$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ballot-theorem--t-general-calc": {
+   "stem": "Candidate A gets $7$ votes and B gets $2$, counted in a uniformly random order. What is the probability that A always has more than $2$ times B’s count throughout the count? Give $4$ decimal places."
+  },
+  "ballot-theorem--t-bijection": {
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "All paths from $-x$ to $y$",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "All paths from $-x$ to $-y$",
+     "correct": false,
+     "misconception": {
+      "id": "ballot-theorem--t-bijection--panel-2",
+      "description": "Reflecting both ends reflects the whole path, which matches all paths from $x$ to $y$, not only those touching $0$.",
+      "blameConceptId": "ballot-theorem"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Paths from $0$ to $y$",
+     "correct": false,
+     "misconception": {
+      "id": "ballot-theorem--t-bijection--panel-3",
+      "description": "This drops the part of the path before the first visit to $0$, and that part has varying length.",
+      "blameConceptId": "ballot-theorem"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Paths from $x$ to $y$ that never touch $0$",
+     "correct": false,
+     "misconception": {
+      "id": "ballot-theorem--t-bijection--panel-4",
+      "description": "This is the complementary set, which generally has a different size.",
+      "blameConceptId": "ballot-theorem"
+     }
+    }
+   ]
+  },
+  "optional-stopping-theorem--t-polya-proof": {
+   "stem": "An urn holds red and blue balls. Each draw takes a ball at random and returns it with another ball of the same colour. Show that the fraction of red balls is a martingale.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "With $r$ red and $b$ blue, the next fraction is $\\frac{r + 1}{r + b + 1}$ with probability $\\frac{r}{r + b}$ and $\\frac{r}{r + b + 1}$ otherwise; the conditional expectation is $\\frac{r(r + 1) + br}{(r + b)(r + b + 1)} = \\frac{r}{r + b}$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Notes that the fraction lies in $[0, 1]$, so it is integrable.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "optional-stopping-theorem--t-dur": {
+   "stem": "A symmetric simple random walk starts at $2$ and stops on first reaching $0$ or $10$. Use the martingale $S_n^2 - n$ to find the expected duration."
+  },
+  "optimal-stopping--t-sec4b": {
+   "stem": "Secretary problem with $n = 4$ candidates in random order: reject the first $2$, then accept the first candidate better than all earlier ones. What is the probability of ending up with the best candidate? Give $4$ decimal places."
+  },
+  "optimal-stopping--t-reroll": {
+   "stem": "You may draw up to $2$ times from $\\mathrm{Uniform}(0, 1)$ and must keep your last draw. You play to maximise its expected value. What is the probability that you take the second draw?"
+  },
+  "counting-processes--r-mixed-cov": {
+   "stem": "A mixed Poisson process has $N(t) \\mid \\Lambda \\sim \\mathrm{Poisson}(\\Lambda t)$, where $\\Lambda$ is $1$ or $3$ with equal probability and is fixed for all time. Compute $\\mathrm{Cov}(N(1), N(2) - N(1))$."
+  },
+  "interarrival-times--r-which": {
+   "stem": "Two independent Poisson streams have rates $2$ and $3$. What is the probability that the first event comes from the rate-$2$ stream?"
+  },
+  "renewal-processes--r-two-val-cover": {
+   "stem": "Interarrival times of a renewal process are $1$ or $9$ with equal probability. What is the long-run expected length of the interval that covers a randomly chosen time?"
+  },
+  "renewal-processes--r-equilibrium": {
+   "stem": "Why does an ordinary renewal process not have stationary increments in general, and how does the equilibrium (delayed) version fix this?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "At time $0$ a renewal has just occurred (age $0$), which is atypical unless the gaps are memoryless, so early counts differ in law from later ones.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "The equilibrium version draws the first gap from the residual-life density $\\bar{F}(x)/\\mu$ (the long-run law of the wait to the next renewal), so the process looks the same from every starting time.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "birth-death-processes--r-two": {
+   "stem": "An M/M/1 queue has $\\lambda = 3$ and $\\mu = 4$. In the stationary regime, what is the probability that at least $2$ customers are in the system? Give $4$ decimal places."
+  },
+  "birth-death-processes--r-inf-empty": {
+   "stem": "An M/M/$\\infty$ queue has $\\lambda = 5$ and $\\mu = 1$. What is the stationary probability that the system is empty? Give $6$ decimal places.",
+   "tolerance": 0.001
+  },
+  "birth-death-processes--r-extinct3": {
+   "stem": "A linear birth–death process has birth rate $\\lambda = 2$ and death rate $\\mu = 1$ per individual. Starting from $3$ individuals, what is the extinction probability? Give $3$ decimal places."
+  },
+  "birth-death-processes--r-mm2-0": {
+   "stem": "An M/M/2 queue has $\\lambda = 3$ and $\\mu = 2$ per server. Compute the stationary probability $\\pi_0$ that the system is empty. Give $4$ decimal places."
+  },
+  "birth-death-processes--r-W": {
+   "stem": "An M/M/1 queue has $\\lambda = 3$ arrivals per hour and service rate $\\mu = 4$ per hour. What is the mean time a customer spends in the system, in hours?"
+  },
+  "ogata-thinning--r-cluster": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Cluster: immigrants arrive as a Poisson process at the baseline rate $\\mu$, and each event independently has a Poisson number of children (mean equal to the branching ratio) at kernel-distributed delays, with no rejections.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Thinning proposes points under an upper bound and rejects some, but handles general conditional intensities, including nonlinear Hawkes; the cluster method needs a linear Hawkes process with a non-negative kernel.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "edge",
+      "description": "Mentions edge effects: a stationary process also needs the offspring of events before the window. A branching ratio below $1$ is needed for stationarity, not for simulating a finite window.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "ogata-thinning--r-rate": {
+   "stem": "Lewis–Shedler thinning simulates $\\lambda(t) = 1 + \\sin t$ on $[0, 2\\pi]$ with constant bound $\\lambda^* = 2$. In expectation, what fraction of the proposals is accepted?"
+  },
+  "filtrations-and-adapted-processes--explain-filtration-dependence-of-martingale": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "conditioning-set-matters",
+      "description": "Explains that $\\mathbb{E}[M_t \\mid \\mathcal{F}_s] = M_s$ is a statement about conditioning on a specific set of information, and changing that information set changes the conditional expectation.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "coarser-finer-example",
+      "description": "Gives or gestures at an example: a martingale for one filtration can fail to be one for a finer filtration that reveals more, such as advance knowledge of a future value.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "martingales-continuous-time--x-apply-exit-time": {
+   "stem": "Brownian motion $B$ starts at $0$ and $\\tau$ is the first time it hits $-2$ or $3$. Use the martingale $B_t^2 - t$ to compute $\\mathbb{E}[\\tau]$."
+  },
+  "martingales-continuous-time--x4-transfer-local": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "example",
+      "description": "Gives any valid strict local martingale, with a reason it is not a martingale. For example, $1/|\\mathbf{B}_t|$ for Brownian motion in $\\mathbb{R}^3$ started away from $\\mathbf{0}$, whose expectation strictly decreases.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "distinction",
+      "description": "A local martingale is a martingale when stopped along some sequence of stopping times $\\tau_n \\uparrow \\infty$; without enough integrability to pass to the limit, the full process can fail the martingale property.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "martingales-continuous-time--transfer-risk-neutral-pricing": {
+   "stem": "In risk-neutral option pricing, the discounted asset price is a martingale under a pricing measure $\\mathbb{Q}$ that agrees with the real-world measure on which events have probability $0$. Explain, using the martingale definition itself, why this rules out arbitrage in an informal sense.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "fair-price-today",
+      "description": "Explains that $\\mathbb{E}^{\\mathbb{Q}}[\\text{discounted price at } t \\mid \\mathcal{F}_s] = \\text{discounted price at } s$, so trading on current information has zero expected discounted gain under $\\mathbb{Q}$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "arbitrage-link",
+      "description": "Concludes that a zero-cost strategy that never loses and sometimes gains would have a positive expected gain under $\\mathbb{Q}$, a contradiction. An equivalent informal argument is fine.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "converse",
+      "description": "Notes the converse: no arbitrage implies that some equivalent martingale measure exists. Drift under the real-world measure alone is not an arbitrage.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "quadratic-variation--recall-definition": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "sum-of-squares",
+      "description": "States it is the limit, as the partition mesh shrinks to $0$, of the sum of squared increments $\\sum_i \\left(W(t_{i+1}) - W(t_i)\\right)^2$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "type-of-limit",
+      "description": "Says the limit is in mean square or in probability. Almost sure convergence along nested partitions, such as dyadic ones, is also a correct statement.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "quadratic-variation--explain-why-nondifferentiable": {
+   "stem": "Explain why the fact $[W, W]_t = t$ (rather than $0$) for every $t$ shows that Brownian paths are not continuously differentiable on any interval.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "increment-scale",
+      "description": "If $W$ were continuously differentiable on an interval, its increments there would be at most $K\\,\\Delta t$, so the squared increments would sum to at most $K^2\\,\\Delta t$ times the length, which tends to $0$. This contradicts a quadratic variation equal to the length of the interval.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "contrapositive-statement",
+      "description": "Adds that typical increments are of order $\\sqrt{\\Delta t}$, or that having no derivative at any point is a stronger theorem that needs a separate proof.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "quadratic-variation--x-transfer-levy": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "theorem",
+      "description": "A continuous local martingale $M$ with $M_0 = 0$ and $[M]_t = t$ is a standard Brownian motion.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "why",
+      "description": "Explains how the deterministic clock $[M]_t = t$ forces independent $\\mathcal{N}(0, t - s)$ increments: by stochastic calculus $\\exp(i\\theta M_t + \\theta^2t/2)$ is a martingale, or by Dambis–Dubins–Schwarz $M$ is a Brownian motion run at clock $[M]_t = t$. A random quadratic variation would not fix the law.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ito-integral--explain-stratonovich-contrast": {
+   "stem": "Which statement correctly contrasts the Itô and Stratonovich integrals?",
+   "choices": [
+    {
+     "id": "c",
+     "text": "The Itô integral is the one used in physics because it respects ordinary calculus, while Stratonovich is used in finance for its martingale property",
+     "correct": false,
+     "misconception": {
+      "id": "swapped-fields",
+      "description": "Gets the convention backwards: Itô (martingale-friendly) dominates finance, while Stratonovich (ordinary-chain-rule-friendly) is more common in physical modeling of noise.",
+      "blameConceptId": "ito-integral"
+     }
+    },
+    {
+     "id": "b",
+     "text": "The two integrals always agree for smooth enough integrands, so the choice is purely stylistic",
+     "correct": false,
+     "misconception": {
+      "id": "integrals-always-agree",
+      "description": "The Itô and Stratonovich integrals differ by a correction term (a covariation term) whenever the integrand depends on $W$ itself; they are related, not interchangeable.",
+      "blameConceptId": "ito-integral"
+     }
+    },
+    {
+     "id": "a",
+     "text": "The Stratonovich integral (midpoint evaluation) obeys the ordinary chain rule with no correction term, but is generally not a martingale; the Itô integral is a martingale but needs the second-order correction term in its chain rule.",
+     "correct": true
+    }
+   ]
+  },
+  "ito-integral--transfer-approximating-integral-numerically": {
+   "stem": "A Brownian path is sampled at $t = 0, 1, 2, 3$ with $W(0) = 0$, $W(1) = 1$, $W(2) = 0.5$, $W(3) = 2$. Using the left-endpoint Riemann sum on this partition, estimate the stochastic integral $\\int_0^3 W_s\\,dW_s$.",
+   "answerKey": 0.25
+  },
+  "ito-integral--apply-isometry-constant-integrand": {
+   "stem": "Find $\\text{Var}\\left(\\int_0^2 3\\,dW_s\\right)$ with the isometry for stochastic integrals, and check it against the fact that $\\int_0^2 3\\,dW_s = 3(W_2 - W_0)$.",
+   "answerKey": 18
+  },
+  "ito-doeblin--apply-geometric-brownian-motion": {
+   "stem": "Let $X_t = \\exp\\left(\\sigma W_t - \\frac{1}{2}\\sigma^2 t\\right)$. Show that $dX_t = \\sigma X_t\\,dW_t$.",
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "drops-correction-both-ways",
+      "description": "Treats $\\ln$ and $\\exp$ as ordinary inverse chain-rule operations without ever applying the $\\frac{1}{2}$ second-derivative correction, which happens to hide the very cancellation the item is testing.",
+      "weight": 2
+     }
+    ],
+    "elements": [
+     {
+      "id": "expansion",
+      "description": "Applies the stochastic chain rule correctly, either to $f(t, w) = e^{\\sigma w - \\sigma^2 t/2}$ with $w = W_t$, or to $e^y$ with $y = \\ln X_t$ and $dy = \\sigma\\,dW_t - \\frac{1}{2}\\sigma^2\\,dt$, including the second-order term $+\\frac{1}{2}\\sigma^2 X_t\\,dt$.",
+      "weight": 6,
+      "required": true
+     },
+     {
+      "id": "cancellation",
+      "description": "Shows that $-\\frac{1}{2}\\sigma^2 X_t\\,dt$ and $+\\frac{1}{2}\\sigma^2 X_t\\,dt$ cancel, leaving $dX_t = \\sigma X_t\\,dW_t$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ito-doeblin-formula--x-apply-drift": {
+   "stem": "Let $X_t = e^{2B_t}$ with $B$ a Brownian motion. Then $\\dfrac{dX_t}{X_t} = c\\,dt + 2\\,dB_t$. What is $c$?"
+  },
+  "ito-doeblin-formula--x-transfer-product": {
+   "stem": "State the product rule for $d(X_tY_t)$ when $X$ and $Y$ are processes driven by Brownian motion. Use it to compute $d(tB_t)$, and hence write $\\int_0^t s\\,dB_s$ in terms of an ordinary integral."
+  },
+  "stochastic-differential-equations--x4-apply-order": {
+   "stem": "Euler–Maruyama has strong order $0.5$. If $\\Delta t$ is halved, what is the ratio of the new strong error to the old one? Give $4$ decimal places.",
+   "answerKey": 0.7071
+  },
+  "stochastic-differential-equations--x-apply-abm-var": {
+   "stem": "$dX = 2\\,dt + dB$ with $X_0 = 5$. What is $\\text{Var}(X_3)$?"
+  },
+  "geometric-brownian-motion--x4-apply-leverage": {
+   "stem": "An asset follows geometric Brownian motion with $\\mu = 0.05$ and $\\sigma = 0.2$, and $r = 0$. A fund holds it at constant leverage $2$. What is the growth rate (the drift of log wealth) of the fund?"
+  },
+  "geometric-brownian-motion--x4-apply-prob-up": {
+   "stem": "A stock follows geometric Brownian motion with $\\mu = 0.05$ and $\\sigma = 0.2$. What is $P(S_1 > S_0)$? Give $4$ decimal places."
+  },
+  "ornstein-uhlenbeck-process--x-explain-solution": {
+   "stem": "Solve $dX_t = \\theta(\\mu - X_t)\\,dt + \\sigma\\,dB_t$ with $X_0 = x_0$ explicitly, where $\\theta > 0$ and $\\mu$, $\\sigma$ are constants.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "integrating",
+      "description": "Removes the mean reversion with an integrating factor or an equivalent method, e.g. $d(e^{\\theta t}X_t) = \\theta\\mu e^{\\theta t}\\,dt + \\sigma e^{\\theta t}\\,dB_t$. Checking by differentiation that the solution satisfies the SDE also earns this.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "solution",
+      "description": "Reaches $X_t = \\mu + (x_0 - \\mu)e^{-\\theta t} + \\sigma\\int_0^t e^{-\\theta(t - s)}\\,dB_s$.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ornstein-uhlenbeck-process--x-apply-exact-step": {
+   "stem": "An Ornstein–Uhlenbeck process $dX = \\theta(\\mu - X)\\,dt + \\sigma\\,dW$ has $\\theta = 2$ and $\\mu = 1$. It is simulated with its exact transition over a step $\\Delta = 0.1$, starting from $X_n = 3$. If the random draw is $0$, what is $X_{n+1}$? Give $3$ decimal places.",
+   "answerKey": 2.637,
+   "tolerance": 0.001
+  },
+  "ornstein-uhlenbeck-process--x4-transfer-levy-ou": {
+   "stem": "What is a Lévy-driven Ornstein–Uhlenbeck process? How does the Barndorff-Nielsen–Shephard model use one with positive jumps, and why does that suit what it models?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "def",
+      "description": "An Ornstein–Uhlenbeck equation with the Brownian noise replaced by a Lévy process $Z$, e.g. $dX = -\\lambda X\\,dt + dZ_{\\lambda t}$: the process jumps with $Z$ and decays exponentially between jumps.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "bns",
+      "description": "The model uses it for the variance $\\sigma_t^2$, driven by an increasing Lévy process (a subordinator). The variance therefore stays positive, jumps up and then decays, like observed bursts of volatility.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "extras",
+      "description": "Mentions a further feature, such as a self-decomposable stationary law on the positive half-line, tractable pricing, or jumps linked to price drops (leverage).",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "multidimensional-ito-calculus--x4-apply-cholesky": {
+   "stem": "$W_1$ and $W_2$ are independent Brownian motions. For which $c > 0$ is $B = 0.6W_1 + cW_2$ a standard Brownian motion with correlation $0.6$ to $W_1$?"
+  },
+  "multidim-ito--explain-hessian-symmetric-role": {
+   "stem": "In the sum $\\frac{1}{2}\\sum_{i,j} (\\boldsymbol{\\sigma}\\boldsymbol{\\sigma}^\\top)_{ij} f_{x_i x_j}\\,dt$ (with $f$ twice continuously differentiable), each off-diagonal pair appears twice, once as $(i, j)$ and once as $(j, i)$. Explain why the two terms are equal, and why counting both is correct rather than an error.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "symmetry-of-both-matrices",
+      "description": "Notes that $\\boldsymbol{\\sigma}\\boldsymbol{\\sigma}^\\top$ and the Hessian $f_{x_i x_j}$ are both symmetric, so the $(i, j)$ and $(j, i)$ terms are equal.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "taylor-coefficient",
+      "description": "Explains that both terms belong to the second-order Taylor expansion: $\\frac{1}{2}\\sum_{i,j} f_{x_i x_j}\\,dX^i\\,dX^j$ contains $dX^i\\,dX^j$ and $dX^j\\,dX^i$, so together they give the mixed term $f_{x_i x_j}\\,dX^i\\,dX^j$ with coefficient $1$. Expanding a square such as $(a + b)^2$, or checking $f = xy$, is equally valid.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "multidim-ito--explain-why-off-diagonal-hessian-matters": {
+   "stem": "Let $dX^i = \\mu_i\\,dt + \\sum_k \\sigma_{ik}\\,dW^k$ with independent Brownian motions $W^k$. In the formula for $df(\\mathbf{X}_t)$, explain why the off-diagonal term $(\\boldsymbol{\\sigma}\\boldsymbol{\\sigma}^\\top)_{ij} f_{x_i x_j}\\,dt$ (for $i \\ne j$) has no counterpart when there is only one coordinate, and name the two conditions that must both hold for it to be nonzero.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "two-conditions",
+      "description": "States both conditions: the coordinates have nonzero cross-variation, $(\\boldsymbol{\\sigma}\\boldsymbol{\\sigma}^\\top)_{ij} \\ne 0$ (their noises are correlated, or they share a Brownian motion), and $f$ has a nonzero mixed derivative, $f_{x_i x_j} \\ne 0$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "one-coordinate",
+      "description": "Explains that with one coordinate the only second-order term is $\\frac{1}{2}\\sigma^2 f_{xx}\\,dt$: there is no second coordinate to move together with, and no mixed derivative.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "multidim-ito--apply-independent-case-numeric": {
+   "stem": "Two independent Brownian motions $W^1$ and $W^2$ drive $dX = X\\,dW^1 + X\\,dW^2$. Find the $dt$-coefficient of $d(X_t^2)$ at an instant when $X_t = 3$.",
+   "answerKey": 18
+  },
+  "black-scholes-merton-equation--x4-apply-price": {
+   "stem": "A European call has $S = K = 100$, $r = 0$, $\\sigma = 0.2$ and $T = 1$, so $d_1 = 0.1$ and $d_2 = -0.1$. What is its Black–Scholes price? Give $3$ decimal places."
+  },
+  "black-scholes-merton-equation--apply-delta-hedge-shares": {
+   "stem": "A trader is short $100$ European calls, each on one share, with $\\Phi(d_1) = 0.6368$ and $\\Phi(d_2) = 0.5596$. How many shares must they hold to delta-hedge the position?"
+  },
+  "black-scholes-merton-equation--x-transfer-theta-gamma": {
+   "stem": "For an option with $r = 0$, the Black–Scholes–Merton equation reads $\\Theta + \\tfrac{1}{2}\\sigma^2S^2\\Gamma = 0$. Interpret it for a trader who holds a call and delta-hedges it: where does the position gain, where does it lose, and why do the two balance?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "tradeoff",
+      "description": "Time decay ($\\Theta < 0$) costs the holder $|\\Theta|$ per unit time, while positive gamma earns about $\\tfrac{1}{2}\\Gamma(\\Delta S)^2$ from stock moves in either direction.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "balance",
+      "description": "The two balance because $(\\Delta S)^2$ is on average $\\sigma^2S^2\\,dt$ when the stock moves with the volatility used in the price, so the riskless hedged position earns $r = 0$. A no-arbitrage argument is equally valid.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "pnl",
+      "description": "Adds that the hedged profit is $\\tfrac{1}{2}\\Gamma S^2(\\sigma_{\\text{realised}}^2 - \\sigma_{\\text{implied}}^2)\\,dt$ when the two volatilities differ.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "black-scholes-merton-equation--x4-apply-gamma": {
+   "stem": "A European call has $S = K = 100$, $r = 0$, $\\sigma = 0.2$ and $T = 1$, so $d_1 = 0.1$. What is its gamma, $\\Gamma = \\phi(d_1)/(S\\sigma\\sqrt{T})$? Give $5$ decimal places.",
+   "tolerance": 0.001
+  },
+  "girsanov-theorem--x4-transfer-infinite": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "separating-event",
+      "description": "Gives a valid argument for singularity, e.g. an event with probability $1$ under one law and $0$ under the other: $W_t/t \\to 0$ almost surely, while $(W_t + \\theta t)/t \\to \\theta \\ne 0$. Showing that the density $Z_t \\to 0$ almost surely under $\\mathbb{P}$, so that no limiting density exists and the laws are singular, is equally valid.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "finite-horizon",
+      "description": "Notes that on a finite horizon no such event exists, because $Z_T > 0$ is a genuine density; it is not uniformly integrable as $T \\to \\infty$.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "girsanov-theorem--transfer-numeric-two-period-analog": {
+   "stem": "A simple random walk steps up with probability $0.6$ under $\\mathbb{P}$ and $0.5$ under $\\mathbb{Q}$. A path has $2$ up-steps followed by $1$ down-step. What is its likelihood ratio $\\mathbb{Q}(\\text{path})/\\mathbb{P}(\\text{path})$? Give $3$ decimal places.",
+   "answerKey": 0.868,
+   "tolerance": 0.002
+  },
+  "risk-neutral-pricing--transfer-multiple-numeraires": {
+   "stem": "The risk-neutral measure $\\mathbb{Q}$ uses the money-market account $e^{rt}$ as numéraire. Explain, at a high level, why changing to a different numéraire (e.g. another traded asset) also changes which measure makes discounted prices martingales, while never changing the actual price $V_t$ of a claim."
+  },
+  "risk-neutral-pricing--x-transfer-numeraire": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "general",
+      "description": "For any positive traded numéraire $N$, there's a measure $\\mathbb{Q}^N$ with $V_t/N_t$ a martingale: $V_0 = N_0\\mathbb{E}^N[V_T/N_T]$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "example",
+      "description": "Gives one valid example and says what it simplifies, e.g. the zero-coupon bond as numéraire (the $T$-forward measure) removes stochastic discounting from interest-rate claims, or the stock as numéraire gives $\\mathbb{Q}^S(S_T > K) = \\Phi(d_1)$, or one asset as numéraire reduces an exchange option to one variable.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "risk-neutral-pricing--x-apply-binomial-price": {
+   "stem": "Over one period a stock moves from $100$ to either $120$ or $90$, and $r = 0$. What is the no-arbitrage price of a call with strike $100$? Give $3$ decimal places.",
+   "answerKey": 6.667
+  },
+  "risk-neutral-pricing--explain-why-discounting-not-optional": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "why-discount",
+      "description": "Gives one valid reason: $e^{-r(T - t)}$ converts a payoff at $T$ into its value at $t$, since money earns $r$; or the discounted price $e^{-rt}V_t$ is the $\\mathbb{Q}$-martingale, and solving $e^{-rt}V_t = \\mathbb{E}^{\\mathbb{Q}}[e^{-rT}V_T]$ gives the factor.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "second-view",
+      "description": "Connects the two views, or shows that omitting the factor misprices a certain payoff.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "risk-neutral-pricing--explain-why-mu-cancels": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "theta-absorbs-mu",
+      "description": "Explains $\\theta = (\\mu - r)/\\sigma$ is defined using $\\mu$ specifically so that substituting $dW = d\\tilde{W} - \\theta\\,dt$ replaces $\\mu$ with $r$ in the SDE.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "same-price-different-beliefs",
+      "description": "Notes that beliefs about $\\mu$ do not matter: investors with different $\\mu$ have different $\\theta$, but the stock has drift $r$ under the same risk-neutral measure $\\mathbb{Q}$, so they agree on the price. Saying that hedging removes the $\\mu$ term earns this too.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "martingale-representation-theorem--transfer-connects-girsanov-completeness": {
+   "stem": "Explain how Girsanov's theorem and the martingale representation theorem together show that every claim in the Black–Scholes market can be priced and replicated, and what each one contributes.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "girsanov-contribution",
+      "description": "Girsanov's theorem supplies a risk-neutral measure $\\mathbb{Q}$, under which the discounted stock price is a martingale.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "mrt-contribution",
+      "description": "The martingale representation theorem shows that the discounted value $\\mathbb{E}^{\\mathbb{Q}}[e^{-rT}V_T \\mid \\mathcal{F}_t]$ is a stochastic integral, so a replicating strategy exists for every suitably integrable claim. It proves existence, not a formula for the strategy.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "martingale-representation-theorem--explain-square-integrability-requirement": {
+   "stem": "Let $M_t = M_0 + \\int_0^t \\Delta_s\\,dW_s$ be a square-integrable martingale ($\\mathbb{E}[M_t^2] < \\infty$), with $M_0$ constant. Use the isometry to explain what square-integrability says about $\\Delta$, and why this puts $\\Delta$ in the standard class of integrands.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "isometry",
+      "description": "Uses $\\mathbb{E}[(M_t - M_0)^2] = \\mathbb{E}\\left[\\int_0^t \\Delta_s^2\\,ds\\right]$ to conclude that the right-hand side is finite.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "class",
+      "description": "Says that an adapted $\\Delta$ with $\\mathbb{E}\\left[\\int_0^t \\Delta_s^2\\,ds\\right] < \\infty$ is exactly the kind of integrand for which the integral is constructed as an $L^2$ limit and is a true martingale.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "local",
+      "description": "Notes that the condition is not necessary for a representation: local martingales have one with only $\\int_0^t \\Delta_s^2\\,ds < \\infty$ almost surely.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "feynman-kac-theorem--x4-transfer-dirichlet": {
+   "stem": "How does Feynman–Kac extend to boundary-value problems on a domain $D$? State the formula for the case with no discounting or source term, and give one example.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "exit",
+      "description": "With $\\tau$ the exit time from a domain $D$, $u(x) = \\mathbb{E}_x[g(X_\\tau)]$ solves $\\mathcal{L}u = 0$ in $D$ with $u = g$ on $\\partial D$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "example",
+      "description": "Gives one correct example, e.g. Brownian motion in an interval: the probability of leaving at the upper end is linear in the starting point; or a harmonic function in $D$ is the expected boundary value at the exit point.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "feynman-kac-theorem--explain-discount-rate-mismatch-error": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "same-function-required",
+      "description": "Explains that $r$ in the discount factor inside the expectation must be the same function as in the $-ru$ term of the PDE. With two different rates, the two methods compute two different functions.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "stochastic-rate-danger",
+      "description": "Notes that the mismatch is easy to miss when the rate is constant, and a greater risk in models with a stochastic rate.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "feynman-kac-theorem--explain-role-of-r-as-a-killing-rate": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "discount-as-decay",
+      "description": "Explains that $-ru$ makes $u$ decay at rate $r$: the factor $e^{-\\int r\\,ds}$ is the probability that a particle removed (“killed”) at rate $r$ survives to the horizon, so only surviving paths contribute.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "finance-interpretation",
+      "description": "Connects this to finance, where the decay is the discounting of future cash.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "feynman-kac-theorem--x4-apply-discount": {
+   "stem": "Let $dX = dW$, and let $u(0, 2) = e^{-0.1}\\,\\mathbb{E}[X_1^2 \\mid X_0 = 2]$, which discounts at rate $0.1$. Compute $u(0, 2)$. Give $4$ decimal places."
+  },
+  "feynman-kac-theorem--x4-transfer-bsde": {
+   "stem": "How do backward SDEs generalise Feynman–Kac to semilinear PDEs? State the backward SDE, the PDE, and how the solution of one gives the other.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "bsde",
+      "description": "Solve $-dY_t = f(t, X_t, Y_t, Z_t)dt - Z_t\\,dW_t$ with $Y_T = g(X_T)$; then $Y_t = u(t, X_t)$ and $Z_t = \\sigma\\nabla u$ for $u_t + \\mathcal{L}u + f(t, x, u, \\sigma\\nabla u) = 0$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "use",
+      "description": "This handles nonlinear pricing (different borrowing and lending rates, CVA) and underlies deep BSDE solvers for high-dimensional nonlinear PDEs.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "acf--x4-apply-sample-rho2": {
+   "stem": "A time series is $1, 2, 3, 4$. Compute $\\hat{\\rho}(2)$."
+  },
+  "ar-models--x4-apply-eig": {
+   "stem": "An AR($2$) process has $\\phi_1 = 1.2$, $\\phi_2 = -0.35$. What is the largest eigenvalue of its companion matrix?"
+  },
+  "arma--x4-apply-rho2": {
+   "stem": "An ARMA($1, 1$) process has $\\phi = 0.8$, $\\theta = -0.5$ and $\\rho(1) = 0.4$. What is $\\rho(2)$?"
+  },
+  "cox-process--apply-dispersion": {
+   "stem": "For the number of points $N(A)$ in a region $A$, $\\mathbb{E}[N(A)] = 4$ and $\\operatorname{Var}(N(A)) = 9$. What is the dispersion index $\\operatorname{Var}/\\text{mean}$?"
+  },
+  "geometric-brownian-motion--x4-apply-median": {
+   "stem": "A geometric Brownian motion has $S_0 = 100$, $\\mu = 0.05$, $\\sigma = 0.2$. What is the median of $S_1$ (to $2$ decimals)?"
+  },
+  "black-scholes-merton-equation--apply-compute-d2": {
+   "stem": "For a European option ($S = \\$100$, $K = \\$100$, $r = 5\\%$, $\\sigma = 20\\%$, $T - t = 1$ year) with $d_1 = 0.35$, compute $d_2 = d_1 - \\sigma\\sqrt{T - t}$."
+  },
+  "black-scholes-merton-equation--apply-put-price-from-call": {
+   "stem": "Using put–call parity $C - P = S - Ke^{-r(T - t)}$ with $C = 10.45$, $S = 100$, $K = 100$, $r = 5\\%$, $T - t = 1$, find the price $P$ of the European put."
+  },
+  "geometric-brownian-motion--apply-quadratic-variation-rate": {
+   "tolerance": 0.0022
+  },
+  "multidim-ito--transfer-portfolio-variance-numeric": {
+   "tolerance": 0.02
+  },
+  "risk-neutral-pricing--apply-numeric-price-two-state": {
+   "tolerance": 0.0023
+  },
+  "risk-neutral-pricing--apply-numeric-forward-price": {
+   "tolerance": 0.0018
+  },
+  "risk-neutral-pricing--apply-numeric-discounted-payoff": {
+   "tolerance": 0.0015
   }
  },
  "difficulty": {
@@ -20196,7 +21541,1582 @@
   "g-modeling-deconvolution--apply-post-mean-1": -1.5,
   "monte-carlo-integration--x4-explain-infinite": 0.5,
   "markov-chain-monte-carlo--x-transfer-mala": 0.5,
-  "wasserstein--transfer-barycenters": 0.5
+  "wasserstein--transfer-barycenters": 0.5,
+  "stochastic-processes--x-apply-increments": -3.5,
+  "stochastic-processes--x-transfer-single-path": 0.0,
+  "stochastic-processes--x4-transfer-bochner": 2.5,
+  "stochastic-processes--x4-apply-harmonic": -1.5,
+  "stochastic-processes--x-apply-ma-mean": -4.0,
+  "stochastic-processes--x4-explain-stat-inc": -1.5,
+  "stochastic-processes--x-transfer-spectral": 0.5,
+  "stochastic-processes--x-apply-classify": -4.0,
+  "stochastic-processes--x4-apply-ar-mean-var": -3.5,
+  "stochastic-processes--x-apply-poisson-count": -4.0,
+  "stochastic-processes--x4-apply-ma-mean-var": -2.5,
+  "stochastic-processes--x-explain-ergodic": -2.5,
+  "stochastic-processes--x-apply-eff-n": -3.5,
+  "stochastic-processes--x4-apply-bm-cov": -3.5,
+  "stochastic-processes--x-transfer-kolmogorov": 0.5,
+  "stochastic-processes--x4-apply-poisson-zero": -3.0,
+  "stochastic-processes--x-explain-mean-cov": -1.5,
+  "stochastic-processes--x4-explain-markov-aug": -0.5,
+  "stochastic-processes--x-apply-trend-var": -3.0,
+  "stochastic-processes--x-recall-index-set": -4.5,
+  "stochastic-processes--x4-apply-bm-inc": -3.5,
+  "stationarity-white-noise--x-apply-q-crit": -4.0,
+  "stationarity-white-noise--x-apply-log-diff": -4.0,
+  "stationarity-white-noise--x4-apply-box-pierce": -3.5,
+  "stationarity-white-noise--x-explain-trend-vs-diff": 0.5,
+  "stationarity-white-noise--x-transfer-tests": -1.5,
+  "stationarity-white-noise--x-apply-arch-var": -4.0,
+  "stationarity-white-noise--x-apply-variance-stab": -4.0,
+  "stationarity-white-noise--x-apply-overdiff": -2.0,
+  "stationarity-white-noise--apply-spot-nonstationary": -3.0,
+  "stationarity-white-noise--x-transfer-portmanteau": -0.5,
+  "stationarity-white-noise--x-recall-strict": -4.5,
+  "stationarity-white-noise--x-transfer-structural": 0.5,
+  "stationarity-white-noise--x4-explain-vr": -0.5,
+  "stationarity-white-noise--x4-apply-adf-decide": -3.5,
+  "stationarity-white-noise--x-transfer-spurious-reg": 2.5,
+  "stationarity-white-noise--recall-weak-stationarity": -3.5,
+  "stationarity-white-noise--x4-apply-product-sq": -0.5,
+  "stationarity-white-noise--x-apply-ljung": -3.5,
+  "stationarity-white-noise--x4-transfer-start": 0.5,
+  "stationarity-white-noise--x-apply-ma1-var": -3.5,
+  "stationarity-white-noise--x4-transfer-pp": 1.5,
+  "stationarity-white-noise--x4-apply-product-var": -2.5,
+  "stationarity-white-noise--x-apply-wn-mean-var": -3.5,
+  "stationarity-white-noise--x-apply-df-lb": -4.5,
+  "stationarity-white-noise--x-explain-iid-vs-wn": -0.5,
+  "stationarity-white-noise--x4-apply-adf-t": -4.0,
+  "stationarity-white-noise--x4-apply-vr": -3.5,
+  "acf--x-explain-identify": -1.5,
+  "acf--x-transfer-bartlett": 0.5,
+  "acf--x-apply-cov": -4.0,
+  "acf--recall-definition": -4.5,
+  "acf--x4-apply-sample-rho2": -2.0,
+  "acf--x4-apply-ma2-rho1": -2.5,
+  "acf--x4-explain-sinusoid": 0.0,
+  "acf--x4-apply-bartlett-ar1": -3.5,
+  "acf--x4-apply-psd-bound": -2.5,
+  "acf--apply-bartlett-band": -3.5,
+  "acf--x4-explain-rw-acf": 1.0,
+  "acf--x-apply-seasonal": -3.5,
+  "acf--x-transfer-spurious": -1.0,
+  "acf--x-apply-sample-1": -2.5,
+  "acf--x-transfer-acf-nonlinear": -0.5,
+  "acf--x-apply-ma1": -4.0,
+  "acf--x-apply-count-sig": -3.5,
+  "acf--x4-transfer-psd": 1.0,
+  "acf--x4-apply-seasonal-ma": -2.5,
+  "acf--x-apply-halflife": -3.5,
+  "acf--x-apply-bartlett": -3.5,
+  "acf--x-apply-ar1-var": -4.0,
+  "acf--x4-apply-sample-rho1": -2.0,
+  "acf--x-apply-ar2-rho2": -3.5,
+  "acf--x-transfer-long-memory": 1.5,
+  "acf--x-apply-neg": -4.0,
+  "acf--x-apply-ar2": -4.0,
+  "acf--x-recall-slow": -3.5,
+  "acf--x-apply-sample": -3.5,
+  "pacf--x-apply-band": -4.0,
+  "pacf--x4-transfer-innov-var": 2.5,
+  "pacf--x4-apply-ma1-lag1": -3.0,
+  "pacf--x-apply-identify": -3.5,
+  "pacf--x4-apply-ma1-lag3": -2.5,
+  "pacf--x-transfer-yule-walker": -0.5,
+  "pacf--x4-transfer-innovations": 1.5,
+  "pacf--x4-explain-residual-corr": -1.5,
+  "pacf--x-apply-ar1-rho3": -3.5,
+  "pacf--explain-what-partial-means": -2.5,
+  "pacf--recall-identification-table": -3.5,
+  "pacf--x4-apply-dl-var": -3.0,
+  "pacf--x-recall-ma": -3.5,
+  "pacf--x-transfer-identification": -0.5,
+  "pacf--x4-apply-ar2-chain": -1.0,
+  "pacf--x4-apply-sig": -3.5,
+  "pacf--x4-apply-phi22-neg": -3.5,
+  "pacf--x-apply-regression": -3.5,
+  "pacf--x-apply-ar2-phi22": -3.5,
+  "pacf--x-explain-regression": -2.5,
+  "pacf--x-apply-order": -4.5,
+  "pacf--x-transfer-se": -0.5,
+  "pacf--x-explain-durbin-levinson": -0.5,
+  "pacf--x-apply-dl-step": -3.5,
+  "pacf--x-apply-pred": -4.0,
+  "pacf--x-apply-ma1-phi22": -3.5,
+  "pacf--x-explain-why-partial": -0.5,
+  "pacf--x-apply-band-comp": -4.5,
+  "ar-models--x-apply-period": -1.5,
+  "ar-models--x-transfer-unit-root-dist": 1.5,
+  "ar-models--x-apply-psi": -3.5,
+  "ar-models--x4-apply-eig": -1.5,
+  "ar-models--x-apply-rho-var": -2.5,
+  "ar-models--x-apply-forecast-limit": -4.0,
+  "ar-models--x4-transfer-param-unc": 1.0,
+  "ar-models--x4-transfer-local-unity": 2.5,
+  "ar-models--recall-stationarity-condition": -4.5,
+  "ar-models--x-apply-ar2-stationary": -2.5,
+  "ar-models--x-transfer-bias": 0.5,
+  "ar-models--x-apply-root": -4.0,
+  "ar-models--x-apply-acf-shape": -3.5,
+  "ar-models--x4-apply-pi3": -4.0,
+  "ar-models--x4-apply-roots": -2.5,
+  "ar-models--apply-characteristic-roots": -2.0,
+  "ar-models--x-explain-causal": -1.5,
+  "ar-models--x4-apply-fev3": -3.5,
+  "ar-models--x4-apply-rho2": -1.5,
+  "ar-models--x4-apply-se-phi": -3.5,
+  "ar-models--x-apply-complex": -3.5,
+  "ar-models--x-apply-halflife": -3.0,
+  "ar-models--x4-explain-companion": -0.5,
+  "ar-models--x-apply-forecast-var": -4.0,
+  "ar-models--x-transfer-order-select": -0.5,
+  "ma-models--x-apply-forecast-var": -3.5,
+  "ma-models--x-recall-invertible": -4.5,
+  "ma-models--x4-apply-css": -1.5,
+  "ma-models--x4-transfer-fundamental": 1.5,
+  "ma-models--recall-acf-cutoff": -4.5,
+  "ma-models--x4-apply-spec0": -3.5,
+  "ma-models--x-apply-ma2-cov1": -3.5,
+  "ma-models--x4-apply-sum-var": -1.5,
+  "ma-models--x-transfer-overdiff": 0.5,
+  "ma-models--x4-apply-ma2-h2": -2.0,
+  "ma-models--x-transfer-smoothing": 1.5,
+  "ma-models--x-apply-rho1-solve": -2.5,
+  "ma-models--x-apply-no-solution": -2.5,
+  "ma-models--x-apply-forecast2": -3.5,
+  "ma-models--x-apply-mom-estimate": -1.5,
+  "ma-models--x-apply-ma2-var": -3.5,
+  "ma-models--x-transfer-slutsky": 0.5,
+  "ma-models--x4-apply-ma2-fev2": -3.5,
+  "ma-models--x4-explain-css": 1.0,
+  "ma-models--x4-apply-overdiff-sum": -1.0,
+  "ma-models--x-apply-invert-pi": -3.5,
+  "ma-models--x-apply-twin": -3.5,
+  "ma-models--x-apply-forecast1-var": -4.0,
+  "ma-models--x-explain-mom": -0.5,
+  "ma-models--x4-apply-specpi": -3.5,
+  "ma-models--x-apply-rho1": -4.0,
+  "wold-decomposition--x-apply-share": -2.5,
+  "wold-decomposition--recall-statement": -4.0,
+  "wold-decomposition--x-apply-deterministic": -2.5,
+  "wold-decomposition--x-apply-forecast-var3": -3.5,
+  "wold-decomposition--x-explain-arma": -1.0,
+  "wold-decomposition--x4-apply-fev3": -2.0,
+  "wold-decomposition--x-explain-fundamental": 0.5,
+  "wold-decomposition--x-apply-irf": -4.0,
+  "wold-decomposition--x-apply-arma-psi": -3.5,
+  "wold-decomposition--x-apply-gamma1": -3.0,
+  "wold-decomposition--x4-apply-lrv-arma": -1.5,
+  "wold-decomposition--x-apply-cum-irf": -3.5,
+  "wold-decomposition--x-transfer-var": 1.5,
+  "wold-decomposition--x4-apply-fev-arma": -2.5,
+  "wold-decomposition--x4-explain-cosine": 0.5,
+  "wold-decomposition--x-apply-longrun-var": -3.0,
+  "wold-decomposition--x4-explain-random-level": 0.5,
+  "wold-decomposition--x-apply-pred-var": -2.0,
+  "wold-decomposition--x4-apply-cosine": -3.5,
+  "wold-decomposition--x-apply-forecast-var": -3.5,
+  "wold-decomposition--x-transfer-spectral": 2.0,
+  "wold-decomposition--x4-apply-nonfund-pev": 0.5,
+  "wold-decomposition--x4-transfer-regular": 1.5,
+  "wold-decomposition--x-apply-uniqueness": -2.5,
+  "wold-decomposition--x-apply-square-summable": -4.0,
+  "wold-decomposition--x-recall-stationary": -4.5,
+  "wold-decomposition--x4-apply-ar2-psi3": -3.0,
+  "arma--x4-explain-eacf": 1.5,
+  "arma--x4-apply-bic-diff": -2.0,
+  "arma--x4-apply-rho2": -3.5,
+  "arma--x-transfer-aggregation": 2.0,
+  "arma--x-apply-aic": -3.5,
+  "arma--x4-apply-fev2": -2.5,
+  "arma--x4-transfer-identifiability": 2.5,
+  "arma--x-apply-residuals": -2.5,
+  "arma--x4-apply-rho1-neg": -3.0,
+  "arma--x-explain-parsimony": -0.5,
+  "arma--x-transfer-measurement": 2.0,
+  "arma--x-transfer-box-jenkins": -1.5,
+  "arma--apply-identification-workflow": -2.5,
+  "arma--recall-stationarity-invertibility-split": -2.5,
+  "arma--x-apply-psi1": -4.0,
+  "arma--x4-explain-hannan-rissanen": -1.5,
+  "arma--x-explain-likelihood": -0.5,
+  "arma--x-apply-attenuation": -2.5,
+  "arma--x-apply-longrun": -3.5,
+  "arma--x-apply-forecast-limit": -4.0,
+  "arma--x-apply-var": -3.0,
+  "arma--x-apply-mle-var": -0.5,
+  "arma--x-apply-rho2": -3.5,
+  "arma--x-apply-pi": -3.5,
+  "arma--x4-apply-cancel-rho": -2.0,
+  "arma--x-apply-rho1": -3.0,
+  "arima--x4-apply-local-level-theta": -0.5,
+  "arima--x4-apply-ari-fev": -2.5,
+  "arima--x4-apply-ses": -3.5,
+  "arima--x-transfer-auto-arima": -0.5,
+  "arima--x-apply-log-forecast": -3.5,
+  "arima--recall-i-of-d": -4.5,
+  "arima--x-explain-overdiff": -0.5,
+  "arima--x4-transfer-outliers": 0.5,
+  "arima--x4-apply-airline-coef": -2.5,
+  "arima--x4-apply-rw-pi": -3.0,
+  "arima--x-apply-forecast-arima110": -2.5,
+  "arima--x-transfer-fractional": 1.5,
+  "arima--x-transfer-unit-root-power": 0.5,
+  "arima--x-apply-bn-psi1": -4.0,
+  "arima--x-apply-identify": -2.5,
+  "arima--x-apply-log-growth": -4.0,
+  "arima--x-transfer-bn": 1.5,
+  "arima--x-apply-seasonal-diff": -4.5,
+  "arima--x4-apply-airline-rho13": -2.5,
+  "arima--x-apply-adf": -3.0,
+  "arima--x-apply-forecast-arima110-2": -2.5,
+  "arima--x4-transfer-local-level": 1.5,
+  "arima--x-apply-psi-ima": -2.5,
+  "arima--x-apply-quad": -3.5,
+  "arima--x4-explain-airline": 0.0,
+  "arima--x-apply-drift-est": -4.0,
+  "arima--x-apply-integrate": -3.0,
+  "arima--x4-explain-boxcox": -0.5,
+  "garch--x4-transfer-backtest": 0.5,
+  "garch--x-transfer-igarch": 1.5,
+  "garch--x-apply-arch-kurt": -3.5,
+  "garch--x4-apply-annual-lr": -4.0,
+  "garch--x4-apply-h10": -3.5,
+  "garch--x-explain-mle": 0.0,
+  "garch--x-apply-halflife": -3.5,
+  "garch--x-apply-sqrt-h": -2.0,
+  "garch--x4-explain-har": -0.5,
+  "garch--x-apply-multi-step": -3.0,
+  "garch--x-apply-annual": -4.0,
+  "garch--x-apply-std-resid": -4.0,
+  "garch--x4-apply-news-ratio": -2.5,
+  "garch--x-transfer-evaluate": 1.5,
+  "garch--x-apply-lm": -4.0,
+  "garch--x4-apply-loglik": -3.0,
+  "garch--x4-explain-moment": 0.5,
+  "garch--x4-transfer-qmle": 0.5,
+  "garch--x-apply-sq-acf": -1.0,
+  "garch--recall-what-it-models": -4.5,
+  "garch--x4-apply-rv": -3.0,
+  "garch--x-explain-leverage": -2.5,
+  "garch--x-transfer-mgarch": 1.5,
+  "garch--x-apply-gjr": -3.0,
+  "garch--x4-apply-kurt": -3.0,
+  "garch--x-apply-vol": -4.5,
+  "garch--x-apply-var-risk": -3.5,
+  "exponential-smoothing--apply-old-weight": -3.5,
+  "exponential-smoothing--apply-init-bias": -2.5,
+  "exponential-smoothing--explain-choose-lambda": -1.5,
+  "exponential-smoothing--transfer-level-shift": 0.5,
+  "exponential-smoothing--apply-sma-match": -1.0,
+  "exponential-smoothing--derive-weights": -1.5,
+  "exponential-smoothing--apply-signal-to-noise": -2.5,
+  "exponential-smoothing--apply-optimal-lambda": -1.5,
+  "exponential-smoothing--transfer-half-life-choice": 0.5,
+  "exponential-smoothing--apply-trend-lag": -3.5,
+  "exponential-smoothing--apply-sse": -1.5,
+  "exponential-smoothing--apply-arima": -4.0,
+  "exponential-smoothing--apply-effective-n": -3.5,
+  "exponential-smoothing--apply-ratio-only": -2.5,
+  "exponential-smoothing--apply-init-value": -2.5,
+  "exponential-smoothing--apply-arima-implication": -2.5,
+  "exponential-smoothing--apply-gain-from-lambda": -2.0,
+  "exponential-smoothing--apply-ma-coefficient": -2.5,
+  "exponential-smoothing--apply-holt": -1.5,
+  "exponential-smoothing--apply-posterior-var": -3.5,
+  "exponential-smoothing--judge-mean-reverting-gain": -0.5,
+  "exponential-smoothing--explain-holt": -1.0,
+  "exponential-smoothing--explain-local-level": 1.5,
+  "exponential-smoothing--apply-center-of-mass": -4.0,
+  "exponential-smoothing--apply-variance-iid": -4.0,
+  "exponential-smoothing--judge-when-suboptimal": -0.5,
+  "exponential-smoothing--judge-volatility-use": 2.0,
+  "cointegration--x4-transfer-i0": 1.0,
+  "cointegration--x-apply-vecm-path": -1.5,
+  "cointegration--x-apply-ols-beta": -4.0,
+  "cointegration--x4-transfer-granger": 0.5,
+  "cointegration--x-apply-ecm-both": -2.5,
+  "cointegration--recall-definition": -4.0,
+  "cointegration--x-apply-hedge": -4.5,
+  "cointegration--x4-apply-pi12": -3.0,
+  "cointegration--x4-transfer-threshold": 0.5,
+  "cointegration--x4-apply-maxeig": -3.5,
+  "cointegration--x-apply-entry": -4.5,
+  "cointegration--x4-explain-normalisation": 0.5,
+  "cointegration--x-apply-rank": -4.5,
+  "cointegration--x-apply-trends": -4.0,
+  "cointegration--x-apply-eg": -3.5,
+  "cointegration--x-explain-johansen": -0.5,
+  "cointegration--x-explain-ecm": -1.5,
+  "cointegration--x-apply-direction": -3.0,
+  "cointegration--x-apply-ecm": -4.0,
+  "cointegration--x-transfer-deterministic": 1.5,
+  "cointegration--x-apply-trace": -2.5,
+  "cointegration--x-apply-halflife": -3.5,
+  "cointegration--x4-apply-rank": -3.5,
+  "cointegration--x4-apply-z-coef": -2.5,
+  "cointegration--x4-explain-common-trends": 0.5,
+  "cointegration--x-explain-weak-exog": -0.5,
+  "cointegration--x-apply-critical": -2.5,
+  "cointegration--x-transfer-ppp": 0.5,
+  "cointegration--x4-apply-z-halflife": -3.0,
+  "cointegration--x-transfer-pairs": -0.5,
+  "unit-root-tests--apply-adf-t2": -4.0,
+  "unit-root-tests--apply-local-unity": -4.0,
+  "unit-root-tests--transfer-predictive": 2.5,
+  "unit-root-tests--apply-stationary-var": -3.5,
+  "unit-root-tests--apply-coint-unit-roots": -2.5,
+  "unit-root-tests--explain-break": 1.0,
+  "unit-root-tests--apply-lag-choice": -2.5,
+  "unit-root-tests--apply-overdiff": -2.5,
+  "unit-root-tests--apply-overdiff-acf": -2.0,
+  "unit-root-tests--apply-kpss-stat": -2.5,
+  "unit-root-tests--apply-drift": -3.5,
+  "unit-root-tests--apply-spurious-r2": -1.5,
+  "unit-root-tests--apply-rw-corr": -3.5,
+  "unit-root-tests--transfer-rates": 1.5,
+  "unit-root-tests--transfer-difference-or-not": 0.5,
+  "unit-root-tests--apply-variance-ratio": -4.0,
+  "unit-root-tests--transfer-pairs": 0.5,
+  "unit-root-tests--apply-joint-1": -3.5,
+  "unit-root-tests--apply-normalized-bias-2": -4.0,
+  "unit-root-tests--apply-trend-case": -3.0,
+  "unit-root-tests--explain-nonstandard": 1.5,
+  "unit-root-tests--apply-eg-critical": -3.5,
+  "unit-root-tests--apply-dfgls": -3.0,
+  "unit-root-tests--apply-kendall": -3.5,
+  "unit-root-tests--apply-normalized-bias": -4.0,
+  "predictive-regression-stambaugh-bias--apply-residual-var": -3.5,
+  "predictive-regression-stambaugh-bias--apply-phi-corrected": -3.5,
+  "predictive-regression-stambaugh-bias--apply-bonferroni": -3.5,
+  "predictive-regression-stambaugh-bias--explain-lewellen": 2.0,
+  "predictive-regression-stambaugh-bias--apply-monthly-vs-annual": -1.5,
+  "predictive-regression-stambaugh-bias--recall-sign-dy": -2.5,
+  "predictive-regression-stambaugh-bias--apply-correction-variance": -1.5,
+  "predictive-regression-stambaugh-bias--recall-direction": -3.0,
+  "predictive-regression-stambaugh-bias--apply-monthly-bias": -3.0,
+  "predictive-regression-stambaugh-bias--apply-ivx": -2.5,
+  "predictive-regression-stambaugh-bias--explain-mechanism": 1.0,
+  "predictive-regression-stambaugh-bias--apply-oos-r2": -4.0,
+  "predictive-regression-stambaugh-bias--apply-overlap": -2.5,
+  "predictive-regression-stambaugh-bias--apply-horizon": -2.5,
+  "predictive-regression-stambaugh-bias--transfer-simulation": 1.0,
+  "predictive-regression-stambaugh-bias--transfer-economic": 0.5,
+  "predictive-regression-stambaugh-bias--transfer-general": 2.0,
+  "predictive-regression-stambaugh-bias--apply-unit-root-predictor": -0.5,
+  "predictive-regression-stambaugh-bias--apply-corrected": -4.5,
+  "predictive-regression-stambaugh-bias--apply-local-c": -4.0,
+  "predictive-regression-stambaugh-bias--apply-sign-reverse": -2.5,
+  "predictive-regression-stambaugh-bias--apply-oos": -4.0,
+  "predictive-regression-stambaugh-bias--apply-half-life-98": -3.5,
+  "granger-causality--transfer-structural": 0.5,
+  "granger-causality--transfer-sampling": 0.5,
+  "granger-causality--apply-f-basic": -2.0,
+  "granger-causality--apply-reporting": -2.0,
+  "granger-causality--apply-r2-f": -2.5,
+  "granger-causality--explain-vecm-test": 1.0,
+  "granger-causality--transfer-policy": 1.5,
+  "granger-causality--apply-noise-direction": -0.5,
+  "granger-causality--apply-instantaneous-var": -2.5,
+  "granger-causality--apply-vecm-lags": -3.5,
+  "granger-causality--apply-weak-exog": -1.5,
+  "granger-causality--transfer-lead-lag": 1.5,
+  "granger-causality--apply-wald": -4.0,
+  "granger-causality--apply-conditional": -2.5,
+  "granger-causality--apply-lag-select": -4.0,
+  "granger-causality--apply-vecm-restrictions": -2.5,
+  "granger-causality--apply-proxy-r2": -0.5,
+  "granger-causality--apply-ec-half-life": -3.5,
+  "granger-causality--apply-proxy-coef": -1.0,
+  "granger-causality--apply-df-equation": -3.5,
+  "granger-causality--apply-coint-implies": -2.5,
+  "granger-causality--apply-bonferroni": -3.5,
+  "granger-causality--apply-few-lags": -2.0,
+  "granger-causality--apply-ec-effect": -3.5,
+  "fama-macbeth-regression--apply-reliability-est": -3.5,
+  "fama-macbeth-regression--transfer-design": 1.0,
+  "fama-macbeth-regression--apply-intercept-shift": -1.5,
+  "fama-macbeth-regression--apply-corrected-lambda": -3.5,
+  "fama-macbeth-regression--apply-intercept-bias": -2.0,
+  "fama-macbeth-regression--apply-rolling-beta": -1.5,
+  "fama-macbeth-regression--transfer-survivorship": 1.5,
+  "fama-macbeth-regression--apply-equal-pooled": -2.5,
+  "fama-macbeth-regression--transfer-time-varying": -0.5,
+  "fama-macbeth-regression--apply-t-five": -1.0,
+  "fama-macbeth-regression--apply-characteristics": -3.0,
+  "fama-macbeth-regression--apply-shanken-factor": -3.5,
+  "fama-macbeth-regression--apply-sharpe": -3.5,
+  "fama-macbeth-regression--apply-firm-effect": -2.5,
+  "fama-macbeth-regression--apply-attenuated": -3.5,
+  "fama-macbeth-regression--transfer-shanken": -0.5,
+  "fama-macbeth-regression--apply-gls-cs": -1.5,
+  "fama-macbeth-regression--apply-pooled-se": -3.5,
+  "fama-macbeth-regression--apply-nw-se": -3.0,
+  "fama-macbeth-regression--derive-equal-pooled": 0.5,
+  "fama-macbeth-regression--transfer-weighting": -0.5,
+  "fama-macbeth-regression--apply-two-pass-vs-ts": -1.0,
+  "fama-macbeth-regression--apply-count": -4.5,
+  "path-signatures--apply-rough-path": -2.5,
+  "path-signatures--apply-segment-122": -2.5,
+  "path-signatures--derive-chen-level2": 1.5,
+  "path-signatures--apply-ito-diag": -3.5,
+  "path-signatures--explain-universality": -0.5,
+  "path-signatures--explain-expected-signature": -0.5,
+  "path-signatures--apply-tree-like": -2.5,
+  "path-signatures--apply-square-area": -1.0,
+  "path-signatures--apply-closed-level1": -2.5,
+  "path-signatures--apply-square-diag": -3.5,
+  "path-signatures--explain-green": 1.0,
+  "path-signatures--apply-log-signature": -3.0,
+  "path-signatures--derive-diagonal": -0.5,
+  "path-signatures--apply-count-big": -3.0,
+  "path-signatures--apply-factorial-bound": -4.0,
+  "path-signatures--apply-triangle": -2.0,
+  "path-signatures--apply-shuffle-solve": -3.5,
+  "path-signatures--apply-segment-cross": -4.0,
+  "path-signatures--derive-reparam": 0.5,
+  "path-signatures--apply-factorial": -2.5,
+  "path-signatures--apply-stratonovich": -2.0,
+  "path-signatures--apply-chen": -3.5,
+  "path-signatures--apply-two-seg-area": -1.0,
+  "signature-methods-time-series--apply-ll-area-four": -1.0,
+  "signature-methods-time-series--apply-basepoint": -3.5,
+  "signature-methods-time-series--explain-interpret-terms": -1.0,
+  "signature-methods-time-series--apply-logsig-four": -4.0,
+  "signature-methods-time-series--apply-count-three-channels": -3.0,
+  "signature-methods-time-series--explain-fragmented": -1.5,
+  "signature-methods-time-series--apply-vs-deep": -3.0,
+  "signature-methods-time-series--explain-universal-lasso": 1.0,
+  "signature-methods-time-series--apply-normalise": -2.5,
+  "signature-methods-time-series--apply-scale-level3": -3.0,
+  "signature-methods-time-series--apply-min-level": -2.5,
+  "signature-methods-time-series--explain-pitfalls": 0.5,
+  "signature-methods-time-series--apply-shuffle-channels": -2.0,
+  "signature-methods-time-series--apply-tx-s12": -1.0,
+  "signature-methods-time-series--apply-ll-shuffle": -2.5,
+  "signature-methods-time-series--apply-leakage": -4.0,
+  "signature-methods-time-series--apply-qv-from-sig": -2.5,
+  "signature-methods-time-series--apply-cross-area": -2.5,
+  "signature-methods-time-series--explain-vs-arima": 0.5,
+  "signature-methods-time-series--apply-kernel": -3.0,
+  "signature-methods-time-series--apply-logsig-count": -3.5,
+  "signature-methods-time-series--apply-scaling": -3.5,
+  "signature-methods-time-series--apply-count-leadlag": -3.5,
+  "signature-methods-time-series--apply-qv": -4.0,
+  "simple-random-walk--x-transfer-recurrence": 1.5,
+  "srw--apply-gambler-ruin-general": -3.5,
+  "srw--apply-gambler-ruin-duration": -3.5,
+  "simple-random-walk--x4-apply-reflection": -1.5,
+  "srw--recall-independent-increments": -3.5,
+  "simple-random-walk--x4-apply-fair-ruin": -3.5,
+  "srw--explain-recurrence-dimension": -3.5,
+  "srw--apply-second-moment": -3.5,
+  "srw--apply-prob-s4-two": -3.0,
+  "srw--apply-first-return-time-two": -3.0,
+  "simple-random-walk--x-transfer-donsker": -0.5,
+  "simple-random-walk--x4-apply-biased-ruin": -1.0,
+  "srw--transfer-binomial-link": -4.0,
+  "srw--apply-prob-s4-zero": -3.0,
+  "srw--recall-mean-variance": -2.5,
+  "simple-random-walk--x-transfer-reflection": -0.5,
+  "srw--transfer-donsker": -2.5,
+  "srw--explain-markov-property": -2.5,
+  "simple-random-walk--x4-apply-duration": -3.5,
+  "simple-random-walk--x4-transfer-arcsine": 0.5,
+  "srw--apply-prob-s6-two": -2.5,
+  "srw--apply-prob-s2-zero": -4.0,
+  "srw--explain-martingale": -3.0,
+  "srw--explain-fair-game": -2.5,
+  "simple-random-walk--x4-apply-ballot": -1.5,
+  "srw--recall-definition": -4.0,
+  "bm--explain-independent-increments-meaning": -3.5,
+  "bm--apply-tail-probability": -2.5,
+  "bm--recall-definition": -3.5,
+  "bm--apply-variance-t5": -4.5,
+  "brownian-motion--x-transfer-hitting": 1.5,
+  "bm--apply-covariance-3-7": -3.5,
+  "bm--apply-reflection-principle": -2.5,
+  "brownian-motion--x4-apply-hitting": -2.5,
+  "bm--recall-increment-distribution": -4.0,
+  "bm--transfer-donsker-limit": -2.5,
+  "brownian-motion--x4-apply-indep-inc": -1.5,
+  "bm--recall-covariance": -1.5,
+  "bm--apply-scaling-numeric": -3.5,
+  "bm--apply-correlation": -2.5,
+  "brownian-motion--x-transfer-reflection": 1.5,
+  "brownian-motion--x4-apply-exp-moment": -2.0,
+  "bm--apply-variance-increment": -4.0,
+  "brownian-motion--x-apply-max": -3.5,
+  "bm--apply-quadratic-variation": -4.0,
+  "brownian-motion--x4-apply-exit": -1.5,
+  "bm--explain-markov-property": -2.5,
+  "bm--explain-martingale": -1.5,
+  "brownian-motion--x4-apply-bridge-var": -3.5,
+  "bm--apply-second-moment": -4.0,
+  "brownian-motion--x4-transfer-levy": 0.5,
+  "bm--transfer-self-similarity": -2.5,
+  "bm--explain-continuous-nondifferentiable": -2.5,
+  "brownian-motion--x4-explain-rough": 1.5,
+  "poisson-process--x-transfer-inspection": 1.0,
+  "poisson-process--explain-superposition": -4.0,
+  "poisson-process--x4-apply-at-least2": -2.5,
+  "poisson-process--x4-apply-cov": -1.5,
+  "poisson-process--recall-count-vs-gap": -4.0,
+  "poisson-process--x-apply-arrival": -4.0,
+  "poisson-process--x-apply-conditional": -3.5,
+  "poisson-process--x4-apply-pmf": -3.5,
+  "poisson-process--explain-memorylessness": -3.5,
+  "poisson-process--transfer-constant-hazard": -3.0,
+  "poisson-process--explain-thinning-theorem": -3.5,
+  "poisson-process--apply-thinning": -3.0,
+  "poisson-process--apply-at-least-one-event": -3.0,
+  "poisson-process--x4-apply-gamma-var": -3.0,
+  "poisson-process--apply-expected-count": -4.5,
+  "poisson-process--x-transfer-characterization": -1.5,
+  "poisson-process--apply-uniform-order-statistic": -1.5,
+  "poisson-process--x4-transfer-rare": 2.0,
+  "poisson-process--explain-stationary-increments": -4.0,
+  "poisson-process--recall-erlang-waiting-time": -2.0,
+  "poisson-process--recall-two-definitions": -3.5,
+  "poisson-process--apply-superposition-numeric": -2.5,
+  "poisson-process--x-transfer-uniform": -1.5,
+  "poisson-process--x4-apply-order-stats": -2.0,
+  "poisson-process--apply-variance-arrival-time": -3.5,
+  "poisson-process--x4-transfer-test": 1.5,
+  "poisson-process--apply-prob-zero-events": -3.5,
+  "poisson-process--apply-expected-arrival-time": -3.5,
+  "poisson-process--apply-pmf-value": -3.5,
+  "poisson-process--x4-apply-memoryless": -2.5,
+  "poisson-thinning-superposition--x-transfer-marked": -1.5,
+  "poisson-thinning-superposition--x-apply-efficiency": -3.5,
+  "poisson-thinning-superposition--recall-thinning-independence": -3.5,
+  "poisson-thinning-superposition--apply-none-escalated": -2.5,
+  "poisson-thinning-superposition--x-apply-count": -4.0,
+  "poisson-thinning-superposition--x-transfer-palm": 1.5,
+  "poisson-thinning-superposition--x4-transfer-palm": 0.5,
+  "poisson-thinning-superposition--x-apply-thin-twice": -3.5,
+  "poisson-thinning-superposition--transfer-store": -2.0,
+  "poisson-thinning-superposition--x4-explain-lewis-shedler": -1.5,
+  "poisson-thinning-superposition--explain-dependent-thinning": -2.5,
+  "poisson-thinning-superposition--x-apply-cond-source": -3.0,
+  "poisson-thinning-superposition--x4-apply-first-two": -2.5,
+  "poisson-thinning-superposition--x4-apply-cond-binom": -1.5,
+  "poisson-thinning-superposition--x4-apply-mginf": -1.5,
+  "poisson-thinning-superposition--apply-escalated-rate": -3.5,
+  "poisson-thinning-superposition--x4-apply-time-thin": -2.0,
+  "poisson-thinning-superposition--x4-transfer-dependent-thin": 0.0,
+  "poisson-thinning-superposition--x-transfer-lewis-shedler": -1.5,
+  "poisson-thinning-superposition--x-explain-nonpoisson-thin": -1.0,
+  "poisson-thinning-superposition--x4-apply-thin-zero": -3.0,
+  "poisson-thinning-superposition--recall-superposition": -4.5,
+  "poisson-thinning-superposition--x-apply-gamma-var": -3.5,
+  "poisson-thinning-superposition--x-apply-min-exp": -3.5,
+  "nonhomogeneous-poisson-process--x-apply-example": -4.0,
+  "nonhomogeneous-poisson-process--x-apply-sinusoid": -2.5,
+  "nonhomogeneous-poisson-process--x-transfer-spatial": 0.5,
+  "nonhomogeneous-poisson-process--x4-apply-zero": -3.0,
+  "nonhomogeneous-poisson-process--x-apply-thin-accept": -4.0,
+  "nonhomogeneous-poisson-process--x-explain-likelihood": -2.0,
+  "nonhomogeneous-poisson-process--apply-no-arrivals": -2.5,
+  "nonhomogeneous-poisson-process--x4-apply-first-mean": -1.5,
+  "nonhomogeneous-poisson-process--recall-count": -4.0,
+  "nonhomogeneous-poisson-process--recall-waiting": -2.5,
+  "nonhomogeneous-poisson-process--x4-transfer-rescaling": 0.0,
+  "nonhomogeneous-poisson-process--x-transfer-mle-constant": 1.5,
+  "nonhomogeneous-poisson-process--x4-apply-cond-loc": -1.5,
+  "nonhomogeneous-poisson-process--apply-expected-count": -3.0,
+  "nonhomogeneous-poisson-process--transfer-piecewise": -3.0,
+  "nonhomogeneous-poisson-process--explain-time-change": -3.5,
+  "nonhomogeneous-poisson-process--x-apply-time-change": -4.0,
+  "nonhomogeneous-poisson-process--x-apply-loglik": -3.5,
+  "nonhomogeneous-poisson-process--x4-apply-accept": -2.0,
+  "nonhomogeneous-poisson-process--x4-transfer-overdispersion": 0.5,
+  "nonhomogeneous-poisson-process--x4-apply-first-tail": -3.5,
+  "nonhomogeneous-poisson-process--x-transfer-cyclic": 1.0,
+  "nonhomogeneous-poisson-process--x-apply-cum": -4.0,
+  "nonhomogeneous-poisson-process--x4-transfer-kernel": 1.0,
+  "nonhomogeneous-poisson-process--x-transfer-vs-cox": 0.0,
+  "nonhomogeneous-poisson-process--x-apply-inverse": -4.0,
+  "nonhomogeneous-poisson-process--transfer-call-centre": -1.5,
+  "nonhomogeneous-poisson-process--x4-explain-mle": -1.5,
+  "compound-poisson-process--x-recall-uses": -4.5,
+  "compound-poisson-process--transfer-symmetric-jumps": -2.5,
+  "compound-poisson-process--x-apply-ruin-exp": -4.0,
+  "compound-poisson-process--x-apply-mgf": -3.5,
+  "compound-poisson-process--x-apply-premium": -3.5,
+  "compound-poisson-process--x4-apply-skew": -3.5,
+  "compound-poisson-process--recall-mean": -4.0,
+  "compound-poisson-process--x-transfer-clt": 0.5,
+  "compound-poisson-process--x4-transfer-panjer": -0.5,
+  "compound-poisson-process--explain-second-moment": -1.5,
+  "compound-poisson-process--x-transfer-heavy": 1.5,
+  "compound-poisson-process--x-apply-skew": -4.0,
+  "compound-poisson-process--x4-apply-ruin": -3.0,
+  "compound-poisson-process--x-apply-sd": -3.5,
+  "compound-poisson-process--x-transfer-ruin": -0.5,
+  "compound-poisson-process--x4-apply-zero": -3.0,
+  "compound-poisson-process--x4-explain-levy": 0.5,
+  "compound-poisson-process--x-apply-adjust": -4.0,
+  "compound-poisson-process--x4-apply-exp-jumps": -2.5,
+  "compound-poisson-process--x4-apply-pgf": -2.5,
+  "compound-poisson-process--x4-transfer-merton": 1.5,
+  "compound-poisson-process--recall-variance": -4.0,
+  "compound-poisson-process--x-explain-levy": -1.5,
+  "compound-poisson-process--apply-variance": -2.5,
+  "levy-processes--apply-gamma-mean": -3.5,
+  "levy-processes--apply-claims-expected": -3.5,
+  "levy-processes--transfer-subordination": 1.5,
+  "levy-processes--apply-sum-independent": -3.5,
+  "levy-processes--transfer-insurance": 0.5,
+  "levy-processes--apply-linear-var": -3.5,
+  "levy-processes--transfer-heavy-tails": -2.5,
+  "levy-processes--apply-linear-mean": -4.5,
+  "levy-processes--apply-mixture-var": -1.5,
+  "levy-processes--explain-martingale": -0.5,
+  "levy-processes--apply-jump-at-time": -2.5,
+  "levy-processes--transfer-model-choice": 1.5,
+  "levy-processes--recall-stochastic-continuity": -2.5,
+  "levy-processes--explain-markov": 0.5,
+  "levy-processes--apply-net-profit": -3.5,
+  "levy-processes--recall-cadlag": -4.5,
+  "levy-processes--recall-gamma-paths": -2.5,
+  "levy-processes--recall-gbm-log": -3.5,
+  "levy-processes--explain-infinitely-divisible-link": 1.5,
+  "levy-processes--apply-gamma-var": -3.5,
+  "levy-processes--apply-compensated": -3.5,
+  "levy-processes--apply-sample-walk": -3.5,
+  "levy-khintchine-formula--apply-kurtosis-decay": -3.5,
+  "levy-khintchine-formula--apply-cumulant": -4.0,
+  "levy-khintchine-formula--apply-triplet-drift-mean": -3.5,
+  "levy-khintchine-formula--transfer-calibration": 0.5,
+  "levy-khintchine-formula--apply-mean-from-measure": -3.5,
+  "levy-khintchine-formula--apply-compound-cf": -2.5,
+  "levy-khintchine-formula--transfer-exp-martingale": 0.5,
+  "levy-khintchine-formula--apply-poisson-var-from-measure": -3.5,
+  "levy-khintchine-formula--apply-exp-moment": -3.0,
+  "levy-khintchine-formula--apply-normal-psi": -3.5,
+  "levy-khintchine-formula--apply-cf-bm": -4.0,
+  "levy-khintchine-formula--apply-var-from-triplet": -3.5,
+  "levy-khintchine-formula--recall-integrability": -4.0,
+  "levy-khintchine-formula--recall-correspondence": -3.5,
+  "levy-khintchine-formula--apply-gamma-psi": -3.5,
+  "levy-khintchine-formula--transfer-skew-decay": 0.0,
+  "levy-khintchine-formula--explain-triplet-roles": -1.5,
+  "levy-khintchine-formula--recall-gaussian-part": -3.5,
+  "levy-khintchine-formula--apply-stable-scale": -3.0,
+  "levy-khintchine-formula--transfer-convolution": -3.5,
+  "levy-khintchine-formula--apply-bm-exponent": -4.5,
+  "levy-khintchine-formula--apply-skew-scale": -3.5,
+  "levy-khintchine-formula--apply-cauchy-cf": -3.5,
+  "levy-khintchine-formula--recall-poisson-exponent": -4.0,
+  "levy-khintchine-formula--apply-triplet-var": -3.5,
+  "levy-khintchine-formula--recall-compound-exponent": -4.0,
+  "levy-khintchine-formula--apply-psi-zero": -4.0,
+  "levy-khintchine-formula--transfer-generalised-clt": 1.5,
+  "levy-khintchine-formula--recall-levy-measure-compound": -3.5,
+  "levy-khintchine-formula--explain-moments-from-measure": 1.0,
+  "levy-khintchine-formula--apply-total-mass": -3.5,
+  "levy-ito-decomposition--apply-small-jump-var": -2.5,
+  "levy-ito-decomposition--explain-ito-jumps": 0.5,
+  "levy-ito-decomposition--apply-large-compound-rate": -2.0,
+  "levy-ito-decomposition--recall-bm-unique": -4.0,
+  "levy-ito-decomposition--transfer-simulation": 0.5,
+  "levy-ito-decomposition--apply-realised-variance": -3.5,
+  "levy-ito-decomposition--apply-classify-activity": -1.5,
+  "levy-ito-decomposition--apply-jump-sum-mean": -2.5,
+  "levy-ito-decomposition--explain-stable-paths": 1.0,
+  "levy-ito-decomposition--apply-compound-mass": -4.0,
+  "levy-ito-decomposition--recall-negative-jumps": -4.0,
+  "levy-ito-decomposition--transfer-model-structure": 2.5,
+  "levy-ito-decomposition--recall-finite-variation": -2.5,
+  "levy-ito-decomposition--apply-variance-decomp": -2.5,
+  "levy-ito-decomposition--apply-jump-count-var": -3.5,
+  "levy-ito-decomposition--explain-subordinator-clock": 0.5,
+  "levy-ito-decomposition--apply-gamma-activity": -4.5,
+  "levy-ito-decomposition--explain-independence": -0.5,
+  "levy-ito-decomposition--apply-truncation-error": -4.0,
+  "levy-ito-decomposition--transfer-jump-detection": 0.5,
+  "levy-ito-decomposition--apply-max-jumps": -4.0,
+  "levy-ito-decomposition--recall-subordinator": -4.5,
+  "levy-ito-decomposition--apply-gamma-infinite": -2.5,
+  "levy-ito-decomposition--apply-variation-integral": -3.0,
+  "levy-ito-decomposition--apply-stable-tail": -3.5,
+  "levy-ito-decomposition--apply-insurance-claims": -3.0,
+  "levy-ito-decomposition--recall-poisson-random-measure": -3.5,
+  "levy-ito-decomposition--apply-prm-count": -4.0,
+  "conditional-intensity--x-apply-cumulative": -3.5,
+  "conditional-intensity--x4-transfer-ogata": 0.5,
+  "conditional-intensity--x4-transfer-residuals": -0.5,
+  "conditional-intensity--x4-apply-hazard": -3.5,
+  "conditional-intensity--x-apply-rescale": -4.0,
+  "conditional-intensity--x-transfer-inhibition": 1.0,
+  "conditional-intensity--x-transfer-ks-test": -0.5,
+  "conditional-intensity--x-apply-uniform": -3.5,
+  "conditional-intensity--x-apply-hazard-survival": -3.0,
+  "conditional-intensity--x-apply-constant-mle": -4.0,
+  "conditional-intensity--x-transfer-neural": 1.5,
+  "conditional-intensity--apply-mle": -4.0,
+  "conditional-intensity--transfer-renewal": -3.0,
+  "conditional-intensity--x4-apply-loglik": -2.5,
+  "conditional-intensity--x4-explain-martingale": -1.0,
+  "conditional-intensity--x-apply-weibull": -3.5,
+  "conditional-intensity--recall-poisson": -3.5,
+  "conditional-intensity--x4-transfer-likelihood": 1.5,
+  "conditional-intensity--apply-loglik": -2.5,
+  "conditional-intensity--x4-recall-def": -4.0,
+  "conditional-intensity--x4-explain-marks": 0.5,
+  "conditional-intensity--x-apply-residual": -4.0,
+  "conditional-intensity--x-transfer-marked": 0.5,
+  "conditional-intensity--explain-time-rescaling": -3.5,
+  "conditional-intensity--x4-apply-compensator": -1.0,
+  "conditional-intensity--recall-definition": -4.5,
+  "conditional-intensity--x4-apply-self-excite": -2.5,
+  "hawkes-process--x4-transfer-multivariate": 0.5,
+  "hawkes-process--x-apply-decay": -3.5,
+  "hawkes-process--x-apply-after-event": -4.5,
+  "hawkes-process--x4-apply-fano": -3.5,
+  "hawkes-process--recall-stationarity": -4.0,
+  "hawkes-process--x-transfer-multivariate": -1.5,
+  "hawkes-process--explain-fraction": -3.0,
+  "hawkes-process--transfer-evidence": -3.0,
+  "hawkes-process--x4-transfer-em": 1.5,
+  "hawkes-process--x-transfer-critical": 1.5,
+  "hawkes-process--x4-apply-compensator": -1.5,
+  "hawkes-process--x-explain-branching": -1.5,
+  "hawkes-process--x4-apply-intensity": -3.5,
+  "hawkes-process--x-transfer-simulation": -0.5,
+  "hawkes-process--x4-apply-cluster": -3.5,
+  "hawkes-process--x-recall-stationary": -4.5,
+  "hawkes-process--x-apply-explode": -3.5,
+  "hawkes-process--apply-long-run-rate": -2.5,
+  "hawkes-process--x-apply-kernel-integral": -3.5,
+  "hawkes-process--x-apply-endog": -4.0,
+  "hawkes-process--x4-explain-recursion": 1.5,
+  "hawkes-process--x4-apply-rate": -4.0,
+  "hawkes-process--x4-apply-branching": -4.5,
+  "hawkes-process--x-apply-compensator": -3.5,
+  "hawkes-process--apply-intensity": -3.5,
+  "campbell-theorem--hawkes-vs-cox": 2.0,
+  "campbell-theorem--judgement": -2.5,
+  "campbell-theorem--cov-small-boxes": -2.5,
+  "campbell-theorem--cox-rho2": -3.0,
+  "campbell-theorem--shot-noise-mean-var": 0.5,
+  "campbell-theorem--gamma-cox-var": -2.0,
+  "campbell-theorem--pairs-across-sets": -2.5,
+  "campbell-theorem--lgcp-rho": -4.0,
+  "campbell-theorem--g-interpretation": -4.0,
+  "campbell-theorem--lgcp-var": -2.5,
+  "campbell-theorem--poisson-rho2": -4.0,
+  "campbell-theorem--palm-reading": -2.0,
+  "campbell-theorem--cox-rho2-why": -2.5,
+  "campbell-theorem--laplace": -3.0,
+  "campbell-theorem--need-replicates": -2.5,
+  "campbell-theorem--bandwidth-design": 2.0,
+  "campbell-theorem--kernel-estimator": 1.5,
+  "campbell-theorem--gamma-cox-p0": -1.5,
+  "campbell-theorem--unbiased-count": -3.5,
+  "campbell-theorem--shot-noise-var": -2.5,
+  "campbell-theorem--pair-corr-value": -4.5,
+  "cox-process--apply-covariance": -1.5,
+  "cox-process--apply-pgf": -2.5,
+  "cox-process--transfer-neyman-scott": 1.5,
+  "cox-process--x4-transfer-hawkes": 1.5,
+  "cox-process--x4-apply-var": -3.5,
+  "cox-process--apply-pair-correlation": -3.0,
+  "cox-process--apply-diagnose": -3.5,
+  "cox-process--x4-apply-cov": -2.5,
+  "cox-process--apply-void": -2.5,
+  "cox-process--apply-void-poisson": -1.5,
+  "cox-process--x4-explain-bayes": 0.5,
+  "cox-process--recall-cox-vs-hawkes": -3.5,
+  "cox-process--x4-apply-mmpp-rate": -4.0,
+  "cox-process--x4-apply-zero": -1.5,
+  "cox-process--transfer-identifiability": 0.5,
+  "cox-process--x4-apply-dispersion": -2.5,
+  "cox-process--apply-gamma-mean": -3.5,
+  "cox-process--x4-apply-mean": -4.0,
+  "cox-process--apply-extra-var": -2.5,
+  "cox-process--explain-mmpp": -1.5,
+  "cox-process--apply-simulate": -3.5,
+  "cox-process--explain-voids": 0.5,
+  "cox-process--recall-negbin": -3.5,
+  "cox-process--apply-dispersion": -4.0,
+  "cox-process--x4-transfer-shot-noise": -0.5,
+  "log-gaussian-cox-process--explain-pcf-derivation": -0.5,
+  "log-gaussian-cox-process--explain-intensity-derivation": -2.5,
+  "log-gaussian-cox-process--x4-explain-inla": -0.5,
+  "log-gaussian-cox-process--apply-covariate": -3.5,
+  "log-gaussian-cox-process--apply-exceed": -1.5,
+  "log-gaussian-cox-process--x4-apply-mean": -3.5,
+  "log-gaussian-cox-process--x4-apply-count-var": -1.0,
+  "log-gaussian-cox-process--apply-count-var": -2.5,
+  "log-gaussian-cox-process--apply-mu-for-rho": -3.5,
+  "log-gaussian-cox-process--x4-apply-cell-loglik": -3.0,
+  "log-gaussian-cox-process--x4-apply-g0": -4.0,
+  "log-gaussian-cox-process--apply-g-negative": -3.5,
+  "log-gaussian-cox-process--explain-computation": 0.5,
+  "log-gaussian-cox-process--explain-entangle": -0.5,
+  "log-gaussian-cox-process--recall-inference": -3.5,
+  "log-gaussian-cox-process--x4-transfer-grid": 0.5,
+  "log-gaussian-cox-process--apply-g-far": -3.5,
+  "log-gaussian-cox-process--apply-log-intensity-diff": -2.5,
+  "log-gaussian-cox-process--x4-explain-why": -1.5,
+  "log-gaussian-cox-process--transfer-hotspot": 1.5,
+  "log-gaussian-cox-process--x4-transfer-ess": 1.0,
+  "log-gaussian-cox-process--transfer-vs-shot-noise": 1.0,
+  "log-gaussian-cox-process--recall-grid": -2.5,
+  "log-gaussian-cox-process--apply-expected-count": -4.0,
+  "log-gaussian-cox-process--explain-minimum-contrast": 0.5,
+  "log-gaussian-cox-process--x4-transfer-identify": 2.5,
+  "log-gaussian-cox-process--apply-range": -4.0,
+  "log-gaussian-cox-process--apply-g-at-r": -3.5,
+  "log-gaussian-cox-process--apply-k-function": -2.5,
+  "log-gaussian-cox-process--apply-lognormal-var": -3.5,
+  "log-pair-correlation-estimator--to-operator": 1.5,
+  "log-pair-correlation-estimator--bandwidth": -2.5,
+  "log-pair-correlation-estimator--delta-sd": -1.5,
+  "log-pair-correlation-estimator--g-minus-1": -4.0,
+  "log-pair-correlation-estimator--gaussian-mgf": 1.0,
+  "log-pair-correlation-estimator--pair-corr-from-model": -3.5,
+  "log-pair-correlation-estimator--model-check": 1.5,
+  "log-pair-correlation-estimator--zero-fix": -3.0,
+  "log-pair-correlation-estimator--full-binned": -1.5,
+  "log-pair-correlation-estimator--log-corr": -3.5,
+  "log-pair-correlation-estimator--why-ratio": -2.5,
+  "log-pair-correlation-estimator--difference-after-thinning": -2.5,
+  "log-pair-correlation-estimator--bias-consistency": 0.0,
+  "log-pair-correlation-estimator--psd-check": -1.5,
+  "log-pair-correlation-estimator--delta-var": -4.0,
+  "log-pair-correlation-estimator--lognormal-mean": -4.0,
+  "log-pair-correlation-estimator--judgement": -1.5,
+  "log-pair-correlation-estimator--frailty-g": -2.5,
+  "log-pair-correlation-estimator--binned-rho-i": -3.5,
+  "log-pair-correlation-estimator--non-lgcp": -0.5,
+  "log-pair-correlation-estimator--pairwise-critique": 1.5,
+  "log-pair-correlation-estimator--binned-rho-ij": -4.0,
+  "log-pair-correlation-estimator--log-symmetry": -3.0,
+  "log-pair-correlation-estimator--spatial-g": -3.5,
+  "log-pair-correlation-estimator--best-in-what-sense": 0.5,
+  "ctmc--recall-holding-time": -3.5,
+  "ctmc--apply-stationary-pi1": -3.0,
+  "ctmc--recall-time-homogeneity": -3.5,
+  "ctmc--explain-stationary-vs-embedded": -1.5,
+  "ctmc--apply-small-time-approximation": -3.5,
+  "ctmc--recall-generator-entries": -3.5,
+  "ctmc--apply-stationary-pi0": -3.0,
+  "continuous-time-markov-chains--x4-transfer-uniformisation": 0.5,
+  "ctmc--transfer-matrix-exponential": -3.0,
+  "continuous-time-markov-chains--x4-apply-mm1-empty": -2.5,
+  "continuous-time-markov-chains--x4-apply-embedded": -3.5,
+  "continuous-time-markov-chains--x4-explain-kolmogorov": -0.5,
+  "ctmc--apply-embedded-jump-probability": -3.5,
+  "ctmc--explain-irreducibility": -4.0,
+  "ctmc--recall-forward-equation": -3.5,
+  "continuous-time-markov-chains--x-apply-two-state": -3.5,
+  "ctmc--explain-absorbing-state": -3.5,
+  "ctmc--explain-detailed-balance": -1.5,
+  "ctmc--apply-holding-time-tail": -3.0,
+  "continuous-time-markov-chains--x-transfer-birth-death": 1.5,
+  "continuous-time-markov-chains--x4-apply-mm1-mean": -3.5,
+  "continuous-time-markov-chains--x-apply-diag": -4.0,
+  "ctmc--transfer-poisson-as-ctmc": -3.5,
+  "continuous-time-markov-chains--x4-apply-transient": -3.5,
+  "continuous-time-markov-chains--x4-apply-absorb": -1.5,
+  "ctmc--apply-expected-holding-time": -3.5,
+  "ctmc--transfer-uniformization": -3.5,
+  "ctmc--apply-stationary-two-state": -3.0,
+  "continuous-time-markov-chains--x4-transfer-reversible": 0.5,
+  "kalman-filter--x4-transfer-mle": 1.5,
+  "kalman-filter--x4-transfer-smoother": 0.5,
+  "kalman-filter--recall-predict-step": -3.5,
+  "kalman-filter--apply-gain-different-numbers": -4.0,
+  "kalman-filter--recall-two-noise-sources": -4.0,
+  "kalman-filter--x-transfer-smoother": 0.5,
+  "kalman-filter--x-transfer-optimality": 0.5,
+  "kalman-filter--apply-updated-mean": -2.5,
+  "kalman-filter--explain-perfect-sensor-limit": -3.5,
+  "kalman-filter--x4-explain-nonlinear": 0.5,
+  "kalman-filter--x4-apply-steady-p": -1.0,
+  "kalman-filter--apply-updated-variance": -3.5,
+  "kalman-filter--apply-two-step-recursion": -2.5,
+  "kalman-filter--x4-apply-steady-k": -1.5,
+  "kalman-filter--apply-noisy-sensor-update": -2.5,
+  "kalman-filter--explain-variance-never-increases": -3.5,
+  "kalman-filter--x4-apply-post-mean": -2.5,
+  "kalman-filter--transfer-conditional-gaussian-link": -1.5,
+  "kalman-filter--x4-transfer-numerics": 1.5,
+  "kalman-filter--apply-predict-variance": -3.5,
+  "kalman-filter--x-apply-steady": -1.5,
+  "kalman-filter--x-apply-predict-var": -4.0,
+  "kalman-filter--explain-gain-interpretation": -3.5,
+  "kalman-filter--explain-process-noise-effect": -2.5,
+  "kalman-filter--recall-two-steps": -3.5,
+  "kalman-filter--x-transfer-ekf": 0.5,
+  "kalman-filter--x4-explain-innovations": 0.5,
+  "chapman-kolmogorov--c-eig": -2.5,
+  "chapman-kolmogorov--c-forward": -3.5,
+  "chapman-kolmogorov--c-embed": 0.5,
+  "chapman-kolmogorov--c-squaring": -3.0,
+  "chapman-kolmogorov--c-proof": -3.5,
+  "chapman-kolmogorov--c-stochastic": -1.5,
+  "chapman-kolmogorov--c-ab2": -2.5,
+  "chapman-kolmogorov--c-eig-calc": -3.5,
+  "chapman-kolmogorov--c-ctmc": -3.5,
+  "chapman-kolmogorov--c-steps": -0.5,
+  "chapman-kolmogorov--c-diag": -4.0,
+  "chapman-kolmogorov--c-rows": -4.5,
+  "chapman-kolmogorov--c-limit": -2.5,
+  "chapman-kolmogorov--c-inhomog": -3.0,
+  "chapman-kolmogorov--c-decay": -2.5,
+  "chapman-kolmogorov--c-default2": -2.0,
+  "chapman-kolmogorov--c-three-step": -3.5,
+  "chapman-kolmogorov--c-two-state": 0.5,
+  "state-classification--c-reflect": -1.0,
+  "state-classification--c-pos-null": -4.0,
+  "state-classification--c-class-proof": 1.5,
+  "state-classification--c-return-prob": -3.5,
+  "state-classification--c-transient-count": -4.0,
+  "state-classification--c-srw": -3.5,
+  "state-classification--c-finite": -3.5,
+  "state-classification--c-stirling": -3.0,
+  "state-classification--c-visits": -2.5,
+  "state-classification--c-reflect-classify": 1.5,
+  "state-classification--c-no-null-finite": 1.5,
+  "state-classification--c-countable": -3.5,
+  "state-classification--c-criterion": -4.0,
+  "state-classification--c-biased": -3.5,
+  "state-classification--c-returns-3": -3.5,
+  "state-classification--c-returns-mean": -4.0,
+  "state-classification--c-classify": 0.0,
+  "state-classification--c-classify-long": -1.5,
+  "state-classification--c-biased-return": -4.0,
+  "state-classification--c-class-prop": -4.5,
+  "state-classification--c-polya": -4.0,
+  "periodicity--c-gcd610": -3.0,
+  "periodicity--c-knight": -2.5,
+  "periodicity--c-limit-d": 2.5,
+  "periodicity--c-cycle6": -3.5,
+  "periodicity--c-swap-101": -3.5,
+  "periodicity--c-swap-avg": -4.0,
+  "periodicity--c-lazy-mix": -2.5,
+  "periodicity--c-mcmc": -1.0,
+  "periodicity--c-lazy": -3.5,
+  "periodicity--c-cyclic-decomp": -2.5,
+  "periodicity--c-frobenius": -3.0,
+  "periodicity--c-srw": -3.5,
+  "periodicity--c-roots": -2.5,
+  "periodicity--c-cyclic": -3.0,
+  "periodicity--c-lazy-eig": -3.5,
+  "periodicity--c-lazy-entry": -4.0,
+  "periodicity--c-class": -4.5,
+  "periodicity--c-swap-powers": -0.5,
+  "absorbing-markov-chains--c-default-b": -1.5,
+  "absorbing-markov-chains--c-default-a": -1.0,
+  "absorbing-markov-chains--c-b": -4.0,
+  "absorbing-markov-chains--c-var-geom": -2.5,
+  "absorbing-markov-chains--c-visit-prob": -1.5,
+  "absorbing-markov-chains--c-neumann": -2.5,
+  "absorbing-markov-chains--c-conway": 0.5,
+  "absorbing-markov-chains--c-certain": -3.5,
+  "absorbing-markov-chains--c-t": -4.0,
+  "absorbing-markov-chains--c-penney": -1.5,
+  "absorbing-markov-chains--c-penney-why": 1.5,
+  "absorbing-markov-chains--c-hth": -1.0,
+  "absorbing-markov-chains--c-two-sixes": -1.0,
+  "absorbing-markov-chains--c-ht": -1.5,
+  "absorbing-markov-chains--c-var-calc": -2.5,
+  "absorbing-markov-chains--c-walk4": -1.5,
+  "absorbing-markov-chains--c-derive-n": 0.5,
+  "absorbing-markov-chains--c-n11": -2.5,
+  "absorbing-markov-chains--c-hh-vs-ht": 1.5,
+  "first-passage-hitting-times--c-star-leaf": -2.5,
+  "first-passage-hitting-times--c-null": -2.5,
+  "first-passage-hitting-times--c-first-sun": -3.0,
+  "first-passage-hitting-times--c-first-rain": -3.0,
+  "first-passage-hitting-times--c-2sat": 2.5,
+  "first-passage-hitting-times--c-complete": -2.5,
+  "first-passage-hitting-times--c-kac-why": 0.5,
+  "first-passage-hitting-times--c-commute-calc": -1.5,
+  "first-passage-hitting-times--c-commute": -3.0,
+  "first-passage-hitting-times--c-cube-return": -3.0,
+  "first-passage-hitting-times--c-drift-time": -2.5,
+  "first-passage-hitting-times--c-cube-hit": -0.5,
+  "first-passage-hitting-times--c-graph-pi": -4.0,
+  "first-passage-hitting-times--c-cycle": -3.5,
+  "first-passage-hitting-times--c-path": -1.5,
+  "first-passage-hitting-times--c-drift-hit": -2.0,
+  "first-passage-hitting-times--c-same": 0.5,
+  "first-passage-hitting-times--c-star-centre": -3.0,
+  "first-passage-hitting-times--c-t1-3": -2.5,
+  "ergodicity--c-multimodal": 0.5,
+  "ergodicity--c-burnin": -0.5,
+  "ergodicity--c-relax": -4.0,
+  "ergodicity--c-hypercube": -4.0,
+  "ergodicity--c-dist5": -3.0,
+  "ergodicity--c-reward": -3.5,
+  "ergodicity--c-cutoff": -3.5,
+  "ergodicity--c-iact": -4.0,
+  "ergodicity--c-two-thms": 0.5,
+  "ergodicity--c-return": -1.5,
+  "ergodicity--c-unique": -4.0,
+  "ergodicity--c-rate": -3.5,
+  "ergodicity--c-gap": -3.5,
+  "ergodicity--c-graph": -2.0,
+  "ergodicity--c-coupling": -3.5,
+  "ergodicity--c-srw": -2.5,
+  "ergodicity--c-mixing": -4.0,
+  "ergodicity--c-ess": -4.0,
+  "detailed-balance-reversibility--c-reversed-calc": -2.0,
+  "detailed-balance-reversibility--c-mh": -3.5,
+  "detailed-balance-reversibility--c-ehrenfest-proof": -0.5,
+  "detailed-balance-reversibility--c-nonrev": -1.5,
+  "detailed-balance-reversibility--c-barker": -4.0,
+  "detailed-balance-reversibility--c-ehrenfest": -4.0,
+  "detailed-balance-reversibility--c-biased-cycle": -2.5,
+  "detailed-balance-reversibility--c-gibbs": -2.5,
+  "detailed-balance-reversibility--c-metropolis": -3.5,
+  "detailed-balance-reversibility--c-biased-rev": -2.5,
+  "detailed-balance-reversibility--c-kolmogorov": -3.5,
+  "detailed-balance-reversibility--c-reversed": -3.5,
+  "detailed-balance-reversibility--c-scan": -0.5,
+  "detailed-balance-reversibility--c-tree": 1.5,
+  "detailed-balance-reversibility--c-cycle-ratio": -2.5,
+  "detailed-balance-reversibility--c-paths": -0.5,
+  "stopping-times-strong-markov--t-excursions": 2.5,
+  "stopping-times-strong-markov--t-minus-one": -2.5,
+  "stopping-times-strong-markov--t-bm": -3.0,
+  "stopping-times-strong-markov--t-geom-returns": -3.5,
+  "stopping-times-strong-markov--t-tau2-4": -0.5,
+  "stopping-times-strong-markov--t-constant": -4.5,
+  "stopping-times-strong-markov--t-wald": -2.5,
+  "stopping-times-strong-markov--t-max4": -2.5,
+  "stopping-times-strong-markov--t-tau2": -3.0,
+  "stopping-times-strong-markov--t-green": 0.5,
+  "stopping-times-strong-markov--t-bm-calc": -3.5,
+  "stopping-times-strong-markov--t-f-tau": -3.5,
+  "stopping-times-strong-markov--t-max-not": -1.5,
+  "stopping-times-strong-markov--t-last-exit": 0.5,
+  "stopping-times-strong-markov--t-peek": 0.5,
+  "stopping-times-strong-markov--t-pm3": -2.5,
+  "stopping-times-strong-markov--t-wald-drift": -2.0,
+  "stopping-times-strong-markov--t-wald-cond": -3.0,
+  "stopping-times-strong-markov--t-first-six": -4.0,
+  "stopping-times-strong-markov--t-plus-one": -3.5,
+  "stopping-times-strong-markov--t-mean-returns": -4.0,
+  "gamblers-ruin--t-double": -1.5,
+  "gamblers-ruin--t-no-system": 1.5,
+  "gamblers-ruin--t-roulette-timid": -2.0,
+  "gamblers-ruin--t-why-edge": -1.5,
+  "gamblers-ruin--t-drift-ruin": -3.5,
+  "gamblers-ruin--t-duration-mart": 0.5,
+  "gamblers-ruin--t-dur-formula": -4.5,
+  "gamblers-ruin--t-small-edge": -2.5,
+  "gamblers-ruin--t-exp-mart": 0.5,
+  "gamblers-ruin--t-bold": -3.5,
+  "gamblers-ruin--t-survive": -2.5,
+  "gamblers-ruin--t-infinite": -2.5,
+  "gamblers-ruin--t-recurrence": -4.0,
+  "gamblers-ruin--t-bankroll": -0.5,
+  "gamblers-ruin--t-after-loss": -2.5,
+  "gamblers-ruin--t-2500": -3.5,
+  "gamblers-ruin--t-roulette-bold": -3.5,
+  "gamblers-ruin--t-max-dur": -3.0,
+  "ballot-theorem--t-t0-4": -3.5,
+  "ballot-theorem--t-proof": 1.5,
+  "ballot-theorem--t-weak": -4.0,
+  "ballot-theorem--t-hit6": -1.0,
+  "ballot-theorem--t-zero": -4.0,
+  "ballot-theorem--t-arcsine": -2.5,
+  "ballot-theorem--t-touch": -2.5,
+  "ballot-theorem--t-general-calc": -1.5,
+  "ballot-theorem--t-c4": -4.0,
+  "ballot-theorem--t-bijection": -3.0,
+  "ballot-theorem--t-avoid": -2.0,
+  "ballot-theorem--t-catalan": -4.0,
+  "ballot-theorem--t-general": -2.5,
+  "ballot-theorem--t-max6": -1.5,
+  "ballot-theorem--t-orders": -3.0,
+  "ballot-theorem--t-first": -4.5,
+  "ballot-theorem--t-pos6": -2.0,
+  "ballot-theorem--t-bm-max": -2.5,
+  "ballot-theorem--t-10-9": -4.0,
+  "ballot-theorem--t-no-return": -3.5,
+  "optional-stopping-theorem--t-doob-mart": -3.5,
+  "optional-stopping-theorem--t-biased-hit": -1.5,
+  "optional-stopping-theorem--t-hTHT": -0.5,
+  "optional-stopping-theorem--t-ratio": -4.5,
+  "optional-stopping-theorem--t-pm10": -2.5,
+  "optional-stopping-theorem--t-ville": -3.5,
+  "optional-stopping-theorem--t-polya-proof": -0.5,
+  "optional-stopping-theorem--t-lr": -2.5,
+  "optional-stopping-theorem--t-three": 0.5,
+  "optional-stopping-theorem--t-polya": -2.5,
+  "optional-stopping-theorem--t-biased-dur": -0.5,
+  "optional-stopping-theorem--t-pm5": -4.0,
+  "optional-stopping-theorem--t-convergence": -4.0,
+  "optional-stopping-theorem--t-doubling": -3.5,
+  "optional-stopping-theorem--t-double-loss": -4.0,
+  "optional-stopping-theorem--t-drift": -2.5,
+  "optional-stopping-theorem--t-polya2": -3.0,
+  "optimal-stopping--t-sec4a": -3.5,
+  "optimal-stopping--t-sec100": -4.0,
+  "optimal-stopping--t-secretary-derive": 2.5,
+  "optimal-stopping--t-sec4b": -1.5,
+  "optimal-stopping--t-call": -2.5,
+  "optimal-stopping--t-monotone": -3.5,
+  "optimal-stopping--t-unif4": -2.0,
+  "optimal-stopping--t-sec5": -1.5,
+  "optimal-stopping--t-unif2": -2.5,
+  "optimal-stopping--t-martingale-contrast": 1.0,
+  "optimal-stopping--t-snell": -4.0,
+  "optimal-stopping--t-optimality": -3.5,
+  "optimal-stopping--t-am2": -0.5,
+  "optimal-stopping--t-1e": -4.5,
+  "optimal-stopping--t-house": 0.5,
+  "optimal-stopping--t-house-calc": -3.0,
+  "optimal-stopping--t-am1": -2.5,
+  "counting-processes--r-gamma-mix": -1.5,
+  "counting-processes--r-mixed": -2.5,
+  "counting-processes--r-cond-past": -2.5,
+  "counting-processes--r-compensator": -1.5,
+  "counting-processes--r-mart-var": -3.5,
+  "counting-processes--r-mixed-var": -1.5,
+  "counting-processes--r-two": -2.5,
+  "counting-processes--r-corr": -1.5,
+  "counting-processes--r-derive": 2.5,
+  "counting-processes--r-cond-future": -2.5,
+  "counting-processes--r-product": -1.0,
+  "counting-processes--r-test": 0.5,
+  "counting-processes--r-mixed-cov": -1.0,
+  "counting-processes--r-qv": -2.5,
+  "counting-processes--r-nonstat": -3.5,
+  "counting-processes--r-char": -3.5,
+  "interarrival-times--r-s3": -2.5,
+  "interarrival-times--r-both": -1.5,
+  "interarrival-times--r-uniform-wait": -0.5,
+  "interarrival-times--r-min": -3.5,
+  "interarrival-times--r-series": -3.5,
+  "interarrival-times--r-parallel": -1.0,
+  "interarrival-times--r-joint": -3.5,
+  "interarrival-times--r-one": -3.5,
+  "interarrival-times--r-which": -3.5,
+  "interarrival-times--r-uniform-gaps": 0.5,
+  "interarrival-times--r-min-law": -4.0,
+  "interarrival-times--r-duality": -3.5,
+  "interarrival-times--r-order": -4.0,
+  "interarrival-times--r-gap": -2.5,
+  "interarrival-times--r-only": -4.5,
+  "interarrival-times--r-regular": -3.5,
+  "interarrival-times--r-s2": -2.5,
+  "interarrival-times--r-first-of-3": -2.0,
+  "interarrival-times--r-order-gaps": -2.0,
+  "interarrival-times--r-gamma-derive": 1.5,
+  "renewal-processes--r-two-val-cover": -2.5,
+  "renewal-processes--r-age-derive": 1.5,
+  "renewal-processes--r-blackwell": -3.0,
+  "renewal-processes--r-slln": 0.5,
+  "renewal-processes--r-age-repl": -0.5,
+  "renewal-processes--r-avail": -3.5,
+  "renewal-processes--r-mt": -4.5,
+  "renewal-processes--r-equation": -3.5,
+  "renewal-processes--r-residual-calc": -2.5,
+  "renewal-processes--r-rate": -4.5,
+  "renewal-processes--r-residual": -3.5,
+  "renewal-processes--r-inspection": -4.0,
+  "renewal-processes--r-equilibrium": 0.5,
+  "renewal-processes--r-constant": -2.5,
+  "renewal-processes--r-poisson": -4.5,
+  "renewal-processes--r-eq-mean": -3.5,
+  "renewal-processes--r-alternating": -0.5,
+  "renewal-processes--r-idle": -2.0,
+  "renewal-processes--r-clt-var": -3.5,
+  "renewal-processes--r-classes": -2.5,
+  "renewal-processes--r-two-val-mean": -4.5,
+  "birth-death-processes--r-extinct-derive": 2.0,
+  "birth-death-processes--r-sojourn": 2.5,
+  "birth-death-processes--r-two": -3.5,
+  "birth-death-processes--r-mm2-1": -3.5,
+  "birth-death-processes--r-inf-empty": -2.5,
+  "birth-death-processes--r-09": -3.5,
+  "birth-death-processes--r-little": -4.5,
+  "birth-death-processes--r-extinct-calc": -3.5,
+  "birth-death-processes--r-Lq": -3.5,
+  "birth-death-processes--r-extinct": -3.5,
+  "birth-death-processes--r-inf-law": -3.5,
+  "birth-death-processes--r-burke": -3.5,
+  "birth-death-processes--r-extinct3": -3.5,
+  "birth-death-processes--r-inf-mean": -4.0,
+  "birth-death-processes--r-mm2-0": -1.5,
+  "birth-death-processes--r-yule": -4.0,
+  "birth-death-processes--r-balance": -4.0,
+  "birth-death-processes--r-tandem": 1.5,
+  "birth-death-processes--r-ratio": -2.5,
+  "ogata-thinning--r-ls": -4.0,
+  "ogata-thinning--r-piecewise": -2.5,
+  "ogata-thinning--r-waste": -3.5,
+  "ogata-thinning--r-powerlaw": -2.5,
+  "ogata-thinning--r-mean-int": -4.0,
+  "ogata-thinning--r-tight-wrong": -2.5,
+  "ogata-thinning--r-efficiency": -0.5,
+  "ogata-thinning--r-update": -3.5,
+  "ogata-thinning--r-gof": -0.5,
+  "ogata-thinning--r-cluster-size": -3.0,
+  "ogata-thinning--r-intensity": -2.5,
+  "ogata-thinning--r-loose": -3.5,
+  "ogata-thinning--r-rescale": -4.0,
+  "ogata-thinning--r-linear-props": -3.5,
+  "ogata-thinning--r-inversion": -2.5,
+  "ogata-thinning--r-proof": 2.0,
+  "ogata-thinning--r-hawkes-bound": -3.5,
+  "filtrations-and-adapted-processes--recall-natural-filtration": -2.5,
+  "filtrations-and-adapted-processes--recall-why-monotone": -3.5,
+  "filtrations-and-adapted-processes--x4-apply-stop": -3.0,
+  "filtrations-and-adapted-processes--x4-apply-not-adapted": -3.5,
+  "filtrations-and-adapted-processes--x4-recall-adapted": -4.5,
+  "filtrations-and-adapted-processes--x4-explain-usual": -1.5,
+  "filtrations-and-adapted-processes--apply-count-events": -4.0,
+  "filtrations-and-adapted-processes--recall-measurable-vs-adapted": -3.0,
+  "filtrations-and-adapted-processes--x-apply-sigma": -3.5,
+  "filtrations-and-adapted-processes--explain-adapted-not-sufficient-for-integrability": -2.5,
+  "filtrations-and-adapted-processes--apply-adapted-transform": -2.5,
+  "filtrations-and-adapted-processes--x-transfer-predictable": 1.5,
+  "filtrations-and-adapted-processes--x4-apply-wald": -1.5,
+  "filtrations-and-adapted-processes--recall-definition": -3.5,
+  "filtrations-and-adapted-processes--transfer-connects-simple-random-walk": -1.0,
+  "filtrations-and-adapted-processes--transfer-discrete-approximation": -3.5,
+  "filtrations-and-adapted-processes--transfer-sigma-algebra-of-events": -3.5,
+  "filtrations-and-adapted-processes--apply-generated-sigma-algebra": -2.0,
+  "filtrations-and-adapted-processes--x4-explain-natural": -3.5,
+  "filtrations-and-adapted-processes--apply-classify-future-value": -3.5,
+  "filtrations-and-adapted-processes--apply-classify-max-so-far": -3.5,
+  "filtrations-and-adapted-processes--apply-not-adapted-example": -3.5,
+  "martingales-continuous-time--x4-transfer-doob-meyer": -1.5,
+  "martingales-continuous-time--explain-why-brownian-is-martingale": -2.0,
+  "martingales-continuous-time--x4-transfer-local": 2.5,
+  "martingales-continuous-time--apply-numeric-expectation": -3.0,
+  "martingales-continuous-time--x4-transfer-dds": 1.5,
+  "martingales-continuous-time--explain-submartingale-vs-martingale": -2.5,
+  "martingales-continuous-time--apply-linear-combination": -3.5,
+  "martingales-continuous-time--x4-explain-not-ui": 1.5,
+  "martingales-continuous-time--x-transfer-optional": 0.5,
+  "martingales-continuous-time--x-apply-doob-bound": -3.5,
+  "martingales-continuous-time--x-transfer-doob": -1.5,
+  "martingales-continuous-time--apply-numeric-exponential-martingale": -4.0,
+  "martingales-continuous-time--x4-apply-cubic": -1.5,
+  "martingales-continuous-time--apply-cubic-not-martingale": -2.0,
+  "martingales-continuous-time--transfer-mgf-connection": -0.5,
+  "martingales-continuous-time--recall-brownian-is-martingale": -4.5,
+  "martingales-continuous-time--x4-apply-exp-mart": -4.0,
+  "martingales-continuous-time--recall-vs-submartingale-definition": -4.0,
+  "martingales-continuous-time--recall-definition": -4.0,
+  "martingales-continuous-time--x4-recall-w2": -4.0,
+  "martingales-continuous-time--explain-fair-game-intuition": -2.0,
+  "martingales-continuous-time--recall-common-misreading": -2.5,
+  "martingales-continuous-time--transfer-numeric-quadratic-drift": -3.5,
+  "martingales-continuous-time--apply-numeric-expectation-2": -4.0,
+  "quadratic-variation--recall-key-value": -4.5,
+  "quadratic-variation--apply-itô-isometry-setup": -2.0,
+  "quadratic-variation--x4-explain-rv-noise": 1.0,
+  "quadratic-variation--x4-apply-covariation": -3.0,
+  "quadratic-variation--x4-apply-rv": -2.5,
+  "quadratic-variation--x4-apply-scaled": -3.0,
+  "quadratic-variation--recall-multiplication-table": -4.5,
+  "quadratic-variation--x4-transfer-pvar": 2.5,
+  "quadratic-variation--recall-definition": -3.5,
+  "quadratic-variation--recall-total-vs-quadratic": -3.5,
+  "quadratic-variation--apply-numeric-expected-sum-of-squares": -3.5,
+  "quadratic-variation--apply-scaled-brownian-motion": -3.5,
+  "quadratic-variation--x4-apply-ito-proc": -3.5,
+  "quadratic-variation--transfer-scaling-limit-to-time": -1.0,
+  "quadratic-variation--apply-sum-of-independent-bms": -2.5,
+  "quadratic-variation--transfer-independence-and-fourth-moment": 0.5,
+  "quadratic-variation--x-apply-rv": -4.0,
+  "quadratic-variation--x4-transfer-poisson": 0.5,
+  "quadratic-variation--apply-numeric-single-increment-variance": -4.0,
+  "quadratic-variation--transfer-random-walk-analogue": -4.0,
+  "quadratic-variation--explain-why-riemann-stieltjes-fails": -1.5,
+  "quadratic-variation--recall-smooth-function-value": -4.0,
+  "quadratic-variation--explain-heuristic-vs-rigorous": -3.5,
+  "quadratic-variation--x-transfer-levy": 1.5,
+  "quadratic-variation--x4-apply-var-sum": -1.5,
+  "quadratic-variation--x-transfer-proof": 1.5,
+  "ito-integral--recall-left-endpoint": -3.5,
+  "ito-integral--x4-transfer-pathwise": 2.5,
+  "ito-integral--transfer-martingale-representation-preview": -3.5,
+  "ito-integral--recall-isometry-statement": -4.0,
+  "ito-integral--x-apply-sum": -3.5,
+  "ito-integral--transfer-why-right-endpoint-breaks-clt-style-clt": -2.5,
+  "ito-integral--explain-stratonovich-contrast": -2.5,
+  "ito-integral--x4-explain-left": 0.0,
+  "ito-integral--transfer-isometry-generalizes-chebyshev-bound": -0.5,
+  "ito-integral--x4-apply-strat": -4.5,
+  "ito-integral--x-transfer-construction": 1.5,
+  "ito-integral--transfer-approximating-integral-numerically": -2.5,
+  "ito-integral--recall-adaptedness-condition": -3.5,
+  "ito-integral--x4-apply-cov": -0.5,
+  "ito-integral--x-transfer-anticipating": 0.5,
+  "ito-integral--x-transfer-stratonovich": -0.5,
+  "ito-integral--recall-martingale-property": -4.0,
+  "ito-integral--x4-apply-closed": -4.0,
+  "ito-integral--apply-isometry-deterministic-integrand": -2.5,
+  "ito-integral--x4-apply-var-w": -1.5,
+  "ito-integral--apply-isometry-constant-integrand": -3.0,
+  "ito-integral--apply-partition-sum-limit": -2.5,
+  "ito-integral--recall-quadratic-variation-of-integral": -2.5,
+  "ito-doeblin--transfer-compare-to-classical-chain-rule": -2.5,
+  "ito-doeblin--recall-multiplication-table": -4.0,
+  "ito-doeblin--apply-f-of-t-and-x-mixed": -1.5,
+  "ito-doeblin--recall-why-second-order-survives": -2.5,
+  "ito-doeblin-formula--x-transfer-tanaka": 1.5,
+  "ito-doeblin--recall-statement": -3.5,
+  "ito-doeblin--apply-integrate-dw2-formula": -2.0,
+  "ito-doeblin--explain-what-breaks-if-correction-dropped": -1.5,
+  "ito-doeblin-formula--x4-apply-fourth": -2.5,
+  "ito-doeblin-formula--x-apply-drift": -3.5,
+  "ito-doeblin-formula--x-transfer-derive": 0.5,
+  "ito-doeblin-formula--x4-apply-log-drift": -3.0,
+  "ito-doeblin--transfer-mgf-style-exponential-martingale": -0.5,
+  "ito-doeblin--transfer-black-scholes-pde-preview": -1.5,
+  "ito-doeblin-formula--x-apply-gbm-log": -4.0,
+  "ito-doeblin--transfer-numeric-ou-check": -3.0,
+  "ito-doeblin-formula--x-transfer-product": -1.0,
+  "ito-doeblin--recall-form-for-f-of-w-only": -3.5,
+  "ito-doeblin-formula--x4-transfer-tanaka": 1.5,
+  "ito-doeblin--apply-f-equals-x-squared": -2.5,
+  "ito-doeblin-formula--x4-explain-martingale": -0.5,
+  "ito-doeblin-formula--x4-apply-cos": 0.5,
+  "ito-doeblin-formula--x4-explain-second": -0.5,
+  "ito-doeblin-formula--x4-apply-cube": -3.0,
+  "ito-doeblin--transfer-ornstein-uhlenbeck-integrating-factor": -0.5,
+  "ito-doeblin-formula--x4-recall-w2": -4.0,
+  "ito-doeblin--explain-connects-to-quadratic-variation": -1.5,
+  "stochastic-differential-equations--x4-transfer-strat": 0.5,
+  "stochastic-differential-equations--x4-apply-milstein": -2.5,
+  "stochastic-differential-equations--recall-strong-solution": -3.0,
+  "stochastic-differential-equations--x-transfer-weak-strong": -0.5,
+  "stochastic-differential-equations--recall-general-form": -4.5,
+  "stochastic-differential-equations--explain-adapted-solution": -0.5,
+  "stochastic-differential-equations--apply-identify-coefficients": -4.0,
+  "stochastic-differential-equations--explain-lipschitz-role": -2.5,
+  "stochastic-differential-equations--recall-existence-uniqueness-conditions": -3.0,
+  "stochastic-differential-equations--x4-apply-mean": -3.5,
+  "stochastic-differential-equations--x4-apply-euler": -3.5,
+  "stochastic-differential-equations--apply-euler-maruyama-gbm-step": -3.5,
+  "stochastic-differential-equations--transfer-feynman-kac-bs-pde": -2.0,
+  "stochastic-differential-equations--x4-apply-order": -3.0,
+  "stochastic-differential-equations--apply-variance-arithmetic-bm": -3.0,
+  "stochastic-differential-equations--explain-why-dw-scales-sqrt-dt": -2.5,
+  "stochastic-differential-equations--apply-increment-variance": -4.0,
+  "stochastic-differential-equations--recall-euler-maruyama-formula": -3.5,
+  "stochastic-differential-equations--x4-explain-existence": -2.5,
+  "stochastic-differential-equations--x4-transfer-explosion": 0.5,
+  "stochastic-differential-equations--x-apply-generator": -3.0,
+  "stochastic-differential-equations--apply-euler-maruyama-ou-step": -3.5,
+  "stochastic-differential-equations--transfer-quadratic-variation-to-scheme": -0.5,
+  "stochastic-differential-equations--x4-apply-ou-mean": -1.5,
+  "stochastic-differential-equations--apply-euler-maruyama-arithmetic-step": -3.5,
+  "stochastic-differential-equations--transfer-gbm-as-special-case": -4.0,
+  "stochastic-differential-equations--x-transfer-milstein": 0.0,
+  "geometric-brownian-motion--recall-why-always-positive": -3.5,
+  "geometric-brownian-motion--apply-quadratic-variation-rate": -4.0,
+  "geometric-brownian-motion--recall-closed-form-solution": -3.5,
+  "geometric-brownian-motion--transfer-volatility-drag-dollars": -1.0,
+  "geometric-brownian-motion--x-apply-mu-se": -4.0,
+  "geometric-brownian-motion--x-apply-log-var": -4.0,
+  "geometric-brownian-motion--transfer-log-returns-and-clt": -2.5,
+  "geometric-brownian-motion--x4-apply-leverage": -2.5,
+  "geometric-brownian-motion--recall-log-distribution": -3.5,
+  "geometric-brownian-motion--apply-variance": -1.0,
+  "geometric-brownian-motion--x4-apply-drag": -4.0,
+  "geometric-brownian-motion--apply-log-drift": -3.5,
+  "geometric-brownian-motion--x4-apply-kelly": -3.5,
+  "geometric-brownian-motion--x4-apply-mean": -3.5,
+  "geometric-brownian-motion--x-apply-drag": -4.0,
+  "geometric-brownian-motion--recall-sde-form": -4.5,
+  "geometric-brownian-motion--x4-apply-prob-up": -2.5,
+  "geometric-brownian-motion--x4-explain-estimation": 0.5,
+  "geometric-brownian-motion--transfer-probability-above-median": -3.0,
+  "geometric-brownian-motion--recall-percentage-vs-dollar-terms": -3.5,
+  "geometric-brownian-motion--x-transfer-volatility-drag": 0.5,
+  "geometric-brownian-motion--explain-mean-exceeds-median": -2.5,
+  "geometric-brownian-motion--transfer-variance-via-mgf": -1.0,
+  "geometric-brownian-motion--apply-median-value": -2.5,
+  "geometric-brownian-motion--explain-which-is-bigger": -3.0,
+  "geometric-brownian-motion--apply-expected-value": -3.0,
+  "geometric-brownian-motion--explain-derive-log-sde": -1.0,
+  "geometric-brownian-motion--x4-transfer-typical": 1.0,
+  "geometric-brownian-motion--x4-apply-median": -3.0,
+  "ornstein-uhlenbeck-process--x4-explain-cir": -1.5,
+  "ornstein-uhlenbeck-process--x-apply-sd": -4.5,
+  "ornstein-uhlenbeck-process--x-apply-cov": -3.5,
+  "ornstein-uhlenbeck-process--x-apply-var-limit": -4.0,
+  "ornstein-uhlenbeck-process--x-apply-exact-step": -2.5,
+  "ornstein-uhlenbeck-process--x4-transfer-bias": 1.0,
+  "ornstein-uhlenbeck-process--x4-apply-acf": -4.0,
+  "ornstein-uhlenbeck-process--x-apply-ar1": -4.0,
+  "ornstein-uhlenbeck-process--x4-apply-stat-var": -4.0,
+  "ornstein-uhlenbeck-process--x-apply-feller": -3.5,
+  "ornstein-uhlenbeck-process--x4-apply-theta-hat": -2.5,
+  "ornstein-uhlenbeck-process--x-apply-autocorr": -4.0,
+  "ornstein-uhlenbeck-process--x-apply-vasicek-bond": -3.5,
+  "ornstein-uhlenbeck-process--x4-apply-cond-var": -3.5,
+  "ornstein-uhlenbeck-process--x-apply-uses": -4.5,
+  "ornstein-uhlenbeck-process--x-transfer-langevin": 1.5,
+  "ornstein-uhlenbeck-process--x-transfer-mle": 1.0,
+  "ornstein-uhlenbeck-process--x4-transfer-levy-ou": 2.5,
+  "ornstein-uhlenbeck-process--x4-transfer-doob": 0.5,
+  "ornstein-uhlenbeck-process--x-apply-time-to-mean": -3.5,
+  "ornstein-uhlenbeck-process--x4-apply-ar1": -4.0,
+  "ornstein-uhlenbeck-process--x-apply-prob": -4.0,
+  "ornstein-uhlenbeck-process--x4-apply-cond-mean": -3.0,
+  "ornstein-uhlenbeck-process--x-apply-var-t": -4.0,
+  "ornstein-uhlenbeck-process--x-apply-euler": -3.5,
+  "multidim-ito--apply-product-of-two-gbms": -1.5,
+  "multidimensional-ito-calculus--x-apply-ratio": -4.0,
+  "multidim-ito--apply-numeric-drift-of-product": -3.5,
+  "multidim-ito--explain-two-dimensional-formula-derivation": -1.5,
+  "multidimensional-ito-calculus--x4-apply-product": -3.5,
+  "multidim-ito--apply-quotient-rule": -0.5,
+  "multidimensional-ito-calculus--x4-transfer-ratio": 0.5,
+  "multidimensional-ito-calculus--x-transfer-exchange": 1.5,
+  "multidim-ito--transfer-portfolio-variance-numeric": -1.5,
+  "multidim-ito--recall-generalizes-covariance": -3.5,
+  "multidim-ito--recall-when-cross-terms-vanish": -3.0,
+  "multidim-ito--explain-derive-multiplication-table-from-correlation": -1.5,
+  "multidimensional-ito-calculus--x4-explain-correlated": -0.5,
+  "multidim-ito--recall-product-rule-form": -4.0,
+  "multidim-ito--recall-cross-variation-table": -3.5,
+  "multidim-ito--recall-multivariate-formula": -2.5,
+  "multidimensional-ito-calculus--x4-apply-cholesky": -3.0,
+  "multidim-ito--apply-covariance-of-two-integrals": -4.0,
+  "multidim-ito--explain-hessian-symmetric-role": -0.5,
+  "multidim-ito--transfer-exchange-option-driver": -2.5,
+  "multidimensional-ito-calculus--x4-apply-norm": -3.5,
+  "multidim-ito--apply-independent-case-numeric": -1.5,
+  "multidimensional-ito-calculus--x4-transfer-harmonic": 2.5,
+  "multidimensional-ito-calculus--x-apply-margrabe-vol": -4.0,
+  "multidimensional-ito-calculus--x-transfer-formula": -2.5,
+  "black-scholes-merton-equation--x4-apply-price": -2.5,
+  "black-scholes-merton-equation--recall-observable-inputs": -3.0,
+  "black-scholes-merton-equation--x-transfer-heat": 2.0,
+  "black-scholes-merton-equation--explain-dw-cancels": -1.0,
+  "black-scholes-merton-equation--explain-why-mu-does-not-appear": -2.0,
+  "black-scholes-merton-equation--transfer-volatility-smile": -1.5,
+  "black-scholes-merton-equation--apply-call-price": -2.5,
+  "black-scholes-merton-equation--apply-delta-hedge-shares": -3.0,
+  "black-scholes-merton-equation--x-apply-theta": -3.5,
+  "black-scholes-merton-equation--x4-apply-delta": -3.5,
+  "black-scholes-merton-equation--explain-verify-v-equals-s": -1.5,
+  "black-scholes-merton-equation--x4-transfer-pnl": 2.0,
+  "black-scholes-merton-equation--x4-transfer-american": 2.0,
+  "black-scholes-merton-equation--transfer-why-ito-lemma-needed": -1.5,
+  "black-scholes-merton-equation--x4-recall-mu": -4.0,
+  "black-scholes-merton-equation--apply-compute-d2": -4.0,
+  "black-scholes-merton-equation--explain-no-arbitrage-rate": -2.5,
+  "black-scholes-merton-equation--recall-boundary-condition": -3.5,
+  "black-scholes-merton-equation--x-transfer-theta-gamma": 0.5,
+  "black-scholes-merton-equation--recall-hedge-ratio-definition": -3.5,
+  "black-scholes-merton-equation--x4-apply-gamma": -2.5,
+  "black-scholes-merton-equation--apply-put-price-from-call": -2.5,
+  "black-scholes-merton-equation--x-apply-d2": -4.0,
+  "black-scholes-merton-equation--x-transfer-derive": 1.5,
+  "black-scholes-merton-equation--recall-pde-form": -3.5,
+  "black-scholes-merton-equation--apply-independent-parity-example": -2.0,
+  "black-scholes-merton-equation--apply-compute-d1": -3.0,
+  "girsanov-theorem--x-transfer-singular": 1.0,
+  "girsanov-theorem--apply-numeric-market-price-of-risk": -3.5,
+  "girsanov-theorem--recall-theorem-statement": -3.5,
+  "girsanov-theorem--apply-derive-shifted-sde": -2.5,
+  "girsanov-theorem--x-apply-log-z": -3.5,
+  "girsanov-theorem--recall-radon-nikodym-density": -3.5,
+  "girsanov-theorem--x4-transfer-infinite": 2.5,
+  "girsanov-theorem--x4-apply-mean-z": -3.5,
+  "girsanov-theorem--recall-novikov-condition-role": -3.5,
+  "girsanov-theorem--x4-recall-what": -4.0,
+  "girsanov-theorem--apply-numeric-theta-to-cancel-drift": -3.5,
+  "girsanov-theorem--x4-apply-z-second": -3.5,
+  "girsanov-theorem--x4-transfer-is": 2.0,
+  "girsanov-theorem--x-apply-mean-z": -4.5,
+  "girsanov-theorem--explain-equivalent-vs-absolutely-continuous": -2.0,
+  "girsanov-theorem--x4-explain-novikov": -3.0,
+  "girsanov-theorem--transfer-numeric-two-period-analog": -3.0,
+  "girsanov-theorem--transfer-multi-select-consequences": -1.5,
+  "girsanov-theorem--apply-numeric-shifted-process-value": -3.5,
+  "girsanov-theorem--x4-apply-q-mean": -2.0,
+  "risk-neutral-pricing--x-transfer-numeraire": 1.5,
+  "risk-neutral-pricing--x4-apply-forward": -3.5,
+  "risk-neutral-pricing--apply-numeric-price-two-state": -3.0,
+  "risk-neutral-pricing--apply-numeric-forward-price": -3.5,
+  "risk-neutral-pricing--x4-explain-ftap": -2.5,
+  "risk-neutral-pricing--recall-uniqueness-and-completeness": -4.0,
+  "risk-neutral-pricing--recall-pricing-formula": -4.0,
+  "risk-neutral-pricing--apply-numeric-discounted-payoff": -3.5,
+  "risk-neutral-pricing--explain-two-halves-of-fundamental-theorem": -2.5,
+  "risk-neutral-pricing--apply-numeric-theta-then-drift": -4.5,
+  "risk-neutral-pricing--transfer-connects-feynman-kac": -2.5,
+  "risk-neutral-pricing--explain-why-discounting-not-optional": -1.5,
+  "risk-neutral-pricing--apply-lognormal-expectation-setup": -1.0,
+  "risk-neutral-pricing--x4-transfer-incomplete": 1.5,
+  "risk-neutral-pricing--transfer-numeric-two-asset-consistency": -3.0,
+  "risk-neutral-pricing--x4-explain-mu": 0.5,
+  "risk-neutral-pricing--x4-transfer-numeraire": 1.5,
+  "risk-neutral-pricing--recall-fundamental-theorem": -3.5,
+  "risk-neutral-pricing--x-transfer-ftap": -2.5,
+  "risk-neutral-pricing--x4-apply-digital": -3.5,
+  "risk-neutral-pricing--x4-apply-binom2": -1.0,
+  "risk-neutral-pricing--x4-apply-parity": -3.5,
+  "risk-neutral-pricing--recall-market-price-of-risk-formula": -4.0,
+  "risk-neutral-pricing--x4-apply-q": -3.5,
+  "risk-neutral-pricing--transfer-multi-select-what-holds": -1.5,
+  "martingale-representation-theorem--x4-explain-hedge": -0.5,
+  "martingale-representation-theorem--x4-apply-clark": -3.0,
+  "martingale-representation-theorem--x4-transfer-compute": 2.0,
+  "martingale-representation-theorem--x-apply-exp": -3.5,
+  "martingale-representation-theorem--recall-what-fails-with-jumps": -2.5,
+  "martingale-representation-theorem--recall-statement": -3.5,
+  "martingale-representation-theorem--x4-explain-jumps": 0.5,
+  "martingale-representation-theorem--x4-transfer-clark-ocone": -1.5,
+  "martingale-representation-theorem--explain-existence-vs-computation-gap": -1.5,
+  "martingale-representation-theorem--x4-apply-cubic": -2.5,
+  "martingale-representation-theorem--apply-verify-one-direction": -3.5,
+  "martingale-representation-theorem--x4-apply-filtration": -3.5,
+  "martingale-representation-theorem--explain-why-filtration-specific": -0.5,
+  "martingale-representation-theorem--x4-apply-exp": -3.5,
+  "martingale-representation-theorem--recall-uniqueness": -2.5,
+  "martingale-representation-theorem--apply-numeric-decompose-linear-combination": -4.0,
+  "martingale-representation-theorem--x-transfer-hedge": 1.5,
+  "martingale-representation-theorem--recall-existence-not-formula": -4.0,
+  "martingale-representation-theorem--transfer-multi-select-true-statements": -1.5,
+  "feynman-kac-theorem--recall-bsm-as-special-case-table": -2.0,
+  "feynman-kac-theorem--x4-apply-pde": -4.0,
+  "feynman-kac-theorem--recall-two-routes-one-number": -3.5,
+  "feynman-kac-theorem--x4-transfer-dirichlet": 1.5,
+  "feynman-kac-theorem--explain-discount-rate-mismatch-error": -0.5,
+  "feynman-kac-theorem--explain-role-of-r-as-a-killing-rate": -0.5,
+  "feynman-kac-theorem--x4-recall-link": -4.5,
+  "feynman-kac-theorem--recall-the-expectation": -2.5,
+  "feynman-kac-theorem--transfer-numeric-bond-pricing-application": -3.5,
+  "feynman-kac-theorem--x-transfer-source": 1.5,
+  "feynman-kac-theorem--transfer-multi-select-correct-statements": -2.0,
+  "feynman-kac-theorem--x4-apply-discount": -2.5,
+  "feynman-kac-theorem--x4-apply-exp": -1.5,
+  "feynman-kac-theorem--recall-terminal-not-initial": -3.0,
+  "feynman-kac-theorem--explain-not-just-finance": -1.5,
+  "feynman-kac-theorem--x4-apply-square": -2.5,
+  "feynman-kac-theorem--x4-apply-killing": -3.5,
+  "feynman-kac-theorem--transfer-monte-carlo-vs-pde-tradeoff": -0.5,
+  "feynman-kac-theorem--x-apply-source": -3.5,
+  "feynman-kac-theorem--apply-identify-bsm-substitution": -2.0,
+  "feynman-kac-theorem--x4-transfer-dim": -1.5,
+  "feynman-kac-theorem--recall-the-pde": -3.5,
+  "feynman-kac-theorem--apply-numeric-discount-factor": -3.5,
+  "absorbing-markov-chains--c-walk-b": -3.5,
+  "ogata-thinning--r-cluster": 0.5,
+  "filtrations-and-adapted-processes--explain-filtration-dependence-of-martingale": -0.5,
+  "ito-doeblin--apply-geometric-brownian-motion": -1.5,
+  "multidim-ito--explain-why-off-diagonal-hessian-matters": -1.5
  },
  "retired": {
   "basis--x4l-same-size": "Same question as `basis--x-transfer-exchange` in the same lesson.",
@@ -21623,6 +24543,217 @@
   "quasi-monte-carlo--x-apply-compare-mc": "A dangling twin of question 2351; repaired, it is only the square root of 100.",
   "gibbs-sampling--x-apply-bvn-var": "Once the correlation is restored it duplicates question 2498.",
   "gaussian-process--x4-apply-k01": "“Same kernel” was undefined.",
-  "wasserstein-distance--x-apply-sinkhorn": "It only tests cubing 10, not Wasserstein distance."
+  "wasserstein-distance--x-apply-sinkhorn": "It only tests cubing 10, not Wasserstein distance.",
+  "garch--x-apply-longrun": "All three raters dropped it as a repeat of `garch--x-apply-uncond`.",
+  "poisson-thinning-superposition--x-apply-poisson-prob": "All three raters dropped it as a repeat of `poisson-thinning-superposition--x4-apply-thin-zero`.",
+  "hawkes-process--x-transfer-em": "All three raters dropped it as a repeat of `hawkes-process--x4-transfer-em`.",
+  "continuous-time-markov-chains--x-apply-stationary": "All three raters dropped it as a repeat of `ctmc--apply-stationary-pi0`.",
+  "martingales-continuous-time--x-transfer-local": "All three raters dropped it as a repeat of `martingales-continuous-time--x4-transfer-local`.",
+  "ito-doeblin--apply-wt-cubed-drift-at-t1": "All three raters dropped it as a repeat of `ito-doeblin-formula--x4-apply-cube`.",
+  "stochastic-differential-equations--x-transfer-existence": "All three raters dropped it as a repeat of `stochastic-differential-equations--x4-explain-existence`.",
+  "risk-neutral-pricing--x4-apply-call1": "All three raters dropped it as a repeat of `risk-neutral-pricing--x-apply-binomial-price`.",
+  "ma-models--x-apply-cov2": "All three raters voted to drop it.",
+  "ma-models--x-apply-max-rho": "All three raters voted to drop it.",
+  "wold-decomposition--x-apply-ma1-psi": "All three raters voted to drop it.",
+  "predictive-regression-stambaugh-bias--apply-bias-share": "All three raters voted to drop it.",
+  "fama-macbeth-regression--apply-shanken-se": "All three raters voted to drop it.",
+  "signature-methods-time-series--apply-tx-s21": "All three raters voted to drop it.",
+  "levy-processes--apply-subordinated-var": "All three raters voted to drop it.",
+  "levy-processes--apply-compound-var": "All three raters voted to drop it.",
+  "hawkes-process--x-apply-two-events": "All three raters voted to drop it.",
+  "campbell-theorem--shot-noise-cov": "All three raters voted to drop it.",
+  "log-gaussian-cox-process--apply-intensity-zero-var": "All three raters voted to drop it.",
+  "log-pair-correlation-estimator--frailty-log-var": "All three raters voted to drop it.",
+  "ito-doeblin--apply-numeric-exponential-martingale-value": "All three raters voted to drop it.",
+  "ito-doeblin--apply-numeric-drift-coefficient-sde": "All three raters voted to drop it.",
+  "geometric-brownian-motion--x-apply-median": "All three raters voted to drop it.",
+  "multidim-ito--transfer-multivariate-girsanov-link": "All three raters voted to drop it.",
+  "multidimensional-ito-calculus--x4-apply-bessel": "All three raters voted to drop it.",
+  "black-scholes-merton-equation--x-apply-delta-forward": "All three raters voted to drop it.",
+  "risk-neutral-pricing--recall-what-drops-out": "All three raters voted to drop it.",
+  "martingale-representation-theorem--transfer-numeric-isometry-uniqueness-check": "All three raters voted to drop it.",
+  "martingale-representation-theorem--apply-recognize-nonrepresentable-form": "All three raters voted to drop it.",
+  "feynman-kac-theorem--transfer-full-chapter-chain": "All three raters voted to drop it.",
+  "feynman-kac-theorem--apply-numeric-verify-pde-solution": "All three raters voted to drop it.",
+  "levy-ito-decomposition--apply-expected-jumps": "All three raters dropped it as a repeat of `levy-ito-decomposition--apply-max-jumps`.",
+  "simple-random-walk--x4-apply-return2": "All three raters dropped it as a repeat of `simple-random-walk--x-apply-prob`.",
+  "brownian-motion--x4-apply-second-moment": "All three raters dropped it as a repeat of `bm--apply-variance-t5`.",
+  "compound-poisson-process--apply-mean": "All three raters dropped it as a repeat of `compound-poisson-process--x-apply-mean-2`.",
+  "conditional-intensity--x-recall-definition": "All three raters dropped it as a repeat of `conditional-intensity--x4-recall-def`.",
+  "log-gaussian-cox-process--x4-apply-g1": "All three raters dropped it as a repeat of `log-gaussian-cox-process--x4-apply-g0`.",
+  "continuous-time-markov-chains--x4-apply-stationary": "All three raters dropped it as a repeat of `ctmc--apply-stationary-pi1`.",
+  "continuous-time-markov-chains--x4-apply-holding": "All three raters dropped it as a repeat of `continuous-time-markov-chains--x-apply-holding`.",
+  "continuous-time-markov-chains--x-apply-jump": "All three raters dropped it as a repeat of `continuous-time-markov-chains--x4-apply-embedded`.",
+  "kalman-filter--x-apply-gain": "All three raters dropped it as a repeat of `kalman-filter--apply-gain-different-numbers`.",
+  "ito-integral--apply-mean-of-ito-integral": "All three raters dropped it as a repeat of `ito-integral--x4-apply-mean`.",
+  "black-scholes-merton-equation--recall-mu-cancels": "All three raters dropped it as a repeat of `black-scholes-merton-equation--x-recall-no-mu`.",
+  "girsanov-theorem--x4-explain-vol": "All three raters dropped it as a repeat of `girsanov-theorem--x-transfer-singular`.",
+  "risk-neutral-pricing--x-apply-forward": "All three raters dropped it as a repeat of `risk-neutral-pricing--x4-apply-forward`.",
+  "martingale-representation-theorem--x-transfer-incomplete": "All three raters dropped it as a repeat of `martingale-representation-theorem--recall-what-fails-with-jumps`.",
+  "stochastic-processes--x-apply-sample-mean-var": "All three raters dropped it as a repeat of `stochastic-processes--x4-apply-ar-mean-var`.",
+  "stochastic-processes--recall-definition": "All three raters dropped it as a repeat of `stochastic-processes--x-recall-definition`.",
+  "stationarity-white-noise--x-apply-acf-wn": "All three raters dropped it as a repeat of `stationarity-white-noise--x-recall-white`.",
+  "stationarity-white-noise--x-apply-cov-wn": "All three raters dropped it as a repeat of `stationarity-white-noise--x-apply-cov-lag0`.",
+  "acf--x-apply-band": "All three raters dropped it as a repeat of `acf--apply-bartlett-band`.",
+  "acf--x-apply-band-400": "All three raters dropped it as a repeat of `acf--apply-bartlett-band`.",
+  "acf--x-recall-definition": "All three raters dropped it as a repeat of `acf--recall-definition`.",
+  "pacf--x-apply-ar1-lag2": "All three raters dropped it as a repeat of `pacf--x-apply-ar1-rho3`.",
+  "pacf--x-apply-phi22-zero": "All three raters dropped it as a repeat of `pacf--x-apply-phi22`.",
+  "ar-models--x-apply-kendall": "All three raters dropped it as a repeat of `ar-models--x-transfer-bias`.",
+  "ar-models--x-recall-stationary": "All three raters dropped it as a repeat of `ar-models--recall-stationarity-condition`.",
+  "ma-models--x-apply-var": "All three raters dropped it as a repeat of `ma-models--x-apply-forecast-var`.",
+  "ma-models--x-recall-acf": "All three raters dropped it as a repeat of `ma-models--recall-acf-cutoff`.",
+  "wold-decomposition--x-recall-statement": "All three raters dropped it as a repeat of `wold-decomposition--recall-statement`.",
+  "wold-decomposition--x-apply-ar1-psi": "All three raters dropped it as a repeat of `wold-decomposition--x-apply-irf`.",
+  "wold-decomposition--x-apply-gamma2": "All three raters dropped it as a repeat of `wold-decomposition--x-apply-gamma1`.",
+  "garch--apply-persistence": "All three raters dropped it as a repeat of `garch--x-apply-uncond`.",
+  "garch--x-recall-purpose": "All three raters dropped it as a repeat of `garch--recall-what-it-models`.",
+  "exponential-smoothing--apply-gain-low-snr": "All three raters dropped it as a repeat of `exponential-smoothing--apply-kalman-gain`.",
+  "exponential-smoothing--apply-half-life": "All three raters dropped it as a repeat of `exponential-smoothing--apply-lambda-from-hl`.",
+  "cointegration--x-recall-definition": "All three raters dropped it as a repeat of `cointegration--recall-definition`.",
+  "unit-root-tests--apply-half-life-95": "All three raters dropped it as a repeat of `unit-root-tests--apply-half-life`.",
+  "unit-root-tests--apply-adf-t": "All three raters dropped it as a repeat of `unit-root-tests--apply-adf-t2`.",
+  "predictive-regression-stambaugh-bias--apply-kendall-unit": "All three raters dropped it as a repeat of `predictive-regression-stambaugh-bias--apply-kendall-50`.",
+  "predictive-regression-stambaugh-bias--apply-projection": "All three raters dropped it as a repeat of `predictive-regression-stambaugh-bias--apply-ratio`.",
+  "granger-causality--apply-f-three": "All three raters dropped it as a repeat of `granger-causality--apply-f-basic`.",
+  "granger-causality--apply-f-four": "All three raters dropped it as a repeat of `granger-causality--apply-f-basic`.",
+  "granger-causality--apply-f-one-lag": "All three raters dropped it as a repeat of `granger-causality--apply-f-basic`.",
+  "fama-macbeth-regression--apply-reliability": "All three raters dropped it as a repeat of `fama-macbeth-regression--apply-reliability-est`.",
+  "fama-macbeth-regression--apply-se": "All three raters dropped it as a repeat of `fama-macbeth-regression--apply-se-225`.",
+  "fama-macbeth-regression--apply-se-five": "All three raters dropped it as a repeat of `fama-macbeth-regression--apply-t-five`.",
+  "signature-methods-time-series--apply-logsig-two": "All three raters dropped it as a repeat of `signature-methods-time-series--apply-logsig-four`.",
+  "simple-random-walk--x4-explain-polya": "All three raters dropped it as a repeat of `simple-random-walk--x-transfer-recurrence`.",
+  "srw--apply-variance-n36": "All three raters dropped it as a repeat of `simple-random-walk--x-apply-var`.",
+  "srw--apply-gambler-ruin-half": "All three raters dropped it as a repeat of `srw--apply-gambler-ruin-general`.",
+  "simple-random-walk--x-apply-gambler": "All three raters dropped it as a repeat of `simple-random-walk--x4-apply-duration`.",
+  "simple-random-walk--x4-transfer-donsker": "All three raters dropped it as a repeat of `simple-random-walk--x-transfer-donsker`.",
+  "srw--transfer-reflection-principle": "All three raters dropped it as a repeat of `simple-random-walk--x4-apply-reflection`.",
+  "brownian-motion--x-apply-cov": "All three raters dropped it as a repeat of `bm--apply-covariance-3-7`.",
+  "brownian-motion--x-recall-increments": "All three raters dropped it as a repeat of `bm--recall-increment-distribution`.",
+  "brownian-motion--x-apply-var": "All three raters dropped it as a repeat of `bm--apply-variance-t5`.",
+  "brownian-motion--x4-apply-max": "All three raters dropped it as a repeat of `bm--apply-reflection-principle`.",
+  "poisson-process--x4-explain-inspection": "All three raters dropped it as a repeat of `poisson-process--x-transfer-inspection`.",
+  "poisson-process--x-apply-mean": "All three raters dropped it as a repeat of `poisson-process--apply-expected-count`.",
+  "poisson-process--x4-apply-mean": "All three raters dropped it as a repeat of `poisson-process--apply-expected-count`.",
+  "poisson-thinning-superposition--x-apply-streams": "All three raters dropped it as a repeat of `poisson-thinning-superposition--x-apply-super`.",
+  "poisson-thinning-superposition--x-recall-independent": "All three raters dropped it as a repeat of `poisson-thinning-superposition--recall-thinning-independence`.",
+  "nonhomogeneous-poisson-process--x-apply-zero": "All three raters dropped it as a repeat of `nonhomogeneous-poisson-process--x4-apply-zero`.",
+  "nonhomogeneous-poisson-process--x-explain-time-change": "All three raters dropped it as a repeat of `nonhomogeneous-poisson-process--x4-transfer-rescaling`.",
+  "compound-poisson-process--x4-apply-var": "All three raters dropped it as a repeat of `compound-poisson-process--x-apply-var`.",
+  "compound-poisson-process--x-apply-var-2": "All three raters dropped it as a repeat of `compound-poisson-process--x-apply-var`.",
+  "compound-poisson-process--x-explain-variance": "All three raters dropped it as a repeat of `compound-poisson-process--explain-derive-variance`.",
+  "compound-poisson-process--x-transfer-panjer": "All three raters dropped it as a repeat of `compound-poisson-process--x4-transfer-panjer`.",
+  "compound-poisson-process--x4-apply-mean": "All three raters dropped it as a repeat of `compound-poisson-process--x-apply-mean-2`.",
+  "levy-processes--apply-poisson-mean": "All three raters dropped it as a repeat of `levy-processes--apply-claims-expected`.",
+  "conditional-intensity--explain-likelihood": "All three raters dropped it as a repeat of `conditional-intensity--x-explain-likelihood`.",
+  "hawkes-process--x-apply-cluster": "All three raters dropped it as a repeat of `hawkes-process--x4-apply-cluster`.",
+  "hawkes-process--x-apply-branching": "All three raters dropped it as a repeat of `hawkes-process--x4-apply-branching`.",
+  "hawkes-process--recall-self-exciting": "All three raters dropped it as a repeat of `hawkes-process--x-recall-self-exciting`.",
+  "campbell-theorem--poisson-var-count": "All three raters dropped it as a repeat of `campbell-theorem--poisson-var-count-2`.",
+  "campbell-theorem--ordered-pairs": "All three raters dropped it as a repeat of `campbell-theorem--poisson-factorial`.",
+  "cox-process--recall-conditional": "All three raters dropped it as a repeat of `cox-process--recall-definition`.",
+  "cox-process--x4-transfer-replicates": "All three raters dropped it as a repeat of `cox-process--transfer-identifiability`.",
+  "cox-process--explain-likelihood": "All three raters dropped it as a repeat of `cox-process--x4-explain-bayes`.",
+  "log-gaussian-cox-process--apply-g0": "All three raters dropped it as a repeat of `log-gaussian-cox-process--x4-apply-g0`.",
+  "log-gaussian-cox-process--apply-intensity": "All three raters dropped it as a repeat of `log-gaussian-cox-process--x4-apply-mean`.",
+  "log-gaussian-cox-process--recall-g-formula": "All three raters dropped it as a repeat of `log-gaussian-cox-process--x4-apply-g0`.",
+  "log-pair-correlation-estimator--G-from-g": "All three raters dropped it as a repeat of `log-pair-correlation-estimator--thinning-invariant`.",
+  "log-pair-correlation-estimator--g-from-negG": "All three raters dropped it as a repeat of `log-pair-correlation-estimator--g-from-G`.",
+  "ctmc--recall-generator": "All three raters dropped it as a repeat of `ctmc--recall-generator-entries`.",
+  "continuous-time-markov-chains--x-transfer-matrix-exp": "All three raters dropped it as a repeat of `ctmc--transfer-matrix-exponential`.",
+  "continuous-time-markov-chains--x-transfer-uniformization": "All three raters dropped it as a repeat of `continuous-time-markov-chains--x4-transfer-uniformisation`.",
+  "ctmc--recall-backward-equation": "All three raters dropped it as a repeat of `ctmc--recall-forward-equation`.",
+  "kalman-filter--apply-gain-third-example": "All three raters dropped it as a repeat of `kalman-filter--apply-gain-different-numbers`.",
+  "kalman-filter--x4-apply-gain": "All three raters dropped it as a repeat of `kalman-filter--apply-gain-different-numbers`.",
+  "kalman-filter--apply-scalar-update": "All three raters dropped it as a repeat of `kalman-filter--apply-gain-different-numbers`.",
+  "kalman-filter--explain-optimality": "All three raters dropped it as a repeat of `kalman-filter--x-transfer-optimality`.",
+  "filtrations-and-adapted-processes--x-recall-adapted": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x4-recall-adapted`.",
+  "filtrations-and-adapted-processes--x4-apply-stopping-time": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x-apply-stopping`.",
+  "filtrations-and-adapted-processes--x-transfer-usual": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x4-explain-usual`.",
+  "filtrations-and-adapted-processes--x-apply-adapted": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x4-apply-not-adapted`.",
+  "filtrations-and-adapted-processes--recall-adapted-definition": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x4-recall-adapted`.",
+  "filtrations-and-adapted-processes--x4-transfer-predictable": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x-transfer-predictable`.",
+  "filtrations-and-adapted-processes--x-transfer-insider": "All three raters dropped it as a repeat of `filtrations-and-adapted-processes--x4-transfer-enlargement`.",
+  "martingales-continuous-time--x-apply-example": "All three raters dropped it as a repeat of `martingales-continuous-time--x4-recall-w2`.",
+  "martingales-continuous-time--x4-apply-cond": "All three raters dropped it as a repeat of `martingales-continuous-time--apply-numeric-expectation`.",
+  "martingales-continuous-time--recall-wt2-minus-t": "All three raters dropped it as a repeat of `martingales-continuous-time--x4-recall-w2`.",
+  "martingales-continuous-time--explain-doob-optional-stopping-caveat": "All three raters dropped it as a repeat of `martingales-continuous-time--x-transfer-optional`.",
+  "martingales-continuous-time--x4-apply-doob": "All three raters dropped it as a repeat of `martingales-continuous-time--x-apply-doob-bound`.",
+  "martingales-continuous-time--x-recall-definition": "All three raters dropped it as a repeat of `martingales-continuous-time--recall-definition`.",
+  "quadratic-variation--x-apply-bm": "All three raters dropped it as a repeat of `quadratic-variation--x4-apply-w`.",
+  "quadratic-variation--x-transfer-realized": "All three raters dropped it as a repeat of `quadratic-variation--x4-explain-rv-noise`.",
+  "quadratic-variation--x-apply-cross": "All three raters dropped it as a repeat of `quadratic-variation--x4-apply-covariation`.",
+  "quadratic-variation--apply-mesh-refinement-effect": "All three raters dropped it as a repeat of `quadratic-variation--x4-explain-smooth`.",
+  "ito-integral--x4-transfer-construction": "All three raters dropped it as a repeat of `ito-integral--x-transfer-construction`.",
+  "ito-integral--x4-explain-isometry": "All three raters dropped it as a repeat of `ito-integral--recall-isometry-statement`.",
+  "ito-integral--x-apply-var-bdb": "All three raters dropped it as a repeat of `ito-integral--x4-apply-var-w`.",
+  "ito-integral--x-apply-deterministic": "All three raters dropped it as a repeat of `ito-integral--apply-isometry-deterministic-integrand`.",
+  "ito-integral--x4-apply-var-t": "All three raters dropped it as a repeat of `ito-integral--apply-isometry-deterministic-integrand`.",
+  "ito-integral--apply-isometry-ws-squared": "All three raters dropped it as a repeat of `ito-integral--x4-apply-var-w`.",
+  "ito-doeblin-formula--x-apply-mean-sq": "All three raters dropped it as a repeat of `ito-doeblin-formula--x4-apply-fourth`.",
+  "ito-doeblin-formula--x4-apply-exp": "All three raters dropped it as a repeat of `ito-doeblin-formula--x-apply-exp`.",
+  "stochastic-differential-equations--x-recall-euler": "All three raters dropped it as a repeat of `stochastic-differential-equations--recall-euler-maruyama-formula`.",
+  "stochastic-differential-equations--x-apply-strong-order": "All three raters dropped it as a repeat of `stochastic-differential-equations--x4-apply-order`.",
+  "geometric-brownian-motion--x-recall-sde": "All three raters dropped it as a repeat of `geometric-brownian-motion--recall-sde-form`.",
+  "geometric-brownian-motion--explain-volatility-drag": "All three raters dropped it as a repeat of `geometric-brownian-motion--x-transfer-volatility-drag`.",
+  "geometric-brownian-motion--x-transfer-estimation": "All three raters dropped it as a repeat of `geometric-brownian-motion--x4-explain-estimation`.",
+  "geometric-brownian-motion--apply-log-variance": "All three raters dropped it as a repeat of `geometric-brownian-motion--x-apply-log-var`.",
+  "ornstein-uhlenbeck-process--x-apply-estimate-theta": "All three raters dropped it as a repeat of `ornstein-uhlenbeck-process--x4-apply-theta-hat`.",
+  "ornstein-uhlenbeck-process--x-transfer-cir": "All three raters dropped it as a repeat of `ornstein-uhlenbeck-process--x4-explain-cir`.",
+  "ornstein-uhlenbeck-process--x-recall-sigma": "All three raters dropped it as a repeat of `ornstein-uhlenbeck-process--x-recall-theta`.",
+  "ornstein-uhlenbeck-process--x-apply-stat-var": "All three raters dropped it as a repeat of `ornstein-uhlenbeck-process--x4-apply-stat-var`.",
+  "multidim-ito--explain-independence-collapses-formula": "All three raters dropped it as a repeat of `multidim-ito--recall-when-cross-terms-vanish`.",
+  "multidimensional-ito-calculus--x-apply-construct": "All three raters dropped it as a repeat of `multidimensional-ito-calculus--x4-apply-cholesky`.",
+  "multidimensional-ito-calculus--x4-apply-indep": "All three raters dropped it as a repeat of `multidimensional-ito-calculus--x-recall-cross`.",
+  "multidimensional-ito-calculus--x4-apply-gbm-product": "All three raters dropped it as a repeat of `multidimensional-ito-calculus--x-apply-ratio`.",
+  "black-scholes-merton-equation--x4-apply-residual": "All three raters dropped it as a repeat of `black-scholes-merton-equation--explain-verify-v-equals-s`.",
+  "girsanov-theorem--x-recall-vol": "All three raters dropped it as a repeat of `girsanov-theorem--x4-recall-what`.",
+  "girsanov-theorem--x4-apply-mpr": "All three raters dropped it as a repeat of `girsanov-theorem--apply-numeric-market-price-of-risk`.",
+  "girsanov-theorem--recall-what-changes": "All three raters dropped it as a repeat of `girsanov-theorem--x4-recall-what`.",
+  "girsanov-theorem--x-transfer-rare-event": "All three raters dropped it as a repeat of `girsanov-theorem--x4-transfer-is`.",
+  "girsanov-theorem--x-transfer-novikov": "All three raters dropped it as a repeat of `girsanov-theorem--x4-explain-novikov`.",
+  "girsanov-theorem--x-recall-statement": "All three raters dropped it as a repeat of `girsanov-theorem--x4-recall-what`.",
+  "girsanov-theorem--x-apply-sharpe": "All three raters dropped it as a repeat of `girsanov-theorem--apply-numeric-market-price-of-risk`.",
+  "risk-neutral-pricing--x-transfer-incomplete": "All three raters dropped it as a repeat of `risk-neutral-pricing--x4-transfer-incomplete`.",
+  "martingale-representation-theorem--x4-apply-w2": "All three raters dropped it as a repeat of `martingale-representation-theorem--x-apply-bt2`.",
+  "martingale-representation-theorem--x-transfer-clark-ocone": "All three raters dropped it as a repeat of `martingale-representation-theorem--x4-transfer-clark-ocone`.",
+  "martingale-representation-theorem--apply-completeness-check": "All three raters dropped it as a repeat of `martingale-representation-theorem--transfer-connects-girsanov-completeness`.",
+  "martingale-representation-theorem--x4-recall-statement": "All three raters dropped it as a repeat of `martingale-representation-theorem--x-recall-statement`.",
+  "martingale-representation-theorem--transfer-clark-ocone-preview": "All three raters dropped it as a repeat of `martingale-representation-theorem--explain-existence-vs-computation-gap`.",
+  "feynman-kac-theorem--x-transfer-numerics": "All three raters dropped it as a repeat of `feynman-kac-theorem--transfer-monte-carlo-vs-pde-tradeoff`.",
+  "feynman-kac-theorem--x-apply-square": "All three raters dropped it as a repeat of `feynman-kac-theorem--x4-apply-pde`.",
+  "pacf--x-apply-count": "The count is wrong in general (lower lags can be zero), and a corrected version repeats the basic AR cutoff question.",
+  "ma-models--x-apply-ma2-cov2": "With the model written in, the answer is just the coefficient $0.3$ copied from the stem.",
+  "arma--x-apply-bic": "The stem pointed to a model that is not shown; the data are now in it and give the same key.",
+  "path-signatures--apply-strat-diag": "With the increment restored it is only substitution into the printed formula, and another item already drills $S^{i,i}$.",
+  "path-signatures--apply-l-path-area": "With its path restored it is the same question as Q653.",
+  "signature-methods-time-series--apply-ll-area": "With its series restored it duplicates Q681, the lead–lag area of a listed series.",
+  "simple-random-walk--x4-apply-return4": "With the walk restored it is identical to Q742.",
+  "brownian-motion--x-transfer-nowhere": "Duplicates Q798 and Q800, which ask the same question.",
+  "poisson-process--x-apply-zero": "Without the printed $e^{-2}$ it duplicates Q837, the chance of no event in one time unit.",
+  "poisson-process--apply-compound-poisson": "The stem did not say which unit the answer should be in.",
+  "poisson-thinning-superposition--x4-apply-which-first": "With its rates restored it is the same one-step ratio as Q858 and Q874.",
+  "compound-poisson-process--x-apply-zero": "Without the printed $e^{-2}$ it duplicates Q945.",
+  "kalman-filter--x4-apply-post-var": "With its numbers restored it is the same plug-in as the other $(1 - K)P$ questions.",
+  "absorbing-markov-chains--c-visits": "With its data restored it duplicates the expected steps to absorption for the same one-state chain.",
+  "ergodicity--c-cutoff-calc": "It is a bare logarithm with no Markov chain content, and the riffle-shuffle cutoff is already asked elsewhere.",
+  "detailed-balance-reversibility--c-metropolis-back": "With its data restored it is a one-step guess of $1$ that repeats the forward acceptance question.",
+  "detailed-balance-reversibility--c-pi1": "With its data restored it repeats the detailed-balance ratio question for the same two-state chain.",
+  "counting-processes--r-var": "It duplicates the item on $\\mathrm{Var}(N(2) - 6)$ with the same rate, time and answer.",
+  "renewal-processes--r-clt-mean": "Restated, it is only $t/\\mu$, which the light-bulb replacement item already asks.",
+  "renewal-processes--r-fail-only": "Restated, it is cost over mean life, a copy of the $\\$500$ replacement item with another price.",
+  "birth-death-processes--r-mm2-2": "One division that the $\\pi_1/\\pi_0$ and $\\pi_0$ items for this queue already need.",
+  "birth-death-processes--r-empty": "Restated, it is $1 - 0.75$, which adds nothing to the utilisation item.",
+  "birth-death-processes--r-L": "It hands over the formula, and the $\\rho = 0.9$ item already asks the same thing.",
+  "ogata-thinning--r-hawkes2": "The same single evaluation as the item with a proposal at $t = 0.7$, at another time.",
+  "ogata-thinning--r-linear-acc": "Restated, it is just $\\int\\lambda$, which the $1 + \\sin t$ item already asks.",
+  "ogata-thinning--r-props": "Bound times length, exactly what the $\\lambda(t) = 2t$ proposals item asks.",
+  "stochastic-differential-equations--x-apply-euler-step": "Trivial substitution, and the bank keeps three richer one-step Euler questions.",
+  "geometric-brownian-motion--x4-apply-var": "Same calculation, parameters and answer as Q2163.",
+  "multidim-ito--transfer-basket-option-variance": "Same question as Q2240, with the answer formula printed in the stem.",
+  "black-scholes-merton-equation--x4-apply-theta": "Same calculation as Q2286, with $\\Gamma = 0.019848$ in place of $0.02$.",
+  "girsanov-theorem--x4-apply-z-value": "$\\theta$ and $T$ were missing.",
+  "girsanov-theorem--apply-numeric-density-value": "$\\exp(-0.15 - 0.09) = 0.787$, not $0.822$.",
+  "risk-neutral-pricing--x-apply-put": "By parity it has the same tree, method and answer as Q2361, and $q$ is given."
  }
 }

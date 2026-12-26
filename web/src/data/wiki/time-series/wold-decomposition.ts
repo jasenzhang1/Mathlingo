@@ -17,7 +17,7 @@ export const woldDecompositionWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "Xₜ = μ + Σⱼ₌₀^∞ ψⱼεₜ₋ⱼ + κₜ,   ψ₀ = 1,   Σⱼ ψⱼ² < ∞",
-          caption: "Any purely non-deterministic weakly stationary Xₜ decomposes into a linear (MA(∞)) combination of white noise εₜ, plus a deterministic component κₜ.",
+          caption: "Any weakly stationary Xₜ decomposes into a linear (MA(∞)) combination of white noise εₜ, plus a deterministic component κₜ.",
         },
         {
           kind: "definitions",
@@ -28,7 +28,7 @@ export const woldDecompositionWiki: WikiArticle = {
             },
             {
               term: "κₜ, the deterministic component",
-              description: "Perfectly predictable from the past — e.g. a deterministic sinusoid with a known phase. Zero for essentially every model this unit works with, which is why in practice the theorem is usually quoted with κₜ dropped.",
+              description: "Perfectly predictable from the past — e.g. a sinusoid whose random amplitude and uniformly random phase are drawn once and then fixed. Zero for essentially every model this unit works with, which is why in practice the theorem is usually quoted with κₜ dropped.",
             },
             {
               term: "ψⱼ, the impulse response weights",

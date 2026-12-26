@@ -8,8 +8,8 @@ export const maModelsWiki: WikiArticle = {
     "noise shocks — not past levels of X itself. That single design choice flips every property AR " +
     "models have: MA(q) is stationary automatically for any coefficients, its ACF cuts off sharply " +
     "after lag q instead of decaying, and its PACF is the one that tails off. It is the mirror image " +
-    "of AR, and the two together are the alphabet Wold's theorem says every stationary process is " +
-    "written in.",
+    "of AR, and the two together are the building blocks for approximating the MA(∞) that Wold's " +
+    "theorem guarantees.",
 
   sections: [
     {

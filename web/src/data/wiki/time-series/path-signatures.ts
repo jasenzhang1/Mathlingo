@@ -9,7 +9,7 @@ export const pathSignaturesWiki: WikiArticle = {
     "information about the order in which things happened. The signature comes from rough path theory (Chen, Lyons), where it describes how a " +
     "path drives a differential equation, and in data science it is a universal, model-free feature map for sequential data: up to a " +
     "harmless equivalence it determines the path, it ignores how fast the path was traversed, and linear functions of it can approximate any " +
-    "continuous function of the path.",
+    "continuous function on a compact set of time-augmented paths with a common start.",
 
   sections: [
     {
@@ -74,7 +74,7 @@ export const pathSignaturesWiki: WikiArticle = {
           headers: ["Property", "Statement", "Practical meaning"],
           rows: [
             ["Reparametrisation invariance", "$S(\\mathbf{X} \\circ \\phi) = S(\\mathbf{X})$ for increasing $\\phi$", "Robust to irregular sampling and different speeds"],
-            ["Uniqueness", "Determines the path up to tree-like excursions", "Adding time as a coordinate makes it fully unique"],
+            ["Uniqueness", "Determines the path up to tree-like excursions", "Adding time as a coordinate makes it unique up to the starting point"],
             ["Universality", "Linear functionals $\\langle \\boldsymbol{\\ell}, S(\\mathbf{X}) \\rangle$ are dense in continuous functions on compact sets of paths", "A linear model on signatures can learn any reasonable target"],
             ["Factorial decay", "$|S^{(k)}| \\le \\frac{\\|\\mathbf{X}\\|_{1\\text{-var}}^{k}}{k!}$", "Low truncation levels carry most of the information"],
           ],

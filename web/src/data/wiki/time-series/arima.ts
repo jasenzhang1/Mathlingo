@@ -59,8 +59,8 @@ export const arimaWiki: WikiArticle = {
           text:
             "The two kinds of non-stationarity can look similar on a plot — both show a persistent " +
             "upward drift — but they demand different treatment. An Augmented Dickey–Fuller (ADF) test " +
-            "is the standard formal check: its null hypothesis is that a unit root is present, so a " +
-            "small p-value is evidence against a unit root, i.e. evidence that differencing was not " +
+            "is the standard formal check: its null hypothesis is that a unit root is present (with a trending series, " +
+            "include a time trend in the test regression), so a small p-value is evidence against a unit root, i.e. evidence that differencing was not " +
             "the right fix and the trend is more likely deterministic.",
         },
       ],

@@ -63,7 +63,7 @@ export const levyProcessesWiki: WikiArticle = {
           kind: "prose",
           text:
             "Split $[0, t + s]$ at $s$: $X_{t+s} = X_s + (X_{t+s} - X_s)$, a sum of independent pieces distributed like $X_s$ and $X_t$. Means and variances therefore add, " +
-            "and an additive, monotone function of time is linear. Two consequences follow at once:",
+            "and an additive function of time that is monotone (the variance) or continuous (the mean) is linear. Two consequences follow at once:",
         },
         {
           kind: "list",
@@ -173,7 +173,7 @@ export const levyKhintchineFormulaWiki: WikiArticle = {
           rows: [
             ["Brownian motion with drift", "$(b, \\sigma^2, 0)$", "$ibu - \\sigma^2u^2/2$"],
             ["Poisson, rate $\\lambda$", "$(\\cdot, 0, \\lambda\\delta_1)$", "$\\lambda(e^{iu} - 1)$"],
-            ["Compound Poisson, jumps $Y \\sim F$", "$(\\cdot, 0, \\lambda F)$", "$\\lambda\\left(\\mathbb{E}[e^{iuY}] - 1\\right)$"],
+            ["Compound Poisson, jumps $Y \\sim F$", "$(\\lambda\\mathbb{E}[Y\\mathbf{1}_{|Y|<1}], 0, \\lambda F)$", "$\\lambda\\left(\\mathbb{E}[e^{iuY}] - 1\\right)$"],
             ["Cauchy", "$(0, 0, \\tfrac{1}{\\pi}x^{-2}dx)$", "$-|u|$"],
           ],
         },

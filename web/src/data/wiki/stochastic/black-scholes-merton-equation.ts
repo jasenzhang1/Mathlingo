@@ -19,7 +19,7 @@ export const blackScholesMertonEquationWiki: WikiArticle = {
             "The stock follows geometric Brownian motion, dS = μS dt + σS dW, and a riskless bond " +
             "grows at a constant rate r: dB = rB dt. We want the fair price V(S, t) of a European " +
             "option — a contract paying some known function of S_T at a fixed future time T (a call " +
-            "pays max(S_T − K, 0), say). The key move is to ask not 'what do we expect the payoff to be ' " +
+            "pays max(S_T − K, 0), say). The key move is to ask not 'what do we expect the payoff to be " +
             "worth' but 'what portfolio of stock and bond, held and rebalanced continuously, produces " +
             "exactly this payoff no matter what S does'.",
         },
@@ -135,7 +135,7 @@ export const blackScholesMertonEquationWiki: WikiArticle = {
             {
               term: "S Φ(d_1)",
               description:
-                "The expected value of holding the stock, conditional on the option finishing in the money, discounted back into today's terms through the hedge — not simply E[S_T | S_T > K].",
+                "The discounted risk-neutral expectation of S_T times the indicator that the option finishes in the money — not the conditional expectation E[S_T | S_T > K].",
             },
             {
               term: "K e^{-r(T-t)} Φ(d_2)",
@@ -178,7 +178,7 @@ export const blackScholesMertonEquationWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "The PDE derivation generalizes: any European-style payoff, and even path-dependent ones, can in principle be priced by solving the same PDE with a different boundary condition.",
+            "The PDE derivation generalizes: any European-style payoff can be priced by solving the same PDE with a different terminal condition, and path-dependent ones can often be priced by a PDE with extra boundary conditions or state variables.",
             "Feynman-Kac shows the PDE solution equals a discounted risk-neutral expectation — the analytic route (solve the PDE) and the probabilistic route (simulate under the risk-neutral measure and discount) are two views of the same answer.",
             "The Greeks (Δ, Γ, Θ, Vega, Rho) are just the PDE's partial derivatives, and they are exactly what a trading desk uses to rebalance the hedge in practice, discretely rather than continuously.",
           ],

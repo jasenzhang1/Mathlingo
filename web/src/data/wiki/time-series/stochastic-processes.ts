@@ -110,7 +110,7 @@ export const stochasticProcessesWiki: WikiArticle = {
           items: [
             "Stationarity & white noise — the assumption that makes a single sample path informative about the whole process, and the pure-noise process every model below is built out of.",
             "ACF & PACF — the diagnostic plots that read a series' own correlation structure off the data, before fitting anything.",
-            "AR and MA models — the two atomic linear building blocks, and Wold's theorem, which says every stationary process is (approximately) an MA of one of them.",
+            "AR and MA models — the two atomic linear building blocks, and Wold's theorem, which says every weakly stationary process with no perfectly predictable part is an MA(∞) of white noise.",
             "ARMA and ARIMA — combining AR and MA for parsimony, then differencing away non-stationarity so ARMA machinery still applies.",
             "GARCH — the same autoregressive idea applied to variance instead of the mean, for series whose volatility itself clusters.",
             "Cointegration — what can go right, and badly wrong, when two non-stationary series are regressed on each other.",

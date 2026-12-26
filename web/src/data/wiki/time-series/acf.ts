@@ -52,7 +52,7 @@ export const acfWiki: WikiArticle = {
         {
           kind: "callout",
           tone: "insight",
-          title: "ACF alone can't separate two AR processes from an ARMA process",
+          title: "ACF alone can't pin down the AR order or tell AR from ARMA",
           text:
             "Both AR(1) and AR(2) show geometric decay; so does any ARMA process with an MA component " +
             "mixed in. ACF shape narrows things to 'has an AR component,' but pinning down the order — " +

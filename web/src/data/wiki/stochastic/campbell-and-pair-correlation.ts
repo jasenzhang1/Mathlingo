@@ -160,7 +160,7 @@ export const logPairCorrelationEstimatorWiki: WikiArticle = {
             "**The log makes it a covariance.** The ratio is $e^{G_{i,j}}$, which is always positive and multiplicative. The log is the only transformation that returns $G_{i,j}$ itself, which is what the operator $\\Sigma_{X_iX_j}$ needs, rather than $\\operatorname{Cov}(\\Lambda_i, \\Lambda_j)$.",
             "**Symmetry between excitation and inhibition.** Ratios of $2$ and $1/2$ become $+\\log 2$ and $-\\log 2$ on the log scale, so positive and negative co-fluctuation are treated alike.",
             "**Scale-free.** If neuron $i$ is detected with probability $q_i$ (independent thinning), then $\\rho_i, \\rho_j, \\rho_{i,j}$ scale by $q_i, q_j, q_iq_j$ and the ratio is unchanged. The difference $\\rho_{i,j} - \\rho_i\\rho_j$ would scale by $q_iq_j$, so it depends on firing rate and recording quality.",
-            "**Not the same as $g - 1$.** $g - 1$ is the covariance of $\\Lambda$ relative to its mean product; it agrees with $G$ only when $G$ is small, since $e^{G} - 1 \\approx G$.",
+            "**Not the same as $g - 1$.** Write $g_{i,j} = \\rho_{i,j}/(\\rho_i\\rho_j)$ for the pair correlation. Then $g - 1$ is the covariance of $\\Lambda_i$ and $\\Lambda_j$ relative to their mean product; it agrees with $G$ only when $G$ is small, since $e^{G} - 1 \\approx G$.",
           ],
         },
         {

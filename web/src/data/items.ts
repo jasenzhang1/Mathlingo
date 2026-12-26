@@ -136,6 +136,7 @@ import { dlEvseq01Items } from "./items/dl-evseq-01";
 import { dlJepa01Items } from "./items/dl-jepa-01";
 import { laPanelItems } from "./items/la-panel";
 import { probabilityPanelItems } from "./items/probability-panel";
+import { stochasticPanelItems } from "./items/stochastic-panel";
 import { bayesPanelItems } from "./items/bayes-panel";
 import { financePanelItems } from "./items/finance-panel";
 import { statisticsPanelItems } from "./items/statistics-panel";
@@ -5337,6 +5338,7 @@ export const items: Item[] = [
   ...dlJepa01Items,
   ...laPanelItems,
   ...probabilityPanelItems,
+  ...stochasticPanelItems,
   ...bayesPanelItems,
   ...financePanelItems,
   ...statisticsPanelItems,

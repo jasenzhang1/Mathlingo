@@ -58,16 +58,16 @@ export const itoIntegralWiki: WikiArticle = {
         {
           kind: "callout",
           tone: "insight",
-          title: "The right-endpoint choice gives a different, non-martingale integral",
+          title: "Averaging the endpoints gives a different, non-martingale integral",
           text:
-            "Evaluating $\\Delta$ at the right endpoint $t_{i+1}$ instead defines the Stratonovich " +
+            "Averaging $\\Delta$ at the two endpoints $t_i$ and $t_{i+1}$ instead defines the Stratonovich " +
             "integral, which obeys the ordinary chain rule (no Itô correction term) but is *not* a " +
             "martingale in general — using $\\Delta_{t_{i+1}}$ lets the integrand 'see' part of the very " +
             "increment it's being multiplied against, breaking the zero-conditional-expectation argument " +
             "above. This is not a minor stylistic difference: it is the choice between an integral " +
             "friendly to fair-game arguments (Itô, used throughout this domain) and one friendly to " +
-            "ordinary calculus (Stratonovich, more common in physics). The two differ by a deterministic " +
-            "correction term and are related but not interchangeable.",
+            "ordinary calculus (Stratonovich, more common in physics). The two differ by half the " +
+            "covariation of $\\Delta$ and $W$, and are related but not interchangeable.",
         },
       ],
     },

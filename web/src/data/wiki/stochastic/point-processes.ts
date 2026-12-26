@@ -257,7 +257,7 @@ export const hawkesProcessWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Branching (cluster) representation: immigrants arrive as a Poisson process of rate $\\mu$; each event independently has a $\\text{Poisson}(n)$ number of direct offspring, with $n = \\int_0^\\infty \\phi(s)\\,ds = \\alpha/\\beta$.",
+            "Branching (cluster) representation: immigrants arrive as a Poisson process of rate $\\mu$; each event independently has a $\\text{Poisson}(n)$ number of direct offspring, with $n = \\int_0^\\infty \\phi(s)\\,ds = \\alpha/\\beta$, where $\\phi(s) = \\alpha e^{-\\beta s}$ is the excitation kernel.",
             "$n$ is the branching ratio — the expected number of events directly triggered by one event.",
             "Stationarity requires $n < 1$. Then the long-run rate is $\\bar{\\lambda} = \\mu/(1 - n)$, and a fraction $n$ of all events are triggered rather than spontaneous.",
             "Each immigrant starts a cluster of expected size $1/(1 - n)$.",
@@ -297,8 +297,8 @@ export const hawkesProcessWiki: WikiArticle = {
           kind: "prose",
           text:
             "Parameters are fitted by maximising the conditional-intensity log-likelihood. With an exponential kernel both the " +
-            "sum over past events and the compensator can be updated recursively, so the likelihood costs $O(n)$ rather " +
-            "than $O(n^2)$. The EM algorithm, treating each event's parent as a latent variable, is a common alternative.",
+            "sum over past events and the compensator can be updated recursively, so for $N$ events the likelihood costs $O(N)$ rather " +
+            "than $O(N^2)$ (the compensator is $\\int_0^T \\lambda^*(t)\\,dt$). The EM algorithm, treating each event's parent as a latent variable, is a common alternative.",
         },
       ],
     },

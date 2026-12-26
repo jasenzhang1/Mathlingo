@@ -22,7 +22,7 @@ export const predictiveRegressionStambaughBiasWiki: WikiArticle = {
           kind: "prose",
           text:
             "Project the return shock on the predictor shock: $\\varepsilon_{t+1} = \\frac{\\sigma_{\\varepsilon\\eta}}{\\sigma_\\eta^2}\\eta_{t+1} + v_{t+1}$. " +
-            "Both regressions use the same regressor $x_t$, so $\\hat{\\beta} - \\beta = \\frac{\\sigma_{\\varepsilon\\eta}}{\\sigma_\\eta^2}(\\hat{\\phi} - \\phi) + (\\text{noise with mean } 0)$. " +
+            "Both regressions use the same regressor $x_t$, so $\\hat{\\beta} - \\beta = \\frac{\\sigma_{\\varepsilon\\eta}}{\\sigma_\\eta^2}(\\hat{\\phi} - \\phi) + (\\text{noise with mean } 0)$, taking the shocks to be i.i.d. jointly normal so that $v$ is independent of every $\\eta$. " +
             "Any bias in $\\hat{\\phi}$ is passed straight into $\\hat{\\beta}$, and $\\hat{\\phi}$ is biased down (Kendall): $\\mathbb{E}[\\hat{\\phi} - \\phi] \\approx -\\frac{1 + 3\\phi}{T}$.",
         },
         {

@@ -116,7 +116,7 @@ export const martingalesContinuousTimeWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "The martingale property is what makes an Itô integral against an adapted integrand a martingale in turn — the entire theory of stochastic integration is built to preserve this property, not to break it.",
+            "The martingale property is what makes an Itô integral of an adapted, square-integrable integrand a martingale in turn — the entire theory of stochastic integration is built to preserve this property, not to break it.",
             "Girsanov's theorem is fundamentally a statement about changing the probability measure so that a process with drift becomes a martingale under the new measure.",
             "Risk-neutral pricing chooses a measure specifically so that the discounted asset price is a martingale — 'martingale under Q' is the technical content behind the informal phrase 'no arbitrage'.",
           ],

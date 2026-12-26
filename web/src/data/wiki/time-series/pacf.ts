@@ -6,8 +6,8 @@ export const pacfWiki: WikiArticle = {
   summary:
     "The partial autocorrelation function measures the correlation between Xₜ and Xₜ₊ₕ after netting " +
     "out the linear effect of everything in between — the same move that separates a partial-" +
-    "regression coefficient from a marginal one. It is ACF's complement: where ACF cannot tell an " +
-    "AR(1) from an AR(2) apart, PACF cuts off sharply at exactly the true AR order and does not decay " +
+    "regression coefficient from a marginal one. It is ACF's complement: where the ACF has no cutoff to tell an " +
+    "AR(1) from an AR(2), PACF cuts off sharply at exactly the true AR order and does not decay " +
     "further, which is precisely the identification power ACF lacks.",
 
   sections: [
@@ -89,7 +89,7 @@ export const pacfWiki: WikiArticle = {
           kind: "prose",
           text:
             "Under the null that the true process is AR(p) for some p < h, φ_{hh} for h beyond p has the " +
-            "same approximate standard error 1/√n that Bartlett's formula gives the ACF, and the same " +
+            "same approximate standard error 1/√n that the sample ACF has under white noise, and the same " +
             "±1.96/√n band is the usual visual cutoff rule. The same caution applies here as for ACF: one " +
             "isolated bar crossing the band among many lags is expected under pure noise, and shape — a " +
             "clean cutoff versus scattered noise — is more informative than any single bar.",

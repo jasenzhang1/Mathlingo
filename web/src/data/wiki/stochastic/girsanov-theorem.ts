@@ -88,7 +88,7 @@ export const girsanovTheoremWiki: WikiArticle = {
           kind: "table",
           headers: ["Quantity", "Changes under a Girsanov measure change?", "Why"],
           rows: [
-            ["Drift", "Yes — can be shifted to any adapted $\\theta_t$", "It's a statement about expectations, which the reweighting Z_t directly controls"],
+            ["Drift", "Yes — can be shifted by any adapted $\\theta_t$ for which $Z$ is a true martingale", "It's a statement about expectations, which the reweighting Z_t directly controls"],
             ["Volatility σ / quadratic variation", "No — invariant", "A pathwise property of the sample path, unaffected by which probabilities are attached to which paths"],
           ],
         },
@@ -103,7 +103,7 @@ export const girsanovTheoremWiki: WikiArticle = {
           items: [
             "Risk-neutral pricing chooses θ = (μ − r)/σ specifically so that Girsanov's theorem removes the excess drift μ − r from a discounted stock, making it a martingale under the new measure Q.",
             "It is the standard tool for computing expectations that would otherwise require solving a PDE — shift the measure to make the computation trivial, then shift back with the Radon-Nikodym derivative.",
-            "The martingale representation theorem, combined with Girsanov, is what proves market completeness rigorously: together they guarantee both that a risk-neutral measure exists and that every payoff can be replicated under it.",
+            "The martingale representation theorem, combined with Girsanov, is what proves market completeness rigorously: with nonzero volatility and the Brownian filtration, they show both that a risk-neutral measure exists and that every suitably integrable payoff can be replicated.",
           ],
         },
       ],

@@ -130,7 +130,7 @@ export const stochasticDifferentialEquationsWiki: WikiArticle = {
           text:
             "It is tempting, having seen GBM and OU solved exactly, to expect every SDE to yield to some " +
             "clever substitution. In practice the overwhelming majority of SDEs used in applied modeling — " +
-            "the CIR process, stochastic volatility models like Heston, anything with a nonlinear drift — " +
+            "the CIR process, stochastic volatility models like Heston, most models with a nonlinear drift — " +
             "have no known closed form, and Euler-Maruyama (or a refinement of it, like Milstein's scheme) " +
             "is the actual tool used to simulate them.",
         },

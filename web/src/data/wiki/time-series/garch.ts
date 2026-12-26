@@ -87,7 +87,7 @@ export const garchWiki: WikiArticle = {
             "α₁ + β₁ plays the same role here that φ played for AR(1): it governs how fast a volatility " +
             "shock decays. Estimated values for daily financial returns are frequently in the 0.95–0.99 " +
             "range — volatility shocks that take a very long time to fade, which is the formal version of " +
-            "'a crash's elevated volatility takes months to normalise.' α₁ + β₁ ≥ 1 (an 'IGARCH' " +
+            "'a crash's elevated volatility takes months to normalise.' α₁ + β₁ = 1 (an 'IGARCH' " +
             "process) means variance shocks never fully decay, the volatility analogue of a unit root.",
         },
         {

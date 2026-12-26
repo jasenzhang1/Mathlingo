@@ -7,7 +7,7 @@ export const signatureMethodsTimeSeriesWiki: WikiArticle = {
     "Real time series are often non-stationary, nonlinear, multivariate and fragmented — sampled at irregular times, with gaps and of " +
     "different lengths. ARMA-type models assume too much; deep sequence models assume little but need large training sets and are hard to " +
     "interpret. The signature method sits between them: turn each series into a path, augment it so the right information is visible, " +
-    "compute a truncated signature, and fit a sparse linear model such as the adaptive LASSO on those features. Each selected feature is an " +
+    "compute a truncated signature (the iterated integrals of the path up to a chosen order, called the level), and fit a sparse linear model such as the adaptive LASSO on those features. Each selected feature is an " +
     "iterated integral with a meaning — an increment, a lead–lag area, a volatility — so the fitted model can be read.",
 
   sections: [

@@ -45,8 +45,8 @@ export const multidimensionalItoCalculusWiki: WikiArticle = {
         {
           kind: "formula",
           latex:
-            "df = f_t\\, dt + \\nabla f \\cdot dX + \\tfrac{1}{2} \\sum_{i,j} \\left(\\sigma\\sigma^\\top\\right)_{ij} f_{x_i x_j}\\, dt",
-          caption: "∇f·dX is the vector chain-rule term; the sum is the new cross-variation term, using dXⁱ·dXʲ = (σσᵀ)_ij dt",
+            "df = f_t\\, dt + \\nabla f \\cdot dX + \\tfrac{1}{2} \\sum_{i,j} \\left(\\sigma\\rho\\sigma^\\top\\right)_{ij} f_{x_i x_j}\\, dt",
+          caption: "∇f·dX is the vector chain-rule term; the sum is the new cross-variation term, using dXⁱ·dXʲ = (σρσᵀ)_ij dt, which is (σσᵀ)_ij dt when the Wᵏ are independent",
         },
         {
           kind: "callout",
@@ -55,9 +55,9 @@ export const multidimensionalItoCalculusWiki: WikiArticle = {
           text:
             "In one dimension the second-order term was just $\\tfrac12 \\sigma^2 f_{xx}\\, dt$ — a single " +
             "number times a single second derivative. Here, whenever $i \\ne j$, the term " +
-            "$(\\sigma\\sigma^\\top)_{ij} f_{x_i x_j}\\, dt$ is genuinely new: it exists only because two " +
-            "different noise sources are correlated *and* $f$ has mixed curvature between those two " +
-            "coordinates. Set $\\rho_{ij} = 0$ for all $i \\ne j$ and every one of these cross terms " +
+            "$(\\sigma\\rho\\sigma^\\top)_{ij} f_{x_i x_j}\\, dt$ is genuinely new: it exists only because the " +
+            "noises in $X^i$ and $X^j$ are correlated or shared *and* $f$ has mixed curvature between those two " +
+            "coordinates. If each $X^i$ is driven only by its own $W^i$ and $\\rho_{ij} = 0$ for all $i \\ne j$, every one of these cross terms " +
             "vanishes, collapsing back to $n$ separate copies of the one-dimensional formula.",
         },
       ],

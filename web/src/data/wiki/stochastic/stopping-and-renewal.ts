@@ -221,7 +221,7 @@ export const optionalStoppingWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "The doubling strategy",
-          text: "Double your stake after each loss and stop at the first win: you win $1$ with probability $1$, so $\\mathbb{E}[M_\\tau] = M_0 + 1$. There's no contradiction — the losses before winning are unbounded and $\\mathbb{E}[\\tau]$-type conditions fail. With finite wealth or a table limit, the edge vanishes.",
+          text: "Double your stake after each loss and stop at the first win: you win $1$ with probability $1$, so $\\mathbb{E}[M_\\tau] = M_0 + 1$. There's no contradiction — the stakes and losses before winning are unbounded, so although $\\mathbb{E}[\\tau] = 2$, neither bounded increments nor uniform integrability holds. With finite wealth or a table limit, the edge vanishes.",
         },
       ],
     },
@@ -401,7 +401,7 @@ export const renewalProcessesWiki: WikiArticle = {
         },
         {
           kind: "example",
-          title: "Age replacement",
+          title: "Replacement at failure",
           problem: "A machine part lasts $\\mathrm{Uniform}(0, 10)$ years. Replacing it at failure costs $\\$500$. What is the long-run cost per year?",
           steps: ["Cycle length mean $\\mu = 5$ years; cost per cycle $\\$500$."],
           answer: "$\\$100$ per year.",
@@ -498,7 +498,7 @@ export const ogataThinningWiki: WikiArticle = {
           kind: "list",
           ordered: true,
           items: [
-            "At the current time $t$, find an upper bound $\\lambda^* \\ge \\lambda(s)$ valid for $s \\ge t$ until the next event (for a Hawkes process with decaying kernels, $\\lambda(t^+)$ works).",
+            "At the current time $t$, find an upper bound $\\lambda^* \\ge \\lambda(s)$ valid for $s \\ge t$ until the next event (for a linear Hawkes process with non-increasing kernels, $\\lambda(t^+)$ works).",
             "Draw $E \\sim \\mathrm{Exp}(\\lambda^*)$ and set $t \\leftarrow t + E$.",
             "Accept $t$ as an event with probability $\\lambda(t)/\\lambda^*$ (draw $U \\sim \\mathrm{Uniform}(0, 1)$, accept if $U\\lambda^* \\le \\lambda(t)$).",
             "Whether or not you accept, update the bound and repeat until the horizon.",

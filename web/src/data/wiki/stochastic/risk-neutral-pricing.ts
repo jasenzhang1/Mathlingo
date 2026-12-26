@@ -108,7 +108,7 @@ export const riskNeutralPricingWiki: WikiArticle = {
           items: [
             "The Black-Scholes formula itself can be derived as $E^Q[e^{-r(T-t)}\\max(S_T-K,0)]$ directly, without ever writing down the PDE — the PDE and the risk-neutral expectation are the two sides of Feynman-Kac's theorem.",
             "This is why implied volatility, not implied drift, is the quantity options markets quote and trade on: the price genuinely does not depend on μ.",
-            "Any new derivative — as long as its payoff is a function of assets already priced under Q — is priced by the same one-line formula, which is the entire reason risk-neutral pricing became the industry-standard framework rather than a real-world-expectation approach.",
+            "In a complete market, any new derivative — as long as its payoff is a function of assets already priced under Q — is priced by the same one-line formula, which is the entire reason risk-neutral pricing became the industry-standard framework rather than a real-world-expectation approach.",
           ],
         },
       ],
