@@ -269,7 +269,7 @@ const cnnDesignChoices: WikiArticle = {
         {
           kind: "callout",
           tone: "warning",
-          title: "Don't transplant a stem",
+          title: "Don't transplant a stem (the first layers, which shrink the input)",
           text: "ImageNet networks open with a $7 \\times 7$ stride-$2$ convolution and a stride-$2$ pool, shrinking $224 \\times 224$ inputs by $4\\times$ immediately. Applied to $32 \\times 32$ images the same stem leaves $8 \\times 8$ maps after the first block and throws away most of the signal — CIFAR variants use a $3 \\times 3$ stride-$1$ stem instead. Likewise, tiny objects in large images need the resolution kept longer, not a copy of the classification schedule.",
         },
       ],

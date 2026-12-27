@@ -60,7 +60,7 @@ const structuredStateSpaces: WikiArticle = {
           items: [
             { term: "HiPPO initialisation", description: "A specific $A$ derived so that the state holds the coefficients of the best polynomial approximation (in a Legendre basis) of the whole input history so far. Randomly initialised $A$ forgets within tens of steps; HiPPO-initialised $A$ gives the model memory to start from." },
             { term: "Structured $A$", description: "Computing $\\bar{A}^k$ for every $k$ up to $L$ naively costs far too much. Writing $A$ as diagonal plus low-rank (S4), or simply diagonal (S4D, DSS), turns the kernel into sums of geometric sequences in the eigenvalues, computable in near-linear time." },
-            { term: "Stability", description: "Eigenvalues of $A$ are kept with negative real part, so $|e^{\\Delta\\lambda}| < 1$ and nothing blows up over long sequences; their magnitude sets how quickly each state channel forgets." },
+            { term: "Stability", description: "Eigenvalues of $A$ are kept with negative real part, so $|e^{\\Delta\\lambda}| < 1$ and nothing blows up over long sequences; the size of the negative real part, times $\\Delta$, sets how quickly each state channel forgets." },
           ],
         },
       ],
@@ -125,7 +125,7 @@ const mambaSelectiveSsm: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Selectivity is gating",
-          text: "With a single state dimension, $A = -1$, $B = 1$ and the exact zero-order-hold discretisation, the update is $x_t = (1 - g_t)x_{t-1} + g_t u_t$ with $g_t = 1 - e^{-\\Delta_t}$ — exactly the gated update of an LSTM or GRU. Mamba is a linear RNN whose gates are driven by the input, with a much wider state.",
+          text: "With a single state dimension, $A = -1$, $B = 1$ and the exact zero-order-hold discretisation, the update is $x_t = (1 - g_t)x_{t-1} + g_t u_t$ with $g_t = 1 - e^{-\\Delta_t}$ — a gated update like a GRU's, except that the gate depends only on the current input. Mamba is a linear RNN whose gates are driven by the input, with a much wider state.",
         },
       ],
     },
@@ -294,7 +294,7 @@ const gnnPitfalls: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "A node's $L$-hop neighbourhood can grow exponentially with $L$, but everything in it must be compressed into one fixed-size vector passed along a few edges. When the task needs information from far away — long-range interactions in molecules, dependencies across a sparse graph — the signal is squashed through bottleneck edges (regions of negative curvature) and effectively lost. Unlike over-smoothing, adding layers does not help. Fixes change the graph: rewiring to add shortcut edges, a virtual node connected to all others, or a graph transformer that attends globally.",
+          text: "A node's $L$-hop neighbourhood can grow exponentially with $L$, but everything in it must be compressed into one fixed-size vector passed along a few edges. When the task needs information from far away — long-range interactions in molecules, dependencies across a sparse graph — the signal is squashed through bottleneck edges (regions of negative curvature) and effectively lost. As with over-smoothing, adding layers does not help. Fixes change the graph: rewiring to add shortcut edges, a virtual node connected to all others, or a graph transformer that attends globally.",
         },
       ],
     },

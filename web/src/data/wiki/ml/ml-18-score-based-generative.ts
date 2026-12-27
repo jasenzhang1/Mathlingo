@@ -29,7 +29,7 @@ const normalizingFlows: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Training maximises $\\sum_i \\log p_X(x_i)$ directly — no bound, no adversary. The determinant term is the whole difficulty: for a general $D \\times D$ Jacobian it costs $O(D^3)$, hopeless for images with $D$ in the hundreds of thousands. Flow architectures are designed so the Jacobian is triangular, making the determinant the product of its diagonal.",
+          text: "Training maximises $\\sum_i \\log p_X(x_i)$ directly — no bound, no adversary. The determinant term is the whole difficulty: for a general $D \\times D$ Jacobian it costs $O(D^3)$, hopeless for images with $D$ in the hundreds of thousands. Flow architectures are designed so the determinant (or, in continuous flows, a trace) is cheap, most often by making the Jacobian triangular so the determinant is the product of its diagonal.",
         },
       ],
     },

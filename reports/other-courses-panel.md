@@ -16,9 +16,10 @@ not measurements. Nothing was posted to the live site.
 | Calculus, Discrete Mathematics and Optimization | 91 | 3,640 | 5.6 → 3.6 | 1,980 | 105 | 320 | 182 | 52 |
 | Regression (first half) | 51 | 2,186 | 5.6 → 3.7 | 1,169 | 95 | 230 | 101 | 46 |
 | Regression (second half) | 52 | 2,125 | 5.3 → 3.3 | 1,158 | 70 | 311 | 104 | 26 |
-| **Total** | 457 | 18,531 | | 10,509 | 914 | 1,851 | 909 | 286 |
+| Deep Learning and Functional Data | 74 | 3,791 | 5.6 → 3.3 | 2,198 | 128 | 438 | 146 | 57 |
+| **Total** | 531 | 22,322 | | 12,707 | 1,042 | 2,289 | 1055 | 343 |
 
-“Repaired” includes 113 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
+“Repaired” includes 120 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
 looked like absolute tolerances entered by mistake; they were converted and capped at 2% (5% where the question asks for an estimate).
 
 Every lesson keeps at least 27 counted questions. In each course the three raters were within one level of each other

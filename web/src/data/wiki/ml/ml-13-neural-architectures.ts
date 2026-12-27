@@ -20,7 +20,7 @@ const architectureFamilies: WikiArticle = {
   summary:
     "An architecture is a hypothesis about the data, written in which weights exist and which are " +
     "shared. A dense layer assumes nothing and pays for it in parameters; a convolution assumes " +
-    "translation invariance; a recurrence assumes the past reaches the present through a single " +
+    "locality and translation equivariance; a recurrence assumes the past reaches the present through a single " +
     "state; attention assumes nothing about distance and pays quadratically. Choosing one is " +
     "choosing a prior, and the bias-variance trade applies to it exactly as it does to model size.",
 
@@ -37,7 +37,7 @@ const architectureFamilies: WikiArticle = {
             ["Recurrent", "The past reaches the present only through a fixed-size state", "One weight matrix across all time steps", "O(sequence length)", "O(L · d²), sequential"],
             ["Attention", "Any position may be relevant to any other; relevance is content-based", "One projection set across all positions", "1", "O(L² · d)"],
             ["Graph", "Interaction follows given edges, and node order carries no meaning", "One message function across all edges", "O(hops)", "O(|E| · d)"],
-            ["State space", "The past reaches the present through a linear recurrence", "One transition across all steps", "O(1) through the state", "O(L · d), parallelisable"],
+            ["State space", "The past reaches the present through a linear recurrence", "One transition across all steps", "O(sequence length) through the state, O(1) as a long convolution", "O(L · d), parallelisable"],
           ],
         },
         {
@@ -175,7 +175,7 @@ const residualNetworks: WikiArticle = {
             "That path is not scaled by depth at all; the other 2^50 − 1 paths add to it rather than replacing it.",
           ],
           answer:
-            "The plain stack delivers about 0.5% of the gradient to its first layer and effectively stops training it; the residual stack delivers a signal bounded below by the pure-identity path however deep the network gets. The skip does not make the gradient larger — it makes the multiplicative chain unable to drive it to zero.",
+            "The plain stack delivers about 0.5% of the gradient to its first layer and effectively stops training it; the residual stack keeps an identity path that depth does not shrink. The skip does not guarantee a large gradient — other paths can still cancel the identity — but depth alone no longer drives it to zero.",
         },
         {
           kind: "prose",
@@ -442,7 +442,7 @@ const autoregressiveModels: WikiArticle = {
             "In generation the prefix for step t contains the token sampled at step t − 1, which does not exist yet.",
           ],
           answer:
-            "Training is parallel over positions and generation is inherently serial in them. This asymmetry — cheap training, expensive sampling — is the defining cost profile of autoregressive models, and it is precisely reversed in diffusion models, which train on independent noise levels but also sample in a loop.",
+            "Training is parallel over positions and generation is inherently serial in them. This asymmetry — cheap training, expensive sampling — is the defining cost profile of autoregressive models, and diffusion models share it: they train on independent noise levels but also sample in a loop.",
         },
       ],
     },
@@ -455,7 +455,7 @@ const autoregressiveModels: WikiArticle = {
           items: [
             "Greedy: take the argmax each step. Deterministic, and reliably dull — it also compounds, since one confident wrong token is never escaped.",
             "Temperature: divide the logits by T before the softmax. T < 1 sharpens toward greedy, T > 1 flattens toward uniform, T → 0 is greedy exactly.",
-            "Top-k: renormalise over the k most likely tokens, cutting the tail that holds most of the probability mass in aggregate but none of the good options.",
+            "Top-k: renormalise over the k most likely tokens, cutting a long tail that can hold substantial mass in aggregate but few good options.",
             "Top-p (nucleus): renormalise over the smallest set whose mass exceeds p, so the candidate set is wide where the model is unsure and narrow where it is confident.",
             "Beam search: keep b partial sequences by total log-probability. Standard for translation, where one answer is wanted; poor for open-ended text, where it produces bland, repetitive output.",
           ],
@@ -509,7 +509,7 @@ const stateSpaceModels: WikiArticle = {
         },
         {
           kind: "formula",
-          latex: "K = (C B̄, C Ā B̄, C Ā² B̄, …, C Ā^{L−1} B̄);   y = K ∗ u",
+          latex: "K = (C B̄, C Ā B̄, C Ā² B̄, …, C Ā^{L−1} B̄);   y = K ∗ u + D u",
           caption: "The same model as a convolution with a kernel as long as the sequence",
         },
         {
@@ -632,7 +632,7 @@ const graphNeuralNetworks: WikiArticle = {
             "AGG must be permutation invariant — sum, mean, or max — because a node's neighbours " +
             "arrive as a set with no canonical order. Anything order-sensitive would make the " +
             "model's output depend on how the adjacency list happened to be written down. That " +
-            "single requirement is the graph analogue of a convolution's translation invariance, " +
+            "single requirement is the graph analogue of a convolution's translation equivariance, " +
             "and it is where the family's inductive bias lives.",
         },
         {
@@ -641,7 +641,7 @@ const graphNeuralNetworks: WikiArticle = {
             {
               term: "GCN",
               description:
-                "Aggregation by a degree-normalised mean, D^{−1/2} Â D^{−1/2} H W with Â the adjacency plus self-loops. The normalisation stops high-degree nodes from dominating and keeps activation scales stable across a graph with wildly uneven degrees.",
+                "Aggregation by a symmetrically degree-normalised sum, D^{−1/2} Â D^{−1/2} H W with Â the adjacency plus self-loops. The normalisation stops high-degree nodes from dominating and keeps activation scales stable across a graph with wildly uneven degrees.",
             },
             {
               term: "GraphSAGE",
@@ -709,7 +709,7 @@ const graphNeuralNetworks: WikiArticle = {
           kind: "list",
           items: [
             "Sum aggregation is strictly more expressive than mean or max — mean cannot count, and max cannot tell one neighbour from five identical ones. This is the GIN argument.",
-            "Adding node features that break the symmetry — degrees, cycle counts, random identifiers, or positional encodings from the graph Laplacian — raises expressiveness beyond 1-WL.",
+            "Adding node features that break the symmetry — cycle counts, random identifiers, or positional encodings from the graph Laplacian — raises expressiveness beyond 1-WL.",
             "Higher-order variants pass messages between node tuples rather than nodes, which lifts the ceiling and costs a great deal more compute.",
             "Molecules are the standard application precisely because the graph is the data: atoms are nodes, bonds are edges, and the permutation invariance is a physical fact rather than a modelling convenience.",
           ],
@@ -804,8 +804,8 @@ const generativeAdversarialNetworks: WikiArticle = {
           title: "A perfect discriminator is a failure state, not a milestone",
           text:
             "Everything the generator learns arrives through the discriminator's gradient. Train " +
-            "the discriminator to perfection and that gradient goes to zero, so the generator stops " +
-            "improving. The two networks must be kept roughly balanced — which is why GAN recipes " +
+            "the discriminator to perfection under the minimax loss and that gradient goes to zero, so the generator stops " +
+            "improving; under the non-saturating loss it becomes unstable instead. The two networks must be kept roughly balanced — which is why GAN recipes " +
             "specify update ratios and learning rates so precisely, and why they transfer badly " +
             "between datasets.",
         },

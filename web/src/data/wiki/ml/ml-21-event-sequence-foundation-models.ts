@@ -232,8 +232,8 @@ const maskedCodePrediction: WikiArticle = {
           kind: "example",
           title: "Counting masks and scoring a prediction",
           problem:
-            "A record has $60$ codes and BERT's masking scheme is used. In one draw, three of the selected " +
-            "positions are scored, and the model gives the true code probabilities $0.5$, $0.2$ and $0.05$. " +
+            "A record has $60$ codes and BERT's masking scheme is used. In one draw only three positions " +
+            "happen to be selected; all are scored, and the model gives the true code probabilities $0.5$, $0.2$ and $0.05$. " +
             "How many positions are selected and replaced by `[MASK]` on average, and what are the mean masked " +
             "loss and its perplexity?",
           steps: [
@@ -335,7 +335,7 @@ const nextEventPrediction: WikiArticle = {
             {
               term: "Temporal point process view",
               description:
-                "Alternatively model a conditional intensity $\\lambda^*(t)$ of the next event; the log-likelihood is $\\sum_i \\log \\lambda^*(t_i) - \\int_0^T \\lambda^*(s)\\,ds$. The integral is the probability of nothing happening in between, and it is what links this lesson to survival analysis.",
+                "Alternatively model a conditional intensity $\\lambda^*(t)$ of the next event; the log-likelihood is $\\sum_i \\log \\lambda^*(t_i) - \\int_0^T \\lambda^*(s)\\,ds$. The exponential of minus the integral between two events is the probability of nothing happening in between, and it is what links this lesson to survival analysis.",
             },
             {
               term: "Simultaneous events",
@@ -475,7 +475,7 @@ const timeToEventPretraining: WikiArticle = {
           kind: "formula",
           latex:
             "\\log L = \\delta \\, \\log \\lambda_{k(t)} \\; - \\; \\sum_{j} \\lambda_j \\, \\Delta_j(t), \\qquad \\Delta_j(t) = \\text{time spent in piece } j \\text{ before } t",
-          caption: "One task, one patient: $\\delta = 1$ for an observed event at $t$, $\\delta = 0$ if censored at $t$",
+          caption: "One task, one patient: $\\delta = 1$ for an observed event at $t$, $\\delta = 0$ if censored at $t$; $k(t)$ is the piece containing $t$",
         },
         {
           kind: "formula",

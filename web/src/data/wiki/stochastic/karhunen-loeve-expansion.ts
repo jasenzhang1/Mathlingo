@@ -14,7 +14,7 @@ export const karhunenLoeveExpansionWiki: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "X(t) = \\mu(t) + \\sum_{k=1}^{\\infty} \\sqrt{\\lambda_k}\\, Z_k \\, \\phi_k(t), \\qquad Z_k \\sim \\mathcal{N}(0,1) \\text{ i.i.d.}",
+          latex: "X(t) = \\mu(t) + \\sum_{k=1}^{\\infty} \\sqrt{\\lambda_k}\\, Z_k \\, \\phi_k(t), \\qquad \\mathbb{E}Z_k = 0,\\ \\mathbb{E}[Z_jZ_k] = \\delta_{jk} \\quad (\\text{i.i.d. } \\mathcal{N}(0,1) \\text{ if } X \\text{ is Gaussian})",
           caption: "μ(t) the mean function; (λₖ, φₖ) the eigenvalue/eigenfunction pairs of the covariance function",
         },
         {

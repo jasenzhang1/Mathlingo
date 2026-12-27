@@ -14,7 +14,7 @@ export const hilbertSchmidtOperatorsWiki: WikiArticle = {
     "In multivariate statistics the covariance matrix acts on vectors. For a random curve $X(t)$ its role is played by " +
     "the covariance operator, an integral operator whose kernel is the covariance function $C(s, t)$. When the kernel is " +
     "square-integrable, the operator is Hilbert–Schmidt: compact, with a countable set of eigenvalues whose squares sum " +
-    "to a finite number. That is exactly what lets it be diagonalised like a matrix.",
+    "to a finite number. Because $C$ is also symmetric, the operator can be diagonalised like a matrix.",
   sections: [
     {
       heading: "Integral operators",
@@ -29,7 +29,7 @@ export const hilbertSchmidtOperatorsWiki: WikiArticle = {
           items: [
             { term: "Hilbert–Schmidt operator", description: "An operator on $L^2(\\mathcal{T})$ with $\\sum_j \\|\\mathcal{K} e_j\\|^2 < \\infty$ for an orthonormal basis $(e_j)$. For an integral operator this is the same as $k \\in L^2(\\mathcal{T} \\times \\mathcal{T})$ — the continuous analogue of a matrix's Frobenius norm." },
             { term: "Compactness", description: "Every Hilbert–Schmidt operator is compact: it is a limit of finite-rank operators, and its nonzero eigenvalues can accumulate only at $0$." },
-            { term: "Trace class", description: "A stronger condition, $\\sum_j |\\lambda_j| < \\infty$. Covariance operators of curves with $\\mathbb{E}\\|X\\|^2 < \\infty$ are trace class, with trace $= \\mathbb{E}\\|X - \\mu\\|^2$, the total variance." },
+            { term: "Trace class", description: "A stronger condition: the singular values are summable (for self-adjoint operators, $\\sum_j |\\lambda_j| < \\infty$). Covariance operators of curves with $\\mathbb{E}\\|X\\|^2 < \\infty$ are trace class, with trace $= \\mathbb{E}\\|X - \\mu\\|^2$, the total variance." },
           ],
         },
       ],
@@ -185,8 +185,8 @@ export const multivariateFpcaWiki: WikiArticle = {
           ordered: true,
           items: [
             "Run a univariate FPCA (or any basis expansion) on each variable $k$, keeping $M_k$ components and scores $\\xi^{(k)}_{ij}$.",
-            "Stack all scores into one vector per subject, of length $M_+ = \\sum_k M_k$, and form their $M_+ \\times M_+$ covariance matrix $Z$ (weighted by $w_k$).",
-            "Eigendecompose $Z$: eigenvalues are the multivariate eigenvalues; eigenvectors $c_m$ combine the univariate eigenfunctions into multivariate ones, $\\psi_m^{(k)} = \\sum_j [c_m]^{(k)}_j \\phi^{(k)}_j$.",
+            "Stack all scores into one vector per subject, of length $M_+ = \\sum_k M_k$, and form their $M_+ \\times M_+$ covariance matrix $Z$. Let $D$ be the diagonal matrix that holds each score's weight $w_k$.",
+            "Eigendecompose $D^{1/2} Z D^{1/2}$: eigenvalues are the multivariate eigenvalues; orthonormal eigenvectors $c_m$ combine the univariate eigenfunctions into multivariate ones, $\\psi_m^{(k)} = w_k^{-1/2} \\sum_j [c_m]^{(k)}_j \\phi^{(k)}_j$.",
             "Multivariate scores are $\\rho_{im} = \\sum_k w_k \\langle X^{(k)}_i - \\mu^{(k)}, \\psi_m^{(k)}\\rangle$.",
           ],
         },
@@ -266,7 +266,7 @@ export const functionalRegressionWiki: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "FPC regression", description: "Write $\\beta(t) = \\sum_{j \\le K} b_j \\phi_j(t)$. Then $\\int X_i\\beta = \\sum_j \\xi_{ij} b_j$, an ordinary regression of $Y$ on the first $K$ scores, with $\\hat{b}_j = \\widehat{\\operatorname{Cov}}(\\xi_j, Y)/\\hat{\\lambda}_j$. $K$ controls the bias-variance trade-off and is chosen by cross-validation." },
+            { term: "FPC regression", description: "Write $\\beta(t) = \\sum_{j \\le K} b_j \\phi_j(t)$. Then, with scores $\\xi_{ij} = \\int (X_i - \\mu)\\phi_j$, $\\int (X_i - \\mu)\\beta = \\sum_j \\xi_{ij} b_j$, an ordinary regression of $Y$ on the first $K$ scores, with $\\hat{b}_j = \\widehat{\\operatorname{Cov}}(\\xi_j, Y)/\\hat{\\lambda}_j$. $K$ controls the bias-variance trade-off and is chosen by cross-validation." },
             { term: "Penalised splines", description: "Expand $\\beta$ in a rich B-spline basis and minimise $\\sum_i (Y_i - \\alpha - \\int X_i\\beta)^2 + \\lambda \\int \\beta''(t)^2\\,dt$ — ridge regression with a roughness penalty, fitted as a mixed model or by GCV." },
           ],
         },

@@ -20,14 +20,14 @@ const perceptron: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "ŷ = sign(wᵀx + b)     update:  w ← w + η(y − ŷ)x",
+          latex: "ŷ = sign(wᵀx + b)     update:  w ← w + η(y − ŷ)x,   b ← b + η(y − ŷ)",
           caption: "No update when the prediction is right; a nudge toward the correct side when it is wrong",
         },
         {
           kind: "prose",
           text:
             "The update has an unusually direct geometric reading. If a positive example is " +
-            "misclassified, (y − ŷ) = 2, so x is added to w — rotating the weight vector toward that " +
+            "misclassified, (y − ŷ) = 2, so 2ηx, a positive multiple of x, is added to w — rotating the weight vector toward that " +
             "example and making its score more positive. The rule is mistake-driven: correctly " +
             "classified points contribute nothing, which is why training is fast and why the final " +
             "boundary depends only on the points that were ever wrong.",
@@ -54,7 +54,7 @@ const perceptron: WikiArticle = {
           title: "Why a single perceptron cannot compute XOR",
           problem: "Fit w₁, w₂, b so that sign(w₁x₁ + w₂x₂ + b) gives XOR on {0,1}².",
           steps: [
-            "(0,0) → 0 requires b < 0.",
+            "Read output 0 as sign −1. Then (0,0) → 0 requires b < 0.",
             "(1,0) → 1 requires w₁ + b > 0, so w₁ > −b > 0.",
             "(0,1) → 1 requires w₂ > −b > 0.",
             "(1,1) → 0 requires w₁ + w₂ + b < 0, but w₁ + w₂ > −2b > −b, so w₁ + w₂ + b > 0.",
@@ -244,7 +244,7 @@ const backpropagation: WikiArticle = {
           kind: "prose",
           text:
             "The recursion multiplies by σ′(z) at every layer. The sigmoid's derivative peaks at " +
-            "0.25, so ten sigmoid layers scale the gradient by at most 0.25¹⁰ ≈ 10⁻⁶ — early layers " +
+            "0.25, so ten sigmoid layers contribute derivative factors of at most 0.25¹⁰ ≈ 10⁻⁶ in total. Unless large weights make up for this, early layers " +
             "receive essentially no signal and stop learning. This is the vanishing gradient " +
             "problem, and for two decades it made deep networks untrainable in practice.",
         },

@@ -37,7 +37,7 @@ const scalingLaws: WikiArticle = {
             "axis is varied and what is held fixed — so the returns are real but slow, and each " +
             "further decrement of loss costs a multiple of the previous one. And a power law is " +
             "straight on a log-log plot, which is what makes these curves so useful for " +
-            "extrapolation: fit two small runs and read off the third.",
+            "extrapolation: fit several small runs (at least three, for the three constants) and read off a larger one.",
         },
         {
           kind: "example",
@@ -140,7 +140,7 @@ const tokenization: WikiArticle = {
           kind: "table",
           headers: ["Unit", "Vocabulary", "Sequence length", "Unknown inputs", "Verdict"],
           rows: [
-            ["Characters or bytes", "Tiny (≈ 256)", "Very long", "Impossible by construction", "Attention cost is quadratic in length, so this is expensive"],
+            ["Bytes", "Tiny (≈ 256)", "Very long", "Impossible by construction", "Attention cost is quadratic in length, so this is expensive"],
             ["Words", "Unbounded, and heavy-tailed", "Short", "Fall back to an UNK token — information destroyed", "Cannot spell a name it never saw"],
             ["Subwords (BPE and relatives)", "Chosen, typically 32k-256k", "Moderate", "Composed from smaller pieces", "The standard, and the reason is this row"],
           ],
@@ -385,7 +385,7 @@ const parameterEfficientFineTuning: WikiArticle = {
         {
           kind: "formula",
           latex: "W' = W + ΔW,   ΔW = BA  with  B ∈ ℝ^(d×r), A ∈ ℝ^(r×k), r ≪ min(d, k)",
-          caption: "The update is constrained to rank r, so it is described by 2dr numbers instead of dk",
+          caption: "The update is constrained to rank r, so it is described by r(d + k) numbers instead of dk",
         },
         {
           kind: "example",
@@ -540,7 +540,7 @@ const instructionTuningAndRlhf: WikiArticle = {
           text:
             "Annotators rank outputs rather than scoring them, because absolute scores are not " +
             "comparable between people or stable within one. Bradley-Terry converts those rankings " +
-            "into a regression problem: fit a scalar reward model so that the logistic of the reward " +
+            "into a classification problem: fit a scalar reward model so that the logistic of the reward " +
             "difference reproduces the observed preferences. Only differences are identified — " +
             "adding a constant to every reward changes nothing — which is a hint that the reward is " +
             "a means, not a measurement.",
@@ -655,7 +655,7 @@ const knowledgeDistillation: WikiArticle = {
             "The second class gets 2.72/16.55.",
           ],
           answer:
-            "About 0.047 at T = 1 and about 0.164 at T = 2. The teacher's judgement that class 2 is roughly three times as plausible as class 3 is present in both, but at T = 1 it sits in probabilities so small that the student's gradient barely registers them. Temperature is what makes the dark knowledge visible to the loss.",
+            "About 0.047 at T = 1 and about 0.164 at T = 2. The teacher's judgement that class 2 is more plausible than class 3 is present in both (the ratio falls from about 2.72 to 1.65), but at T = 1 it sits in probabilities so small that the student's gradient barely registers them. Temperature is what makes the dark knowledge visible to the loss.",
         },
         {
           kind: "callout",

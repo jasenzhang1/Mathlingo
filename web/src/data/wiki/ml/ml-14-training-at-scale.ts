@@ -69,7 +69,7 @@ const weightInitialization: WikiArticle = {
           kind: "prose",
           text:
             "ReLU sets every negative pre-activation to zero. On a symmetric input distribution that " +
-            "is half of them, so the variance leaving the activation is about half the variance " +
+            "is half of them, so the mean square leaving the activation is half the variance " +
             "entering it. Xavier's derivation assumed a roughly linear activation around zero and " +
             "does not know about that loss; He initialisation restores it by doubling the weight " +
             "variance. Using Xavier with ReLU is not catastrophic in a shallow network and is " +
@@ -84,14 +84,14 @@ const weightInitialization: WikiArticle = {
             "Standard deviation = √0.00390625.",
           ],
           answer:
-            "0.0625. Xavier would have asked for √(1/512) ≈ 0.0442 — a factor of √2 smaller. Applied once, the difference is invisible; applied at every one of thirty layers, it is a factor of 2¹⁵ in the variance reaching the top.",
+            "0.0625. Xavier would have asked for √(1/512) ≈ 0.0442 — a factor of √2 smaller. Applied once, the difference is invisible; applied at every one of thirty layers, it is a factor of 2³⁰ in the variance (2¹⁵ in the standard deviation) reaching the top.",
         },
         {
           kind: "callout",
           tone: "insight",
           title: "The gain depends on the activation, so it is a property of the pair",
           text:
-            "Frameworks expose this as a 'gain': 1 for tanh with Xavier, √2 for ReLU, and other " +
+            "Frameworks expose this as a 'gain': 1 for a linear layer, √2 for ReLU, 5/3 for tanh in PyTorch, and other " +
             "values elsewhere. There is no correct initialisation independent of what follows it — " +
             "the scheme is chosen for the activation, which is why changing an activation and " +
             "keeping the initialiser is a quiet way to break a network.",
@@ -171,8 +171,8 @@ const layerNormalization: WikiArticle = {
           text:
             "Normalising to zero mean and unit variance destroys information the layer might need — " +
             "a sigmoid unit forced to live near zero is stuck in its linear region. The scale and " +
-            "shift let the network undo the normalisation where undoing it helps, so the layer's " +
-            "worst case is roughly the identity rather than a loss of expressiveness.",
+            "shift let the network relearn a useful overall scale and offset for each feature, though " +
+            "they cannot restore each example's own mean and variance.",
         },
       ],
     },
@@ -280,7 +280,7 @@ const learningRateSchedules: WikiArticle = {
         {
           kind: "formula",
           latex: "η(t) = η_max · t/T_w  for t < T_w;   η(t) = η_min + ½(η_max − η_min)(1 + cos(π · (t − T_w)/(T − T_w)))  after",
-          caption: "Linear warmup into a cosine decay — the default shape for large model training",
+          caption: "Linear warmup into a cosine decay — the default shape for large model training. T_w is the number of warmup steps and T the total number of steps",
         },
         {
           kind: "example",
@@ -396,8 +396,8 @@ const dataAugmentation: WikiArticle = {
           tone: "insight",
           title: "It is an architectural prior expressed in the data",
           text:
-            "A convolution builds translation invariance into the weights, where it cannot be " +
-            "unlearned. Augmentation builds an invariance into the *data*, where the model has to " +
+            "A convolution builds translation equivariance into the architecture, where it cannot be " +
+            "unlearned: shifting the input shifts the feature map. Augmentation builds an invariance into the *data*, where the model has to " +
             "learn it but can also learn its limits. That makes augmentation the softer instrument: " +
             "it is how you express a belief you are only mostly sure about.",
         },
@@ -506,8 +506,8 @@ const mixedPrecisionTraining: WikiArticle = {
           tone: "warning",
           title: "Gradients live exactly where fp16 runs out",
           text:
-            "Late in training, gradient magnitudes of 10⁻⁷ or 10⁻⁸ are entirely ordinary. fp16's " +
-            "smallest normal value is about 6 x 10⁻⁵. Those gradients do not become imprecise — they " +
+            "Late in training, gradient magnitudes of 10⁻⁸ or smaller are entirely ordinary. fp16's " +
+            "smallest positive value is about 6 x 10⁻⁸. Those gradients do not become imprecise — they " +
             "become zero, silently, and the affected parameters simply stop learning while the loss " +
             "curve looks plausible.",
         },
@@ -661,7 +661,7 @@ const distributedTraining: WikiArticle = {
             "With 32 microbatches instead: 3/35 ≈ 0.086.",
           ],
           answer:
-            "About 27% idle at 8 microbatches, and about 9% at 32. The bubble is the cost of the stages waiting to be filled and drained, and the only lever is more microbatches per step — which needs a larger batch, which is the constraint that ties this choice to the learning-rate schedule.",
+            "About 27% idle at 8 microbatches, and about 9% at 32. The bubble is the cost of the stages waiting to be filled and drained, and for a fixed number of stages the lever is more microbatches per step — from smaller microbatches or a larger batch, and the larger batch is what ties this choice to the learning-rate schedule.",
         },
       ],
     },

@@ -35,7 +35,7 @@ export const hilbertSpaceWiki: WikiArticle = {
       blocks: [
         {
           kind: "table",
-          headers: ["", "ℝⁿ", "L²[a, b] (square-integrable functions)"],
+          headers: ["", "ℝⁿ", "L²[a, b] (square-integrable functions, identified when equal almost everywhere)"],
           rows: [
             ["A 'vector'", "A list of n numbers", "A whole function f(t)"],
             ["Inner product", "Σᵢ xᵢyᵢ", "∫ₐᵇ f(t)g(t) dt"],
@@ -54,7 +54,7 @@ export const hilbertSpaceWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "Once 'the data' is a curve — a patient's growth trajectory, a stock's price path, a sensor's reading over time — treating each curve as a single point in a Hilbert space of functions makes every tool built for vectors in ℝⁿ (distances, projections, means, PCA) available again, just applied to a space where a 'coordinate' is now a value of the function at one time rather than one entry of a finite list.",
+          text: "Once 'the data' is a curve — a patient's growth trajectory, a stock's price path, a sensor's reading over time — treating each curve as a single point in a Hilbert space of functions makes every tool built for vectors in ℝⁿ (distances, projections, means, PCA) available again, just applied to a space where a 'coordinate' is now a coefficient on a basis function rather than one entry of a finite list.",
         },
       ],
     },

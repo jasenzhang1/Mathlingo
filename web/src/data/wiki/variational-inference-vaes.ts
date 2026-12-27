@@ -198,8 +198,8 @@ export const variationalInferenceVaesWiki: WikiArticle = {
           text:
             "VAE samples are famously softer than GAN samples. A Gaussian likelihood on pixels makes " +
             "the reconstruction term a squared error, and squared error is minimised by averaging over " +
-            "the plausible outputs rather than committing to one of them. The mode-seeking direction of " +
-            "the KL compounds it. This is a consequence of the objective, not a training failure — and " +
+            "the plausible outputs rather than committing to one of them. Inputs whose " +
+            "posteriors overlap in latent space compound it, because one code must then serve several. This is a consequence of the objective, not a training failure — and " +
             "it comes with the compensating advantage that a VAE optimises a bound on likelihood, so its " +
             "training is stable in a way GAN training is not.",
         },

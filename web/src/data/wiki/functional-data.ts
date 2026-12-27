@@ -86,7 +86,7 @@ export const orthonormalFunctionBasesWiki: WikiArticle = {
           rows: [
             ["Fourier", "$[0, 1]$", "$1, \\sqrt{2}\\sin(2\\pi k t), \\sqrt{2}\\cos(2\\pi k t)$", "Periodic data (annual cycles)"],
             ["Legendre", "$[-1, 1]$", "$\\sqrt{1/2},\\; \\sqrt{3/2}\\,t,\\; \\sqrt{5/8}(3t^2 - 1), \\dots$", "Smooth, non-periodic curves"],
-            ["Eigenfunctions of $\\mathcal{C}$", "any", "$\\phi_1, \\phi_2, \\dots$", "The data's own modes (FPCA)"],
+            ["Eigenfunctions of the covariance operator $\\mathcal{C}$", "any", "$\\phi_1, \\phi_2, \\dots$", "The data's own modes (FPCA)"],
           ],
         },
         {
@@ -423,7 +423,7 @@ export const integralOperatorsWiki: WikiArticle = {
           items: [
             { term: "Adjoint", description: "Kernel $k^*(s, t) = k(t, s)$ — transpose. Symmetric kernel $\\iff$ self-adjoint operator." },
             { term: "Composition", description: "$\\mathcal{K}_1\\mathcal{K}_2$ has kernel $\\int k_1(s, u)k_2(u, t)\\,du$ — matrix multiplication." },
-            { term: "Separable kernels", description: "$k(s, t) = \\sum_{r=1}^R a_r(s)b_r(t)$ gives an operator of rank $R$; its range is spanned by the $a_r$." },
+            { term: "Separable kernels", description: "$k(s, t) = \\sum_{r=1}^R a_r(s)b_r(t)$ gives an operator of rank at most $R$; its range lies in the span of the $a_r$." },
             { term: "Volterra operator", description: "$(Vf)(s) = \\int_0^s f(t)\\,dt$ has kernel $\\mathbf{1}\\{t \\le s\\}$; its adjoint is $\\int_s^1 f(t)\\,dt$." },
             { term: "Discretisation", description: "On a grid, $(\\mathcal{K}f)(s_i) \\approx \\sum_j k(s_i, t_j)f(t_j)\\Delta$: a matrix times $\\Delta$. Eigenvectors of $K\\Delta$ divided by $\\sqrt{\\Delta}$ approximate unit-$L^2$-norm eigenfunctions." },
           ],
@@ -440,7 +440,7 @@ export const integralOperatorsWiki: WikiArticle = {
           steps: [
             "$(\\mathcal{K}1)(s) = s\\int_0^1 t\\,dt = s/2$.",
             "Rank one, with range spanned by $t$: $(\\mathcal{K}t)(s) = s\\int_0^1 t^2\\,dt = s/3$, so $\\lambda = 1/3$ with eigenfunction $\\sqrt{3}\\,t$.",
-            "$\\|\\mathcal{K}\\|_{HS}^2 = \\int\\int s^2t^2 = 1/9$, so $\\|\\mathcal{K}\\|_{HS} = 1/3 = \\lambda$, as it must for rank one.",
+            "$\\|\\mathcal{K}\\|_{HS}^2 = \\int\\int s^2t^2 = 1/9$, so $\\|\\mathcal{K}\\|_{HS} = 1/3 = \\lambda$, as it must for a symmetric rank-one kernel with $\\lambda > 0$.",
           ],
           answer: "$\\mathcal{K}1 = s/2$; single nonzero eigenvalue $1/3$.",
         },
@@ -458,7 +458,7 @@ export const compactOperatorsWiki: WikiArticle = {
   summary:
     "Compact operators are the infinite-dimensional operators that behave most like matrices: they can be approximated " +
     "arbitrarily well by finite-rank operators, and the self-adjoint ones diagonalise in an orthonormal basis of " +
-    "eigenfunctions. The price is that their eigenvalues must fall to zero — so they can never be inverted stably.",
+    "eigenfunctions. The price, in infinite dimensions, is that their singular values must fall to zero — so they can never be inverted stably.",
   sections: [
     {
       heading: "Definition and spectral theorem",
@@ -466,7 +466,7 @@ export const compactOperatorsWiki: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Compact", description: "$T$ maps bounded sets to sets whose closure is compact; equivalently (in a Hilbert space) $\\|T - T_K\\| \\to 0$ for some finite-rank $T_K$." },
+            { term: "Compact", description: "$T$ maps bounded sets to sets whose closure is compact; equivalently (in a Hilbert space) there is a sequence of finite-rank operators $T_K$ with $\\|T - T_K\\| \\to 0$." },
             { term: "Examples", description: "Finite-rank operators; Hilbert–Schmidt integral operators (square-integrable kernels); covariance operators. Not compact: the identity on an infinite-dimensional space." },
           ],
         },
@@ -583,7 +583,7 @@ export const projectedVarianceWiki: WikiArticle = {
   summary:
     "A random curve has infinitely many directions it can vary in. Projecting it onto a function $f$ gives a scalar, " +
     "$\\langle X, f\\rangle$, whose variance is a quadratic form in the covariance operator. Projecting onto a subspace " +
-    "captures part of the total variance — and the eigenfunctions of $\\mathcal{C}$ are the subspaces that capture the most.",
+    "captures part of the total variance — and the leading eigenfunctions of $\\mathcal{C}$ span the subspaces that capture the most.",
   sections: [
     {
       heading: "Variance of a projection",
@@ -725,7 +725,7 @@ export const crossCovarianceOperatorsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "In $Y = \\int\\beta(s, t)X(s)\\,ds + \\varepsilon$, the population normal equation is $\\mathcal{C}_{XY} = \\mathcal{B}\\mathcal{C}_{XX}$ " +
+            "In $Y(t) = \\int\\beta(s, t)X(s)\\,ds + \\varepsilon(t)$, the population normal equation is $\\mathcal{C}_{XY} = \\mathcal{B}\\mathcal{C}_{XX}$ " +
             "(with $\\mathcal{B}$ the operator with kernel $\\beta$). Solving it needs $\\mathcal{C}_{XX}^{-1}$, which is unbounded — so " +
             "the problem is ill-posed. Expanding in eigenfunctions, $\\beta(s, t) = \\sum_{j, k}\\frac{\\mathbb{E}[\\xi_j\\zeta_k]}{\\lambda_j}\\phi_j(s)\\psi_k(t)$, " +
             "and truncating or penalising stabilises it.",

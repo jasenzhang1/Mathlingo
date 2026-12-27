@@ -24,7 +24,7 @@ const activationFunctions: WikiArticle = {
           kind: "table",
           headers: ["Activation", "Form", "Derivative", "Verdict"],
           rows: [
-            ["Sigmoid", "1/(1 + e⁻ᶻ)", "≤ 0.25, → 0 at both tails", "Saturates; only for binary outputs now"],
+            ["Sigmoid", "1/(1 + e⁻ᶻ)", "≤ 0.25, → 0 at both tails", "Saturates; now used mainly for binary outputs and gates"],
             ["Tanh", "(eᶻ − e⁻ᶻ)/(eᶻ + e⁻ᶻ)", "≤ 1, → 0 at both tails", "Zero-centred sigmoid; still saturates"],
             ["ReLU", "max(0, z)", "1 if z > 0, else 0", "The default. No positive-side saturation, and cheap"],
             ["Leaky ReLU", "z if z > 0, else αz", "1 or α", "Fixes dead units by never sending exactly 0 back"],
@@ -65,7 +65,7 @@ const activationFunctions: WikiArticle = {
             {
               term: "Non-zero-centred output (sigmoid, ReLU)",
               description:
-                "All-positive activations make every weight in the next layer receive a gradient of the same sign, so updates zig-zag rather than moving diagonally. This is part of why tanh was preferred over sigmoid, and why normalisation layers help.",
+                "Non-negative activations make all the incoming weights of a given unit in the next layer receive gradients of the same sign, so updates zig-zag rather than moving diagonally. This is part of why tanh was preferred over sigmoid, and why normalisation layers help.",
             },
           ],
         },
@@ -124,7 +124,7 @@ const sgdAndAdaptiveOptimizers: WikiArticle = {
         {
           kind: "formula",
           latex: "v ← βv + ∇L(θ);   θ ← θ − ηv",
-          caption: "An exponentially weighted average of past gradients, typically β = 0.9",
+          caption: "An exponentially weighted sum of past gradients (an average up to the factor 1 − β), typically β = 0.9",
         },
         {
           kind: "prose",
@@ -154,7 +154,7 @@ const sgdAndAdaptiveOptimizers: WikiArticle = {
         {
           kind: "formula",
           latex: "m ← β₁m + (1−β₁)g;   v ← β₂v + (1−β₂)g²;   θ ← θ − η·m̂/(√v̂ + ε)",
-          caption: "Adam: a momentum term m and a per-parameter scale from the squared-gradient average v",
+          caption: "Adam: a momentum term m and a per-parameter scale from the squared-gradient average v; m̂ = m/(1 − β₁ᵗ) and v̂ = v/(1 − β₂ᵗ) correct the bias from starting at zero",
         },
         {
           kind: "definitions",
@@ -335,8 +335,8 @@ const batchNormalization: WikiArticle = {
           text:
             "The learned γ and β matter: without them the layer would be forced to keep every " +
             "activation at zero mean and unit variance, which is a genuine constraint on what the " +
-            "network can represent. With them, the network can undo the normalisation exactly if " +
-            "that is what it wants — so nothing is lost, and the optimisation is reparameterised " +
+            "network can represent. With them, the network can recover any mean and scale it needs " +
+            "— so little is lost, and the optimisation is reparameterised " +
             "into coordinates that are far easier to move in.",
         },
         {
@@ -456,12 +456,12 @@ const convolutionalNeuralNetworks: WikiArticle = {
           problem:
             "Connect a 224 × 224 × 3 image to 64 output channels: fully connected to a same-sized layer, versus a 3 × 3 convolution.",
           steps: [
-            "Fully connected: 150,528 inputs × 64 outputs per spatial position — hundreds of millions of weights, and none shared.",
+            "Fully connected: 150,528 inputs × 224 × 224 × 64 outputs — about 480 billion weights, and none shared.",
             "Convolution: 3 × 3 × 3 × 64 = 1,728 weights, plus 64 biases.",
             "The convolution's parameter count does not depend on the image size at all.",
           ],
           answer:
-            "About 1,800 parameters against hundreds of millions. The saving is what makes training on realistic image datasets possible, and the size-independence is why the same architecture handles different resolutions.",
+            "About 1,800 parameters against about 480 billion. The saving is what makes training on realistic image datasets possible, and the size-independence is why the same architecture handles different resolutions.",
         },
         {
           kind: "callout",
@@ -1026,7 +1026,7 @@ const autoencoders: WikiArticle = {
             {
               term: "Sparse",
               description:
-                "Penalise the number of active hidden units rather than their count, so the layer can be wide while each input uses few of them.",
+                "Penalise how many hidden units are active rather than how many units there are, so the layer can be wide while each input uses few of them.",
             },
             {
               term: "Variational",
