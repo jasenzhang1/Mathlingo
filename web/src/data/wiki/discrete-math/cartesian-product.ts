@@ -57,12 +57,12 @@ export const cartesianProduct: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Everything with two independent coordinates is a Cartesian product",
-          text: "A chessboard square (file, rank), an RGB pixel value (row, column), a table row identified by (primary key, column name) — anywhere two independent pieces of information jointly pick out one object, that object lives in a Cartesian product, whether or not anyone writes the × sign.",
+          text: "A chessboard square (file, rank), a pixel position (row, column), a table row identified by (primary key, column name) — anywhere two independent pieces of information jointly pick out one object, that object lives in a Cartesian product, whether or not anyone writes the × sign.",
         },
       ],
     },
     {
-      heading: "Not commutative, not associative-looking",
+      heading: "Not commutative",
       blocks: [
         {
           kind: "table",

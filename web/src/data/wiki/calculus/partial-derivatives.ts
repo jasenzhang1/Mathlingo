@@ -90,7 +90,7 @@ export const partialDerivativesWiki: WikiArticle = {
           tone: "insight",
           title: "Implicit differentiation, revisited",
           text:
-            "If $F(x, y) = 0$ defines $y$ as a function of $x$, the chain rule gives $F_x + F_y\\frac{dy}{dx} = 0$, so " +
+            "If $F(x, y) = 0$ defines $y$ as a differentiable function of $x$ and $F_y \\ne 0$, the chain rule gives $F_x + F_y\\frac{dy}{dx} = 0$, so " +
             "$\\frac{dy}{dx} = -\\frac{F_x}{F_y}$. For $x^{2} + y^{2} = 25$ that is $-\\frac{x}{y}$, as before.",
         },
       ],

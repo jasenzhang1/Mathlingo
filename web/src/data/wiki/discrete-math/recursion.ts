@@ -72,7 +72,7 @@ export const recursion: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "Any proof about $F(n)$ needs the inductive hypothesis available at *both* $n-1$ and $n-2$ simultaneously — precisely the situation `strong-induction` describes. A rigorous induction proof of a Fibonacci identity therefore needs two base cases ($F(0)$ and $F(1)$) and a strong-induction step, covered in full in the next concept.",
+          text: "Any proof about $F(n)$ needs the inductive hypothesis available at *both* $n-1$ and $n-2$ simultaneously — precisely the situation strong induction is designed for. A rigorous induction proof of a Fibonacci identity therefore needs two base cases ($F(0)$ and $F(1)$) and a strong-induction step, covered in full in the next concept.",
         },
       ],
     },

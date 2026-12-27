@@ -22,9 +22,9 @@ export const interiorPointMethodsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "For each $t > 0$ the barrier problem has a minimiser $\\mathbf{x}^{*}(t)$; the curve they trace is the " +
+            "For a convex problem with a strictly feasible point and a nonempty, bounded set of optima, the barrier problem for each $t > 0$ has a minimiser $\\mathbf{x}^{*}(t)$; the curve they trace is the " +
             "**central path**. Larger $t$ means the barrier matters less, and $\\mathbf{x}^{*}(t)$ approaches the constrained " +
-            "optimum. Remarkably, each central point comes with dual multipliers $\\mu_i = -\\frac{1}{t f_i(\\mathbf{x}^{*}(t))}$ that " +
+            "optimum. Remarkably, thanks to convexity, each central point comes with dual multipliers $\\mu_i = -\\frac{1}{t f_i(\\mathbf{x}^{*}(t))}$ that " +
             "are dual feasible, so the gap is known exactly.",
         },
         {

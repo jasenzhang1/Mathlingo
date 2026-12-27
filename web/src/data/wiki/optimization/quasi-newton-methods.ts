@@ -97,7 +97,7 @@ export const quasiNewtonMethodsWiki: WikiArticle = {
           tone: "warning",
           title: "Skip bad pairs",
           text:
-            "Without a Wolfe line search (or on non-convex $f$) a step can give $\\mathbf{y}^{\\top}\\mathbf{s} \\le 0$. Using that " +
+            "Without a Wolfe line search (especially on non-convex $f$) a step can give $\\mathbf{y}^{\\top}\\mathbf{s} \\le 0$. Using that " +
             "pair would destroy positive definiteness, so implementations skip or damp the update (Powell damping).",
         },
       ],

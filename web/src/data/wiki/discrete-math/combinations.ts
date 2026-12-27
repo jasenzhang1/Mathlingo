@@ -80,7 +80,7 @@ export const combinations: WikiArticle = {
           kind: "list",
           ordered: false,
           items: [
-            "Applying C(n,k) when repetition is allowed — that changes the problem to stars and bars, C(n+k−1,k−1), not C(n,k).",
+            "Applying C(n,k) when repetition is allowed — that changes the problem to stars and bars, C(n+k−1,k), not C(n,k).",
             "Mixing up n and k, especially after using the symmetry identity — C(n,k) and C(n,n−k) are equal in value but easy to typo as different formulas.",
           ],
         },

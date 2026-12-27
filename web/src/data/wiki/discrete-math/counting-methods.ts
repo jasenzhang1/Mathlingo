@@ -123,7 +123,7 @@ export const countingMethods: WikiArticle = {
           items: [
             "Double-counting by treating identical items as distinguishable, or the reverse.",
             "Multiplying when the stages are not independent — if the number of options at stage 2 depends on what happened at stage 1, the multiplication principle does not apply directly.",
-            "Adding overlapping cases without inclusion–exclusion.",
+            "Adding overlapping cases directly — add only disjoint cases; otherwise subtract the overlap: |A ∪ B| = |A| + |B| − |A ∩ B|.",
           ],
         },
       ],

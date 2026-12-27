@@ -7,7 +7,7 @@ export const linearProgrammingWiki: WikiArticle = {
     "A linear program optimises a linear objective subject to linear equality and inequality constraints. The " +
     "feasible set is a polyhedron, and if an optimum exists, one is attained at a vertex. The simplex method walks " +
     "from vertex to adjacent vertex, improving the objective each time; interior-point methods cut through the " +
-    "middle. LP duality pairs every LP with another whose optimal value is the same, and is the cleanest instance " +
+    "middle. LP duality pairs every LP with another that has the same optimal value whenever either one is finite, and is the cleanest instance " +
     "of Lagrangian duality.",
 
   sections: [
@@ -57,7 +57,7 @@ export const linearProgrammingWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Each pivot moves to an adjacent vertex with an objective at least as good. In practice simplex needs a " +
+            "Each pivot moves to an adjacent vertex with an objective at least as good, or stays put if the vertex is degenerate. In practice simplex needs a " +
             "number of pivots roughly linear in the number of constraints, but Klee and Minty built examples where it " +
             "visits exponentially many vertices. Degenerate vertices can cause cycling, which anti-cycling rules (Bland's " +
             "rule) prevent.",

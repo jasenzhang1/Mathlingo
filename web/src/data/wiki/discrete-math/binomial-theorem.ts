@@ -71,7 +71,7 @@ export const binomialTheorem: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The alternating-sum identity is what makes inclusion–exclusion work: an outcome in exactly $m$ events is counted $\\sum_{k}(-1)^{k+1}\\binom{m}{k} = 1$ times overall. Vandermonde's identity is what makes the hypergeometric pmf sum to 1, in exactly the way the binomial theorem does for the binomial.",
+          text: "The alternating-sum identity is what makes inclusion–exclusion work: an outcome in exactly $m \\ge 1$ events is counted $\\sum_{k=1}^{m}(-1)^{k+1}\\binom{m}{k} = 1$ times overall. Vandermonde's identity is what makes the hypergeometric pmf sum to 1, in exactly the way the binomial theorem does for the binomial.",
         },
       ],
     },

@@ -81,7 +81,7 @@ export const bisectionMethodWiki: WikiArticle = {
           kind: "prose",
           text:
             "For minimising a one-dimensional unimodal function, the analogous bracketing method is **golden-section " +
-            "search**, which shrinks the interval by a factor of about $0.618$ per function evaluation. Applying " +
+            "search**, which shrinks the interval by a factor of about $0.618$ per function evaluation after the first two. Applying " +
             "bisection to $f'$ also works when the derivative is available.",
         },
       ],

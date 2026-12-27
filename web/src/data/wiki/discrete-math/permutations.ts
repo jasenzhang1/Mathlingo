@@ -45,7 +45,7 @@ export const permutations: WikiArticle = {
           problem: "P(6,k) = 120. Find k.",
           steps: [
             "Try k = 3: P(6,3) = 6 × 5 × 4 = 120. That matches on the first try, but check it's the unique answer.",
-            "P(6,k) is strictly increasing in k for 0 ≤ k ≤ 6 (each extra factor is ≥ 1), so no other k gives 120.",
+            "P(6,k) is strictly increasing for 0 ≤ k ≤ 5 (each extra factor is at least 2) and P(6,6) = P(6,5) = 720, so no other k gives 120.",
           ],
           answer: "k = 3. `[verified: 6×5×4=120]`",
         },

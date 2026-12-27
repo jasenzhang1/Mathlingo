@@ -87,7 +87,7 @@ export const curveSketchingWiki: WikiArticle = {
           tone: "warning",
           title: "Don't forget the endpoints",
           text:
-            "On $[0, 5]$ the same cubic has $f(5) = 125 - 75 - 45 + 5 = 10$ — tying the interior local max. On $[0, 6]$, " +
+            "On $[0, 5]$ the same cubic has $f(5) = 125 - 75 - 45 + 5 = 10$ — tying the value at the local max $x = -1$, which lies outside this interval. On $[0, 6]$, " +
             "$f(6) = 59$ wins outright. A local max need not be the absolute max.",
         },
         {

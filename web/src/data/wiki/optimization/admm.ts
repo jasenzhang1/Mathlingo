@@ -48,7 +48,7 @@ export const admmWiki: WikiArticle = {
             "$k = 0$: $x = 1.5$, $z = S_1(1.5) = 0.5$, $u = 1$.",
             "$k = 1$: $x = 1.25$, $z = S_1(2.25) = 1.25$, $u = 1$. $k = 2$: $x = 1.625$, $z = 1.625$. $k = 3$: $x = z = 1.8125$.",
           ],
-          answer: "The iterates approach $x = z = 2$ (the soft-threshold of $3$ by $1$) and $u \\to 1$, halving the error each step.",
+          answer: "The iterates approach $x = z = 2$ (the soft-threshold of $3$ by $1$) and $u \\to 1$, halving the error each step from $k = 1$ on.",
         },
         {
           kind: "prose",

@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const fermatEulerTheorems: WikiArticle = {
   conceptId: "fermat-euler-theorems",
   summary:
-    "Fermat's little theorem says that raising any number to the (p−1)th power mod a prime p always lands on 1 — a strikingly rigid pattern with no obvious reason to hold. Euler's theorem generalizes it to any modulus, replacing p−1 with the totient function φ(n), and together they're the engine behind fast modular exponentiation and RSA encryption.",
+    "Fermat's little theorem says that raising any number not divisible by p to the (p−1)th power mod a prime p always lands on 1 — a strikingly rigid pattern with no obvious reason to hold. Euler's theorem generalizes it to any modulus, replacing p−1 with the totient function φ(n), and together they're the engine behind fast modular exponentiation and RSA encryption.",
   sections: [
     {
       heading: "Fermat's little theorem",
@@ -11,7 +11,7 @@ export const fermatEulerTheorems: WikiArticle = {
         {
           kind: "formula",
           latex: "a^{p-1} \\equiv 1 \\pmod{p} \\quad \\text{whenever } p \\text{ is prime and } p \\nmid a",
-          caption: "Equivalently, aᵖ ≡ a (mod p) for every integer a, prime or not.",
+          caption: "Equivalently, aᵖ ≡ a (mod p) for every integer a, whether or not p divides it.",
         },
         {
           kind: "prose",

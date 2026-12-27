@@ -69,7 +69,7 @@ export const chainRuleWiki: WikiArticle = {
           text:
             "The commonest error is writing $\\frac{d}{dx}(3x + 1)^{4} = 4(3x + 1)^{3}$ and dropping the factor $3$. " +
             "Quick check: if the inner function were just $x$, would your answer still be right? If the inner function " +
-            "is not $x$, there must be an extra factor.",
+            "is not $x$, you must multiply by its derivative (which is $1$ only when the inner function is $x + c$).",
         },
       ],
     },

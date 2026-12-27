@@ -4,7 +4,7 @@ export const proximalGradientMethodWiki: WikiArticle = {
   conceptId: "proximal-gradient-method",
 
   summary:
-    "Many objectives split as $F(\\mathbf{x}) = f(\\mathbf{x}) + g(\\mathbf{x})$, with $f$ smooth and $g$ convex but " +
+    "Many objectives split as $F(\\mathbf{x}) = f(\\mathbf{x}) + g(\\mathbf{x})$, with $f$ convex and smooth and $g$ convex but " +
     "nonsmooth and simple — an $\\ell_1$ penalty, or a constraint written as an indicator function. The proximal " +
     "gradient method takes a gradient step on $f$ and then applies the proximal operator of $g$, which is often a " +
     "closed-form formula such as soft-thresholding or projection. It converges as fast as gradient descent on a " +

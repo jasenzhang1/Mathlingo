@@ -58,7 +58,7 @@ export const nonlinearLeastSquaresWiki: WikiArticle = {
           kind: "list",
           items: [
             "Small $\\lambda$: the step approaches the Gauss–Newton step, fast near the solution.",
-            "Large $\\lambda$: the step approaches $-\\frac{1}{\\lambda}J^{\\top}\\mathbf{r}$, a short gradient-descent step, safe far away.",
+            "Large $\\lambda$: the step approaches $-\\frac{1}{\\lambda}D^{-1}J^{\\top}\\mathbf{r}$, a short (scaled) gradient-descent step, safe far away.",
             "Adaptive rule: if a step reduces $\\|\\mathbf{r}\\|^{2}$, accept it and decrease $\\lambda$ (e.g. divide by $10$); otherwise reject it and increase $\\lambda$.",
             "Adding $\\lambda D \\succ 0$ also makes the system solvable when $J$ is rank-deficient.",
           ],
@@ -69,7 +69,7 @@ export const nonlinearLeastSquaresWiki: WikiArticle = {
           title: "A trust-region method in disguise",
           text:
             "The LM step is exactly the minimiser of the linearised model $\\|\\mathbf{r} + J\\mathbf{p}\\|^{2}$ subject to " +
-            "$\\|\\mathbf{p}\\| \\le \\Delta$ for some radius $\\Delta$ depending on $\\lambda$. Raising $\\lambda$ is shrinking the trust region.",
+            "$\\|D^{1/2}\\mathbf{p}\\| \\le \\Delta$ for some radius $\\Delta$ depending on $\\lambda$. Raising $\\lambda$ is shrinking the trust region.",
         },
       ],
     },

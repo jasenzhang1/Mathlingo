@@ -33,7 +33,7 @@ export const optimizationProblemsAndOptimalityWiki: WikiArticle = {
           text:
             "Maximising $f$ is the same as minimising $-f$, so the convention of writing every problem as a minimisation " +
             "loses nothing. A problem may have no minimiser at all ($f(x) = e^{x}$ on $\\mathbb{R}$ approaches $0$ but never " +
-            "reaches it); a continuous $f$ on a closed, bounded feasible set always has one (Weierstrass).",
+            "reaches it); a continuous $f$ on a nonempty, closed, bounded feasible set always has one (Weierstrass).",
         },
       ],
     },

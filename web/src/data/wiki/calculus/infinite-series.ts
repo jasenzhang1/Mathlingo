@@ -5,7 +5,7 @@ export const infiniteSeriesWiki: WikiArticle = {
 
   summary:
     "An infinite series $\\sum_{n=1}^{\\infty} a_n$ is defined as the limit of its partial sums $S_N = a_1 + \\cdots + a_N$. " +
-    "Only a few series can be summed exactly — geometric and telescoping ones — so most of the work is deciding " +
+    "Few series can be summed exactly by elementary means — chiefly geometric and telescoping ones — so most of the work is deciding " +
     "*whether* a series converges, with a toolkit of tests: divergence, integral, comparison, ratio and alternating " +
     "series.",
 

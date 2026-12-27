@@ -73,7 +73,7 @@ export const modularInverses: WikiArticle = {
           ordered: false,
           items: [
             "Assuming every nonzero number has an inverse mod n — only true when n is prime; for composite n, any a sharing a factor with n has none.",
-            "Mixing up a⁻¹ mod n with 1/a as a real number — they're unrelated except in name; a⁻¹ is an integer in {0,…,n−1} satisfying a specific congruence.",
+            "Mixing up a⁻¹ mod n with 1/a as a real number — they're unrelated except in name; a⁻¹ is an integer, usually taken in {0,…,n−1}, satisfying a specific congruence.",
             "Forgetting that the inverse is only unique modulo n — 4 and 4+11=15 are both valid representatives of 3⁻¹ mod 11.",
           ],
         },

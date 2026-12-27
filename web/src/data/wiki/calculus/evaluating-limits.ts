@@ -101,7 +101,7 @@ export const evaluatingLimitsWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\qquad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0",
-          caption: "The two trigonometric limits, proved by squeezing $\\cos x \\le \\frac{\\sin x}{x} \\le 1$ (angles in radians)",
+          caption: "The two trigonometric limits (angles in radians). The first is proved by squeezing $\\cos x \\le \\frac{\\sin x}{x} \\le 1$; the second follows from it after multiplying top and bottom by $1 + \\cos x$",
         },
         {
           kind: "callout",

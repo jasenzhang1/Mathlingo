@@ -59,7 +59,7 @@ export const lagrangianDualityWiki: WikiArticle = {
         {
           kind: "callout",
           tone: "insight",
-          title: "Strong duality is equivalent to KKT",
+          title: "Strong duality and the KKT conditions",
           text:
             "If strong duality holds, any primal optimum $\\mathbf{x}^{*}$ and dual optimum $(\\boldsymbol{\\mu}^{*}, \\boldsymbol{\\lambda}^{*})$ " +
             "satisfy the KKT conditions; for convex problems, conversely, any KKT point gives a primal–dual optimal " +

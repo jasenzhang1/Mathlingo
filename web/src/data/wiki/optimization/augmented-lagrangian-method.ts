@@ -7,7 +7,7 @@ export const augmentedLagrangianMethodWiki: WikiArticle = {
     "Penalty methods enforce a constraint $h(\\mathbf{x}) = 0$ by adding $\\frac{\\rho}{2}\\|h(\\mathbf{x})\\|^{2}$ to the " +
     "objective, but they hit the constraint only as $\\rho \\to \\infty$, where the problem becomes badly conditioned. " +
     "The augmented Lagrangian method (method of multipliers) adds a multiplier term as well and updates the " +
-    "multiplier after each minimisation. With a finite, fixed $\\rho$ it converges to the exact constrained solution, " +
+    "multiplier after each minimisation. With a finite, sufficiently large $\\rho$, and under standard regularity conditions, it converges to the exact constrained solution, " +
     "and it is the direct ancestor of ADMM.",
 
   sections: [
@@ -92,7 +92,7 @@ export const augmentedLagrangianMethodWiki: WikiArticle = {
           tone: "insight",
           title: "From here to ADMM",
           text:
-            "Compared with plain dual ascent, the augmented term makes the $\\mathbf{x}$-subproblem strongly convex and the " +
+            "Compared with plain dual ascent, the augmented term adds curvature to the $\\mathbf{x}$-subproblem in directions that change $h(\\mathbf{x})$ and makes the " +
             "method robust — but it also couples variables that dual decomposition kept separate, since $\\|h(\\mathbf{x})\\|^{2}$ " +
             "mixes them. ADMM restores parallelism by minimising over one block at a time instead of jointly.",
         },

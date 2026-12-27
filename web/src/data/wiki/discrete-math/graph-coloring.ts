@@ -46,7 +46,7 @@ export const graphColoring: WikiArticle = {
           ordered: false,
           items: [
             "χ(G) = 1 exactly when G has no edges at all.",
-            "χ(G) = 2 exactly when G is bipartite — equivalently, when G has no odd-length cycle.",
+            "χ(G) = 2 exactly when G has at least one edge and is bipartite — equivalently, at least one edge and no odd-length cycle.",
             "A complete graph on n vertices, Kₙ, has χ(Kₙ) = n — every vertex is adjacent to every other, so all n colors must differ.",
             "The Four Color Theorem: every planar graph (one drawable without crossing edges) has χ(G) ≤ 4 — famously proved only with computer assistance.",
           ],

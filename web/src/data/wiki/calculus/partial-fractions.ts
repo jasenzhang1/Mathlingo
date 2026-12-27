@@ -29,6 +29,7 @@ export const partialFractionsWiki: WikiArticle = {
             ["$(x - a)$", "$\\frac{A}{x - a}$"],
             ["$(x - a)^{k}$", "$\\frac{A_1}{x - a} + \\frac{A_2}{(x - a)^{2}} + \\cdots + \\frac{A_k}{(x - a)^{k}}$"],
             ["$x^{2} + bx + c$ (irreducible)", "$\\frac{Bx + C}{x^{2} + bx + c}$"],
+            ["$(x^{2} + bx + c)^{k}$ (irreducible)", "$\\frac{B_1x + C_1}{x^{2} + bx + c} + \\cdots + \\frac{B_kx + C_k}{(x^{2} + bx + c)^{k}}$"],
           ],
         },
       ],
@@ -42,7 +43,7 @@ export const partialFractionsWiki: WikiArticle = {
           problem: "Find $\\int \\frac{5x - 1}{(x - 1)(x + 2)}\\,dx$.",
           steps: [
             "Write $\\frac{5x - 1}{(x - 1)(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{x + 2}$, so $5x - 1 = A(x + 2) + B(x - 1)$.",
-            "$x = 1$: $4 = 3A$, so $A = \\frac{4}{3}$. $x = -2$: $-11 = -3B$, so $B = \\frac{11}{3}$.",
+            "$x = 1$: $4 = 3A$, so $A = \\frac{4}{3}$. $x = -2$: $-11 = -3B$, so $B = \\frac{11}{3}$. (Cover-up is the shortcut for this: delete $x - 1$ from the original denominator and put $x = 1$ in what remains to get $A$; do the same with $x + 2$ and $x = -2$ to get $B$.)",
             "Integrate: $\\frac{4}{3}\\ln|x - 1| + \\frac{11}{3}\\ln|x + 2| + C$.",
           ],
           answer: "$\\frac{4}{3}\\ln|x - 1| + \\frac{11}{3}\\ln|x + 2| + C$. Check: $A + B = 5$ matches the coefficient of $x$.",

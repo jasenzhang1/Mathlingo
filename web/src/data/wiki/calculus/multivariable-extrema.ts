@@ -7,7 +7,7 @@ export const multivariableExtremaWiki: WikiArticle = {
     "Finding the highest and lowest points of a surface $z = f(x, y)$ follows the one-variable playbook. Local extrema " +
     "occur where the gradient vanishes; the second derivative test, now built from the Hessian matrix, sorts those " +
     "critical points into minima, maxima and the new possibility in two dimensions — the saddle point. On a closed, " +
-    "bounded region the absolute extrema exist and are found by also checking the boundary.",
+    "bounded region the absolute extrema of a continuous $f$ exist and are found by also checking the boundary.",
 
   sections: [
     {

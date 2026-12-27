@@ -22,7 +22,7 @@ export const fibonacciNumbers: WikiArticle = {
       ],
     },
     {
-      heading: "An identity, proved by strong induction",
+      heading: "An identity, proved by induction",
       blocks: [
         {
           kind: "prose",
@@ -76,7 +76,7 @@ export const fibonacciNumbers: WikiArticle = {
           ordered: false,
           items: [
             "Treating the golden ratio $\\varphi$ itself as \"the\" Fibonacci formula, forgetting the $\\psi^n$ correction term that makes the exact value an integer rather than an approximation.",
-            "Trying to prove a Fibonacci identity with ordinary (one-case) induction — the recurrence's two-term reach means the inductive step needs both $F(k)$ and $F(k-1)$-style information; strong induction is the right tool (see `strong-induction`, `recursion`).",
+            "Using ordinary (one-case) induction when the inductive step needs the statement at both $k$ and $k-1$; then strong induction is the right tool (see `strong-induction`, `recursion`).",
             "Confusing $F(n+2)-1$ (the sum identity above) with $F(n)-1$ or $F(n+1)-1$ — always re-derive small cases to pin down the exact shift.",
           ],
         },

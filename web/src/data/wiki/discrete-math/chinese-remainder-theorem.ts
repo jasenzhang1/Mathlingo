@@ -64,7 +64,7 @@ export const chineseRemainderTheorem: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Non-coprime moduli need a compatibility check first",
-          text: "When moduli aren't pairwise coprime, CRT in its basic form doesn't apply directly — a solution exists only if the congruences agree on the shared factors (e.g. x ≡ 1 mod 4 and x ≡ 3 mod 6 are incompatible since both constrain x mod 2 differently: 1 mod 2 vs 1 mod 2 — here they'd actually agree; but x ≡ 0 mod 4 and x ≡ 1 mod 6 disagree mod 2 and have no solution).",
+          text: "When moduli aren't pairwise coprime, CRT in its basic form doesn't apply directly — a solution exists only if the congruences agree on the shared factors (e.g. x ≡ 1 mod 4 and x ≡ 3 mod 6 agree mod 2, so they are compatible, with solution x ≡ 9 mod 12; but x ≡ 0 mod 4 and x ≡ 1 mod 6 disagree mod 2 and have no solution).",
         },
         {
           kind: "list",

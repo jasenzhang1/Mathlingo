@@ -73,7 +73,7 @@ export const subgradientMethodWiki: WikiArticle = {
             "$g_0 = 1$, so $x_1 = 0.2$; $g_1 = 1$, so $x_2 = -0.8$.",
             "$g_2 = -1$, so $x_3 = 0.2$; then $x_4 = -0.8$, and so on forever.",
           ],
-          answer: "The iterates oscillate between $0.2$ and $-0.8$ and never reach $0$: with a constant step, the method only gets within about $\\frac{\\alpha G}{2}$ of optimal.",
+          answer: "The iterates oscillate between $0.2$ and $-0.8$ and never reach $0$: with a constant step, the method is only guaranteed to get its best value within about $\\frac{\\alpha G^{2}}{2}$ of optimal.",
         },
       ],
     },

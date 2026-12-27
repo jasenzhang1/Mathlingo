@@ -38,7 +38,7 @@ export const logicalEquivalences: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "Why the contrapositive survives and the converse doesn't",
-          text: "$p \\to q$ fails only at $(p{=}T, q{=}F)$. Swapping to $\\neg q \\to \\neg p$ asks the same question from the opposite direction and fails at exactly that same row. The converse $q \\to p$ instead fails at $(p{=}T, q{=}F)$'s partner row $(p{=}F,q{=}T)$ turned around — a genuinely different row — which is why it can diverge from the original.",
+          text: "$p \\to q$ fails only at $(p{=}T, q{=}F)$. Swapping to $\\neg q \\to \\neg p$ asks the same question from the opposite direction and fails at exactly that same row. The converse $q \\to p$ fails only at $(p{=}F, q{=}T)$, a different row, which is why it can diverge from the original.",
         },
       ],
     },

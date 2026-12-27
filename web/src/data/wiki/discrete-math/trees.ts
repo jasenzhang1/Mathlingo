@@ -77,7 +77,7 @@ export const trees: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "n − 1 edges alone doesn't guarantee a tree",
-          text: "A graph can have exactly n − 1 edges and still fail to be a tree — if it's disconnected, some component has a cycle while another is left short of edges entirely. The n − 1 count only forces a tree once connectedness (or acyclicity) is already established separately.",
+          text: "A graph can have exactly n − 1 edges and still fail to be a tree — if it's disconnected, some component has at least as many edges as vertices, so it contains a cycle. The n − 1 count only forces a tree once connectedness (or acyclicity) is already established separately.",
         },
         {
           kind: "list",

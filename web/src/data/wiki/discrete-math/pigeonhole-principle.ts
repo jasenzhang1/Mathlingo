@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const pigeonholePrinciple: WikiArticle = {
   conceptId: "pigeonhole-principle",
   summary:
-    "If you stuff more pigeons than holes into a set of holes, some hole ends up with at least two pigeons. That single obvious-sounding sentence proves surprisingly strong facts — that two people in a crowd have the same number of Instagram followers, or that some digit repeats infinitely often in the decimal expansion of a fraction — without ever saying which hole gets crowded.",
+    "If you stuff more pigeons than holes into a set of holes, some hole ends up with at least two pigeons. That single obvious-sounding sentence proves surprisingly strong facts — that two people in a group have the same number of friends within that group, or that some digit repeats infinitely often in the decimal expansion of a fraction — without ever saying which hole gets crowded.",
   sections: [
     {
       heading: "The basic principle",

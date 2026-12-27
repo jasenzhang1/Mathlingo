@@ -54,10 +54,10 @@ export const strongInduction: WikiArticle = {
           problem: "Every integer $n \\geq 8$ can be written as $3a+5b$ for nonnegative integers $a,b$. What base cases does a strong-induction proof of this need, and why more than one?",
           steps: [
             "The natural inductive step writes $n+1$ using a representation of $n+1-3 = n-2$: if $n-2 = 3a+5b$, then $n+1 = 3(a+1)+5b$.",
-            "That step reaches back 3 steps, not 1 — so it needs $P(n-2)$, which could be any of the previous three cases depending on $n \\bmod 3$.",
+            "That step reaches back 3 steps, not 1 — so it needs $P(n-2)$, which is available only when $n-2 \\geq 8$.",
             "To be safe for every $n \\geq 8$, the argument needs three consecutive base cases to anchor all three residues: $n=8$: $8=3+5$; $n=9$: $9=3+3+3$; $n=10$: $10=5+5$.",
           ],
-          answer: "Three base cases (8, 9, 10), each covering one residue class mod 3, then the strong-induction step carries every larger $n$. `[verified: 8=3+5, 9=3·3, 10=5·2]`",
+          answer: "Three base cases (8, 9, 10), each covering one residue class mod 3, then the strong-induction step carries every larger $n$.",
         },
       ],
     },

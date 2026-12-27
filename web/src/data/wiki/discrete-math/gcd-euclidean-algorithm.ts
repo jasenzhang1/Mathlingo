@@ -89,7 +89,7 @@ export const gcdEuclideanAlgorithm: WikiArticle = {
           ordered: false,
           items: [
             "Swapping which number gets reduced — always replace the *larger* number with its remainder mod the smaller, keeping the smaller number in place for the next step.",
-            "Stopping one step too early — the algorithm ends when the remainder hits 0, and the gcd is the *previous* nonzero remainder, not the last nonzero divisor skipped over.",
+            "Stopping one step too early — the algorithm ends when the remainder hits 0, and the gcd is the last nonzero remainder, which is the divisor in that final step.",
             "Assuming Bézout coefficients x, y are unique — they aren't; infinitely many pairs work, and back-substitution finds just one of them.",
           ],
         },

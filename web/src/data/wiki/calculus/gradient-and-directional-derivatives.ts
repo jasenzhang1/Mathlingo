@@ -5,7 +5,7 @@ export const gradientAndDirectionalDerivativesWiki: WikiArticle = {
 
   summary:
     "Partial derivatives measure change along the axes; the directional derivative measures it in any direction " +
-    "$\\mathbf{u}$. All of them are packed into one vector, the gradient $\\nabla f$, through the formula " +
+    "$\\mathbf{u}$. When $f$ is differentiable, all of them are packed into one vector, the gradient $\\nabla f$, through the formula " +
     "$D_{\\mathbf{u}}f = \\nabla f \\cdot \\mathbf{u}$. That dot product explains the gradient's two geometric facts: it " +
     "points in the direction of steepest ascent, and it is perpendicular to level curves — the reason gradient descent " +
     "steps along $-\\nabla f$.",
@@ -51,7 +51,7 @@ export const gradientAndDirectionalDerivativesWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Maximised at $\\theta = 0$: $f$ increases fastest in the direction of $\\nabla f$, at rate $\\|\\nabla f\\|$.",
+            "If $\\nabla f \\ne \\mathbf{0}$, maximised at $\\theta = 0$: $f$ increases fastest in the direction of $\\nabla f$, at rate $\\|\\nabla f\\|$.",
             "Minimised at $\\theta = \\pi$: fastest decrease along $-\\nabla f$, at rate $-\\|\\nabla f\\|$.",
             "Zero at $\\theta = \\frac{\\pi}{2}$: moving perpendicular to $\\nabla f$ keeps $f$ constant, to first order.",
           ],

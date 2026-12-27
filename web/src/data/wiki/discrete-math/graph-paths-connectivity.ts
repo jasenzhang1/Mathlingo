@@ -21,7 +21,7 @@ export const graphPathsConnectivity: WikiArticle = {
             },
             {
               term: "Cycle",
-              description: "A path that returns to its starting vertex (v₀ = vₖ), with no other repeated vertex, and length at least 3 in a simple graph.",
+              description: "A walk that returns to its starting vertex (v₀ = vₖ), with no other repeated vertex, and length at least 3 in a simple graph.",
             },
             {
               term: "Connected graph",

@@ -54,7 +54,7 @@ export const lagrangeMultipliersWiki: WikiArticle = {
           title: "A fence and a shadow price",
           problem: "Maximise the area $xy$ of a rectangle with perimeter constraint $x + y = c$ (half-perimeter), at $c = 10$. Interpret the multiplier.",
           steps: [
-            "Stationarity of $xy - \\lambda(x + y - c)$: $y = \\lambda$ and $x = \\lambda$, so $x = y = \\frac{c}{2} = 5$ and $\\lambda = 5$.",
+            "Stationarity of $xy - \\lambda(x + y - c)$ (we subtract $\\lambda$ here, so $\\frac{dA^{*}}{dc} = +\\lambda$): $y = \\lambda$ and $x = \\lambda$, so $x = y = \\frac{c}{2} = 5$ and $\\lambda = 5$.",
             "The optimal area is $A^{*}(c) = \\frac{c^{2}}{4}$, so $\\frac{dA^{*}}{dc} = \\frac{c}{2} = 5$.",
           ],
           answer: "A $5 \\times 5$ square with area $25$; the multiplier $\\lambda = 5$ is the extra area gained per unit of extra half-perimeter.",

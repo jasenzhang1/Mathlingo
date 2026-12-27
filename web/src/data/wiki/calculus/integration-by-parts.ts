@@ -101,7 +101,7 @@ export const integrationByPartsWiki: WikiArticle = {
           text:
             "Parts proves $\\Gamma(n + 1) = n\\,\\Gamma(n)$, so $\\int_0^{\\infty} x^{n}e^{-x}\\,dx = n!$; it gives the " +
             "remainder in Taylor's theorem; and moving a derivative from one function to another is the core move in " +
-            "the theory of differential equations and in computing expectations like $\\mathbb{E}[X] = \\int_0^{\\infty} P(X > x)\\,dx$.",
+            "the theory of differential equations and in computing expectations like $\\mathbb{E}[X] = \\int_0^{\\infty} P(X > x)\\,dx$ for $X \\ge 0$.",
         },
       ],
     },

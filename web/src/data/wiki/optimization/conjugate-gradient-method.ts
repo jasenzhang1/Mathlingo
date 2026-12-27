@@ -63,7 +63,7 @@ export const conjugateGradientMethodWiki: WikiArticle = {
           tone: "insight",
           title: "Preconditioning",
           text:
-            "Running CG on $M^{-1}A$ for a cheap approximation $M \\approx A$ (diagonal/Jacobi, incomplete Cholesky) " +
+            "Running CG on $M^{-1/2}AM^{-1/2}$, which has the same eigenvalues as $M^{-1}A$, for a cheap symmetric positive definite approximation $M \\approx A$ (diagonal/Jacobi, incomplete Cholesky) " +
             "shrinks the effective condition number or clusters eigenvalues. A good preconditioner is usually the " +
             "difference between CG taking thousands of iterations and dozens.",
         },

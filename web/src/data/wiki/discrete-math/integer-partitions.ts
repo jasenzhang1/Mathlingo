@@ -3,7 +3,7 @@ import type { WikiArticle } from "../types";
 export const integerPartitions: WikiArticle = {
   conceptId: "integer-partitions",
   summary:
-    "An integer partition of n is a way of writing n as a sum of positive integers where order doesn't matter — 4 = 3+1 and 4 = 1+3 are the same partition. That single word 'unlabeled' is the entire difference from `stars-and-bars`, and it is enough to destroy the clean closed-form formula that concept enjoyed.",
+    "An integer partition of n is a way of writing n as a sum of positive integers where order doesn't matter — 4 = 3+1 and 4 = 1+3 are the same partition. The parts are unlabeled, which is the entire difference from `stars-and-bars`, and that is enough to destroy the clean closed-form formula that concept enjoyed.",
   sections: [
     {
       heading: "Definition",

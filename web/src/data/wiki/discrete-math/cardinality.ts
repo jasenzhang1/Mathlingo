@@ -52,7 +52,7 @@ export const cardinality: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The same diagonal-style trick counts ℕ × ℕ: enumerate pairs (i,j) diagonal by diagonal, in order of increasing $i+j$. Each diagonal has finitely many pairs, so every pair is eventually reached, giving an explicit sequence that hits every element of ℕ × ℕ exactly once. This is also how one shows ℚ is countable — every rational is (numerator, denominator), a pair of integers, riding on the same enumeration.",
+          text: "Sweeping along finite diagonals counts ℕ × ℕ: enumerate pairs (i,j) diagonal by diagonal, in order of increasing $i+j$. Each diagonal has finitely many pairs, so every pair is eventually reached, giving an explicit sequence that hits every element of ℕ × ℕ exactly once. This is also how one shows ℚ is countable — write each rational in lowest terms as (numerator, positive denominator), a pair in ℤ × ℕ; since ℤ can be listed, the same sweep lists these pairs, skipping any that are not in lowest terms or have denominator 0.",
         },
       ],
     },
