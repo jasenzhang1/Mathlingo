@@ -29,6 +29,11 @@ The rules:
 - **New questions** needed two of three votes and no agreed fault. They don’t count towards a student’s bar until 30 people
   have answered them.
 
+- **Statistics:** the pooled t-test's direction was reversed in two questions and the wiki. A TOST sample-size key was $275$ and should be $347$. A median key was $48$ and should be $50$.
+- **Finance:** a put price keyed as $3.76$ broke put–call parity; it is $3.24$.
+- **Bayesian:** a key of $0.5714$ ignored the priors; it is $0.5$. One rubric used the wrong distribution's CDF.
+- **Stochastic:** a key of $9$ should have been $18$. One rubric said investors with different views get different risk-neutral measures; they share one.
+- **Everywhere:** questions that opened with “Same setting” or “the previous result” and could not be answered on their own.
 
 ## Before this goes live
 
