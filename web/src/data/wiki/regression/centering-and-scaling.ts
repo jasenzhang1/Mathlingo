@@ -6,7 +6,7 @@ export const centeringAndScalingWiki: WikiArticle = {
   summary:
     "Subtracting each predictor's mean separates the intercept from the slopes: the intercept becomes ȳ, " +
     "estimated independently of everything else, and the slopes are unchanged. Dividing each centred " +
-    "predictor by its length (or standard deviation) then puts all predictors on one scale, turning XᵀX " +
+    "predictor by its length (root sum of squares) then puts all predictors on one scale, turning XᵀX " +
     "into the predictors' correlation matrix. Neither move changes the fit; both change what the " +
     "coefficients and the matrix you invert are telling you.",
 

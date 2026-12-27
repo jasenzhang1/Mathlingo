@@ -55,7 +55,7 @@ export const multipleLinearRegressionWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "These agree only when Xⱼ is uncorrelated with every other predictor. In observational " +
+            "These are guaranteed to agree when Xⱼ is uncorrelated with every other predictor. In observational " +
             "data that essentially never happens, so the two numbers are generally different — and " +
             "reporting one while describing the other is a common and consequential error.",
         },

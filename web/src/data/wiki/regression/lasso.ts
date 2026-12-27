@@ -60,8 +60,8 @@ export const lassoWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "A corner is a set of measure zero on a smooth boundary, so contact there would be a " +
-            "coincidence — but the diamond's corners are points of high curvature where the normal " +
+            "The points on the axes are a set of measure zero on a smooth boundary, so contact there would be a " +
+            "coincidence — but the diamond's corners are sharp points where the normal " +
             "direction changes discontinuously, and an entire range of ellipse orientations touches " +
             "there first. In p dimensions the region is a cross-polytope with faces of every " +
             "dimension from 0 to p−1, and landing on a k-dimensional face means exactly p − k " +

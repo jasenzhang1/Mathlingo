@@ -136,7 +136,7 @@ export const elasticNetWiki: WikiArticle = {
             ["All predictors matter a little, correlated", "Ridge (α = 0)", "Nothing to select; shrink everything"],
             ["Correlated groups, sparse at group level", "Elastic net (α ≈ 0.5)", "Sparsity plus grouping"],
             ["p ≫ n with more than n relevant predictors", "Elastic net", "LASSO cannot select more than n"],
-            ["Unsure", "Elastic net with α cross-validated", "The grid contains both extremes, so nothing is lost"],
+            ["Unsure", "Elastic net with α cross-validated", "The grid contains both extremes, though noise in cross-validation can still pick a slightly worse pair"],
           ],
         },
         {

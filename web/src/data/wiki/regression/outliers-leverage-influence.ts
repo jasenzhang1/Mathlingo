@@ -119,7 +119,7 @@ export const outliersLeverageInfluenceWiki: WikiArticle = {
             "far from the fitted line. Classify each by leverage, residual size, and influence.",
           steps: [
             "(a): low leverage, small residual — an ordinary, unremarkable point.",
-            "(b): high leverage, small residual — the fitted line already passes near this point, or was pulled to; low influence despite the extreme x.",
+            "(b): high leverage, small residual — assuming the point follows the trend of the other data, removing it changes the fit little; low influence despite the extreme x.",
             "(c): low leverage, large residual — a genuine outlier in y, but with x near the centre of mass the line resists it; moderate influence at most.",
             "(d): high leverage, large residual — both ingredients of Cook's distance are large at once.",
           ],

@@ -60,9 +60,9 @@ export const olsAssumptionsWiki: WikiArticle = {
             "If the true relationship curves and a line is fitted, the residuals are not noise — " +
             "they contain the omitted curvature. Predictions are systematically too high in some " +
             "regions and too low in others, and the bias does not shrink as n grows: with infinite " +
-            "data you converge precisely to the best-fitting wrong model. Every other assumption " +
-            "failure on this page is either fixable by a different standard error or cured by a " +
-            "large sample. This one is neither.",
+            "data you converge precisely to the best-fitting wrong model. Like an exogeneity " +
+            "failure, and unlike the others, it is not fixed by a different standard error or a " +
+            "larger sample.",
         },
         {
           kind: "prose",

@@ -44,7 +44,7 @@ export const sandwichEstimatorWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Several small-sample corrections exist (HC0 through HC3); HC3 down-weights high-leverage points and is the safer default in small samples.",
+            "Several small-sample corrections exist (HC0 through HC3); HC3 inflates the squared residuals of high-leverage points and is the safer default in small samples.",
             "The same bread-meat-bread construction generalizes to clustered data (grouping the meat by cluster instead of by observation) and is exactly the covariance estimator `generalized-estimating-equations` uses to stay valid even when its working correlation structure is wrong.",
           ],
         },

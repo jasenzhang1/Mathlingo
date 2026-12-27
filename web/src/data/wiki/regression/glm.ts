@@ -8,7 +8,7 @@ export const glmWiki: WikiArticle = {
     "exponential family, a linear predictor η = xᵀβ, and a link function connecting η to the " +
     "response's mean. Linear regression, logistic regression, probit and Poisson regression are " +
     "all the same object with different settings of the first and third parts. The restriction to " +
-    "the exponential family is what makes this more than a filing system: it guarantees a natural " +
+    "the exponential family makes this more than a filing system: it is enough to guarantee a natural " +
     "link and lets one algorithm — iteratively reweighted least squares — fit every member.",
 
   sections: [
@@ -43,7 +43,7 @@ export const glmWiki: WikiArticle = {
             ["Bernoulli / binomial", "logit: ln(μ/(1−μ))", "(0, 1)", "Logistic regression"],
             ["Poisson", "log: ln μ", "(0, ∞)", "Poisson regression for counts"],
             ["Gamma", "inverse: 1/μ (log in practice)", "(0, ∞)", "Gamma regression for positive skewed data"],
-            ["Negative binomial", "log", "(0, ∞)", "Overdispersed counts"],
+            ["Negative binomial (known k)", "ln(μ/(μ+k)) (log in practice)", "(0, ∞)", "Overdispersed counts"],
           ],
         },
         {

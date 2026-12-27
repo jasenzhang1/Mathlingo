@@ -23,7 +23,7 @@ export const effectOfAddingAnotherVariableWiki: WikiArticle = {
             ["R²", "Increases or stays the same", "Yes, always"],
             ["Adjusted R²", "Up or down", "No — down when the gain is small"],
             ["Other coefficients β̂ⱼ", "Change unless the new column is orthogonal to Xⱼ", "No"],
-            ["SE(β̂ⱼ)", "Inflates by √VIFⱼ", "Effectively yes, unless orthogonal"],
+            ["SE(β̂ⱼ)", "Up from collinearity (√VIFⱼ), down if the residual variance falls", "No"],
             ["Residual degrees of freedom", "Falls by one", "Yes, always"],
           ],
         },

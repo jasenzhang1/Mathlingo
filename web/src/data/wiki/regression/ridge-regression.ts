@@ -77,7 +77,7 @@ export const ridgeRegressionWiki: WikiArticle = {
             "det = 5.1(20.1) − 100 = 102.51 − 100 = 2.51 ≠ 0, and the eigenvalues are 25.1 and 0.1.",
           ],
           answer:
-            "OLS has infinitely many solutions and no unique β̂. Ridge at λ = 0.1 has a unique solution, obtained by shifting the zero eigenvalue to 0.1. Note also that ridge splits the coefficient between the two identical directions rather than picking one, which is the behaviour LASSO lacks.",
+            "OLS has infinitely many solutions and no unique β̂. Ridge at λ = 0.1 has a unique solution, obtained by shifting the zero eigenvalue to 0.1. Note also that ridge spreads the coefficient across the two collinear columns (in the ratio 1:2) rather than picking one, which is the behaviour LASSO lacks.",
         },
       ],
     },
@@ -162,7 +162,7 @@ export const ridgeRegressionWiki: WikiArticle = {
             ["0", "OLS exactly", "Zero", "Maximal", "Overfits when p is large or predictors are collinear"],
             ["Small", "Lightly shrunk", "Small", "Much reduced", "Usually the sweet spot"],
             ["Large", "Heavily shrunk", "Large", "Small", "Underfits"],
-            ["→ ∞", "All coefficients zero", "Maximal", "Zero", "Predicts ȳ for every observation"],
+            ["→ ∞", "All coefficients zero", "Maximal", "Zero", "Predicts ȳ for every observation (with an unpenalised intercept; 0 without one)"],
           ],
         },
         {

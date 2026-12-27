@@ -34,8 +34,8 @@ export const quantileRegressionWiki: WikiArticle = {
           headers: ["τ", "Penalty for over-predicting", "Penalty for under-predicting", "What the minimiser targets"],
           rows: [
             ["0.5", "Equal", "Equal", "The conditional median"],
-            ["0.1", "Cheap (0.1 per unit)", "Expensive (0.9 per unit)", "The conditional 10th percentile"],
-            ["0.9", "Expensive (0.9 per unit)", "Cheap (0.1 per unit)", "The conditional 90th percentile"],
+            ["0.1", "Expensive (0.9 per unit)", "Cheap (0.1 per unit)", "The conditional 10th percentile"],
+            ["0.9", "Cheap (0.1 per unit)", "Expensive (0.9 per unit)", "The conditional 90th percentile"],
           ],
           caption: "Asymmetric penalties are what push the minimiser away from the mean toward a specific quantile.",
         },
@@ -49,8 +49,8 @@ export const quantileRegressionWiki: WikiArticle = {
           kind: "prose",
           text:
             "For a single unconditional random variable Y, minimise E[ρ_τ(Y − c)] over the constant c. " +
-            "Differentiating the expectation with respect to c and setting the result to zero gives " +
-            "τ = P(Y ≤ c) — precisely the definition of the τ-th quantile of Y. Squared error, by the " +
+            "Differentiating the expectation with respect to c and setting the result to zero gives, " +
+            "for continuous Y, τ = P(Y ≤ c) — precisely the definition of the τ-th quantile of Y. Squared error, by the " +
             "same style of argument, is minimised at c = E[Y]. Quantile regression is that fact applied " +
             "conditionally: minimising Σρ_τ(yᵢ − xᵢᵀβ) finds the β whose fitted values track the " +
             "conditional τ-th quantile, exactly as OLS finds the β whose fitted values track the " +
@@ -153,7 +153,7 @@ export const quantileRegressionWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "With a binary regressor, quantile regression simply differences the group quantiles: for $y \\mid x = 1 \\sim \\text{Exponential}(1)$ and $y \\mid x = 0 \\sim \\text{Exponential}(2)$, the median-regression slope is $\\log 2 - \\tfrac{1}{2}\\log 2 \\approx 0.347$. Under bivariate Normality every conditional quantile is linear with the same slope, so differing slopes across $\\tau$ are evidence of heteroskedasticity or non-Normal structure, as in the U.S. wage data, where returns to education differ across the wage distribution.",
+          text: "With a binary regressor, quantile regression simply differences the group quantiles: for $y \\mid x = 1 \\sim \\text{Exponential}(1)$ and $y \\mid x = 0 \\sim \\text{Exponential}(2)$ (rates, not means), the median-regression slope is $\\log 2 - \\tfrac{1}{2}\\log 2 \\approx 0.347$. Under bivariate Normality every conditional quantile is linear with the same slope, so differing slopes across $\\tau$ are evidence of heteroskedasticity or non-Normal structure, as in the U.S. wage data, where returns to education differ across the wage distribution.",
         },
         {
           kind: "callout",

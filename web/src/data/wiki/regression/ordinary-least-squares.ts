@@ -172,7 +172,7 @@ export const ordinaryLeastSquaresWiki: WikiArticle = {
             "Consequently the residuals are orthogonal to the fitted values: Σeᵢŷᵢ = 0.",
             "The fitted line passes through the point of means (x̄, ȳ).",
             "The mean of the fitted values equals the mean of the observed responses.",
-            "SST = SSR + SSE exactly, as a direct algebraic consequence of that orthogonality.",
+            "With an intercept, SST = SSR + SSE exactly, as a direct algebraic consequence of that orthogonality.",
           ],
         },
         {

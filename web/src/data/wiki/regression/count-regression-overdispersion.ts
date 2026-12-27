@@ -80,7 +80,7 @@ export const countRegressionOverdispersionWiki: WikiArticle = {
             "Start by comparing the sample variance with the mean, and the observed zeros with the zeros each fitted model predicts.",
             "Prefer zero inflation when a never-at-risk group is plausible (people who never go to the gym, diplomats who never drive), and check it with AIC/BIC or a Vuong-type test against plain NB.",
             "Underdispersed counts (variance below the mean) need neither NB nor zero inflation; use quasi-Poisson or a COM-Poisson model.",
-            "In a randomised experiment, OLS on the raw count with EHW standard errors estimates the difference in means with no distributional assumption; in Ding’s gym case study the linear, Poisson and NB fits agree in sign and rough size.",
+            "In a randomised experiment, OLS on the raw count with Eicker–Huber–White (heteroskedasticity-robust) standard errors estimates the difference in means with no distributional assumption; in Ding’s gym case study the linear, Poisson and NB fits agree in sign and rough size.",
           ],
         },
         {

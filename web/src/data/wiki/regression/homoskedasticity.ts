@@ -145,7 +145,7 @@ export const homoskedasticityWiki: WikiArticle = {
             {
               term: "Robust (White / HC) standard errors",
               description:
-                "Estimate the sandwich variance directly using the observed squared residuals in place of Ω. Requires no knowledge of how the variance varies, costs a small amount of efficiency when homoskedasticity actually holds, and is the default in most applied work. Variants HC0–HC3 differ in small-sample corrections; HC3 is the usual recommendation.",
+                "Estimate the sandwich variance directly using the observed squared residuals in place of Ω. Requires no knowledge of how the variance varies, costs some precision in the variance estimate when homoskedasticity actually holds, and is the default in most applied work. Variants HC0–HC3 differ in small-sample corrections; HC3 is the usual recommendation.",
             },
             {
               term: "Weighted least squares",
@@ -170,7 +170,7 @@ export const homoskedasticityWiki: WikiArticle = {
           title: "Why robust standard errors became the default",
           text:
             "They are valid under heteroskedasticity of unknown form and remain valid when there is " +
-            "none — the only cost is slightly wider intervals in the homoskedastic case, which is " +
+            "none — the only cost is a noisier variance estimate in the homoskedastic case, which is " +
             "a small price for not having to be right about the variance structure. Their one real " +
             "weakness is small samples, where they can be noticeably anti-conservative; HC3 exists " +
             "to address that, and below roughly n = 50 they should be used with care.",

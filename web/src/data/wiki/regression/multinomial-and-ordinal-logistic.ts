@@ -32,7 +32,7 @@ export const multinomialAndOrdinalLogisticWiki: WikiArticle = {
           tone: "insight",
           title: "Two derivations of the same model",
           text:
-            "If $\\mathbf{x} \\mid y = k \\sim \\mathcal{N}(\\boldsymbol{\\mu}_k, \\Sigma)$ with a shared $\\Sigma$, Bayes’ rule gives a multinomial logit with slopes $\\Sigma^{-1}\\boldsymbol{\\mu}_k$ (discriminant analysis). And under outcome-dependent sampling with rates $p_k$, the slopes are unchanged and each intercept shifts by $\\log p_k$, the multinomial version of the case-control result.",
+            "If $\\mathbf{x} \\mid y = k \\sim \\mathcal{N}(\\boldsymbol{\\mu}_k, \\Sigma)$ with a shared $\\Sigma$, Bayes’ rule gives a multinomial logit with slopes $\\Sigma^{-1}(\\boldsymbol{\\mu}_k - \\boldsymbol{\\mu}_K)$ (discriminant analysis). And under outcome-dependent sampling with rates $p_k$, the slopes are unchanged and each intercept shifts by $\\log p_k$, the multinomial version of the case-control result.",
         },
       ],
     },

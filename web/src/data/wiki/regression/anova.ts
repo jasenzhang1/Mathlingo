@@ -140,7 +140,7 @@ export const anovaWiki: WikiArticle = {
           rows: [
             ["Null hypothesis", "All slopes are zero", "This one slope is zero"],
             ["Number of tests", "One", "p of them"],
-            ["Multiple-comparison inflation", "None", "Real — 5 predictors at α = 0.05 gives ≈ 23% chance of a false positive"],
+            ["Multiple-comparison inflation", "None", "Real — 5 independent tests at α = 0.05 give ≈ 23% chance of at least one false positive"],
             ["Behaviour under collinearity", "Unaffected", "Standard errors inflate, so significance is lost"],
           ],
         },

@@ -43,9 +43,9 @@ export const loessSmoothingWiki: WikiArticle = {
           title: "The tricube weight is chosen for its shape at both ends",
           text:
             "It is exactly 1 at zero distance and decays smoothly to exactly 0 at the boundary of " +
-            "the neighbourhood, with a zero derivative there. That second property is what stops " +
-            "the fitted curve from jumping as a point enters or leaves the neighbourhood — a " +
-            "uniform weight would produce visible kinks as the window slides.",
+            "the neighbourhood, with a zero derivative there. Reaching 0 stops " +
+            "the fitted curve from jumping as a point enters or leaves the neighbourhood, and the zero derivative stops it kinking — a " +
+            "uniform weight would produce visible jumps as the window slides.",
         },
       ],
     },
@@ -60,7 +60,7 @@ export const loessSmoothingWiki: WikiArticle = {
             ["0.1", "Very local", "Low", "High", "Wiggly; chases individual points"],
             ["0.3", "Moderate", "Moderate", "Moderate", "Usually about right"],
             ["0.75", "Broad", "Higher", "Low", "Smooth; may flatten real features"],
-            ["1.0 with degree 1", "All the data", "Highest", "Lowest", "Essentially a global straight line"],
+            ["1.0 with degree 1", "All the data", "Highest", "Lowest", "Very smooth, but still locally weighted, so not a single global line"],
           ],
         },
         {

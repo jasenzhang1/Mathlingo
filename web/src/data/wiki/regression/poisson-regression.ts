@@ -6,7 +6,7 @@ export const poissonRegressionWiki: WikiArticle = {
   summary:
     "Poisson regression is the GLM instance for count data: a log link connecting the linear predictor " +
     "to the mean, and a Poisson response whose variance is forced to equal that same mean. The log " +
-    "link guarantees every prediction is a positive count, coefficients become clean multiplicative " +
+    "link guarantees every predicted mean count is positive, coefficients become clean multiplicative " +
     "effects once exponentiated, and the whole model is fitted by exactly the iteratively reweighted " +
     "least squares machinery every other GLM shares. Its one real vulnerability — real count data is " +
     "almost always more variable than the Poisson assumption allows — is common enough to have its own " +

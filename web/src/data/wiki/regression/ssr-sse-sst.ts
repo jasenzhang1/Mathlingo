@@ -6,8 +6,8 @@ export const ssrSseSstWiki: WikiArticle = {
   summary:
     "The sum of squares decomposition splits the total variation in the response into a part the " +
     "model explains and a part it does not: SST = SSR + SSE. It is an exact algebraic identity, " +
-    "not an approximation, and it holds because OLS forces the residuals to be orthogonal to the " +
-    "fitted values. Everything built on top of it — R², the ANOVA table, the F-test, adjusted R² — " +
+    "not an approximation, and it holds because OLS with an intercept forces the residuals to be orthogonal to the " +
+    "fitted values and to sum to zero. Everything built on top of it — R², the ANOVA table, the F-test, adjusted R² — " +
     "is a way of reading the two pieces against each other.",
 
   sections: [
@@ -25,7 +25,7 @@ export const ssrSseSstWiki: WikiArticle = {
             {
               term: "SSR = Σ(ŷᵢ − ȳ)²",
               description:
-                "Regression (explained) sum of squares. How much the fitted values vary around the same mean. Degrees of freedom: p.",
+                "Regression (explained) sum of squares. How much the fitted values vary around the same mean. Degrees of freedom: p, the number of predictors (not counting the intercept).",
             },
             {
               term: "SSE = Σ(yᵢ − ŷᵢ)²",

@@ -71,7 +71,7 @@ export const kaplanMeierEstimatorWiki: WikiArticle = {
           tone: "warning",
           title: "Censoring must be non-informative",
           text:
-            "With $T$ and the censoring time independent, the hazard is identified as $\\lambda_T(t) = \\Pr(y = t, \\delta = 1)/\\Pr(y \\ge t)$, with the censoring distribution cancelling. Administrative end of follow-up is fine; dropping out because of side effects, or dying of another cause, is not, and the latter calls for a competing-risks analysis.",
+            "With $T$ and the censoring time $C$ independent, $y = \\min(T, C)$ and $\\delta = 1$ if the event is observed ($T \\le C$), the hazard is identified as $\\lambda_T(t) = \\Pr(y = t, \\delta = 1)/\\Pr(y \\ge t)$, with the censoring distribution cancelling. Administrative end of follow-up is fine; dropping out because of side effects, or dying of another cause, is not, and the latter calls for a competing-risks analysis.",
         },
       ],
     },
@@ -81,7 +81,7 @@ export const kaplanMeierEstimatorWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "Z_{\\text{LR}} = \\frac{\\sum_k \\left(x_k - r_{k1}/r_k\\right)}{\\sqrt{\\sum_k \\frac{r_{k1}}{r_k}\\left(1 - \\frac{r_{k1}}{r_k}\\right)}} \\ \\overset{a}{\\sim}\\ \\mathcal{N}(0, 1)",
-          caption: "Observed minus expected treated events at each event time ($x_k = 1$ if the event was treated), without ties.",
+          caption: "Observed minus expected treated events at each event time ($x_k = 1$ if the event was treated; $r_{k1}$ of the $r_k$ units at risk are treated), without ties.",
         },
         {
           kind: "prose",

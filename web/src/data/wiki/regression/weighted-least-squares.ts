@@ -29,7 +29,7 @@ export const weightedLeastSquaresWiki: WikiArticle = {
           kind: "prose",
           text:
             "Every formula from ordinary least squares has a weighted counterpart obtained by inserting " +
-            "W in the same three places: between the two X's, and between X and y. Setting W = I " +
+            "W in the same two places: between Xᵀ and X, and between Xᵀ and y. Setting W = I " +
             "recovers OLS exactly, so WLS is not a different method so much as OLS's one hidden " +
             "assumption — that every wᵢ equals 1 — made explicit and then relaxed.",
         },
@@ -142,8 +142,8 @@ export const weightedLeastSquaresWiki: WikiArticle = {
             "Robust standard errors keep β̂_OLS and only repair the uncertainty attached to it — cheap, " +
             "and valid under unknown heteroskedasticity of any shape. WLS changes β̂ itself, which is " +
             "strictly more efficient when the weights are right but strictly worse when they are wrong: " +
-            "misspecified weights make WLS both biased in small samples through the estimation of those " +
-            "weights and needlessly committal about a variance structure that robust SEs never had to " +
+            "misspecified weights cost efficiency and invalidate the model-based standard errors " +
+            "(estimated weights can also add small-sample bias), and WLS is needlessly committal about a variance structure that robust SEs never had to " +
             "assume in the first place.",
         },
       ],

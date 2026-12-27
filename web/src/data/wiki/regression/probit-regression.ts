@@ -4,7 +4,7 @@ export const probitRegressionWiki: WikiArticle = {
   conceptId: "probit-regression",
 
   summary:
-    "Probit regression models a binary outcome with the standard normal CDF as its link: " +
+    "Probit regression models a binary outcome with the standard normal CDF as its inverse link: " +
     "P(Y = 1 | x) = Φ(xᵀβ). It differs from logistic regression only in the shape of the curve, " +
     "and the two curves are almost indistinguishable over the range where most data lives — fitted " +
     "probabilities typically agree to a couple of decimal places. What probit offers instead is a " +
@@ -18,7 +18,7 @@ export const probitRegressionWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "P(Y = 1 | x) = Φ(xᵀβ),   Φ the standard normal CDF",
-          caption: "Any CDF is a valid link, since every CDF maps ℝ into [0, 1] monotonically.",
+          caption: "Any continuous, strictly increasing CDF is a valid inverse link, since it maps ℝ onto (0, 1) one to one.",
         },
         {
           kind: "prose",

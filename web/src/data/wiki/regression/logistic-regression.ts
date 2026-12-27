@@ -114,7 +114,7 @@ export const logisticRegressionWiki: WikiArticle = {
             "the system cannot be solved in closed form. Iteratively reweighted least squares " +
             "(equivalently, Newton–Raphson) solves it by repeatedly fitting a weighted least-squares " +
             "problem, with weights p̂ᵢ(1 − p̂ᵢ), until convergence. The log-likelihood is concave, " +
-            "so there is a single global maximum and convergence is fast.",
+            "so with a full-rank X and no separation there is a single global maximum and convergence is fast.",
         },
         {
           kind: "callout",

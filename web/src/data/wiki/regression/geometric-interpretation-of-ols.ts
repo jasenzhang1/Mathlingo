@@ -20,7 +20,7 @@ export const geometricInterpretationOfOlsWiki: WikiArticle = {
             "Take the n observations not as n points in a plane but as a single vector y in ℝⁿ. " +
             "Each predictor is likewise a vector in ℝⁿ. Any model prediction Xβ is a linear " +
             "combination of the predictor columns, so the set of all achievable predictions is " +
-            "exactly the column space C(X) — a subspace of dimension p+1 (with an intercept) sitting " +
+            "exactly the column space C(X) — a subspace of dimension p+1 (p predictors plus an intercept, X of full column rank) sitting " +
             "inside ℝⁿ. Since n is normally much larger than p, y almost never lies in that " +
             "subspace, and the fitting problem becomes: which point of C(X) is closest to y?",
         },

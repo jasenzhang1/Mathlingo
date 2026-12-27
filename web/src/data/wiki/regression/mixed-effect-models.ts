@@ -80,7 +80,7 @@ export const mixedEffectModelsWiki: WikiArticle = {
           title: "This is the assumption violation that causes the most false positives",
           text:
             "Heteroskedasticity typically distorts standard errors by tens of percent. Ignored " +
-            "clustering can distort them by factors of two, three, or more, and always in the " +
+            "clustering can distort them by factors of two, three, or more, and, for predictors that are constant within groups, in the " +
             "direction of overconfidence. It is also invisible in the usual residual plots, because " +
             "the residuals look perfectly well behaved — the problem is in their correlation " +
             "structure, not their spread.",

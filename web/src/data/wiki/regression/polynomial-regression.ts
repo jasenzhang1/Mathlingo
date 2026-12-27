@@ -99,8 +99,8 @@ export const polynomialRegressionWiki: WikiArticle = {
           kind: "prose",
           text:
             "Centring x at its mean before forming the powers removes most of this artificial " +
-            "correlation — x̃ and x̃² are far less correlated than x and x² whenever the data does not " +
-            "sit entirely on one side of zero — while leaving the fitted values and predictions " +
+            "correlation — x̃ and x̃² are far less correlated than x and x² when the data is roughly " +
+            "symmetric about its mean — while leaving the fitted values and predictions " +
             "completely unchanged. It is the standard fix, and it is the same remedy vif's own wiki " +
             "recommends for exactly this situation.",
         },

@@ -83,7 +83,7 @@ export const hatMatrixWiki: WikiArticle = {
           kind: "prose",
           text:
             "Write the errors as ε = y − Xβ, assumed ε ~ N_n(0, σ²I). Because H is built only from X, " +
-            "(I − H)Xβ = Xβ − Hy has its systematic part cancel exactly: (I − H)X = X − X(XᵀX)⁻¹XᵀX = X − X = 0. " +
+            "(I − H)Xβ = Xβ − HXβ = 0, so the systematic part cancels exactly: (I − H)X = X − X(XᵀX)⁻¹XᵀX = X − X = 0. " +
             "So the residual vector sees only the noise.",
         },
         {

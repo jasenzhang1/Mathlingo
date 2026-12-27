@@ -56,7 +56,7 @@ export const oddsAndLogOddsWiki: WikiArticle = {
           tone: "warning",
           title: "Odds are not probabilities",
           text:
-            "Odds of $3$ means $p = 0.75$, not $3$ times as likely as something else. For rare events odds and probability " +
+            "Odds of $3$ means $p = 0.75$, so the event is $3$ times as likely to happen as not, not that its probability is $3$ times another’s. For rare events odds and probability " +
             "nearly coincide ($p = 0.01$ gives odds $0.0101$), but for common events they diverge fast.",
         },
       ],
@@ -140,7 +140,7 @@ export const oddsRatioWiki: WikiArticle = {
 export const devianceResidualsWiki: WikiArticle = {
   conceptId: "deviance-residuals",
   summary:
-    "A GLM has no residual sum of squares, so its fit is measured by the deviance: twice the log-likelihood gap between " +
+    "Outside the normal case a GLM has no natural residual sum of squares, so its fit is measured by the deviance: twice the log-likelihood gap between " +
     "the fitted model and the saturated model, which fits every observation exactly. The deviance splits into one " +
     "contribution per observation; their signed square roots are the deviance residuals, the GLM's answer to ordinary " +
     "residuals.",

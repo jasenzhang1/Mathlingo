@@ -148,7 +148,7 @@ export const regressionWiki: WikiArticle = {
             "found that unusually tall parents had children who were tall but closer to average. He " +
             "called this 'regression towards mediocrity'. The line he drew through the scatter was " +
             "named after the phenomenon, and the name outlived the finding: today 'regression' means " +
-            "any model of a continuous conditional mean, whether or not anything regresses anywhere. " +
+            "any model of how an outcome's distribution, usually its mean, depends on predictors, whether or not anything regresses anywhere. " +
             "The original phenomenon survives under its own heading, regression to the mean, and it " +
             "is still one of the most reliably misread patterns in applied statistics.",
         },

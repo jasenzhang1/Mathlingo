@@ -89,7 +89,7 @@ export const lessThanFullRankModelsWiki: WikiArticle = {
     },
 
     {
-      heading: "Two ways out",
+      heading: "Three ways out",
       blocks: [
         {
           kind: "list",

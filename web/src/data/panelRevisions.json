@@ -14896,6 +14896,1104 @@
   },
   "linear-quadratic-regulator--apply-one-step-cost": {
    "stem": "Scalar, one step: minimise $u^{2} + (x + u)^{2}$ over $u$ with $x = 2$. What is the minimal cost?"
+  },
+  "regression--x-transfer-blp": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "blp",
+      "description": "It estimates the best linear predictor: the $\\boldsymbol{\\beta}$ minimising $\\mathbb{E}[(Y - \\mathbf{X}^\\top\\boldsymbol{\\beta})^2]$, because OLS minimises the sample version of that same criterion. Equivalently, it estimates the $L^2$ projection of the true regression function onto linear functions of $\\mathbf{X}$. Any one of these statements with a reason is enough.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "inference",
+      "description": "Bonus: gives the formula $\\mathbb{E}[\\mathbf{X}\\mathbf{X}^\\top]^{-1}\\mathbb{E}[\\mathbf{X}Y]$, or notes that sandwich standard errors give valid inference for this target.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "regression--x4r-resid": {
+   "stem": "The fitted line is $\\hat{y} = 3 + 2x$. Compute the residual of the observation $(4, 13)$."
+  },
+  "ordinary-least-squares--x4r-exact-rss": {
+   "stem": "Fit OLS with an intercept to the points $(0, 1)$, $(1, 3)$, $(2, 5)$. Compute the residual sum of squares."
+  },
+  "ordinary-least-squares--x4r-rss2": {
+   "stem": "Fit OLS with an intercept to the points $(0, 0)$, $(1, 1)$, $(2, 1)$. Compute the residual sum of squares. Give $4$ decimal places."
+  },
+  "geometric-interpretation-of-ols--x4r-cos2": {
+   "stem": "$\\hat{y}$ is the projection of $y$ onto $\\mathrm{col}(X)$, with $\\|y\\|^2 = 50$ and $\\|\\hat{y}\\|^2 = 40$. Compute $\\cos^2$ of the angle between $y$ and $\\hat{y}$ (the uncentred $R^2$)."
+  },
+  "geometric-interpretation-of-ols--transfer-ridge-not-a-projection": {
+   "stem": "Ridge regression has fitted values $\\hat{\\mathbf{y}}_{\\text{ridge}} = X(X^\\top X + \\lambda I)^{-1}X^\\top\\mathbf{y}$ for $\\lambda > 0$, applying a different matrix in place of the hat matrix $H$. Explain why this matrix is no longer an orthogonal projection, and what that costs and buys.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "not-idempotent",
+      "description": "Shows or states that the ridge matrix is not idempotent, for example because its eigenvalues on $C(X)$ are $d_j^2/(d_j^2 + \\lambda)$, strictly between $0$ and $1$, instead of exactly $1$. Applying it twice shrinks twice, so it is not a projection.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "cost-and-benefit",
+      "description": "States the cost: the fit still lies in $C(X)$ but is no longer the closest point to $\\mathbf{y}$, so it is generally biased and has a larger residual sum of squares. States the benefit: the components along the singular directions are shrunk, most where $d_j$ is small, which lowers variance. Do not require that every individual fitted value shrinks, which is false.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "hat-matrix--x4r-resid-cov": {
+   "stem": "Why are OLS residuals generally correlated and heteroscedastic even when the errors are i.i.d.?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "$e = (I - H)\\varepsilon$, so $\\mathrm{Cov}(e) = \\sigma^2(I - H)$: its off-diagonal entries are generally nonzero, and its diagonal entries $\\sigma^2(1 - h_{ii})$ differ whenever the leverages differ.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Bonus: high-leverage points have small residual variance because the fit is pulled towards them; or notes that a design with equal leverages gives equal residual variances.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "multiple-linear-regression--x4r-interpret": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "$\\beta_j$ is the expected change in $y$ per unit increase in $x_j$ with the other predictors held fixed.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Bonus: equivalently (Frisch–Waugh–Lovell), it is the slope of $y$ on the part of $x_j$ not explained by the other predictors.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "linear-regression-probabilistic-version--transfer-generalises-to-logistic": {
+   "stem": "Projecting a binary outcome $\\mathbf{y}$ onto the column space of $X$ gives the linear probability model. Explain one limitation of that model, then describe how the likelihood view handles a binary outcome: what changes from the normal linear model, and what stays the same?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "limitation",
+      "description": "Gives one valid limitation of the linear probability model, for example that fitted values can fall outside $[0, 1]$, that the errors are necessarily heteroskedastic, or that a constant effect on the probability scale is implausible near $0$ or $1$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "swap-the-distribution",
+      "description": "States that the likelihood view keeps the linear predictor and the principle of maximising a likelihood, and swaps the distribution of $Y$ from normal to Bernoulli, with a link function connecting the mean to the linear predictor.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "loss-is-a-likelihood",
+      "description": "Bonus: the negative log-likelihood is squared error (up to constants) for the normal and cross-entropy for the Bernoulli.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "ols-assumptions--t1": {
+   "stem": "Why is violating linearity (the mean of $Y$ is not linear in the coefficients as modelled) often considered more serious than heteroskedastic or non-normal errors?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "element-1",
+      "description": "A wrong mean function makes the estimates and predictions systematically wrong, and more data does not remove the error. Heteroskedastic or non-normal errors leave the coefficients unbiased and affect only standard errors, efficiency or exact inference, which can be repaired or fade in large samples.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ols-assumptions--x4r-hetero": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Unbiasedness uses only $\\mathbb{E}[\\varepsilon \\mid X] = 0$, not the variance.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "se-formula",
+      "description": "The usual formula $\\sigma^2(X^\\top X)^{-1}$ is derived by assuming $\\mathrm{Var}(\\varepsilon \\mid X) = \\sigma^2I$; with non-constant variance it is generally not the true covariance, so tests and intervals built on it are wrong.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Bonus: writes the true covariance as the sandwich $(X^\\top X)^{-1}X^\\top\\Omega X(X^\\top X)^{-1}$, or notes that OLS is no longer efficient.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "ols-assumptions--transfer-population-level-endogeneity": {
+   "stem": "A researcher proposes the model $Y = X\\beta + \\varepsilon$, where $\\beta$ is the causal effect of interest. Suppose that in the entire population, not just a sample, $\\varepsilon$ is correlated with $X$. Explain why this correlation cannot be attributed to sampling variability, and what it says about OLS as a way to learn $\\beta$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "not-sampling-noise",
+      "description": "Explains that no sampling is involved, so the correlation is a fact about the joint distribution in the population and would not vanish with more data.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-it-says",
+      "description": "Concludes that exogeneity fails, so OLS does not recover $\\beta$ even with the whole population. The cause lies in the model or design, for example an omitted variable, a missing nonlinearity, measurement error or reverse causation. Naming one cause is enough but not essential.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "invisible",
+      "description": "Bonus: notes that the OLS residuals are orthogonal to $X$ by construction, so the fit itself cannot reveal the problem.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "ols-assumptions--apply-simultaneity-sign-undetermined": {
+   "stem": "Advertising $A$ and sales $S$ are jointly determined: $S = \\beta A + u$ and $A = \\gamma S + v$, with $\\beta, \\gamma > 0$, $\\beta\\gamma < 1$, and $u$, $v$ uncorrelated. Explain why the OLS slope of $S$ on $A$ is biased for $\\beta$ even in a large sample, and in which direction.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "why-biased",
+      "description": "Explains that a shock $u$ to sales feeds back into advertising through $\\gamma$, so $A$ is correlated with the error $u$ and exogeneity fails.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "direction",
+      "description": "Concludes that the bias is upward, because a positive sales shock raises advertising: $\\mathrm{Cov}(A, u) = \\gamma\\,\\mathrm{Var}(u)/(1 - \\beta\\gamma) > 0$. A correct verbal argument is enough.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ols-assumptions--recall-unbiasedness-assumption": {
+   "stem": "Suppose the model $\\mathbf{y} = X\\boldsymbol{\\beta} + \\boldsymbol{\\varepsilon}$ is correct and $X$ has full column rank. Name and state the one further assumption about the errors that makes the OLS coefficients unbiased.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "names-it",
+      "description": "Exogeneity: $\\mathbb{E}[\\boldsymbol{\\varepsilon} \\mid X] = \\mathbf{0}$, the errors have mean zero given the predictors. Stating it in words, or calling it the zero conditional mean assumption, is enough.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ols-assumptions--r1": {
+   "stem": "List the key assumptions of the classical linear regression model, including the one needed only for exact finite-sample inference.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "mean",
+      "description": "Linearity of the mean in the coefficients, and exogeneity $\\mathbb{E}[\\varepsilon \\mid X] = 0$. Accept “the errors have mean zero given $X$”.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "rest",
+      "description": "No perfect multicollinearity, independent (or uncorrelated) errors, homoskedasticity (constant error variance), and normal errors for exact inference. Allow one omission.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "homoskedasticity--x4r-plots": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Plot residuals (raw, studentised, or $\\sqrt{|\\text{studentised residuals}|}$) against fitted values or each predictor; a funnel or trend in spread signals non-constant variance.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Bonus: studentised residuals are preferable because raw residuals have unequal variances $\\sigma^2(1 - h_{ii})$ even under homoskedasticity.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "homoskedasticity--transfer-random-x-asymptotics": {
+   "stem": "Large-sample theory for robust standard errors can be written with $X$ fixed, or with the pairs $(\\mathbf{x}_i, y_i)$ drawn at random from a population. Give one advantage of the random-pairs version, and explain why a researcher whose $X$ was fixed by design can still report the same robust standard errors.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "advantage",
+      "description": "Gives one valid advantage of random pairs, for example that the law of large numbers and central limit theorem apply directly to i.i.d. terms, that no separate condition on the limit of $X^\\top\\Omega X/n$ is needed, or that the target is still well defined (the best linear predictor) when the linear mean is wrong.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "same-estimator",
+      "description": "Explains that the formula computed from the data is the same in both versions, and that with $X$ fixed and a correct mean it still estimates the variance consistently under mild conditions on the design and errors. So random $X$ is a convenience, not a requirement.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "weighted-least-squares--x4r-wvar": {
+   "stem": "Two observations of a common mean have WLS weights $1$ and $2$, with $\\mathrm{Var}_i = \\sigma^2/w_i$ and $\\sigma^2 = 6$. Compute the variance of their weighted mean."
+  },
+  "weighted-least-squares--explain-aitken-generalisation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "aitken-generalisation",
+      "description": "Explains that WLS is not an exception: Gauss–Markov assumes equal variances, and the Aitken theorem generalises it to a known error covariance. WLS is the best linear unbiased estimator when that covariance is diagonal. The name Aitken is not needed.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "ols-as-special-case",
+      "description": "States that OLS is the special case in which all the weights are equal, i.e. the covariance is $\\sigma^2I$.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "generalized-estimating-equations--x-explain-efficiency": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "efficiency",
+      "description": "A working structure close to the truth gives more efficient (smaller-variance) estimates.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "small-sample",
+      "description": "Bonus: with few clusters the sandwich is noisy, and a reasonable structure can improve finite-sample behaviour.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "ols-properties--explain-spread-design": {
+   "stem": "Two experiments have the same sample size and the same measurement noise, and each splits its subjects equally between two doses. One tests doses of $4$ and $6$ mg, the other doses of $1$ and $9$ mg. Explain which estimates the slope more precisely and why, and name a real cost of the more precise design.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "identifies-wider-spread",
+      "description": "Picks the design with doses $1$ and $9$, because $\\sum(x_i - \\bar{x})^2$ sits in the denominator of $\\mathrm{Var}(\\hat{\\beta}_1)$ and is much larger there.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "quantifies",
+      "description": "Bonus: the spreads $\\sum(x_i - \\bar{x})^2$ are $n \\cdot 1^2$ and $n \\cdot 4^2$, so the variance falls by a factor of $16$ and the standard error by a factor of $4$.",
+      "weight": 2,
+      "required": false
+     },
+     {
+      "id": "names-the-cost",
+      "description": "Names a real cost, for example that the straight-line assumption must hold over a wider range and two extreme doses cannot reveal curvature, or that the highest dose may be unsafe.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ols-properties--apply-design-improvement": {
+   "stem": "An experiment is redesigned so the predictor's spread $\\sum(x_i - \\bar{x})^2$ is tripled, with the same sample size and the same error variance. The new standard error of the slope equals the old one divided by what number? Give $3$ decimal places."
+  },
+  "ols-properties--x4r-consistent": {
+   "stem": "Give conditions on the design and the errors that are sufficient for OLS to be consistent as $n \\to \\infty$, and explain why they are enough.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Uses $\\hat\\beta - \\beta = (X^\\top X/n)^{-1}(X^\\top\\varepsilon/n)$ with $X^\\top X/n \\to Q$ positive definite and $X^\\top\\varepsilon/n \\to 0$ (which follows from $\\mathbb{E}[x\\varepsilon] = 0$ and a law of large numbers). Accept any other valid sufficient set, for example mean-zero uncorrelated errors with bounded variance given $X$ and the smallest eigenvalue of $X^\\top X$ tending to infinity.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Bonus: notes that normality and homoskedasticity are not needed, or that consistency can fail under endogeneity or when the design stops adding information.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "ssr-sse-sst--x4r-f": {
+   "stem": "A regression has $\\mathrm{SSR} = 70$, $\\mathrm{SSE} = 30$, $n = 20$ observations and $p = 3$ coefficients (an intercept and $2$ slopes). Compute the overall $F$-statistic. Give $2$ decimal places.",
+   "answerKey": 19.83
+  },
+  "ssr-sse-sst--x-apply-expected-sse": {
+   "stem": "A regression with an intercept and $4$ predictors is fitted to $n = 25$ observations. The error variance is $\\sigma^2 = 3$. What is $\\mathbb{E}[\\mathrm{SSE}]$?"
+  },
+  "ssr-sse-sst--x4r-mse": {
+   "stem": "A regression has $\\mathrm{SSE} = 30$, $n = 20$ observations and $p = 3$ coefficients (an intercept and $2$ slopes). Compute the MSE. Give $2$ decimal places.",
+   "answerKey": 1.76,
+   "tolerance": 0.005
+  },
+  "anova--x4r-ncp": {
+   "stem": "A one-way ANOVA has $3$ groups with $n = 5$ observations each, group effects $\\alpha = [-2, 0, 2]$ and error variance $\\sigma^2 = 5$. Compute the noncentrality parameter $\\lambda = n\\sum\\alpha_i^2/\\sigma^2$."
+  },
+  "anova--x4r-F": {
+   "stem": "Three groups of $5$ observations have between-group sum of squares $SS_B = 40$ and within-group sum of squares $SS_W = 60$. Compute the one-way ANOVA $F$-statistic."
+  },
+  "effect-of-adding-another-variable--x4r-partialF": {
+   "stem": "Adding one variable to a regression lowers the RSS from $100$ to $90$. The larger model has $45$ residual degrees of freedom. Compute the partial $F$-statistic for the added variable."
+  },
+  "vif--t1": {
+   "stem": "A regression has a highly significant overall $F$-test, yet none of its coefficients is individually significant. Several predictors have a VIF above $10$. Explain how the high VIFs account for this pattern.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "unstable-coefficients",
+      "description": "Explains that a high VIF means a predictor is nearly determined by the others, so its separate effect is hard to isolate and its standard error is large, which makes its t-statistic small.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "joint-signal",
+      "description": "Notes that the predictors together can still explain the response well, which is what the overall F-test measures.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "aic-bic--explain-why-not-raw-likelihood": {
+   "stem": "Several nested models of different sizes are fitted to one dataset. Why can’t you choose between them simply by comparing maximised likelihoods, or $R^2$? Explain what AIC and BIC change about that comparison.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "monotone-fit",
+      "description": "Explains that adding parameters to a nested model can never lower the maximised likelihood (or R-squared), so raw fit favours the largest model whether or not the extra terms carry signal.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "penalty-makes-it-a-trade",
+      "description": "States that AIC and BIC charge for each parameter, so a bigger model must improve the fit by more than its penalty to win.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "forward-backward-stepwise-selection--explain-invalid-inference": {
+   "stem": "A forward search over $50$ pure-noise predictors, using AIC as the stopping criterion, still ends up keeping two or three of them, each one lowering AIC slightly by chance. Explain why this can happen with no computational error, and why it is a mistake to trust the estimated sizes of the retained coefficients.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "search-used-the-data",
+      "description": "Explains that each step tries every remaining candidate and keeps the best, so with 50 noise predictors the best one often lowers AIC by chance alone.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "selection-bias-in-estimates",
+      "description": "Explains that the retained coefficients are exaggerated (biased away from zero), because they were kept precisely for looking large in this sample.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "forward-backward-stepwise-selection--transfer-discrete-vs-continuous-path": {
+   "stem": "Suppose the columns of $\\mathbf{X}$ are linearly independent. Contrast LASSO’s solution path as $\\lambda$ changes with the path of forward stepwise selection. What property does the LASSO path have that the stepwise path lacks, and where does the difference come from?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "continuity",
+      "description": "States that LASSO coefficients change continuously with the penalty, whereas stepwise coefficients jump as a variable enters.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "source-of-difference",
+      "description": "Explains the source: each LASSO solution is the global minimum of a convex objective, whereas stepwise makes a sequence of greedy, discrete choices with no overall optimality. Any equivalent argument is accepted.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "forward-backward-stepwise-selection--explain-greedy-failure": {
+   "stem": "Describe a concrete situation in which forward selection misses the best pair of predictors. Would backward elimination, starting from the model with all predictors, keep that pair? Explain.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "concrete-pair",
+      "description": "Gives a valid scenario: two predictors that are each nearly useless alone but strongly predictive together in a linear model, such as a response that depends on the difference of two highly correlated predictors.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "why-forward-fails",
+      "description": "Explains that forward selection judges one addition at a time, so neither predictor looks good enough alone to enter (or another variable is chosen first).",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "backward-contrast",
+      "description": "Notes that backward elimination starts with both present, so removing either one visibly harms the fit and the pair is normally kept.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "regularization--transfer-fairness-non-monotone": {
+   "stem": "A team regularises a loan-approval logistic regression, leaving the intercept unpenalised. As $\\lambda$ increases from $0$, the gap in average predicted approval probability between two demographic groups shrinks, and at very large $\\lambda$ it is almost zero. Give a plausible mechanism for the early shrinkage, explain why the gap must vanish at very large $\\lambda$, and say why a vanishing gap does not show that the model is good.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "moderate-lambda",
+      "description": "Gives any coherent mechanism for the early shrinkage, such as less overfitting to group-correlated noise, or smaller coefficients on features that differ between the groups.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "large-lambda-limit",
+      "description": "Explains that at very large penalty all slopes approach zero, so every applicant gets nearly the same base-rate prediction and the gap disappears.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "not-evidence-of-quality",
+      "description": "Notes that such a model ignores the applicants’ features, including genuinely predictive ones, so it underfits.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "lasso--explain-tightest-convex-relaxation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "l0-is-hard",
+      "description": "Explains that minimising with an L0 penalty is a combinatorial search over subsets, NP-hard in general, so it does not scale.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "convexity-buys-tractability",
+      "description": "Explains that with the convex L1 penalty every local minimum is a global minimum, so efficient algorithms can reliably solve the problem. Uniqueness is not required.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "lasso--transfer-stability-vs-accuracy": {
+   "stem": "A LASSO model refitted each year on fresh data changes its set of nonzero coefficients noticeably from year to year, while its predictive accuracy stays roughly stable. Is this a sign that the earlier model was wrong? Explain, and say how you would judge the procedure instead.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "not-necessarily-wrong",
+      "description": "Explains that selection can be unstable among correlated or weak predictors even when predictions are accurate, since different sparse subsets can fit about equally well.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "how-to-judge",
+      "description": "Proposes a sensible criterion, such as held-out predictive performance, stability of predictions, or how often each variable is selected across resamples.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "elastic-net--explain-rounded-corners-geometry": {
+   "stem": "In two dimensions, the elastic-net constraint region (with some L1 and some L2 penalty) has curved edges but still has sharp corners on the axes. Explain why the corners stay sharp, and what the shape implies for exact zeros and for two highly correlated predictors, compared with LASSO.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "corners-stay-sharp",
+      "description": "Explains that the L1 term keeps its kink where a coefficient is zero, and adding a smooth quadratic term bends the edges but cannot remove the kink.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "zeros-still-occur",
+      "description": "Concludes that exact zeros still occur, because the solution can land on a corner.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "correlated-predictors",
+      "description": "Notes that the curved edges favour sharing weight between highly correlated predictors, so elastic net tends to keep both where LASSO may drop one.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "elastic-net--f40-rows": {
+   "stem": "The elastic net can be rewritten as a lasso on augmented data, where the L2 penalty is absorbed by adding one extra row for each predictor. With $n = 50$ observations and $p = 200$ predictors, how many rows does the augmented design matrix have?"
+  },
+  "elastic-net--f40-zero": {
+   "stem": "For an orthonormal design, the elastic-net estimate is $\\operatorname{sign}(z)\\,(|z| - \\lambda_1)_+/(1 + \\lambda_2)$, where $z$ is the OLS coefficient. With $z = 0.8$, $\\lambda_1 = 1$ and $\\lambda_2 = 1$, what is the estimate?"
+  },
+  "adaptive-lasso--transfer-signature": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "why",
+      "description": "Gives a valid reason: it yields a sparse, interpretable linear model when features outnumber observations, or it shrinks strong features less than plain LASSO does. No claim that it solves the correlation problem is needed.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "pilot",
+      "description": "Standardises the features, fits a pilot such as ridge (or LASSO), and builds the weights from the pilot coefficients.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "fit",
+      "description": "Fits the weighted LASSO with the tuning parameter chosen by cross-validation or a similar method.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "adaptive-lasso--apply-lasso-pilot-third": {
+   "stem": "With orthonormal design, the adaptive LASSO solution is $\\hat{\\beta}_j = \\text{sign}(z_j)\\left(|z_j| - \\lambda w_j\\right)_{+}$, where $z_j$ is the OLS coefficient and $w_j = 1/|\\tilde{\\beta}_j|^{\\gamma}$. A first-stage LASSO gives pilot $\\tilde{\\boldsymbol{\\beta}} = [2, 0, -0.5]$, and $\\mathbf{z} = [3, 0.4, -1.5]$. With $\\gamma = 1$ and $\\lambda = 1$, find the adaptive LASSO estimate of the third coefficient."
+  },
+  "polynomial-regression--apply-fitted-value-at-vertex": {
+   "stem": "A fitted model is $\\hat{y} = 10 + 4x - 0.5x^2$. What is the largest fitted value the curve reaches?"
+  },
+  "quantile-regression--apply-classify-loss": {
+   "stem": "A modeller wants a fitted value such that only $10\\%$ of observed responses are expected to fall below it. Which $\\tau$ should they use, and how does the pinball loss treat over-prediction and under-prediction?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "$\\tau = 0.9$, penalising under-prediction far more heavily than over-prediction",
+     "correct": false,
+     "misconception": {
+      "id": "quantile-regression--apply-classify-loss--panel-1",
+      "description": "This targets the 90th percentile, not the 10th.",
+      "blameConceptId": "quantile-regression"
+     }
+    },
+    {
+     "id": "choice-2",
+     "text": "$\\tau = 0.1$, penalising under-prediction far more heavily than over-prediction",
+     "correct": false,
+     "misconception": {
+      "id": "quantile-regression--apply-classify-loss--panel-2",
+      "description": "Reverses the rates: the loss charges under-prediction at rate 0.1 and over-prediction at rate 0.9.",
+      "blameConceptId": "quantile-regression"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "$\\tau = 0.1$, penalising over-prediction far more heavily than under-prediction",
+     "correct": true
+    },
+    {
+     "id": "choice-4",
+     "text": "$\\tau = 0.5$, penalising over-prediction and under-prediction at the same rate",
+     "correct": false,
+     "misconception": {
+      "id": "quantile-regression--apply-classify-loss--panel-4",
+      "description": "Equal rates target the median, which has half the responses below it.",
+      "blameConceptId": "quantile-regression"
+     }
+    }
+   ]
+  },
+  "quantile-regression--explain-quantile-minimises-pinball": {
+   "stem": "Let $Y$ be a continuous random variable with a positive density and finite mean, and let $\\rho_\\tau(u) = u(\\tau - \\mathbf{1}[u < 0])$ with $0 < \\tau < 1$. Show that the constant $c$ minimising $\\mathbb{E}[\\rho_\\tau(Y - c)]$ is the $\\tau$-th quantile of $Y$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "writes-expectation",
+      "description": "Expresses the expected loss, or its change as c moves, in terms of the parts of Y above and below c.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "optimality-condition",
+      "description": "Obtains the optimality condition, by differentiating or by any valid direct argument.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "recovers-quantile",
+      "description": "Shows that the condition is P(Y <= c) = tau, so c is the quantile, and that it is a minimum (for example, by convexity).",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "loess-smoothing--transfer-fixed-span-vs-fixed-bandwidth": {
+   "stem": "A LOESS curve is fitted to $n$ points whose $x$-values fill a fixed range. As $n \\to \\infty$, describe what happens to the variance and the bias if you keep (a) the span fixed at $0.3$ of the data, or (b) the bandwidth fixed at $2$ units of $x$. What must be done to either choice for the fit to converge to any smooth true curve?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "variance-falls",
+      "description": "Explains that in both cases the number of points in each window grows with n, so the variance falls towards zero.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "bias-stays",
+      "description": "Explains that in both cases the window keeps about the same width in x, so the smoothing bias does not vanish.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "shrink-window",
+      "description": "States that the span or bandwidth must shrink towards zero as n grows, slowly enough that each window still contains more and more points. The second part earns credit but is not essential.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "loess-smoothing--transfer-fixed-span-at-scale": {
+   "stem": "A dashboard overlays a LOESS trend line on every scatterplot with a fixed span of $0.75$. One dataset grows from $50$ to $50{,}000$ points over the same range of $x$. Explain what the extra data improves in the trend line, what it does not improve, and what you would change.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "variance-improves",
+      "description": "Explains that each window now holds far more points (about 37,500 rather than about 38), so the curve is much less noisy.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "bias-remains",
+      "description": "Explains that each window still covers about the same wide range of x, so bias remains and narrow features stay smoothed away.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "smaller-span",
+      "description": "Recommends a smaller span as n grows, for example chosen by cross-validation.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "mixed-effect-models--explain-understated-se": {
+   "stem": "Ten blood-pressure readings are taken from each of several patients. Explain why treating the ten readings from one patient as ten independent observations understates the uncertainty in the estimated population mean.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "shared-baseline-correlates",
+      "description": "Explains that a patient’s own baseline affects all their readings, so the readings are correlated and carry less new information than ten readings from ten patients.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "consequence-on-se",
+      "description": "States that the effective sample size is smaller than the number of rows, so the usual standard error is too small.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "mixed-effect-models--e1": {
+   "stem": "What role does a random intercept play in a mixed-effects model, and how does it relate to splitting the total variance into between-group and within-group parts?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "own-baseline",
+      "description": "Says that it lets each group or subject have its own baseline while the fixed-effect coefficients are shared.",
+      "weight": 1,
+      "required": true
+     },
+     {
+      "id": "variance-split",
+      "description": "Says that the random-intercept variance measures between-group variability and the residual variance measures within-group variability.",
+      "weight": 1,
+      "required": true
+     }
+    ]
+   }
+  },
+  "odds-and-log-odds--x-apply-odds-against": {
+   "answerKey": 0.032,
+   "stem": "Bookmakers quote decimal odds $d$ meaning a stake of $1$ returns $d$ in total; the implied probability is $1/d$. For a two-outcome market with decimal odds $1.8$ and $2.1$, what is the overround $1/1.8 + 1/2.1 - 1$? Give $3$ decimal places."
+  },
+  "logistic-regression--f40-gradient": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "With $p_i = \\sigma(\\mathbf{x}_i^\\top\\boldsymbol{\\beta})$ and $\\sigma' = \\sigma(1 - \\sigma)$, each term of the log-likelihood has derivative $(y_i - p_i)\\mathbf{x}_i$, so $\\nabla\\ell = \\sum_i (y_i - p_i)\\mathbf{x}_i = X^\\top(\\mathbf{y} - \\mathbf{p})$. Any valid derivation counts.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Notes that setting the gradient to zero makes the residuals orthogonal to every predictor and has no closed-form solution, so Newton’s method or IRLS is used.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "logistic-regression--f40-multinomial": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Multinomial logit: model $K - 1$ log odds against a baseline, $\\log(p_k/p_K) = x^\\top\\beta_k$, equivalently $p_k = e^{x^\\top\\beta_k}/\\sum_j e^{x^\\top\\beta_j}$ (softmax).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Each $\\beta_k$ is a log odds ratio relative to the baseline; the model assumes independence of irrelevant alternatives, and ordered outcomes use cumulative-logit models instead.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "logistic-regression--transfer-multicollinearity-vs-separation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "diagnosis",
+      "description": "Gives a valid alternative diagnosis and says why it inflates the standard error: severe multicollinearity with other predictors, a sparse category or rare predictor value with very few events (near-separation), or a predictor with very little variation or on a tiny scale.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "check",
+      "description": "Names a check that matches the diagnosis given and distinguishes it from separation, for example variance inflation factors for collinearity, a cross-tabulation of the predictor against the outcome for sparse cells, or the predictor’s spread and units.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "logistic-regression--x-transfer-firth": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "penalty",
+      "description": "Maximise $\\ell(\\boldsymbol{\\beta}) + \\tfrac{1}{2}\\log|I(\\boldsymbol{\\beta})|$, a Jeffreys-prior penalty.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "effect",
+      "description": "It removes the $O(1/n)$ bias of the MLE and gives finite estimates even under separation.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "intervals",
+      "description": "Recommends profile penalised-likelihood confidence intervals over Wald intervals.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "odds-ratio--x-apply-rr": {
+   "stem": "In a cohort study, $20$ of $100$ exposed people and $10$ of $100$ unexposed people develop the disease. What is the relative risk, exposed against unexposed?"
+  },
+  "odds-ratio--f40-double-age": {
+   "stem": "A logistic regression uses $\\ln(\\text{age})$ as a predictor, with coefficient $\\beta = 0.6$. What is the odds ratio for doubling age? Give $4$ decimal places."
+  },
+  "probit-regression--recall-phi-vs-lowercase-phi": {
+   "stem": "State what $\\Phi$ and $\\phi$ each denote in the probit model, and which one maps the linear predictor $\\mathbf{x}^\\top\\boldsymbol{\\beta}$ to a probability.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "definitions",
+      "description": "$\\Phi$ is the standard normal CDF; $\\phi$ is the standard normal density (PDF).",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "which-maps",
+      "description": "$\\Phi$ maps the linear predictor to the probability, $p = \\Phi(\\mathbf{x}^\\top\\boldsymbol{\\beta})$. It is the inverse link; the link function is $\\Phi^{-1}$. Naming the link is not required, but calling $\\phi$ the map is wrong.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "multinomial-and-ordinal-logistic--apply-multinomial-var": {
+   "stem": "A categorical $y$ takes values $1, 2, 3$ with probabilities $[0.2, 0.3, 0.5]$. What is $\\text{Var}\\lbrace\\mathbb{1}(y = 1)\\rbrace$?"
+  },
+  "multinomial-and-ordinal-logistic--apply-po-odds-ratio": {
+   "stem": "A proportional odds model is written $\\text{logit}\\,\\Pr(y \\le k \\mid \\mathbf{x}) = \\alpha_k - \\mathbf{x}^{\\top}\\boldsymbol{\\beta}$, with $\\beta_j = 0.7$. By what factor does a one-unit increase in $x_j$ multiply the cumulative odds $\\Pr(y \\le k)/\\Pr(y > k)$, for every $k$? Give $4$ decimal places."
+  },
+  "multinomial-and-ordinal-logistic--apply-po-shift": {
+   "stem": "A proportional odds model is $\\text{logit}\\,\\Pr(y \\le k \\mid \\mathbf{x}) = \\alpha_k - \\mathbf{x}^{\\top}\\boldsymbol{\\beta}$ with $\\alpha_1 = -1$. A unit has $\\mathbf{x}^{\\top}\\boldsymbol{\\beta} = 0.5$, and then one covariate with $\\beta_j = 1$ rises by one unit. By how much does $\\Pr(y = 1 \\mid \\mathbf{x})$ change (new minus old)? Give $4$ decimal places."
+  },
+  "multinomial-and-ordinal-logistic--apply-price-change": {
+   "stem": "Conditional logit for three fishing modes with utility $V_k = -0.025\\,\\text{price}_k + 0.8\\,\\text{catch}_k$. Prices are $[15, 25, 40]$ dollars and catch rates $[0.3, 0.6, 0.9]$. Mode $3$’s price rises by $\\$10$. By how much does the probability of choosing mode $1$ increase? Give $4$ decimal places.",
+   "answerKey": 0.0252,
+   "tolerance": 0.0001
+  },
+  "glm--explain-exponential-family-essential": {
+   "stem": "What does choosing the response distribution from the exponential family give the GLM framework that makes it more than a list of separate models?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "shared-structure",
+      "description": "Identifies shared structure that the family supplies, such as a natural parameter $\\eta(\\theta)$ that gives a canonical link, or a variance determined by the mean through $V(\\mu)$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "one-algorithm-payoff",
+      "description": "Explains the payoff: the score has the same form for every member, so one algorithm (iteratively reweighted least squares) and one set of inference tools serve them all. The family is sufficient for this, not necessary, so do not require a claim of necessity.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "deviance-residuals--x-explain-plot": {
+   "stem": "What do deviance residuals plotted against the linear predictor reveal for a logistic regression, and why do they show two bands? What would you plot instead to check the model?"
+  },
+  "cox-proportional-hazards-model--apply-risk-set-size-alternate": {
+   "stem": "A trial follows $100$ patients, and no two events happen at the same time. Before the $20$th event, $19$ patients have had the event and $8$ have been censored. How many patients are in the risk set for the $20$th event, including the one who fails? Give a whole number.",
+   "answerKey": 73
+  },
+  "cox-proportional-hazards-model--transfer-timing-vs-cure-effect": {
+   "stem": "A Cox model is fit to compare two treatments, and the resulting hazard ratio is reported as the headline result. A referee objects that this hides whether the treatment effect is about delaying the event or about preventing it in a fraction of patients who would otherwise never have it. Explain the distinction the referee is pointing to, and why the hazard ratio from a Cox model cannot by itself tell the two apart.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "distinction-named",
+      "description": "Distinguishes delaying the event for people who would all eventually have it from preventing it altogether in some of them, so that a larger fraction never has the event.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "hazard-ratio-silent",
+      "description": "Explains that the hazard ratio is only a relative rate and the baseline hazard is left unspecified. With $S_1(t) = S_0(t)^{\\text{HR}}$, the same ratio means pure delay if $S_0(t) \\to 0$ and a larger event-free fraction if $S_0(t)$ levels off above $0$. Telling them apart needs the absolute survival curves with long follow-up, or extra assumptions such as a cure model.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "kaplan-meier-estimator--apply-logrank-z": {
+   "stem": "A log-rank test compares treated and control patients at three event times: (i) $10$ at risk, $5$ of them treated, and the death is treated; (ii) $8$ at risk, $4$ treated, and the death is control; (iii) $6$ at risk, $2$ treated, and the death is treated. With $r_k$ at risk, $r_{k1}$ of them treated, and $x_k = 1$ if the death is treated ($0$ if not), the score is $\\sum_k (x_k - r_{k1}/r_k)$ and its null variance is $\\sum_k (r_{k1}/r_k)(1 - r_{k1}/r_k)$. Compute the score divided by the square root of the variance. Give $2$ decimal places."
+  },
+  "kaplan-meier-estimator--apply-discrete-mean": {
+   "stem": "A discrete time $T$ has masses $0.1, 0.05, 0.15, 0.2, 0.3, 0.2$ at $t = 1, \\dots, 6$. Compute $\\mathbb{E}(T) = \\sum_{t \\ge 1}\\Pr(T \\ge t)$."
+  },
+  "partitioned-regression--x4r-se": {
+   "stem": "In a regression on $X_1$ and one further predictor $\\mathbf{x}_2$, let $M_1 = I - X_1(X_1^\\top X_1)^{-1}X_1^\\top$. With $\\mathbf{x}_2^\\top M_1\\mathbf{x}_2 = 25$ and error standard deviation $\\sigma = 2$, compute $\\mathrm{SE}(\\hat\\beta_2)$."
+  },
+  "partitioned-regression--x4r-fwl-state": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "In $y = X_1\\beta_1 + X_2\\beta_2 + \\varepsilon$, $\\hat\\beta_2$ equals the coefficient from regressing $M_1y$ on $M_1X_2$, where $M_1 = I - X_1(X_1^\\top X_1)^{-1}X_1^\\top$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "The residuals are also identical; the theorem explains “controlling for” $X_1$ and underlies fixed-effects (within) estimators.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "less-than-full-rank-models--x4r-sumzero-a1": {
+   "stem": "A one-way model $y_{ij} = \\mu + \\alpha_i + \\varepsilon_{ij}$ has three equal-sized groups with means $5$, $7$ and $9$. Under the constraint $\\alpha_1 + \\alpha_2 + \\alpha_3 = 0$, what is the estimated effect $\\hat\\alpha_1$?"
+  },
+  "less-than-full-rank-models--x4r-null": {
+   "stem": "A one-way layout with $3$ non-empty groups is coded with an intercept column and one dummy column for each of the $3$ groups. What is the dimension of the null space of this design matrix $X$?"
+  },
+  "estimable-functions--x-explain-empty-cells": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "cell",
+      "description": "The cell mean $\\mu + \\alpha_i + \\beta_j + \\gamma_{ij}$ of an empty cell is not estimable, because no observation has that expectation.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "Functions that involve the empty cell’s mean, such as a marginal mean averaging over it or an interaction contrast using it, are not estimable either, while functions of the observed cell means remain estimable.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "type-three",
+      "description": "Notes that the usual Type III main-effect hypotheses may then be undefined or change meaning.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "generalized-least-squares--x4r-kruskal": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "OLS equals GLS for all $y$ exactly when $\\mathrm{col}(X)$ is invariant under $\\Sigma$ ($\\Sigma X = XB$ for some $B$).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "E.g. equicorrelated errors with an intercept in the model: OLS is then fully efficient, although the usual SEs still need the correct covariance.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "generalized-least-squares--ding-why-not-fgls": {
+   "stem": "FGLS can be more efficient than OLS under heteroskedasticity, yet practitioners often prefer OLS with robust standard errors. Give two reasons.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "reason-one",
+      "description": "Gives one valid reason with a short explanation. Examples: robust (EHW) standard errors already make OLS inference valid; the efficiency gain is often small, or negative if the variance function is badly modelled; estimating the weights adds noise and can distort inference in small samples; if the linear model is wrong, OLS keeps its best-linear-approximation meaning while the FGLS target depends on the weights.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "reason-two",
+      "description": "Gives a second valid reason that is different from the first, from the same list or equally sound.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "generalized-least-squares--x4r-aitken": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "With $\\mathrm{Var}(\\varepsilon) = \\sigma^2\\Sigma$ for a known positive definite $\\Sigma$, GLS is the best linear unbiased estimator.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "It's Gauss–Markov applied to the whitened model; OLS remains unbiased but is less efficient and its usual SEs are wrong.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "centering-and-scaling--x-transfer-correlation-form": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "corr",
+      "description": "$R_{xx}\\mathbf{b}^* = \\mathbf{r}_{xy}$, where $R_{xx}$ is the predictor correlation matrix and $\\mathbf{r}_{xy}$ the correlations with $y$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "vif",
+      "description": "The diagonal of $R_{xx}^{-1}$ gives the VIFs, and its eigenvalues diagnose collinearity.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sandwich-estimator--x-apply-classical-compare": {
+   "stem": "An intercept-only model with three observations has residuals $e = (2, -1, -1)$. The classical variance of $\\bar{y}$ is $s^2/n$ with $s^2 = \\sum e_i^2/(n - 1)$. Compute it."
+  },
+  "ols-properties--iv-dup-f-ratio": {
+   "stem": "A regression with $n = 20$ rows and $p = 2$ coefficients (including the intercept) is refitted after every row is copied once. By what factor is the reported overall $F$-statistic multiplied? Give $3$ decimal places."
+  },
+  "regularization--f40-opt-mse": {
+   "stem": "A shrinkage estimator $c\\hat{\\beta}$ has MSE$(c) = c^2 \\cdot 4 + (1 - c)^2 \\cdot 4$. What is the MSE at the optimal $c$ (compare $4$ for $c = 1$)?"
+  },
+  "lasso--ding-soft-orthonormal": {
+   "stem": "The lasso is fitted with an orthonormal design and objective $\\lVert Y - X\\mathbf{b} \\rVert^2 + \\lambda\\lVert \\mathbf{b} \\rVert_1$. The lasso coordinate is $\\text{sign}(\\hat{\\beta}_j)(|\\hat{\\beta}_j| - \\lambda/2)_{+}$. With $\\hat{\\beta}_j = 1.3$ and $\\lambda = 1$, what is it?"
+  },
+  "kaplan-meier-estimator--apply-discrete-hazard": {
+   "stem": "A survival time $T$ has a discrete distribution (masses $0.1, 0.05, 0.15, 0.2, 0.3, 0.2$ at $1, \\dots, 6$). The discrete hazard at $t = 3$ is $f(3)/S(3^{-})$, where $S(3^{-}) = \\Pr(T \\ge 3)$. Give $4$ decimal places."
+  },
+  "restricted-least-squares--x-apply-sse-increase": {
+   "stem": "Least squares is refitted under a linear constraint ($X^\\top X = I$, OLS $(0.8, 0.6)$, constraint $\\beta_1 + \\beta_2 = 1$). By how much does SSE increase? (It equals $\\|\\hat{\\boldsymbol{\\beta}}_R - \\hat{\\boldsymbol{\\beta}}\\|^2$ when $X^\\top X = I$.)"
+  },
+  "less-than-full-rank-models--x-apply-baseline": {
+   "stem": "The one-way model $y_{ij} = \\mu + \\alpha_i + \\varepsilon_{ij}$ is fitted to two groups with means $10$ and $14$, under the constraint $\\alpha_1 = 0$. What is $\\hat{\\alpha}_2$?"
+  },
+  "regress-to-the-mean--apply-raw-units": {
+   "tolerance": 0.02
+  },
+  "anova--apply-compute-f": {
+   "tolerance": 0.0073
+  },
+  "aic-bic--apply-bic-difference": {
+   "tolerance": 0.014
+  },
+  "aic-bic--apply-compute-bic": {
+   "tolerance": 0.001
+  },
+  "forward-backward-stepwise-selection--apply-path-length": {
+   "tolerance": 0.0091
+  },
+  "regularization--apply-mse-second-example": {
+   "tolerance": 0.01
+  },
+  "regularization--apply-penalty-value": {
+   "tolerance": 0.0019
+  },
+  "loess-smoothing--apply-neighbourhood-size-second": {
+   "tolerance": 0.017
+  },
+  "loess-smoothing--apply-neighbourhood-size": {
+   "tolerance": 0.006
+  },
+  "mixed-effect-models--apply-effective-n-alternate": {
+   "tolerance": 0.012
+  },
+  "mixed-effect-models--apply-effective-n": {
+   "tolerance": 0.013
+  },
+  "poisson-regression--apply-offset": {
+   "tolerance": 0.0056
   }
  },
  "difficulty": {
@@ -26573,7 +27671,1176 @@
   "lagrangian-duality--apply-2d-mu": -3.5,
   "augmented-lagrangian-method--apply-al-x2": -1.5,
   "admm--apply-u-limit": -0.5,
-  "admm--apply-u1": -2.5
+  "admm--apply-u1": -2.5,
+  "regression--x-apply-slope-product": -1.5,
+  "regression--x4r-blp-zero": -1.5,
+  "regression--x4r-predict": -4.0,
+  "regression--x-transfer-blp": 1.5,
+  "regression--x-explain-galton": -3.5,
+  "regression--x4r-resid": -3.0,
+  "regression--x-apply-multiple": -4.0,
+  "regression--apply-name-response-and-predictor": -2.5,
+  "regression--x4r-ovb": 0.5,
+  "regression--x-recall-extrapolation": -4.0,
+  "regression--transfer-galton-origin": -2.5,
+  "regression--x-apply-residual": -4.5,
+  "regression--x4r-goals": 0.0,
+  "regression--x4r-models": -4.0,
+  "regression--x-recall-mse": -3.5,
+  "regression--r1": -4.5,
+  "regression--x4r-blp": -3.5,
+  "regression--apply-classify-problems": -3.5,
+  "regression--x-transfer-ovb": 0.5,
+  "regression--x4r-cond-mean": -3.5,
+  "regress-to-the-mean--apply-standardised-prediction": -3.0,
+  "regress-to-the-mean--x4r-persist": -4.0,
+  "regress-to-the-mean--x-transfer-paradox": 1.5,
+  "regress-to-the-mean--x4r-kelley": -1.5,
+  "regress-to-the-mean--x4r-galton": -3.5,
+  "regress-to-the-mean--x4r-why": -3.5,
+  "regress-to-the-mean--recall-definition": -4.0,
+  "regress-to-the-mean--x4r-both-ways": 1.5,
+  "regress-to-the-mean--x4r-design": 0.5,
+  "regress-to-the-mean--x4r-z": -4.0,
+  "regress-to-the-mean--x-apply-reliability": -3.0,
+  "regress-to-the-mean--apply-raw-units": -3.0,
+  "regress-to-the-mean--x-recall-control": -2.5,
+  "regress-to-the-mean--x4r-bp": -0.5,
+  "regress-to-the-mean--x-apply-persistence": -4.0,
+  "regress-to-the-mean--x4r-jinx": -1.5,
+  "regress-to-the-mean--x4r-retest": -2.5,
+  "regress-to-the-mean--x-explain-noisy-selection": 0.0,
+  "regress-to-the-mean--r1": -4.0,
+  "linear-regression-terminology--x4r-depends": 0.5,
+  "linear-regression-terminology--x-recall-dummy": -4.5,
+  "linear-regression-terminology--recall-parts": -3.5,
+  "linear-regression-terminology--x4r-design": -4.5,
+  "linear-regression-terminology--x-recall-holding-constant": -4.0,
+  "linear-regression-terminology--x4r-prf": -1.0,
+  "linear-regression-terminology--x4r-linear": -0.5,
+  "linear-regression-terminology--r1": -4.0,
+  "linear-regression-terminology--x-explain-controlling": -0.5,
+  "linear-regression-terminology--r2": -4.0,
+  "linear-regression-terminology--x-apply-linear-in-params": -3.5,
+  "linear-regression-terminology--x4r-fitted": -4.5,
+  "linear-regression-terminology--x4r-params": -3.5,
+  "linear-regression-terminology--x4r-nonlinear": -3.0,
+  "linear-regression-terminology--explain-independent-variable-misnomer": -1.5,
+  "linear-regression-terminology--transfer-cross-field-vocabulary": -2.5,
+  "linear-regression-terminology--transfer-interpret-intercept": -0.5,
+  "linear-regression-terminology--apply-compute-residual": -3.5,
+  "linear-regression-terminology--x-transfer-goals": 0.0,
+  "linear-regression-terminology--x-recall-interaction": -3.5,
+  "linear-regression-terminology--x-recall-endogenous": -3.5,
+  "linear-regression-terminology--x4r-holding": -0.5,
+  "simple-linear-regression--ding-pairwise-slopes": -1.0,
+  "simple-linear-regression--t1": -0.5,
+  "simple-linear-regression--x4r-not-reciprocal": 0.5,
+  "simple-linear-regression--x-transfer-design": 1.0,
+  "simple-linear-regression--r1": -3.5,
+  "simple-linear-regression--x4r-t": -4.0,
+  "simple-linear-regression--x-apply-ci": -3.5,
+  "simple-linear-regression--x4r-se": -3.5,
+  "simple-linear-regression--recall-slope-formula": -4.5,
+  "simple-linear-regression--apply-intercept-from-summaries": -2.5,
+  "simple-linear-regression--x4r-intercept": -3.5,
+  "simple-linear-regression--x-recall-centroid": -4.5,
+  "simple-linear-regression--x4r-product": -2.5,
+  "simple-linear-regression--transfer-anscombe": 0.5,
+  "simple-linear-regression--x-apply-s2": -3.5,
+  "simple-linear-regression--recall-line-through-means": -2.5,
+  "simple-linear-regression--x-apply-predict": -4.5,
+  "simple-linear-regression--x-apply-fit": -1.5,
+  "simple-linear-regression--x4r-design": 2.0,
+  "simple-linear-regression--r2": -3.5,
+  "simple-linear-regression--x4r-mean-point": -0.5,
+  "simple-linear-regression--transfer-units": -0.5,
+  "simple-linear-regression--x-apply-se-slope": -4.0,
+  "simple-linear-regression--x4r-reverse": -3.0,
+  "ordinary-least-squares--r1": -4.5,
+  "ordinary-least-squares--ding-multiple-responses": -0.5,
+  "ordinary-least-squares--recall-objective": -4.5,
+  "ordinary-least-squares--e1": -3.0,
+  "ordinary-least-squares--x-explain-outliers": -1.0,
+  "ordinary-least-squares--recall-gauss-markov": -1.5,
+  "ordinary-least-squares--x-apply-mean-only": -4.0,
+  "ordinary-least-squares--x-apply-residual-sum": -3.5,
+  "ordinary-least-squares--x-transfer-blue-not-best": -0.5,
+  "ordinary-least-squares--apply-sse-from-fit": -2.0,
+  "ordinary-least-squares--x-apply-orthogonal-design": -2.5,
+  "ordinary-least-squares--x-apply-origin": -3.5,
+  "ordinary-least-squares--x4r-exact-rss": -2.5,
+  "ordinary-least-squares--x4r-orth": -2.5,
+  "ordinary-least-squares--x4r-rss2": -2.5,
+  "ordinary-least-squares--x4r-slope2": -2.5,
+  "ordinary-least-squares--ding-subsample-weights": -2.5,
+  "ordinary-least-squares--x4r-why-squares": 0.5,
+  "ordinary-least-squares--x-explain-projection": -0.5,
+  "ordinary-least-squares--x4r-gauss-markov": -0.5,
+  "ordinary-least-squares--x4r-outliers": 0.5,
+  "ordinary-least-squares--x4r-exact-slope": -3.0,
+  "ordinary-least-squares--x4r-sum-zero": -0.5,
+  "normal-equations--apply-solve-2x2-negative-intercept": -2.0,
+  "normal-equations--x4r-numerics": 0.5,
+  "normal-equations--x4r-diag2": -3.5,
+  "normal-equations--x4r-invertible": 1.0,
+  "normal-equations--x-explain-consistent": 2.5,
+  "normal-equations--apply-solve-2x2": -2.0,
+  "normal-equations--x-apply-singular": -2.5,
+  "normal-equations--transfer-singular-fallback": 0.5,
+  "normal-equations--recall-invertibility": -2.5,
+  "normal-equations--x4r-projection": -1.0,
+  "normal-equations--x-apply-2x2": -2.5,
+  "normal-equations--explain-residual-sum-zero": 0.0,
+  "normal-equations--explain-derive-by-gradient": -0.5,
+  "normal-equations--r1": -4.0,
+  "normal-equations--x-apply-condition": -2.5,
+  "normal-equations--r2": -4.0,
+  "normal-equations--recall-matrix-form": -4.0,
+  "normal-equations--x4r-inv11": -2.5,
+  "normal-equations--transfer-orthogonality": -0.5,
+  "normal-equations--x-recall-symmetric": -4.0,
+  "normal-equations--x-explain-gradient": 0.5,
+  "normal-equations--x4r-var": -3.5,
+  "normal-equations--x4r-solve": -2.0,
+  "geometric-interpretation-of-ols--x4r-add-col": 0.5,
+  "geometric-interpretation-of-ols--explain-normal-equations-orthogonality": -1.5,
+  "geometric-interpretation-of-ols--x4r-orth": -2.0,
+  "geometric-interpretation-of-ols--a1": -1.5,
+  "geometric-interpretation-of-ols--apply-residual-variance-from-leverage": -3.5,
+  "geometric-interpretation-of-ols--r2": -3.5,
+  "geometric-interpretation-of-ols--recall-hat-matrix": -2.0,
+  "geometric-interpretation-of-ols--x-apply-residual-project": -2.0,
+  "geometric-interpretation-of-ols--e1": -1.5,
+  "geometric-interpretation-of-ols--r1": -3.5,
+  "geometric-interpretation-of-ols--x4r-angle": -3.5,
+  "geometric-interpretation-of-ols--x4r-cos2": -2.5,
+  "geometric-interpretation-of-ols--recall-projection": -4.0,
+  "geometric-interpretation-of-ols--recall-column-space-def": -4.5,
+  "geometric-interpretation-of-ols--explain-pythagorean-decomposition": -0.5,
+  "geometric-interpretation-of-ols--apply-two-step-residual-variance": -1.5,
+  "geometric-interpretation-of-ols--x-explain-invariance": -0.5,
+  "geometric-interpretation-of-ols--x4r-pyth": -3.5,
+  "geometric-interpretation-of-ols--transfer-leverage-hides-misfit": 0.5,
+  "geometric-interpretation-of-ols--recall-residual-orthogonality": -4.0,
+  "geometric-interpretation-of-ols--x4r-invariance": -0.5,
+  "geometric-interpretation-of-ols--explain-idempotence": -1.0,
+  "geometric-interpretation-of-ols--x-explain-intercept": -1.0,
+  "geometric-interpretation-of-ols--apply-trace-h": -3.5,
+  "hat-matrix--x-apply-cook": -3.0,
+  "hat-matrix--x-recall-high-leverage": -4.0,
+  "hat-matrix--x4r-threshold": -4.0,
+  "hat-matrix--x-apply-fitted-var": -4.0,
+  "hat-matrix--x-apply-leverage-one": -2.5,
+  "hat-matrix--x4r-slr": -3.5,
+  "hat-matrix--x-apply-rule": -4.0,
+  "hat-matrix--x-apply-slr-extreme": -1.5,
+  "hat-matrix--x-apply-sum-leverage": -2.0,
+  "hat-matrix--x-apply-compute": -3.5,
+  "hat-matrix--x4r-loo": -3.5,
+  "hat-matrix--x-apply-slr-leverage": -3.5,
+  "hat-matrix--x-explain-eigen": 0.5,
+  "hat-matrix--x-apply-mean-only": -4.0,
+  "hat-matrix--x-apply-residual-var": -3.5,
+  "hat-matrix--x4r-var-e": -3.5,
+  "hat-matrix--x-apply-loocv": -3.5,
+  "hat-matrix--x-apply-residual-maker": -2.5,
+  "hat-matrix--ding-hat-invariant": -0.5,
+  "hat-matrix--x4r-resid-cov": 0.5,
+  "hat-matrix--x4r-avg": -4.0,
+  "multiple-linear-regression--x4r-sign-flip": 0.0,
+  "multiple-linear-regression--x-apply-f": -2.5,
+  "multiple-linear-regression--x-explain-overfit": 0.0,
+  "multiple-linear-regression--recall-partial-effect": -3.5,
+  "multiple-linear-regression--x4r-s2": -3.0,
+  "multiple-linear-regression--recall-normal-equations-form": -4.5,
+  "multiple-linear-regression--x4r-interpret": -2.5,
+  "multiple-linear-regression--recall-what-changes": -2.0,
+  "multiple-linear-regression--apply-interaction-with-negative-sign": -2.5,
+  "multiple-linear-regression--x4r-adjr2": -2.5,
+  "multiple-linear-regression--x-explain-sign-flip": -0.5,
+  "multiple-linear-regression--x4r-uncorr": -1.5,
+  "multiple-linear-regression--apply-effect-without-interaction": -4.0,
+  "multiple-linear-regression--x4r-predict": -4.0,
+  "multiple-linear-regression--x4r-residual-confounding": 1.5,
+  "multiple-linear-regression--transfer-standardised-coefficients": 1.0,
+  "multiple-linear-regression--recall-residual-df-formula": -4.0,
+  "multiple-linear-regression--r1": -3.5,
+  "multiple-linear-regression--apply-interaction-marginal-effect": -2.5,
+  "multiple-linear-regression--apply-dummy-columns": -2.5,
+  "multiple-linear-regression--x4r-partial": -1.5,
+  "multiple-linear-regression--x-apply-omitted": -0.5,
+  "multiple-linear-regression--r2": -4.0,
+  "linear-regression-probabilistic-version--x4r-prob": -2.0,
+  "linear-regression-probabilistic-version--x4r-loglik-term": -2.5,
+  "linear-regression-probabilistic-version--apply-sigma-hat": -2.5,
+  "linear-regression-probabilistic-version--t1": 0.0,
+  "linear-regression-probabilistic-version--x-apply-loglik": -2.5,
+  "linear-regression-probabilistic-version--x-explain-mle-bias": -0.5,
+  "linear-regression-probabilistic-version--x-transfer-random-x": 1.0,
+  "linear-regression-probabilistic-version--explain-exact-vs-asymptotic-normality": 0.5,
+  "linear-regression-probabilistic-version--x4r-adds": -0.5,
+  "linear-regression-probabilistic-version--recall-sigma-squared-meaning": -3.5,
+  "linear-regression-probabilistic-version--r1": -4.5,
+  "linear-regression-probabilistic-version--apply-easy-sigma-hat": -2.5,
+  "linear-regression-probabilistic-version--x-explain-distributions": -1.5,
+  "linear-regression-probabilistic-version--apply-from-mle-back-to-unbiased": -1.5,
+  "linear-regression-probabilistic-version--a1": -1.5,
+  "linear-regression-probabilistic-version--r2": -4.0,
+  "linear-regression-probabilistic-version--x4r-laplace": 1.5,
+  "linear-regression-probabilistic-version--x4r-mle-s2": -4.0,
+  "linear-regression-probabilistic-version--x4r-conditional": 1.5,
+  "linear-regression-probabilistic-version--recall-model": -4.0,
+  "linear-regression-probabilistic-version--recall-mle-in-words": -4.0,
+  "linear-regression-probabilistic-version--apply-mle-vs-unbiased": -3.5,
+  "linear-regression-probabilistic-version--x4r-maxll": -2.5,
+  "linear-regression-probabilistic-version--x-apply-mle-sigma": -4.0,
+  "linear-regression-probabilistic-version--x4r-mle-ols": -0.5,
+  "ols-assumptions--recall-exogeneity-name": -4.5,
+  "ols-assumptions--x4r-exog": -3.5,
+  "ols-assumptions--t1": 0.5,
+  "ols-assumptions--x4r-hetero": 1.0,
+  "ols-assumptions--transfer-diagnose-from-description": 0.5,
+  "ols-assumptions--recall-normality-role": -3.0,
+  "ols-assumptions--x4r-unbiased": -3.0,
+  "ols-assumptions--x4r-ovb": -3.5,
+  "ols-assumptions--x4r-endog": -0.5,
+  "ols-assumptions--x-explain-violations": -1.5,
+  "ols-assumptions--apply-unbiasedness-vs-efficiency": -1.5,
+  "ols-assumptions--apply-measurement-error-attenuation": -2.5,
+  "ols-assumptions--x4r-which": -0.5,
+  "ols-assumptions--transfer-robust-se-does-not-fix-endogeneity": 0.5,
+  "ols-assumptions--x-apply-funnel": -4.0,
+  "ols-assumptions--transfer-rank-the-violations": 0.5,
+  "ols-assumptions--recall-unbiasedness-assumption": -4.0,
+  "ols-assumptions--r1": -3.5,
+  "ols-assumptions--x4r-simultaneity": -3.5,
+  "ols-assumptions--e1": -2.5,
+  "ols-assumptions--apply-omitted-variable-bias-sign": -2.5,
+  "ols-assumptions--x4r-check": 1.5,
+  "ols-assumptions--recall-list": -2.5,
+  "ols-assumptions--explain-residual-plots": -0.5,
+  "homoskedasticity--apply-variance-ratio": -2.5,
+  "homoskedasticity--x4r-plots": -1.5,
+  "homoskedasticity--x4r-def": -4.5,
+  "homoskedasticity--transfer-wls-restores-homoskedasticity": -0.5,
+  "homoskedasticity--apply-read-funnel": -2.5,
+  "homoskedasticity--x4r-sqrt": -2.5,
+  "homoskedasticity--explain-weighted-least-squares-mechanism": -2.5,
+  "homoskedasticity--t1": -1.5,
+  "homoskedasticity--r2": -4.0,
+  "homoskedasticity--a1": -3.5,
+  "homoskedasticity--r1": -4.5,
+  "homoskedasticity--x-explain-wls": -1.5,
+  "homoskedasticity--x4r-robust-vs-wls": 0.5,
+  "homoskedasticity--apply-time-varying-violation": -2.5,
+  "homoskedasticity--x4r-var": -4.0,
+  "homoskedasticity--recall-symbolic-statement": -4.5,
+  "homoskedasticity--x-apply-poisson-var": -3.5,
+  "homoskedasticity--x4r-ratio": -4.0,
+  "homoskedasticity--x4r-consequences": -1.5,
+  "homoskedasticity--e1": -1.5,
+  "homoskedasticity--x4r-vst": 0.5,
+  "homoskedasticity--x-transfer-sandwich": -0.5,
+  "homoskedasticity--apply-group-mean-variance": -2.5,
+  "homoskedasticity--recall-definition": -4.5,
+  "homoskedasticity--x4r-log": -2.0,
+  "homoskedasticity--recall-examples": -2.5,
+  "weighted-least-squares--apply-group-average-weight": -4.0,
+  "weighted-least-squares--x-explain-fgls": 0.5,
+  "weighted-least-squares--recall-objective": -4.0,
+  "weighted-least-squares--x4r-ols-transformed": 0.0,
+  "weighted-least-squares--recall-when-it-applies": -2.5,
+  "weighted-least-squares--r1": -4.0,
+  "weighted-least-squares--transfer-vs-robust-se": 0.5,
+  "weighted-least-squares--x4r-transform": -4.0,
+  "weighted-least-squares--x4r-fwls": -2.5,
+  "weighted-least-squares--x-apply-zero-weight": -3.5,
+  "weighted-least-squares--apply-se-ratio": -3.5,
+  "weighted-least-squares--x-apply-ratio": -3.0,
+  "weighted-least-squares--x-apply-efficiency": -2.5,
+  "weighted-least-squares--x4r-wvar": -2.5,
+  "weighted-least-squares--x4r-ols-var": -2.5,
+  "weighted-least-squares--explain-precise-witnesses": -0.5,
+  "weighted-least-squares--x4r-wmean": -3.5,
+  "weighted-least-squares--x4r-misspec": 0.5,
+  "weighted-least-squares--x-apply-slope": -3.0,
+  "weighted-least-squares--x4r-irls": 2.0,
+  "weighted-least-squares--x4r-mean-weight": -3.5,
+  "sandwich-estimator--x4r-classical": -4.0,
+  "sandwich-estimator--x-apply-t": -4.0,
+  "sandwich-estimator--x4r-clusters": 0.5,
+  "sandwich-estimator--x4r-scalar": -3.5,
+  "sandwich-estimator--x-apply-intercept-hc0": -3.5,
+  "sandwich-estimator--x4r-misspec": 1.5,
+  "sandwich-estimator--recall-structure": -2.5,
+  "sandwich-estimator--x-apply-classical-compare": -2.5,
+  "sandwich-estimator--transfer-beta-unchanged": -1.5,
+  "sandwich-estimator--x-explain-consistency": 2.5,
+  "sandwich-estimator--x-apply-hc3-weight": -3.5,
+  "sandwich-estimator--explain-consistency-not-efficiency": -2.5,
+  "sandwich-estimator--ding-hc2-unbiased": -2.5,
+  "sandwich-estimator--x4r-hc1": -4.0,
+  "sandwich-estimator--x-recall-hc3": -3.5,
+  "sandwich-estimator--x-recall-hac": -3.5,
+  "sandwich-estimator--x-apply-var-ratio": -3.5,
+  "sandwich-estimator--x-apply-cluster-count": -4.0,
+  "sandwich-estimator--x-apply-ci": -4.0,
+  "sandwich-estimator--x-apply-newey": -3.5,
+  "sandwich-estimator--x-apply-when": -3.5,
+  "sandwich-estimator--x-apply-gee": -2.5,
+  "generalized-estimating-equations--ding-cluster-se-binary": -1.0,
+  "generalized-estimating-equations--x-explain-few-clusters": 0.5,
+  "generalized-estimating-equations--x-recall-missing": -2.5,
+  "generalized-estimating-equations--x-apply-cs-count": -4.0,
+  "generalized-estimating-equations--ding-dynamics-assumption": -1.5,
+  "generalized-estimating-equations--x-explain-efficiency": -2.5,
+  "generalized-estimating-equations--f40-meat": -2.5,
+  "generalized-estimating-equations--x-recall-se": -4.0,
+  "gee--recall-working-correlation": -3.5,
+  "generalized-estimating-equations--x-apply-independence": -4.5,
+  "generalized-estimating-equations--x-recall-authors": -4.5,
+  "generalized-estimating-equations--f40-indep": 0.0,
+  "generalized-estimating-equations--x-apply-question": -2.5,
+  "generalized-estimating-equations--x-apply-var-mean": -3.0,
+  "generalized-estimating-equations--f40-correct": -1.5,
+  "generalized-estimating-equations--x-apply-rho-est": -2.5,
+  "generalized-estimating-equations--f40-df": -4.0,
+  "generalized-estimating-equations--x-apply-clusters": -3.5,
+  "generalized-estimating-equations--f40-ess": -3.0,
+  "generalized-estimating-equations--f40-deff": -3.5,
+  "gee--explain-consistency-under-misspecification": -3.0,
+  "generalized-estimating-equations--x-apply-qic": -4.5,
+  "generalized-estimating-equations--x-apply-ar1-2": -3.5,
+  "generalized-estimating-equations--x-transfer-not-likelihood": 0.5,
+  "generalized-estimating-equations--x-transfer-ipw": 1.5,
+  "ols-properties--x4r-n": -3.0,
+  "ols-properties--ding-optimal-design": -1.0,
+  "ols-properties--ding-blue-var-ratio": -2.0,
+  "ols-properties--x4r-asymp": 2.5,
+  "ols-properties--iv-dup-true-se": 0.5,
+  "ols-properties--iv-dup-t-ratio": 1.0,
+  "ols-properties--x-apply-scaling": -3.5,
+  "ols-properties--x-apply-mse-scale": -3.0,
+  "ols-properties--apply-design-improvement": -2.5,
+  "ols-properties--x4r-indep": 1.5,
+  "ols-properties--x4r-cov": -1.5,
+  "ols-properties--x-apply-covariance": -2.0,
+  "ols-properties--e1": -1.5,
+  "ols-properties--x4r-se": -3.0,
+  "ols-properties--x4r-consistent": 1.5,
+  "ols-properties--recall-properties": -2.5,
+  "ols-properties--x4r-shrink": -2.0,
+  "ols-properties--ding-gm-counterexample": -0.5,
+  "ols-properties--t1": 0.5,
+  "ols-properties--x-recall-residuals-uncorr": -3.0,
+  "ols-properties--iv-dup-f-ratio": 1.0,
+  "ols-properties--recall-variance-drivers": -3.5,
+  "ols-properties--a1": -1.5,
+  "ols-properties--iv-sigma-hat-bias": -1.5,
+  "ols-properties--x4r-ers": -3.5,
+  "ols-properties--x4r-mean": -4.5,
+  "ols-properties--x-apply-intercept-var": -2.5,
+  "ols-properties--iv-t-pivot": 2.0,
+  "ssr-sse-sst--apply-find-ssr": -4.0,
+  "ssr-sse-sst--transfer-sst-invariance": 0.5,
+  "ssr-sse-sst--x4r-esse": -3.0,
+  "ssr-sse-sst--recall-definitions": -4.0,
+  "ssr-sse-sst--recall-exactness": -3.5,
+  "ssr-sse-sst--x-apply-df-reg": -4.0,
+  "ssr-sse-sst--t1": 0.5,
+  "ssr-sse-sst--x4r-decomp": 0.5,
+  "ssr-sse-sst--x4r-essr": -2.5,
+  "ssr-sse-sst--x-apply-slr-ssr": -2.5,
+  "ssr-sse-sst--x4r-f": -2.5,
+  "ssr-sse-sst--x-transfer-sequential": 1.5,
+  "ssr-sse-sst--x-apply-expected-sse": -2.5,
+  "ssr-sse-sst--x-apply-ms": -4.0,
+  "ssr-sse-sst--x4r-no-int": 0.5,
+  "ssr-sse-sst--x-apply-full": -0.5,
+  "ssr-sse-sst--r1": -3.5,
+  "ssr-sse-sst--x4r-mse": -3.0,
+  "ssr-sse-sst--x4r-sequential": 1.5,
+  "ssr-sse-sst--apply-mse-from-table": -2.5,
+  "r-squared--recall-what-it-does-not-say": -2.5,
+  "r-squared--x4r-oos": -3.0,
+  "r-squared--x4r-r": -4.0,
+  "r-squared--e1": -0.5,
+  "r-squared--transfer-training-vs-test": 0.5,
+  "r-squared--x-apply-null-expect": -3.5,
+  "r-squared--ding-partial-R2": -3.5,
+  "r-squared--x4r-noise": -4.0,
+  "r-squared--t1": -0.5,
+  "r-squared--x-transfer-oos": 1.5,
+  "r-squared--x-apply-signal": -1.5,
+  "r-squared--x4r-range": 1.0,
+  "r-squared--x-apply-sd": -3.5,
+  "r-squared--x4r-adj": -2.5,
+  "r-squared--apply-from-correlation": -4.0,
+  "r-squared--r1": -4.5,
+  "r-squared--x-apply-range-restrict": -2.0,
+  "r-squared--x4r-corr": 2.5,
+  "r-squared--x4r-fromF": -2.5,
+  "r-squared--x-apply-f-from-r2": -3.0,
+  "r-squared--x4r-transform": 0.5,
+  "r-squared--apply-adjusted": -2.0,
+  "r-squared--recall-definition": -4.5,
+  "r-squared--x4r-basic": -4.0,
+  "r-squared--x-transfer-beta": 0.5,
+  "r-squared--transfer-sign-loss": -1.0,
+  "r-squared--ding-partial-R2-identity": -1.5,
+  "r-squared--x4r-misleading": 0.5,
+  "r-squared--x-recall-adding": -4.0,
+  "r-squared--ding-null-r2-mean": -3.5,
+  "anova--x4r-emsb": -3.5,
+  "anova--x4r-robust": 0.5,
+  "anova--x-apply-noncentral": -4.0,
+  "anova--transfer-multiple-comparisons": 0.5,
+  "anova--x-apply-pvalue": -3.5,
+  "anova--apply-f-from-t": -2.5,
+  "anova--x4r-regression": 1.5,
+  "anova--r1": -2.5,
+  "anova--apply-compute-f": -2.0,
+  "anova--x-apply-f-from-r2": -2.0,
+  "anova--recall-mean-squares": -1.5,
+  "anova--x4r-why": -0.5,
+  "anova--x-explain-table": -2.5,
+  "anova--x4r-msb": -3.5,
+  "anova--x-apply-r2-from-table": -3.5,
+  "anova--x-recall-dist": -3.5,
+  "anova--x4r-ncp": -2.5,
+  "anova--x4r-F": -3.5,
+  "anova--r2": -4.0,
+  "anova--x4r-emsb-alt": -2.5,
+  "anova--recall-hypotheses": -3.5,
+  "effect-of-adding-another-variable--t1": 0.5,
+  "effect-of-adding-another-variable--recall-adjusted-r2": -4.0,
+  "effect-of-adding-another-variable--x4r-dr2": -3.5,
+  "effect-of-adding-another-variable--x4r-adj": 0.5,
+  "effect-of-adding-another-variable--x-apply-se": -3.5,
+  "effect-of-adding-another-variable--x-apply-threshold": -3.0,
+  "effect-of-adding-another-variable--x4r-tradeoff": 1.0,
+  "effect-of-adding-another-variable--x4r-t1": -3.0,
+  "effect-of-adding-another-variable--transfer-collinearity-signature": 0.5,
+  "effect-of-adding-another-variable--x-apply-partial-r2": -3.5,
+  "effect-of-adding-another-variable--x-transfer-significance-flip": 0.5,
+  "effect-of-adding-another-variable--x-apply-adjr2-change": -1.5,
+  "effect-of-adding-another-variable--x4r-change": 0.5,
+  "effect-of-adding-another-variable--recall-consequences": -2.0,
+  "effect-of-adding-another-variable--e1": -2.5,
+  "effect-of-adding-another-variable--x4r-partialF": -2.5,
+  "effect-of-adding-another-variable--x-recall-increment": -3.5,
+  "effect-of-adding-another-variable--apply-adjusted-r2-falls": -1.5,
+  "effect-of-adding-another-variable--iv-add-residuals": 0.5,
+  "effect-of-adding-another-variable--r2": -3.5,
+  "effect-of-adding-another-variable--x-transfer-collider": 1.5,
+  "effect-of-adding-another-variable--x4r-fwl": 0.5,
+  "effect-of-adding-another-variable--iv-t-to-partial-r2": -3.5,
+  "effect-of-adding-another-variable--apply-partial-f": -1.5,
+  "effect-of-adding-another-variable--x-apply-orthogonal": -1.5,
+  "effect-of-adding-another-variable--x-apply-t": -3.5,
+  "effect-of-adding-another-variable--iv-drop-orthogonal-factor": 2.5,
+  "effect-of-adding-another-variable--iv-drop-orthogonal-direction": 1.0,
+  "effect-of-adding-another-variable--x-apply-sse-orth": -0.5,
+  "effect-of-adding-another-variable--x4r-inflate": -3.0,
+  "vif--x4r-ratio": 2.5,
+  "vif--x4r-not-problem": 0.0,
+  "vif--recall-definition": -4.0,
+  "vif--explain-why-inflation": -1.0,
+  "vif--x-apply-three": -0.5,
+  "vif--a1": -4.0,
+  "vif--apply-se-multiplier": -3.5,
+  "vif--x-apply-var-coef": -3.0,
+  "vif--x-apply-sample-size": -2.5,
+  "vif--x-explain-interaction": 0.5,
+  "vif--recall-minimum-value": -4.0,
+  "vif--x-explain-remedies": -2.0,
+  "vif--x4r-basic": -4.0,
+  "vif--explain-structural-collinearity": -0.5,
+  "vif--x4r-multi": 0.5,
+  "vif--r1": -4.0,
+  "vif--x4r-pair": -3.0,
+  "vif--x-recall-bias": -3.5,
+  "vif--e1": -1.5,
+  "vif--apply-compute": -4.0,
+  "vif--transfer-vif-vs-correlation-matrix": 0.0,
+  "vif--x4r-orth": -4.0,
+  "vif--x-apply-inverse-corr": -2.5,
+  "vif--x-recall-threshold": -4.5,
+  "vif--x4r-def": -3.0,
+  "vif--t1": -0.5,
+  "vif--x4r-r2": -2.5,
+  "outliers-leverage-influence--recall-three-terms": -3.5,
+  "outliers-leverage-influence--apply-cooks-distance": -2.0,
+  "outliers-leverage-influence--x-apply-plot": -4.0,
+  "outliers-leverage-influence--iv-zero-residual-delete": 0.5,
+  "outliers-leverage-influence--x-apply-dfbeta": -3.5,
+  "outliers-leverage-influence--x-apply-cutoff": -4.0,
+  "outliers-leverage-influence--f40-robust-dist": 1.5,
+  "outliers-leverage-influence--x-apply-dffits-cut": -3.5,
+  "outliers-leverage-influence--f40-range": -3.5,
+  "outliers-leverage-influence--x-apply-avg-lev": -4.0,
+  "outliers-leverage-influence--transfer-deletion-not-automatic": 0.5,
+  "outliers-leverage-influence--iv-k-copies-residual": -2.5,
+  "outliers-leverage-influence--x-apply-slope-change": -2.5,
+  "outliers-leverage-influence--x-explain-masking": -0.5,
+  "outliers-leverage-influence--transfer-classify-four-points": 0.0,
+  "outliers-leverage-influence--iv-point-at-mean": 0.0,
+  "outliers-leverage-influence--recall-leverage-properties": -2.0,
+  "outliers-leverage-influence--x-apply-cook": -3.0,
+  "outliers-leverage-influence--f40-pull": -2.5,
+  "outliers-leverage-influence--r1": -3.0,
+  "outliers-leverage-influence--iv-external-t-df": -2.5,
+  "outliers-leverage-influence--x-recall-cooks": -3.5,
+  "outliers-leverage-influence--iv-studentized-bound": -1.5,
+  "outliers-leverage-influence--x-explain-action": -2.0,
+  "outliers-leverage-influence--x-transfer-multivariate": 0.5,
+  "outliers-leverage-influence--apply-average-leverage": -3.0,
+  "outliers-leverage-influence--f40-mahal": -3.0,
+  "outliers-leverage-influence--explain-cooks-distance-as-counterfactual": -0.5,
+  "outliers-leverage-influence--x-apply-lev-slr": -3.0,
+  "outliers-leverage-influence--ding-leverage-one": 0.5,
+  "aic-bic--explain-why-not-raw-likelihood": -1.5,
+  "aic-bic--x-transfer-derivation": 2.5,
+  "aic-bic--x-apply-weights": -1.5,
+  "aic-bic--f40-loo": 1.5,
+  "aic-bic--transfer-which-criterion": 0.5,
+  "aic-bic--x-apply-aicc": -2.5,
+  "aic-bic--apply-bic-difference": -2.0,
+  "aic-bic--apply-compute-bic": -3.0,
+  "aic-bic--recall-formulas": -4.0,
+  "aic-bic--f40-delta2": -4.0,
+  "aic-bic--f40-gauss": -2.0,
+  "aic-bic--explain-equal-k-comparison": -1.5,
+  "aic-bic--apply-compute-aic": -3.5,
+  "aic-bic--f40-kl": -2.5,
+  "aic-bic--recall-bic-penalty-growth": -4.0,
+  "aic-bic--apply-compare-two-models": -3.5,
+  "aic-bic--transfer-different-software-constants": 1.0,
+  "aic-bic--recall-penalty-comparison": -3.5,
+  "aic-bic--transfer-selection-uncertainty": 1.0,
+  "aic-bic--f40-bic": -3.0,
+  "aic-bic--x-transfer-consistency": 0.5,
+  "forward-backward-stepwise-selection--x-transfer-freedman": 0.5,
+  "forward-backward-stepwise-selection--apply-path-length": -3.5,
+  "forward-backward-stepwise-selection--x-apply-best-subset-count": -3.5,
+  "forward-backward-stepwise-selection--f40-partial-f": -3.0,
+  "forward-backward-stepwise-selection--f40-noise": -3.5,
+  "forward-backward-stepwise-selection--transfer-p-greater-than-n": 0.5,
+  "forward-backward-stepwise-selection--f40-stop": -4.0,
+  "forward-backward-stepwise-selection--recall-runs-when-p-greater-than-n": -3.5,
+  "forward-backward-stepwise-selection--f40-inflate": 0.5,
+  "forward-backward-stepwise-selection--f40-order": -3.5,
+  "forward-backward-stepwise-selection--f40-lars": -1.5,
+  "forward-backward-stepwise-selection--f40-stagewise": -4.0,
+  "forward-backward-stepwise-selection--recall-procedures": -4.0,
+  "forward-backward-stepwise-selection--x-transfer-inference": 0.5,
+  "forward-backward-stepwise-selection--r1": -3.0,
+  "forward-backward-stepwise-selection--f40-bootstrap": 0.5,
+  "forward-backward-stepwise-selection--x-recall-greedy": -4.0,
+  "forward-backward-stepwise-selection--recall-limitations": -2.0,
+  "forward-backward-stepwise-selection--apply-model-count": -3.0,
+  "forward-backward-stepwise-selection--recall-how-a-variable-is-chosen": -3.5,
+  "forward-backward-stepwise-selection--apply-false-positives": -3.5,
+  "forward-backward-stepwise-selection--explain-backward-needs-n-greater-than-p": -2.5,
+  "forward-backward-stepwise-selection--r2": -3.5,
+  "regularization--apply-mse-second-example": -3.5,
+  "regularization--apply-penalty-value": -4.0,
+  "regularization--e1": -2.5,
+  "regularization--r2": -3.5,
+  "regularization--f40-df-num": -2.5,
+  "regularization--apply-mse-comparison": -3.5,
+  "regularization--f40-train": -2.5,
+  "regularization--x-apply-bias-variance": -1.5,
+  "regularization--x-transfer-bayes": 1.0,
+  "regularization--f40-opt-c": -3.5,
+  "regularization--f40-opt-mse": -2.5,
+  "regularization--f40-group": -2.5,
+  "regularization--apply-lambda-extremes": -3.5,
+  "regularization--a1": -0.5,
+  "regularization--x-recall-lambda-zero": -4.5,
+  "regularization--recall-when-useful": -3.0,
+  "regularization--f40-df": -2.5,
+  "lasso--f40-cd": -3.5,
+  "lasso--transfer-scale-dependence-without-standardising": 0.5,
+  "lasso--f40-adaptive": -4.0,
+  "lasso--x-apply-lambda-max": -3.5,
+  "lasso--ding-ridge-orthonormal": -4.0,
+  "lasso--r1": -4.5,
+  "lasso--f40-relaxed": -2.5,
+  "lasso--recall-distinctive-property": -4.5,
+  "lasso--apply-soft-threshold-to-zero": -2.5,
+  "lasso--apply-soft-threshold": -3.5,
+  "lasso--recall-nondifferentiable-at-zero": -3.5,
+  "lasso--ding-hard-orthonormal": -2.5,
+  "lasso--recall-alpha-in-elastic-net": -3.5,
+  "lasso--f40-oracle": 1.0,
+  "lasso--f40-penalty": -4.0,
+  "lasso--ding-soft-orthonormal": -3.5,
+  "lasso--t1": -1.5,
+  "lasso--transfer-stability-vs-accuracy": 0.5,
+  "ridge-regression--f40-bias": -2.5,
+  "ridge-regression--explain-smooth-bias-path": 0.5,
+  "ridge-regression--recall-vs-lasso": -2.5,
+  "ridge-regression--x-apply-shrink-factor": -4.0,
+  "ridge-regression--f40-lambda": -3.5,
+  "ridge-regression--f40-generalised": 1.5,
+  "ridge-regression--recall-exists-for-every-lambda": -3.5,
+  "ridge-regression--apply-shrinkage-factor": -3.5,
+  "ridge-regression--ding-ridge-df": -2.0,
+  "ridge-regression--f40-df": -2.5,
+  "ridge-regression--apply-determinant-well-conditioned": -3.0,
+  "ridge-regression--apply-eigenvalue-shift": -3.0,
+  "ridge-regression--x-apply-mse": -0.5,
+  "ridge-regression--x-recall-collinear": -4.5,
+  "ridge-regression--transfer-when-preferred": 0.5,
+  "ridge-regression--recall-penalty": -4.0,
+  "ridge-regression--recall-what-lambda-i-is-added-to": -3.5,
+  "ridge-regression--e1": -1.0,
+  "ridge-regression--f40-augment": -1.5,
+  "ridge-regression--apply-shrinkage-factor-second": -3.5,
+  "ridge-regression--ding-dual-form": -1.0,
+  "ridge-regression--f40-bayes": -2.5,
+  "elastic-net--r2": -3.5,
+  "elastic-net--f40-augment": -1.5,
+  "elastic-net--explain-rounded-corners-geometry": 0.5,
+  "elastic-net--transfer-penalty-shapes": 0.5,
+  "elastic-net--x-transfer-p-gt-n": 1.5,
+  "elastic-net--recall-design-goal": -4.0,
+  "elastic-net--recall-penalty": -4.0,
+  "elastic-net--f40-rows": -1.5,
+  "elastic-net--apply-penalty-value-second": -3.5,
+  "elastic-net--apply-penalty-value": -3.5,
+  "elastic-net--recall-alpha-zero-is-ridge": -4.5,
+  "elastic-net--f40-zero": -2.5,
+  "elastic-net--x-apply-orth": -3.5,
+  "elastic-net--f40-genomics": 0.5,
+  "elastic-net--transfer-fixed-alpha-search-cost": -0.5,
+  "elastic-net--f40-more-n": -2.5,
+  "elastic-net--explain-tuning-cost": -0.5,
+  "elastic-net--apply-splitting-is-cheaper": -3.0,
+  "elastic-net--recall-inherited-properties": -3.5,
+  "elastic-net--x-transfer-double-shrink": 0.5,
+  "elastic-net--x-apply-alpha-ridge": -4.5,
+  "elastic-net--f40-rescale": -4.0,
+  "elastic-net--transfer-selection-ceiling": 0.5,
+  "adaptive-lasso--apply-postselection": -2.5,
+  "adaptive-lasso--apply-pilot-high-dim": -3.5,
+  "adaptive-lasso--transfer-interpretation": 1.0,
+  "adaptive-lasso--apply-group": -2.5,
+  "adaptive-lasso--apply-lambda-zero-noise": -1.5,
+  "adaptive-lasso--apply-weight-explosion": -3.5,
+  "adaptive-lasso--apply-gamma-two": -2.0,
+  "adaptive-lasso--apply-lasso-pilot-first": -2.0,
+  "adaptive-lasso--apply-lambda-rate": -0.5,
+  "adaptive-lasso--transfer-signature": 1.0,
+  "adaptive-lasso--apply-gamma-two-threshold": -1.5,
+  "adaptive-lasso--apply-tuning": -3.5,
+  "adaptive-lasso--apply-count-selected": -1.0,
+  "adaptive-lasso--apply-back-transform": -3.0,
+  "adaptive-lasso--apply-compare-first": -2.5,
+  "adaptive-lasso--explain-scad": 1.0,
+  "adaptive-lasso--apply-bad-pilot": -2.5,
+  "adaptive-lasso--apply-survival-threshold": -3.5,
+  "adaptive-lasso--apply-irrepresentable": -3.0,
+  "adaptive-lasso--apply-lasso-pilot-third": -2.5,
+  "adaptive-lasso--apply-garrote": -1.5,
+  "polynomial-regression--x4r-hierarchy": 0.5,
+  "polynomial-regression--x4r-extrapolate": -1.0,
+  "polynomial-regression--x-explain-extrapolation": 0.0,
+  "polynomial-regression--apply-vertex": -3.0,
+  "polynomial-regression--x-apply-marginal": -2.5,
+  "polynomial-regression--x-apply-second-derivative": -2.5,
+  "polynomial-regression--transfer-discover-then-quantify": -0.5,
+  "polynomial-regression--x-apply-shape": -4.0,
+  "polynomial-regression--x-apply-df": -3.5,
+  "polynomial-regression--transfer-extrapolation-danger": 0.0,
+  "polynomial-regression--apply-fitted-value-at-vertex": -3.0,
+  "polynomial-regression--recall-still-linear": -3.5,
+  "polynomial-regression--x4r-interp": -3.5,
+  "polynomial-regression--x4r-centred-corr": -1.5,
+  "polynomial-regression--explain-collinearity-by-construction": -0.5,
+  "polynomial-regression--x-apply-test": -2.0,
+  "polynomial-regression--x-apply-fit": -2.0,
+  "polynomial-regression--recall-degree-selection": -1.5,
+  "polynomial-regression--x4r-terms": -2.5,
+  "polynomial-regression--x-recall-hierarchy": -4.0,
+  "polynomial-regression--x4r-alternatives": 0.5,
+  "polynomial-regression--x4r-runge": -0.5,
+  "quantile-regression--f40-interval": -3.5,
+  "quantile-regression--x-recall-robust": -3.5,
+  "quantile-regression--x-apply-fraction": -3.5,
+  "quantile-regression--apply-pinball-value": -3.5,
+  "quantile-regression--apply-classify-loss": -1.5,
+  "quantile-regression--r1": -3.5,
+  "quantile-regression--transfer-hidden-heterogeneity": 0.0,
+  "quantile-regression--explain-loss-choice-determines-target": -1.0,
+  "quantile-regression--recall-pinball-loss": -3.5,
+  "quantile-regression--x-apply-interp": -2.5,
+  "quantile-regression--f40-rearrange": -2.5,
+  "quantile-regression--x-explain-equivariance": 0.5,
+  "quantile-regression--f40-equivariance": -2.5,
+  "quantile-regression--recall-what-each-tau-targets": -2.5,
+  "quantile-regression--transfer-robust-in-y-not-x": 0.5,
+  "quantile-regression--x-apply-crossing": -2.5,
+  "quantile-regression--a1": -3.5,
+  "quantile-regression--x-apply-total-loss": -2.5,
+  "loess-smoothing--x4r-span-tradeoff": -0.5,
+  "loess-smoothing--x4r-bisquare": -3.5,
+  "loess-smoothing--x-transfer-robust": -0.5,
+  "loess-smoothing--x4r-curse": 0.5,
+  "loess-smoothing--t1": -1.5,
+  "loess-smoothing--ding-local-linear-wls": -2.5,
+  "loess-smoothing--recall-nonparametric-meaning": -3.5,
+  "loess-smoothing--x-transfer-curse": 0.5,
+  "loess-smoothing--recall-default-local-degree": -4.5,
+  "loess-smoothing--x4r-tricube1": -4.0,
+  "loess-smoothing--recall-procedure": -3.5,
+  "loess-smoothing--x-apply-edf": -4.0,
+  "loess-smoothing--explain-span-tradeoff": -0.5,
+  "loess-smoothing--x-apply-tricube": -4.5,
+  "loess-smoothing--e1": -1.5,
+  "loess-smoothing--r1": -3.5,
+  "loess-smoothing--r2": -3.5,
+  "loess-smoothing--transfer-visualisation-not-inference": 0.5,
+  "loess-smoothing--apply-neighbourhood-size-second": -4.0,
+  "loess-smoothing--x4r-df": -3.5,
+  "loess-smoothing--apply-tricube-weight": -3.5,
+  "loess-smoothing--explain-outlier-sensitivity": 0.5,
+  "loess-smoothing--recall-span-meaning": -4.0,
+  "loess-smoothing--x4r-gcv": 1.5,
+  "loess-smoothing--x4r-boundary": -1.5,
+  "loess-smoothing--apply-tricube-weight-second": -3.5,
+  "loess-smoothing--apply-neighbourhood-size": -4.0,
+  "loess-smoothing--x4r-robust": -0.5,
+  "mixed-effect-models--explain-understated-se": -0.5,
+  "mixed-effect-models--apply-icc-alternate-values": -3.5,
+  "mixed-effect-models--f40-blup": -3.5,
+  "mixed-effect-models--transfer-cluster-sampling-link": -0.5,
+  "mixed-effect-models--transfer-random-slope": 0.0,
+  "mixed-effect-models--recall-random-intercept-meaning": -4.0,
+  "mixed-effect-models--f40-params": -1.5,
+  "mixed-effect-models--f40-random-or-fixed": -0.5,
+  "mixed-effect-models--apply-icc": -3.5,
+  "mixed-effect-models--x-transfer-reml": 1.5,
+  "mixed-effect-models--apply-effective-n-alternate": -2.5,
+  "mixed-effect-models--recall-intercept-vs-slope": -3.5,
+  "mixed-effect-models--recall-when-appropriate": -3.5,
+  "mixed-effect-models--recall-fixed-vs-random": -4.0,
+  "mixed-effect-models--f40-group-mean-var": -1.5,
+  "mixed-effect-models--f40-slope": -4.0,
+  "mixed-effect-models--x-apply-mixture": -2.5,
+  "mixed-effect-models--apply-effective-n": -2.5,
+  "mixed-effect-models--e1": -0.5,
+  "odds-and-log-odds--f40-bayes": 0.5,
+  "odds-and-log-odds--recall-odds": -4.0,
+  "odds-and-log-odds--x-apply-symmetry": -3.0,
+  "odds-and-log-odds--x-apply-logit-back": -2.5,
+  "odds-and-log-odds--x-apply-betting": -3.5,
+  "odds-and-log-odds--x-explain-nonlinear": 0.5,
+  "odds-and-log-odds--f40-tail": -2.5,
+  "odds-and-log-odds--x-apply-four": -4.0,
+  "odds-and-log-odds--x-recall-range": -4.5,
+  "odds-and-log-odds--recall-range": -4.0,
+  "odds-and-log-odds--x-apply-sigmoid": -3.5,
+  "odds-and-log-odds--apply-logit": -3.5,
+  "odds-and-log-odds--x-apply-change": -2.5,
+  "odds-and-log-odds--explain-symmetry": -2.5,
+  "odds-and-log-odds--x-apply-odds-against": -3.0,
+  "odds-and-log-odds--f40-logit2": -3.5,
+  "odds-and-log-odds--x-apply-ninety": -4.0,
+  "odds-and-log-odds--x-transfer-entropy": 1.5,
+  "odds-and-log-odds--x-apply-derivative": -4.0,
+  "odds-and-log-odds--transfer-betting": -3.5,
+  "odds-and-log-odds--x-apply-small-p": -3.5,
+  "odds-and-log-odds--x-apply-inverse": -4.5,
+  "logistic-regression--x-transfer-calibration": -1.5,
+  "logistic-regression--transfer-odds-ratio-not-risk-ratio": 0.5,
+  "logistic-regression--apply-sigmoid-negative": -3.0,
+  "logistic-regression--f40-multinomial": -1.5,
+  "logistic-regression--apply-odds-ratio-single-coefficient": -3.5,
+  "logistic-regression--f40-se": -1.5,
+  "logistic-regression--f40-casecontrol": -2.5,
+  "logistic-regression--apply-sigmoid": -3.0,
+  "logistic-regression--recall-fitting-method": -3.5,
+  "logistic-regression--ding-case-control-intercept": -1.5,
+  "logistic-regression--transfer-interaction-needed-for-nonadditivity": 0.5,
+  "logistic-regression--apply-odds-ratio": -3.0,
+  "logistic-regression--transfer-unbounded-linear-predictor": 0.0,
+  "logistic-regression--x-apply-marginal": -1.5,
+  "logistic-regression--ding-link-matters": 2.0,
+  "logistic-regression--f40-predict": -3.0,
+  "logistic-regression--recall-model": -4.0,
+  "logistic-regression--f40-score": -2.0,
+  "logistic-regression--x-apply-deviance": -3.5,
+  "logistic-regression--f40-loglik": -3.5,
+  "logistic-regression--ding-lda-implies-logit": -0.5,
+  "odds-ratio--x-apply-ci": -3.0,
+  "odds-ratio--f40-symmetry": -0.5,
+  "odds-ratio--x-apply-rr": -3.5,
+  "odds-ratio--f40-pool": -1.5,
+  "odds-ratio--x-transfer-interaction": 2.0,
+  "odds-ratio--x-apply-se": -3.0,
+  "odds-ratio--x-apply-protective": -3.5,
+  "odds-ratio--f40-double-age": -2.5,
+  "odds-ratio--x-apply-mh": -1.5,
+  "odds-ratio--explain-or-vs-rr": -2.5,
+  "odds-ratio--transfer-table": -2.5,
+  "odds-ratio--apply-ci": -3.0,
+  "odds-ratio--recall-null": -4.0,
+  "odds-ratio--x-apply-invert": -3.5,
+  "odds-ratio--x-apply-woolf": -2.5,
+  "odds-ratio--recall-exp-beta": -4.0,
+  "odds-ratio--x-recall-rare": -3.5,
+  "odds-ratio--x-apply-common": -3.0,
+  "odds-ratio--apply-exp": -4.0,
+  "probit-regression--ding-logit-probit-scale": -3.5,
+  "probit-regression--x-transfer-gibbs": 2.5,
+  "probit-regression--transfer-rescaling-shortcut-limits": 0.5,
+  "probit-regression--ding-cloglog-poisson": -3.5,
+  "probit-regression--transfer-when-similarity-breaks": 0.5,
+  "probit-regression--f40-change": -3.5,
+  "probit-regression--f40-tails": -3.5,
+  "probit-regression--recall-inverse-link-equals-linear-predictor": -4.0,
+  "probit-regression--transfer-default-choice": 0.5,
+  "probit-regression--f40-ordered": -2.5,
+  "probit-regression--f40-ordered-num": -2.0,
+  "probit-regression--x-transfer-heckman": 1.5,
+  "probit-regression--x-apply-marginal": -3.0,
+  "probit-regression--recall-phi-vs-lowercase-phi": -3.5,
+  "probit-regression--recall-comparison-to-logit": -2.5,
+  "probit-regression--x-apply-mills": -3.5,
+  "probit-regression--f40-me": -3.5,
+  "multinomial-and-ordinal-logistic--apply-inverse-model": -1.5,
+  "multinomial-and-ordinal-logistic--transfer-reference-choice": 1.5,
+  "multinomial-and-ordinal-logistic--apply-ordered-probit": -3.5,
+  "multinomial-and-ordinal-logistic--apply-relax-iia": -2.5,
+  "multinomial-and-ordinal-logistic--apply-change-reference": -2.0,
+  "multinomial-and-ordinal-logistic--apply-po-top": -2.5,
+  "multinomial-and-ordinal-logistic--apply-score": -3.5,
+  "multinomial-and-ordinal-logistic--transfer-karolinska": 0.5,
+  "multinomial-and-ordinal-logistic--transfer-po-crossing": 1.5,
+  "multinomial-and-ordinal-logistic--apply-intercept-only-mle": -3.5,
+  "multinomial-and-ordinal-logistic--apply-case-control-multinomial": -1.5,
+  "multinomial-and-ordinal-logistic--apply-identifiability": -2.5,
+  "multinomial-and-ordinal-logistic--apply-po-shift": -1.5,
+  "multinomial-and-ordinal-logistic--apply-iia-numeric": -1.5,
+  "multinomial-and-ordinal-logistic--apply-price-change": -0.5,
+  "multinomial-and-ordinal-logistic--apply-inverse-model-log-odds": -2.0,
+  "multinomial-and-ordinal-logistic--transfer-alternative-constants": -2.0,
+  "glm--f40-gamma-num": -3.5,
+  "glm--ding-binary-regressor-poisson": -3.5,
+  "glm--t1": -1.5,
+  "glm--a1": -3.5,
+  "glm--x-apply-dispersion": -3.5,
+  "glm--apply-identify-link": -2.5,
+  "glm--f40-tweedie": 1.5,
+  "glm--x-apply-se-scale": -3.5,
+  "glm--explain-overdispersion": 0.0,
+  "glm--transfer-sharing-structure-not-identity": 0.5,
+  "glm--f40-gamma-var": -4.0,
+  "glm--recall-canonical-link-definition": -3.5,
+  "glm--f40-bprime": -3.5,
+  "glm--r1": -3.5,
+  "glm--f40-poisson-b": -3.5,
+  "glm--recall-match-response-to-method": -2.5,
+  "glm--apply-poisson-negative-coefficient": -3.5,
+  "glm--f40-inverse": -3.5,
+  "glm--x-recall-variance": -4.5,
+  "glm--recall-binomial-response-and-link": -4.0,
+  "glm--ding-binary-regressor-logit": -2.5,
+  "glm--transfer-swap-the-distribution": 0.5,
+  "glm--x-transfer-quasi": 1.5,
+  "glm--r2": -3.5,
+  "glm--apply-logit-coefficient-interpretation": -2.5,
+  "poisson-regression--x-apply-nb-var": -3.5,
+  "poisson-regression--x-apply-rr-ci": -2.5,
+  "poisson-regression--f40-sums": -2.5,
+  "poisson-regression--apply-offset": -3.0,
+  "poisson-regression--x-apply-deviance-test": -3.5,
+  "poisson-regression--x-apply-zip-zero": -3.0,
+  "poisson-regression--apply-multiplicative-effect": -3.5,
+  "poisson-regression--x-apply-overdisp": -3.0,
+  "poisson-regression--transfer-glms-own-example": 0.5,
+  "poisson-regression--x-apply-prob-zero": -3.5,
+  "poisson-regression--f40-hurdle": 0.5,
+  "poisson-regression--f40-p1": -3.5,
+  "poisson-regression--x-apply-predict-count": -4.0,
+  "poisson-regression--f40-crude-rr": -2.5,
+  "poisson-regression--t1": 0.5,
+  "poisson-regression--e1": 0.0,
+  "poisson-regression--recall-variance-function": -1.5,
+  "poisson-regression--x-explain-zero-inflated": -1.5,
+  "poisson-regression--recall-model": -4.0,
+  "poisson-regression--x-recall-equidispersion": -4.5,
+  "poisson-regression--r1": -4.5,
+  "count-regression-overdispersion--apply-poisson-split": -3.0,
+  "count-regression-overdispersion--transfer-exposure-offset": -0.5,
+  "count-regression-overdispersion--transfer-linear-vs-count": 1.5,
+  "count-regression-overdispersion--transfer-zeros-vs-overdispersion": 0.5,
+  "count-regression-overdispersion--apply-zinb-variance": -3.5,
+  "count-regression-overdispersion--apply-poisson-zero": -4.0,
+  "count-regression-overdispersion--apply-poisson-tail": -2.5,
+  "count-regression-overdispersion--apply-gamma-mixing-variance": -1.5,
+  "count-regression-overdispersion--apply-irls-working-response": -2.5,
+  "count-regression-overdispersion--transfer-poisson-multinomial": -1.5,
+  "count-regression-overdispersion--apply-gym-ses": -1.5,
+  "count-regression-overdispersion--transfer-parking-tickets": 2.5,
+  "count-regression-overdispersion--explain-zip-regression": 0.5,
+  "count-regression-overdispersion--apply-zip-dispersion-index": -4.0,
+  "count-regression-overdispersion--apply-nb-moments-theta": -2.5,
+  "count-regression-overdispersion--apply-expected-zeros": -3.5,
+  "count-regression-overdispersion--apply-zip-prediction": -1.5,
+  "count-regression-overdispersion--apply-zinb-mean": -4.0,
+  "count-regression-overdispersion--apply-poisson-vs-nb-coefs": -1.5,
+  "count-regression-overdispersion--apply-underdispersion": -2.0,
+  "count-regression-overdispersion--apply-le-cam": -3.0,
+  "count-regression-overdispersion--apply-delta-se": -1.5,
+  "count-regression-overdispersion--apply-zip-likelihood": -2.5,
+  "count-regression-overdispersion--apply-poisson-mean-matching": -2.5,
+  "deviance-residuals--x-apply-poisson": -3.5,
+  "deviance-residuals--apply-poisson-residual": -1.5,
+  "deviance-residuals--f40-normal": 0.5,
+  "deviance-residuals--f40-pearson-zero": -3.5,
+  "deviance-residuals--x-apply-saturated": -4.0,
+  "deviance-residuals--transfer-overdispersion": -2.0,
+  "deviance-residuals--f40-derive-poisson": 1.5,
+  "deviance-residuals--x-transfer-anscombe": 1.5,
+  "deviance-residuals--x-apply-poisson-2": -3.0,
+  "deviance-residuals--f40-large": -3.5,
+  "deviance-residuals--f40-binary-gof": -1.5,
+  "deviance-residuals--x-explain-standardized": 0.5,
+  "deviance-residuals--recall-normal": -3.5,
+  "deviance-residuals--apply-nested": -3.0,
+  "deviance-residuals--x-apply-quantile": -2.0,
+  "deviance-residuals--x-apply-dispersion": -4.5,
+  "deviance-residuals--explain-vs-pearson": -2.5,
+  "deviance-residuals--recall-definition": -4.0,
+  "cox-proportional-hazards-model--e1": -0.5,
+  "cox-proportional-hazards-model--apply-risk-set-size-alternate": -2.5,
+  "cox-proportional-hazards-model--r1": -4.0,
+  "cox-proportional-hazards-model--recall-censoring-definition": -4.0,
+  "cox-proportional-hazards-model--x-apply-survival": -2.5,
+  "cox-proportional-hazards-model--apply-hazard-ratio-negative-coefficient": -3.5,
+  "cox-proportional-hazards-model--f40-breslow": -2.5,
+  "cox-proportional-hazards-model--f40-strata": -2.5,
+  "cox-proportional-hazards-model--f40-partial": -2.5,
+  "cox-proportional-hazards-model--f40-schoenfeld": 1.5,
+  "cox-proportional-hazards-model--ding-logrank-term": -3.0,
+  "cox-proportional-hazards-model--x-transfer-ph-check": -0.5,
+  "cox-proportional-hazards-model--apply-hazard-ratio": -3.5,
+  "cox-proportional-hazards-model--f40-ties": -3.5,
+  "cox-proportional-hazards-model--x-transfer-partial": 0.5,
+  "cox-proportional-hazards-model--explain-ratio-independent-of-baseline-shape": 0.0,
+  "cox-proportional-hazards-model--recall-proportional-hazards-meaning": -4.0,
+  "cox-proportional-hazards-model--x-apply-partial-factor": -2.0,
+  "cox-proportional-hazards-model--ding-logrank-score": -1.5,
+  "cox-proportional-hazards-model--recall-hazard-function": -4.0,
+  "cox-proportional-hazards-model--transfer-glm-structure-retained": 0.5,
+  "cox-proportional-hazards-model--f40-z": -3.5,
+  "kaplan-meier-estimator--apply-stratified-cox": -2.5,
+  "kaplan-meier-estimator--apply-identified-hazard": -2.5,
+  "kaplan-meier-estimator--apply-memoryless": -2.5,
+  "kaplan-meier-estimator--transfer-competing-risks": 1.5,
+  "kaplan-meier-estimator--apply-weibull-both": 0.5,
+  "kaplan-meier-estimator--transfer-rank-invariance": 3.0,
+  "kaplan-meier-estimator--apply-noninformative": -3.5,
+  "kaplan-meier-estimator--apply-hazard-from-survival": -2.0,
+  "kaplan-meier-estimator--apply-logrank-cox": -2.5,
+  "kaplan-meier-estimator--transfer-crossing-summary": 2.0,
+  "kaplan-meier-estimator--apply-rmst": -1.0,
+  "kaplan-meier-estimator--transfer-not-identifiable": -0.5,
+  "kaplan-meier-estimator--apply-min-exponentials": -2.5,
+  "kaplan-meier-estimator--apply-weibull-mean": -2.5,
+  "kaplan-meier-estimator--apply-logrank-score": -1.0,
+  "kaplan-meier-estimator--apply-crossing-curves": -2.5,
+  "kaplan-meier-estimator--explain-identifiability": 2.5,
+  "kaplan-meier-estimator--apply-loglog-se": -2.5,
+  "kaplan-meier-estimator--transfer-km-no-censoring": 1.0,
+  "partitioned-regression--ding-leverage-sum": -1.5,
+  "partitioned-regression--x4r-fwl": -3.0,
+  "partitioned-regression--recall-fwl": -3.5,
+  "partitioned-regression--ding-fwl-ehw-weights": -1.5,
+  "partitioned-regression--x-apply-partial-from-t": -3.5,
+  "partitioned-regression--x4r-avplot": -0.5,
+  "partitioned-regression--explain-purge-one-side": -0.5,
+  "partitioned-regression--recall-orthogonal": -2.5,
+  "partitioned-regression--ding-t-partial-corr": -2.5,
+  "partitioned-regression--x-apply-partial-corr": -3.5,
+  "partitioned-regression--ding-precision-zero": -0.5,
+  "partitioned-regression--x4r-partial-r": -1.5,
+  "partitioned-regression--transfer-omitted-variable": -2.5,
+  "partitioned-regression--apply-new-coefficient": -3.5,
+  "partitioned-regression--apply-variance": -3.5,
+  "partitioned-regression--x-apply-vif-link": -1.5,
+  "partitioned-regression--x4r-intercept": 0.5,
+  "partitioned-regression--x4r-inv": -4.0,
+  "partitioned-regression--x4r-partitioned-inverse": 2.0,
+  "partitioned-regression--x4r-se": -3.5,
+  "partitioned-regression--x-apply-compute": -2.5,
+  "partitioned-regression--x-apply-var": -3.5,
+  "partitioned-regression--x4r-fwl-state": -2.5,
+  "partitioned-regression--apply-rss-drop": -1.0,
+  "partitioned-regression--x4r-centre": -3.5,
+  "restricted-least-squares--x4r-F": -2.0,
+  "restricted-least-squares--x4r-inequality": 2.5,
+  "restricted-least-squares--recall-lagrange": -2.5,
+  "restricted-least-squares--x4r-reparam": -0.5,
+  "restricted-least-squares--apply-df": -2.0,
+  "restricted-least-squares--x4r-b2": -2.0,
+  "restricted-least-squares--x-apply-test-equal": -2.0,
+  "restricted-least-squares--x4r-cd": -4.0,
+  "restricted-least-squares--apply-orthonormal": -2.0,
+  "restricted-least-squares--x4r-tradeoff": 1.0,
+  "restricted-least-squares--x-apply-sse-increase": -2.0,
+  "restricted-least-squares--x-apply-cobb-douglas": -4.0,
+  "restricted-least-squares--x-apply-df": -3.5,
+  "restricted-least-squares--x-recall-nested": -2.5,
+  "restricted-least-squares--x4r-rss": -1.5,
+  "restricted-least-squares--recall-rss-order": -3.0,
+  "restricted-least-squares--x-apply-wald": -3.0,
+  "restricted-least-squares--apply-rss-cost": -2.0,
+  "restricted-least-squares--x-explain-formula": -1.0,
+  "restricted-least-squares--explain-already-satisfied": -2.5,
+  "restricted-least-squares--x4r-Fone": -3.5,
+  "restricted-least-squares--x4r-b1": -2.0,
+  "restricted-least-squares--transfer-subspace-dimension": -0.5,
+  "restricted-least-squares--x-recall-bias": -3.5,
+  "less-than-full-rank-models--apply-one-way-rank": -3.0,
+  "less-than-full-rank-models--recall-divisor": -3.0,
+  "less-than-full-rank-models--x-explain-identifiability": 0.5,
+  "less-than-full-rank-models--recall-unique-fit": -3.5,
+  "less-than-full-rank-models--x-transfer-estimable": 1.5,
+  "less-than-full-rank-models--x4r-sumzero-int": -2.5,
+  "less-than-full-rank-models--x-apply-df": -2.0,
+  "less-than-full-rank-models--x4r-corner": -3.5,
+  "less-than-full-rank-models--x4r-fitted": -3.5,
+  "less-than-full-rank-models--x4r-estimable": 0.5,
+  "less-than-full-rank-models--x-explain-g-inverse": 0.0,
+  "less-than-full-rank-models--x-recall-remedy": -4.0,
+  "less-than-full-rank-models--x4r-sumzero-a1": -3.0,
+  "less-than-full-rank-models--x-apply-baseline": -3.0,
+  "less-than-full-rank-models--x4r-null": -3.0,
+  "less-than-full-rank-models--x-apply-software": -2.5,
+  "less-than-full-rank-models--x-apply-dummy-trap": -4.0,
+  "less-than-full-rank-models--explain-software": -1.5,
+  "less-than-full-rank-models--apply-divisor": -2.5,
+  "less-than-full-rank-models--apply-null-dimension": -1.0,
+  "less-than-full-rank-models--x4r-ginv": 1.0,
+  "less-than-full-rank-models--x-apply-nullspace": -2.5,
+  "less-than-full-rank-models--x4r-oneway": -3.0,
+  "less-than-full-rank-models--x-apply-deficiency": -1.5,
+  "less-than-full-rank-models--x-explain-sse-unique": 0.5,
+  "estimable-functions--apply-contrast-variance": -2.5,
+  "estimable-functions--x-apply-two-way": -3.0,
+  "estimable-functions--x4r-def": -2.5,
+  "estimable-functions--x-apply-dims": -3.5,
+  "estimable-functions--x-explain-gauss-markov": -1.5,
+  "estimable-functions--x-apply-contrast-var": -2.0,
+  "estimable-functions--apply-null-vector-check": -2.5,
+  "estimable-functions--explain-sum-to-zero": -2.0,
+  "estimable-functions--x-apply-weighted-contrast": -3.5,
+  "estimable-functions--x4r-contrast": -4.0,
+  "estimable-functions--x4r-which": -4.0,
+  "estimable-functions--x4r-twoway": -3.0,
+  "estimable-functions--x-apply-check": -4.0,
+  "estimable-functions--x4r-invariant": 1.0,
+  "estimable-functions--x4r-test": 0.5,
+  "estimable-functions--x-explain-empty-cells": 1.5,
+  "estimable-functions--recall-row-space": -4.0,
+  "estimable-functions--x-recall-invariance": -3.5,
+  "estimable-functions--x4r-connected": 1.0,
+  "estimable-functions--x-transfer-testable": 1.5,
+  "estimable-functions--x4r-contrast3": -3.5,
+  "estimable-functions--recall-one-way": -2.5,
+  "generalized-least-squares--x4r-kruskal": 1.5,
+  "generalized-least-squares--x4r-pw": -3.5,
+  "generalized-least-squares--x4r-equi": -3.5,
+  "generalized-least-squares--transfer-autocorrelated-trend": -1.5,
+  "generalized-least-squares--x-apply-weights": -2.0,
+  "generalized-least-squares--x-apply-eff-n": -4.0,
+  "generalized-least-squares--x-transfer-kruskal": 1.5,
+  "generalized-least-squares--x4r-fgls": 1.5,
+  "generalized-least-squares--apply-two-measurements": -2.5,
+  "generalized-least-squares--x-apply-prais": -4.0,
+  "generalized-least-squares--x-apply-quasi-diff": -4.0,
+  "generalized-least-squares--x4r-ar1-corr": -3.5,
+  "generalized-least-squares--explain-ols-under-wrong-v": -2.5,
+  "generalized-least-squares--x-recall-ols-unbiased": -3.5,
+  "generalized-least-squares--recall-wls-special-case": -2.5,
+  "generalized-least-squares--x4r-aitken": -1.5,
+  "generalized-least-squares--x-apply-mixed": -2.5,
+  "generalized-least-squares--x4r-ar1-var": -4.0,
+  "generalized-least-squares--apply-variance": -2.5,
+  "generalized-least-squares--x-explain-feasible": -0.5,
+  "generalized-least-squares--apply-quasi-difference": -4.0,
+  "generalized-least-squares--x4r-ess": -3.5,
+  "centering-and-scaling--explain-t-stats": -3.0,
+  "centering-and-scaling--x-apply-corr-poly": -2.5,
+  "centering-and-scaling--x-apply-slr-beta": -4.5,
+  "centering-and-scaling--x-apply-center-intercept": -3.0,
+  "centering-and-scaling--x4r-corr-raw": -1.0,
+  "centering-and-scaling--x4r-intercept": -4.5,
+  "centering-and-scaling--x-explain-condition": 0.5,
+  "centering-and-scaling--explain-hidden-collinearity": -0.5,
+  "centering-and-scaling--apply-intercept-variance": -3.0,
+  "centering-and-scaling--x4r-rescale": -3.5,
+  "centering-and-scaling--x-transfer-correlation-form": -2.5,
+  "centering-and-scaling--x4r-corr-centred": -2.5,
+  "centering-and-scaling--x-apply-recover": -2.0,
+  "centering-and-scaling--iv-intercept-slope-corr": -3.0,
+  "centering-and-scaling--x-transfer-invariance": 1.5,
+  "centering-and-scaling--ding-centering-matrix": -3.0,
+  "centering-and-scaling--x4r-penalised": -0.5,
+  "centering-and-scaling--x-apply-intercept-meaning": -3.5,
+  "centering-and-scaling--x4r-meaning": -1.5,
+  "centering-and-scaling--x-explain-polynomial": -0.5,
+  "centering-and-scaling--recall-intercept": -3.5,
+  "centering-and-scaling--x4r-interaction": 0.5,
+  "centering-and-scaling--apply-recover-intercept": -3.0,
+  "centering-and-scaling--recall-correlation-matrix": -2.5,
+  "centering-and-scaling--apply-unscale": -3.0,
+  "centering-and-scaling--x4r-collinear": 0.5,
+  "centering-and-scaling--x-explain-interaction": 0.0,
+  "centering-and-scaling--x-apply-t-stat": -3.0,
+  "robust-regression-overview--apply-leverage-slope": -2.5,
+  "robust-regression-overview--transfer-sandwich-claim": 0.0,
+  "robust-regression-overview--recall-leverage": -4.5,
+  "robust-regression-overview--recall-masking": -3.5,
+  "robust-regression-overview--explain-blue": 0.5,
+  "robust-regression-overview--apply-mad-scale": -4.0,
+  "robust-regression-overview--apply-lts-h": -3.5,
+  "robust-regression-overview--apply-huber-weight-small": -3.5,
+  "robust-regression-overview--explain-fifty-percent": 2.5,
+  "robust-regression-overview--apply-finite-breakdown": -1.5,
+  "robust-regression-overview--apply-huber-loss": -3.0,
+  "robust-regression-overview--recall-bad-leverage": -3.5,
+  "robust-regression-overview--recall-high-breakdown": -3.5,
+  "robust-regression-overview--transfer-finance-beta": 1.5,
+  "robust-regression-overview--recall-swamping": -3.5,
+  "robust-regression-overview--transfer-convex-bounded": -2.5,
+  "robust-regression-overview--transfer-contaminated": -1.5,
+  "robust-regression-overview--recall-mad-constant": -2.5,
+  "robust-regression-overview--transfer-sandwich": -3.0,
+  "robust-regression-overview--explain-small-residual": 0.5,
+  "robust-regression-overview--apply-huber-weight-large": -3.5,
+  "robust-regression-overview--apply-match-estimator": -2.5,
+  "robust-regression-overview--apply-median-breakdown": -4.5,
+  "robust-regression-overview--apply-median-efficiency": -4.0,
+  "robust-regression-overview--apply-vertical-slope": -2.5,
+  "robust-regression-overview--explain-reweighting": -1.0,
+  "robust-regression-overview--recall-mm": -3.0,
+  "robust-regression-overview--apply-ols-breakdown": -4.0,
+  "robust-regression-overview--transfer-disagree": -1.5,
+  "ols-properties--explain-spread-design": -0.5,
+  "lasso--explain-tightest-convex-relaxation": -0.5,
+  "quantile-regression--explain-quantile-minimises-pinball": 3.5,
+  "loess-smoothing--transfer-fixed-span-vs-fixed-bandwidth": 1.5,
+  "loess-smoothing--transfer-fixed-span-at-scale": 1.0,
+  "logistic-regression--f40-gradient": 0.5,
+  "logistic-regression--transfer-multicollinearity-vs-separation": 0.5,
+  "logistic-regression--x-transfer-firth": -1.5,
+  "deviance-residuals--x-explain-plot": -0.5
  },
  "retired": {
   "basis--x4l-same-size": "Same question as `basis--x-transfer-exchange` in the same lesson.",
@@ -28531,6 +30798,236 @@
   "augmented-lagrangian-method--apply-penalty-18": "Restated, it is the same plug-in as the question asking for the penalty minimiser at 2.",
   "admm--apply-x2": "The update formula was missing; key 1.25 confirmed.",
   "admm--apply-x3": "Restated, it repeats the same formula plug-in as the second x-update.",
-  "admm--transfer-x4": "Restated, it repeats the same formula plug-in as the second x-update."
+  "admm--transfer-x4": "Restated, it repeats the same formula plug-in as the second x-update.",
+  "linear-regression-terminology--t1": "All three raters dropped it as a repeat of `linear-regression-terminology--transfer-cross-field-vocabulary`.",
+  "normal-equations--t1": "All three raters dropped it as a repeat of `normal-equations--transfer-orthogonality`.",
+  "normal-equations--x4r-diag1": "All three raters dropped it as a repeat of `normal-equations--x4r-solve`.",
+  "geometric-interpretation-of-ols--t1": "All three raters dropped it as a repeat of `geometric-interpretation-of-ols--transfer-trace-eigenvalue-argument`.",
+  "linear-regression-probabilistic-version--x4r-s2": "All three raters dropped it as a repeat of `linear-regression-probabilistic-version--apply-sigma-hat`.",
+  "ols-assumptions--a1": "All three raters dropped it as a repeat of `ols-assumptions--apply-unbiasedness-vs-efficiency`.",
+  "ols-assumptions--r2": "All three raters dropped it as a repeat of `ols-assumptions--recall-normality-role`.",
+  "weighted-least-squares--x-apply-ols-var": "All three raters dropped it as a repeat of `weighted-least-squares--x4r-ols-var`.",
+  "ols-properties--x-apply-n-effect": "All three raters dropped it as a repeat of `ols-properties--x4r-n`.",
+  "ssr-sse-sst--r2": "All three raters dropped it as a repeat of `ssr-sse-sst--recall-exactness`.",
+  "anova--e1": "All three raters dropped it as a repeat of `anova--explain-chi-square-construction`.",
+  "effect-of-adding-another-variable--x4r-partialR2": "All three raters dropped it as a repeat of `effect-of-adding-another-variable--x-apply-partial-r2`.",
+  "effect-of-adding-another-variable--r1": "All three raters dropped it as a repeat of `effect-of-adding-another-variable--recall-consequences`.",
+  "effect-of-adding-another-variable--x4r-t": "All three raters dropped it as a repeat of `effect-of-adding-another-variable--x-apply-t`.",
+  "regularization--t1": "All three raters dropped it as a repeat of `regularization--explain-bias-variance-trade`.",
+  "lasso--apply-soft-threshold-negative-large": "All three raters dropped it as a repeat of `lasso--apply-soft-threshold-to-zero`.",
+  "ridge-regression--t1": "All three raters dropped it as a repeat of `ridge-regression--transfer-when-preferred`.",
+  "mixed-effect-models--a1": "All three raters dropped it as a repeat of `mixed-effect-models--explain-understated-se`.",
+  "mixed-effect-models--t1": "All three raters dropped it as a repeat of `mixed-effect-models--transfer-cluster-sampling-link`.",
+  "probit-regression--recall-link": "All three raters dropped it as a repeat of `probit-regression--f40-formula`.",
+  "probit-regression--t1": "All three raters dropped it as a repeat of `probit-regression--transfer-default-choice`.",
+  "probit-regression--apply-latent-threshold-positive": "All three raters dropped it as a repeat of `probit-regression--apply-latent-threshold`.",
+  "glm--e1": "All three raters dropped it as a repeat of `glm--explain-exponential-family-essential`.",
+  "cox-proportional-hazards-model--apply-risk-set-size": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--apply-risk-set-size-alternate`.",
+  "regression--x4r-zero-slope": "All three raters voted to drop it.",
+  "multiple-linear-regression--x4r-change": "All three raters voted to drop it.",
+  "multiple-linear-regression--t1": "All three raters voted to drop it.",
+  "ridge-regression--x-apply-ols": "All three raters voted to drop it.",
+  "quantile-regression--f40-loss-neg": "All three raters voted to drop it.",
+  "odds-and-log-odds--f40-jensen": "All three raters voted to drop it.",
+  "probit-regression--apply-latent-threshold-negative": "All three raters voted to drop it.",
+  "probit-regression--apply-latent-threshold": "All three raters voted to drop it.",
+  "ordinary-least-squares--r2": "All three raters dropped it as a repeat of `ordinary-least-squares--explain-why-squared`.",
+  "cox-proportional-hazards-model--a1": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--explain-partial-likelihood`.",
+  "regression--t1": "All three raters dropped it as a repeat of `regression--x-explain-galton`.",
+  "linear-regression-terminology--apply-residual-df": "All three raters dropped it as a repeat of `linear-regression-terminology--x-apply-df`.",
+  "simple-linear-regression--e1": "All three raters dropped it as a repeat of `simple-linear-regression--x-explain-derivation`.",
+  "simple-linear-regression--x-apply-intercept": "All three raters dropped it as a repeat of `simple-linear-regression--apply-intercept-from-summaries`.",
+  "ordinary-least-squares--t1": "All three raters dropped it as a repeat of `ordinary-least-squares--transfer-blue-loophole`.",
+  "normal-equations--x4r-derive": "All three raters dropped it as a repeat of `normal-equations--explain-derive-by-gradient`.",
+  "multiple-linear-regression--a1": "All three raters dropped it as a repeat of `multiple-linear-regression--x4r-sign-flip`.",
+  "homoskedasticity--x-recall-definition": "All three raters dropped it as a repeat of `homoskedasticity--x4r-def`.",
+  "ssr-sse-sst--x4r-ssr": "All three raters dropped it as a repeat of `ssr-sse-sst--x-apply-sse`.",
+  "ssr-sse-sst--a1": "All three raters dropped it as a repeat of `ssr-sse-sst--x-apply-sse`.",
+  "r-squared--a1": "All three raters dropped it as a repeat of `r-squared--x4r-r`.",
+  "vif--x-apply-basic": "All three raters dropped it as a repeat of `vif--a1`.",
+  "regularization--recall-changes-the-objective": "All three raters dropped it as a repeat of `regularization--x-recall-definition`.",
+  "regularization--r1": "All three raters dropped it as a repeat of `regularization--e1`.",
+  "lasso--r2": "All three raters dropped it as a repeat of `lasso--x-recall-sparsity`.",
+  "lasso--apply-soft-threshold-small": "All three raters dropped it as a repeat of `lasso--apply-soft-threshold-to-zero`.",
+  "polynomial-regression--a1": "All three raters dropped it as a repeat of `polynomial-regression--apply-vertex`.",
+  "odds-and-log-odds--x-apply-080": "All three raters dropped it as a repeat of `odds-and-log-odds--recall-odds`.",
+  "cox-proportional-hazards-model--x-apply-hr-neg": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--apply-hazard-ratio-negative-coefficient`.",
+  "restricted-least-squares--x-apply-orth-design": "All three raters dropped it as a repeat of `restricted-least-squares--x4r-b2`.",
+  "estimable-functions--x4r-var": "All three raters dropped it as a repeat of `estimable-functions--apply-contrast-variance`.",
+  "regression--x-apply-predict": "All three raters dropped it as a repeat of `regression--x4r-predict`.",
+  "regression--a1": "All three raters dropped it as a repeat of `regression--apply-classify-problems`.",
+  "regression--recall-definition": "All three raters dropped it as a repeat of `regression--x-recall-definition`.",
+  "linear-regression-terminology--x4r-error-resid": "All three raters dropped it as a repeat of `linear-regression-terminology--x-recall-error-vs-residual`.",
+  "linear-regression-terminology--e1": "All three raters dropped it as a repeat of `linear-regression-terminology--explain-independent-variable-misnomer`.",
+  "linear-regression-terminology--a1": "All three raters dropped it as a repeat of `linear-regression-terminology--recall-parts`.",
+  "linear-regression-terminology--x4r-df": "All three raters dropped it as a repeat of `linear-regression-terminology--x-apply-df`.",
+  "linear-regression-terminology--x-recall-fitted": "All three raters dropped it as a repeat of `linear-regression-terminology--x4r-fitted`.",
+  "simple-linear-regression--x4r-slope-r": "All three raters dropped it as a repeat of `simple-linear-regression--x-apply-slope-from-r`.",
+  "simple-linear-regression--x-apply-t": "All three raters dropped it as a repeat of `simple-linear-regression--x4r-t`.",
+  "simple-linear-regression--ding-through-means": "All three raters dropped it as a repeat of `simple-linear-regression--x-recall-centroid`.",
+  "simple-linear-regression--x4r-slope": "All three raters dropped it as a repeat of `simple-linear-regression--x-apply-slope`.",
+  "simple-linear-regression--a1": "All three raters dropped it as a repeat of `simple-linear-regression--apply-intercept-from-summaries`.",
+  "simple-linear-regression--apply-slope-from-sums": "All three raters dropped it as a repeat of `simple-linear-regression--x-apply-slope`.",
+  "ordinary-least-squares--a1": "All three raters dropped it as a repeat of `ordinary-least-squares--explain-why-squared`.",
+  "ordinary-least-squares--apply-sse-from-residuals": "All three raters dropped it as a repeat of `ordinary-least-squares--x-apply-sse`.",
+  "normal-equations--x-explain-numerics": "All three raters dropped it as a repeat of `normal-equations--x4r-numerics`.",
+  "normal-equations--e1": "All three raters dropped it as a repeat of `normal-equations--explain-derive-by-gradient`.",
+  "geometric-interpretation-of-ols--x-apply-cos": "All three raters dropped it as a repeat of `geometric-interpretation-of-ols--x4r-angle`.",
+  "geometric-interpretation-of-ols--x-recall-projection": "All three raters dropped it as a repeat of `geometric-interpretation-of-ols--recall-projection`.",
+  "geometric-interpretation-of-ols--x4r-dim": "All three raters dropped it as a repeat of `geometric-interpretation-of-ols--x-apply-dims`.",
+  "geometric-interpretation-of-ols--apply-trace-h-small-model": "All three raters dropped it as a repeat of `geometric-interpretation-of-ols--apply-trace-h`.",
+  "hat-matrix--x4r-var-fit": "All three raters dropped it as a repeat of `hat-matrix--x-apply-fitted-var`.",
+  "hat-matrix--x4r-trace": "All three raters dropped it as a repeat of `hat-matrix--x-apply-trace`.",
+  "hat-matrix--x-transfer-update": "All three raters dropped it as a repeat of `hat-matrix--x4r-press`.",
+  "multiple-linear-regression--e1": "All three raters dropped it as a repeat of `multiple-linear-regression--explain-credit-reshuffling`.",
+  "ols-assumptions--x-explain-which-matter": "All three raters dropped it as a repeat of `ols-assumptions--x4r-which`.",
+  "ols-assumptions--x4r-linearity": "All three raters dropped it as a repeat of `ols-assumptions--t1`.",
+  "homoskedasticity--recall-conditional-on-x": "All three raters dropped it as a repeat of `homoskedasticity--recall-definition`.",
+  "weighted-least-squares--t1": "All three raters dropped it as a repeat of `weighted-least-squares--transfer-vs-robust-se`.",
+  "weighted-least-squares--x-explain-too-much": "All three raters dropped it as a repeat of `weighted-least-squares--x4r-misspec`.",
+  "weighted-least-squares--x-explain-transform": "All three raters dropped it as a repeat of `weighted-least-squares--x4r-ols-transformed`.",
+  "weighted-least-squares--x-recall-criterion": "All three raters dropped it as a repeat of `weighted-least-squares--recall-objective`.",
+  "weighted-least-squares--e1": "All three raters dropped it as a repeat of `weighted-least-squares--explain-aitken-generalisation`.",
+  "weighted-least-squares--a1": "All three raters dropped it as a repeat of `weighted-least-squares--apply-group-average-weight`.",
+  "sandwich-estimator--x4r-consistent": "All three raters dropped it as a repeat of `sandwich-estimator--x-explain-consistency`.",
+  "sandwich-estimator--x4r-hc3-calc": "All three raters dropped it as a repeat of `sandwich-estimator--x-apply-hc3-weight`.",
+  "sandwich-estimator--x4r-cluster": "All three raters dropped it as a repeat of `sandwich-estimator--x4r-hc1`.",
+  "sandwich-estimator--x-transfer-few-clusters": "All three raters dropped it as a repeat of `sandwich-estimator--x4r-clusters`.",
+  "sandwich-estimator--x4r-hc3": "All three raters dropped it as a repeat of `sandwich-estimator--x-explain-small-sample`.",
+  "ols-properties--x4r-unbiased-proof": "All three raters dropped it as a repeat of `ols-properties--explain-unbiasedness-derivation`.",
+  "ols-properties--x-explain-unbiased-proof": "All three raters dropped it as a repeat of `ols-properties--explain-unbiasedness-derivation`.",
+  "ols-properties--r2": "All three raters dropped it as a repeat of `ols-properties--recall-variance-drivers`.",
+  "ols-properties--r1": "All three raters dropped it as a repeat of `ols-properties--recall-properties`.",
+  "ols-properties--apply-variance-from-spread": "All three raters dropped it as a repeat of `ols-properties--x-apply-var-slope`.",
+  "r-squared--x-apply-from-r": "All three raters dropped it as a repeat of `r-squared--x4r-r`.",
+  "r-squared--r2": "All three raters dropped it as a repeat of `r-squared--recall-definition`.",
+  "anova--a1": "All three raters dropped it as a repeat of `anova--explain-why-f-near-one`.",
+  "anova--t1": "All three raters dropped it as a repeat of `anova--transfer-multiple-comparisons`.",
+  "vif--r2": "All three raters dropped it as a repeat of `vif--recall-minimum-value`.",
+  "vif--x4r-invcorr": "All three raters dropped it as a repeat of `vif--x-apply-two-pred`.",
+  "vif--x-apply-se-factor": "All three raters dropped it as a repeat of `vif--apply-se-multiplier`.",
+  "vif--x4r-se": "All three raters dropped it as a repeat of `vif--apply-se-multiplier`.",
+  "outliers-leverage-influence--x-recall-influential": "All three raters dropped it as a repeat of `outliers-leverage-influence--recall-three-terms`.",
+  "outliers-leverage-influence--f40-cutoff": "All three raters dropped it as a repeat of `outliers-leverage-influence--x-apply-avg-lev`.",
+  "outliers-leverage-influence--t1": "All three raters dropped it as a repeat of `outliers-leverage-influence--transfer-deletion-not-automatic`.",
+  "outliers-leverage-influence--a1": "All three raters dropped it as a repeat of `outliers-leverage-influence--apply-cooks-distance`.",
+  "outliers-leverage-influence--ding-leverage-bounds": "All three raters dropped it as a repeat of `outliers-leverage-influence--f40-range`.",
+  "outliers-leverage-influence--f40-cook": "All three raters dropped it as a repeat of `outliers-leverage-influence--x-apply-cook`.",
+  "outliers-leverage-influence--x-recall-leverage": "All three raters dropped it as a repeat of `outliers-leverage-influence--f40-depends`.",
+  "outliers-leverage-influence--f40-simple": "All three raters dropped it as a repeat of `outliers-leverage-influence--x-apply-lev-slr`.",
+  "outliers-leverage-influence--ding-average-leverage": "All three raters dropped it as a repeat of `outliers-leverage-influence--apply-average-leverage`.",
+  "outliers-leverage-influence--e1": "All three raters dropped it as a repeat of `outliers-leverage-influence--explain-why-high-leverage-hides-in-residuals`.",
+  "aic-bic--t1": "All three raters dropped it as a repeat of `aic-bic--transfer-which-criterion`.",
+  "aic-bic--r2": "All three raters dropped it as a repeat of `aic-bic--recall-penalty-comparison`.",
+  "aic-bic--r1": "All three raters dropped it as a repeat of `aic-bic--recall-formulas`.",
+  "aic-bic--e1": "All three raters dropped it as a repeat of `aic-bic--explain-why-not-raw-likelihood`.",
+  "forward-backward-stepwise-selection--t1": "All three raters dropped it as a repeat of `forward-backward-stepwise-selection--transfer-why-lasso-replaced-it`.",
+  "forward-backward-stepwise-selection--e1": "All three raters dropped it as a repeat of `forward-backward-stepwise-selection--transfer-p-greater-than-n`.",
+  "forward-backward-stepwise-selection--x-recall-backward": "All three raters dropped it as a repeat of `forward-backward-stepwise-selection--recall-procedures`.",
+  "forward-backward-stepwise-selection--x-recall-forward": "All three raters dropped it as a repeat of `forward-backward-stepwise-selection--recall-procedures`.",
+  "regularization--explain-tradeoff-not-free": "All three raters dropped it as a repeat of `regularization--explain-bias-variance-trade`.",
+  "regularization--recall-mechanism": "All three raters dropped it as a repeat of `regularization--x-recall-definition`.",
+  "regularization--f40-mse": "All three raters dropped it as a repeat of `regularization--apply-mse-second-example`.",
+  "lasso--e1": "All three raters dropped it as a repeat of `lasso--explain-sparse-high-dimensional`.",
+  "lasso--x-apply-soft": "All three raters dropped it as a repeat of `lasso--f40-soft`.",
+  "lasso--a1": "All three raters dropped it as a repeat of `lasso--explain-diamond-geometry`.",
+  "lasso--x-apply-soft-neg": "All three raters dropped it as a repeat of `lasso--x-apply-soft-zero`.",
+  "lasso--recall-penalty": "All three raters dropped it as a repeat of `lasso--x-recall-penalty`.",
+  "lasso--ding-coordinate-descent": "All three raters dropped it as a repeat of `lasso--f40-cd`.",
+  "ridge-regression--r1": "All three raters dropped it as a repeat of `ridge-regression--recall-what-lambda-i-is-added-to`.",
+  "ridge-regression--r2": "All three raters dropped it as a repeat of `ridge-regression--f40-towards`.",
+  "ridge-regression--x-recall-formula": "All three raters dropped it as a repeat of `ridge-regression--recall-penalty`.",
+  "ridge-regression--ding-shrink-factor": "All three raters dropped it as a repeat of `ridge-regression--apply-shrinkage-factor`.",
+  "ridge-regression--a1": "All three raters dropped it as a repeat of `ridge-regression--explain-invertibility`.",
+  "ridge-regression--f40-towards": "All three raters dropped it as a repeat of `ridge-regression--x-recall-zero`.",
+  "ridge-regression--x-transfer-hoerl": "All three raters dropped it as a repeat of `ridge-regression--ding-mse-derivative`.",
+  "ridge-regression--x-apply-scalar": "All three raters dropped it as a repeat of `ridge-regression--f40-one`.",
+  "ridge-regression--f40-ortho": "All three raters dropped it as a repeat of `ridge-regression--x-apply-shrink-factor`.",
+  "elastic-net--e1": "All three raters dropped it as a repeat of `elastic-net--explain-tuning-cost`.",
+  "elastic-net--t1": "All three raters dropped it as a repeat of `elastic-net--transfer-penalty-shapes`.",
+  "elastic-net--apply-splitting-is-cheaper-larger-total": "All three raters dropped it as a repeat of `elastic-net--apply-splitting-is-cheaper`.",
+  "elastic-net--f40-ortho": "All three raters dropped it as a repeat of `elastic-net--x-apply-orth`.",
+  "elastic-net--a1": "All three raters dropped it as a repeat of `elastic-net--explain-grouping-effect`.",
+  "elastic-net--r1": "All three raters dropped it as a repeat of `elastic-net--recall-penalty`.",
+  "polynomial-regression--e1": "All three raters dropped it as a repeat of `polynomial-regression--explain-collinearity-by-construction`.",
+  "polynomial-regression--x4r-vertex": "All three raters dropped it as a repeat of `polynomial-regression--x-apply-vertex`.",
+  "polynomial-regression--x-apply-interpolate": "All three raters dropped it as a repeat of `polynomial-regression--x4r-interp`.",
+  "polynomial-regression--r1": "All three raters dropped it as a repeat of `polynomial-regression--recall-still-linear`.",
+  "polynomial-regression--t1": "All three raters dropped it as a repeat of `polynomial-regression--transfer-extrapolation-danger`.",
+  "polynomial-regression--x-recall-linear": "All three raters dropped it as a repeat of `polynomial-regression--recall-still-linear`.",
+  "quantile-regression--t1": "All three raters dropped it as a repeat of `quantile-regression--transfer-hidden-heterogeneity`.",
+  "quantile-regression--x-apply-loss-neg": "All three raters dropped it as a repeat of `quantile-regression--ding-check-loss`.",
+  "loess-smoothing--x4r-tricube": "All three raters dropped it as a repeat of `loess-smoothing--x-apply-tricube-half`.",
+  "loess-smoothing--x4r-span": "All three raters dropped it as a repeat of `loess-smoothing--x-apply-points`.",
+  "mixed-effect-models--explain-reml-vs-ml": "All three raters dropped it as a repeat of `mixed-effect-models--x-transfer-reml`.",
+  "mixed-effect-models--r2": "All three raters dropped it as a repeat of `mixed-effect-models--x-recall-when`.",
+  "mixed-effect-models--r1": "All three raters dropped it as a repeat of `mixed-effect-models--recall-fixed-vs-random`.",
+  "mixed-effect-models--f40-shrink": "All three raters dropped it as a repeat of `mixed-effect-models--x-apply-blup`.",
+  "odds-and-log-odds--x-explain-why-logit": "All three raters dropped it as a repeat of `odds-and-log-odds--explain-why-logit`.",
+  "odds-and-log-odds--apply-inverse": "All three raters dropped it as a repeat of `odds-and-log-odds--x-apply-back`.",
+  "odds-and-log-odds--x-apply-logit": "All three raters dropped it as a repeat of `odds-and-log-odds--apply-logit`.",
+  "logistic-regression--a1": "All three raters dropped it as a repeat of `logistic-regression--apply-sigmoid`.",
+  "logistic-regression--r1": "All three raters dropped it as a repeat of `logistic-regression--recall-model`.",
+  "logistic-regression--x-recall-fit": "All three raters dropped it as a repeat of `logistic-regression--recall-fitting-method`.",
+  "logistic-regression--t1": "All three raters dropped it as a repeat of `logistic-regression--transfer-unbounded-linear-predictor`.",
+  "logistic-regression--r2": "All three raters dropped it as a repeat of `logistic-regression--recall-fitting-method`.",
+  "odds-ratio--x-explain-case-control": "All three raters dropped it as a repeat of `odds-ratio--transfer-case-control`.",
+  "odds-ratio--f40-table": "All three raters dropped it as a repeat of `odds-ratio--x-apply-table`.",
+  "odds-ratio--x-apply-from-beta-2": "All three raters dropped it as a repeat of `odds-ratio--apply-exp`.",
+  "probit-regression--x-apply-convert": "All three raters dropped it as a repeat of `probit-regression--ding-logit-probit-scale`.",
+  "probit-regression--apply-coefficient-rescaling": "All three raters dropped it as a repeat of `probit-regression--ding-logit-probit-scale`.",
+  "probit-regression--a1": "All three raters dropped it as a repeat of `probit-regression--explain-no-odds-ratio`.",
+  "probit-regression--e1": "All three raters dropped it as a repeat of `probit-regression--explain-latent-variable-derivation`.",
+  "probit-regression--r2": "All three raters dropped it as a repeat of `probit-regression--transfer-when-similarity-breaks`.",
+  "probit-regression--x-apply-prob-196": "All three raters dropped it as a repeat of `probit-regression--f40-inverse`.",
+  "glm--apply-poisson-effect": "All three raters dropped it as a repeat of `glm--apply-poisson-negative-coefficient`.",
+  "glm--recall-three-parts": "All three raters dropped it as a repeat of `glm--x-recall-components`.",
+  "glm--ding-exp-family-mean": "All three raters dropped it as a repeat of `glm--f40-bprime`.",
+  "poisson-regression--explain-overdispersion-diagnosis": "All three raters dropped it as a repeat of `poisson-regression--e1`.",
+  "poisson-regression--a1": "All three raters dropped it as a repeat of `poisson-regression--apply-multiplicative-effect`.",
+  "poisson-regression--transfer-quasi-vs-negative-binomial": "All three raters dropped it as a repeat of `poisson-regression--t1`.",
+  "deviance-residuals--f40-poisson": "All three raters dropped it as a repeat of `deviance-residuals--apply-poisson-residual`.",
+  "deviance-residuals--x-apply-bernoulli-one": "All three raters dropped it as a repeat of `deviance-residuals--x-apply-bernoulli-zero`.",
+  "deviance-residuals--x-apply-sum": "All three raters dropped it as a repeat of `deviance-residuals--f40-sum`.",
+  "deviance-residuals--x-recall-vs-pearson": "All three raters dropped it as a repeat of `deviance-residuals--explain-vs-pearson`.",
+  "deviance-residuals--x-apply-lrt": "All three raters dropped it as a repeat of `deviance-residuals--apply-nested`.",
+  "deviance-residuals--f40-lrt": "All three raters dropped it as a repeat of `deviance-residuals--apply-nested`.",
+  "cox-proportional-hazards-model--f40-surv": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--x-apply-survival`.",
+  "cox-proportional-hazards-model--recall-baseline-hazard-role": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--explain-partial-likelihood`.",
+  "cox-proportional-hazards-model--r2": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--recall-proportional-hazards-meaning`.",
+  "cox-proportional-hazards-model--t1": "All three raters dropped it as a repeat of `cox-proportional-hazards-model--transfer-glm-structure-retained`.",
+  "partitioned-regression--x-explain-added-variable": "All three raters dropped it as a repeat of `partitioned-regression--x4r-avplot`.",
+  "partitioned-regression--x4r-orth": "All three raters dropped it as a repeat of `partitioned-regression--x-apply-orthogonal`.",
+  "restricted-least-squares--x-transfer-lagrange": "All three raters dropped it as a repeat of `restricted-least-squares--x4r-lagrange`.",
+  "less-than-full-rank-models--x4r-unique-fit": "All three raters dropped it as a repeat of `less-than-full-rank-models--explain-projection-invariance`.",
+  "less-than-full-rank-models--x4r-rank": "All three raters dropped it as a repeat of `less-than-full-rank-models--x-apply-rank`.",
+  "estimable-functions--x-recall-anova": "All three raters dropped it as a repeat of `estimable-functions--x4r-which`.",
+  "estimable-functions--apply-contrast-estimate": "All three raters dropped it as a repeat of `estimable-functions--x-apply-estimate`.",
+  "generalized-least-squares--recall-formula": "All three raters dropped it as a repeat of `generalized-least-squares--x-recall-formula`.",
+  "generalized-least-squares--x4r-weights": "All three raters dropped it as a repeat of `generalized-least-squares--x-apply-diag-weight`.",
+  "generalized-least-squares--x-recall-wls": "All three raters dropped it as a repeat of `generalized-least-squares--recall-wls-special-case`.",
+  "generalized-least-squares--x-apply-equicorr": "All three raters dropped it as a repeat of `generalized-least-squares--x4r-equi`.",
+  "centering-and-scaling--x-apply-intercept": "All three raters dropped it as a repeat of `centering-and-scaling--x4r-intercept`.",
+  "centering-and-scaling--x4r-std-r": "All three raters dropped it as a repeat of `centering-and-scaling--x-apply-slr-beta`.",
+  "centering-and-scaling--x-recall-penalised": "All three raters dropped it as a repeat of `centering-and-scaling--x4r-penalised`.",
+  "centering-and-scaling--x4r-std": "All three raters dropped it as a repeat of `centering-and-scaling--x-apply-std-coef`.",
+  "regression--r2": "Guessable one-phrase recall, and its rubric wrongly excludes logistic regression.",
+  "regress-to-the-mean--r2": "Open-ended fragment; the bank already asks this error concretely with speed cameras, flight instructors and clinics.",
+  "ordinary-least-squares--x4r-exact-int": "With the data restored the intercept can be read off the point at x = 0, and the slope question already uses these points.",
+  "normal-equations--x4r-det": "The matrix was missing.",
+  "linear-regression-probabilistic-version--x4r-aic": "The log-likelihood was missing; the key 80.62 needs -35.31, not the -5 the students suggested.",
+  "linear-regression-probabilistic-version--e1": "Duplicate of 392, which asks what the normal-errors model adds beyond least squares and stands alone.",
+  "homoskedasticity--x4r-weight": "The observation was never described.",
+  "weighted-least-squares--x4r-wls-var": "Once the variances 1 and 4 are restored it is identical to 531.",
+  "ssr-sse-sst--x4r-r2": "One division; with the data restored it repeats easier siblings.",
+  "ssr-sse-sst--x4r-df": "Duplicate of 708, which states the intercept clearly.",
+  "anova--x4r-msw": "It is one step of 819, which now gives the full data.",
+  "anova--x4r-eta": "One division; 815 asks the same thing.",
+  "forward-backward-stepwise-selection--apply-total-model-fits": "It was unclear whether the intercept-only model counts.",
+  "polynomial-regression--x4r-max": "With its model restored it repeats 1277.",
+  "polynomial-regression--x4r-marginal": "With its model restored it repeats 1283.",
+  "quantile-regression--e1": "Pure duplicate of 1318.",
+  "probit-regression--r1": "It is a trivial duplicate of other probit link questions, and its rubric wrongly calls $\\Phi$ the link.",
+  "estimable-functions--x4r-mean": "The data were missing."
  }
 }

@@ -168,7 +168,7 @@ export const rSquaredWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Noise regressors buy $R^2$",
-          text: "Under the null, $R^2 \\sim \\text{Beta}\\{(p - 1)/2, (n - p)/2\\}$, so $\\mathbb{E}(R^2) = (p - 1)/(n - 1)$. Freedman’s simulation with $n = 100$ and $p = 50$ pure-noise columns gives $R^2$ near $0.5$.",
+          text: "Under the null, with $p$ predictors plus an intercept, $R^2 \\sim \\text{Beta}\\{p/2, (n - p - 1)/2\\}$, so $\\mathbb{E}(R^2) = p/(n - 1)$. Freedman’s simulation with $n = 100$ and $p = 50$ pure-noise columns gives $R^2$ near $0.5$.",
         },
         {
           kind: "callout",

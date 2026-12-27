@@ -33,7 +33,7 @@ export const generalizedEstimatingEquationsWiki: WikiArticle = {
           kind: "callout",
           tone: "insight",
           title: "β̂ stays consistent even if R(α) is the wrong shape",
-          text: "This is the entire point of the method. β̂ solves an estimating equation built from R(α), but that equation is unbiased for β regardless of whether R(α) matches the true within-cluster correlation — the working correlation only has to be *plausible enough to be efficient*, not correct. What would be wrong under a misspecified R is the naive standard error computed as if R were exactly right, which is exactly the gap the sandwich estimator closes: it computes Var(β̂) from the actual empirical spread of the score contributions across clusters, not from R(α)'s assumed shape.",
+          text: "This is the entire point of the method. β̂ solves an estimating equation built from R(α), but that equation is unbiased for β regardless of whether R(α) matches the true within-cluster correlation, provided the mean model holds given the whole cluster's covariates, E(y_it | X_i) = E(y_it | x_it) (an independence R(α) does not need this) — the working correlation only has to be *plausible enough to be efficient*, not correct. What would be wrong under a misspecified R is the naive standard error computed as if R were exactly right, which is exactly the gap the sandwich estimator closes: it computes Var(β̂) from the actual empirical spread of the score contributions across clusters, not from R(α)'s assumed shape.",
         },
         {
           kind: "prose",

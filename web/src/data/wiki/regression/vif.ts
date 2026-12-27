@@ -146,7 +146,7 @@ export const vifWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "VIF is per-predictor and pairwise-blind: it catches a variable that is a linear combination of several others, which a correlation matrix misses entirely, but it does not tell you which others.",
+            "VIF is per-predictor: it catches a variable that is a linear combination of several others, which a correlation matrix misses entirely, but it does not tell you which others.",
             "The intercept has no meaningful VIF, and software reports for it should be ignored.",
             "For a categorical predictor with several levels, per-dummy VIFs are misleading; the generalised VIF (GVIF), scaled as GVIF^(1/2df), is the right quantity.",
             "High VIF on a polynomial or interaction term is usually an artefact of not centring, not a data problem.",
