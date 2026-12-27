@@ -27,7 +27,7 @@ export const collinearityEigenanalysisWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "Σⱼ VIFⱼ = tr(R⁻¹) = Σₖ \\frac{1}{λₖ}",
-          caption: "The total variance of the scaled coefficients is the sum of reciprocal eigenvalues.",
+          caption: "The total variance of the scaled coefficients is σ² times the sum of reciprocal eigenvalues.",
         },
         {
           kind: "prose",
@@ -47,7 +47,7 @@ export const collinearityEigenanalysisWiki: WikiArticle = {
           items: [
             {
               term: "Condition index ηₖ = √(λ₁/λₖ)",
-              description: "One per eigenvalue. Values above about 30 (Belsley) signal a dependency strong enough to degrade estimates; the largest is the condition number.",
+              description: "One per eigenvalue. Values above about 30 (Belsley, for uncentred unit-length columns including the intercept) signal a dependency strong enough to degrade estimates; the largest is the condition number.",
             },
             {
               term: "Variance-decomposition proportion πⱼₖ = (v²ⱼₖ/λₖ)/VIFⱼ",
@@ -89,7 +89,7 @@ export const collinearityEigenanalysisWiki: WikiArticle = {
           title: "Perturbation view",
           text:
             "Seber & Lee's §9.7.4 makes the same point from numerical analysis: small relative changes in X or " +
-            "y can change β̂ by up to the condition number times as much. Collinearity is sensitivity, and the " +
+            "y can change β̂ by about the condition number times as much when residuals are small, and changes in X by up to about its square when they are large. Collinearity is sensitivity, and the " +
             "condition number is its amplification factor.",
         },
         {

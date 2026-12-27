@@ -68,7 +68,7 @@ export const subsetSelectionCriteriaWiki: WikiArticle = {
           headers: ["Criterion", "Form", "Price per parameter"],
           rows: [
             ["Adjusted R²", "1 − (1 − R²)(n − 1)/(n − p)", "Mild: maximising it is minimising s²"],
-            ["Mallows' Cp", "RSS_p/σ̂² − n + 2p", "2σ̂², estimating prediction error"],
+            ["Mallows' Cp", "RSS_p/σ̂² − n + 2p", "2 (that is, 2σ̂² on the RSS scale), estimating prediction error"],
             ["AIC (Gaussian)", "n log(RSS_p/n) + 2p", "About 2 — equivalent to Cp for large n"],
             ["BIC", "n log(RSS_p/n) + p log n", "log n, heavier for n ≥ 8; approximates posterior model probability"],
             ["PRESS", "Σ[eᵢ/(1 − hᵢᵢ)]²", "Implicit, via leverage"],

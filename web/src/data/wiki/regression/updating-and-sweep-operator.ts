@@ -57,7 +57,7 @@ export const updatingAndSweepOperatorWiki: WikiArticle = {
           items: [
             "After sweeping on a set S of predictors, the y column holds β̂_S and the bottom-right corner holds RSS_S.",
             "The swept block holds −(X_SᵀX_S)⁻¹, so standard errors are available too.",
-            "Sweeping the same position again undoes it (the reverse sweep), so a variable can be removed as cheaply as it was added.",
+            "A reverse sweep undoes it (the same formula, but with a_ik ← −a_ik/a_kk and a_kj ← −a_kj/a_kk), so a variable can be removed as cheaply as it was added.",
             "Each sweep costs O(p²), versus O(p³) for refitting.",
           ],
         },

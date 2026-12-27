@@ -6,7 +6,7 @@ export const leastSquaresViaCholeskyWiki: WikiArticle = {
   summary:
     "The most direct way to compute β̂ is to form the normal equations XᵀXβ = Xᵀy and solve them. Because " +
     "XᵀX is symmetric positive definite, the right solver is the Cholesky factorisation XᵀX = RᵀR with R " +
-    "upper triangular, followed by two triangular solves. It is the fastest method and needs the least " +
+    "upper triangular (equivalently LLᵀ with L = Rᵀ lower triangular), followed by two triangular solves. It is the fastest method and needs the least " +
     "storage — and forming XᵀX squares the problem's condition number, which is its one serious weakness.",
 
   sections: [

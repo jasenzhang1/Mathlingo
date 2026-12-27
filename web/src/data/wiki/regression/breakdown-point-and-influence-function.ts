@@ -92,7 +92,7 @@ export const breakdownPointAndInfluenceFunctionWiki: WikiArticle = {
             "Moving 5 values to +∞ leaves the 6th smallest among the original values — still finite.",
             "Moving 6 values makes the 6th value one of the infinite ones.",
           ],
-          answer: "5 of 11 — breakdown point 6/11 ≈ 55%, approaching 50% as n grows.",
+          answer: "5 of 11 can be moved safely; the 6th breaks it, so the breakdown point is 6/11 ≈ 55%, approaching 50% as n grows.",
         },
       ],
     },

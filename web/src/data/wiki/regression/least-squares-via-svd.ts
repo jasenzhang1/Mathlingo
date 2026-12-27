@@ -16,7 +16,7 @@ export const leastSquaresViaSvdWiki: WikiArticle = {
       blocks: [
         {
           kind: "formula",
-          latex: "X = UDVᵀ,  D = \\mathrm{diag}(d₁ ≥ ⋯ ≥ d_p ≥ 0)  ⟹  β̂ = VD^{-1}Uᵀy = Σ_{k} \\frac{uₖᵀy}{dₖ} vₖ",
+          latex: "X = UDVᵀ,  D = \\mathrm{diag}(d₁ ≥ ⋯ ≥ d_p > 0)  ⟹  β̂ = VD^{-1}Uᵀy = Σ_{k} \\frac{uₖᵀy}{dₖ} vₖ",
         },
         {
           kind: "prose",

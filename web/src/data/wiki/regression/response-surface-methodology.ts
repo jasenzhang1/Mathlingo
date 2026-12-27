@@ -23,7 +23,7 @@ export const responseSurfaceMethodologyWiki: WikiArticle = {
           kind: "prose",
           text:
             "With k inputs this has 1 + k + k(k + 1)/2 parameters — 10 for three inputs — and is still a " +
-            "linear model in the coefficients. Inputs are usually coded to [−1, 1] so the coefficients are " +
+            "linear model in the coefficients. Inputs are usually coded so the low and high factorial levels are −1 and +1 (axial points may lie beyond), so the coefficients are " +
             "comparable and the design (central composite, Box–Behnken) is roughly orthogonal.",
         },
       ],

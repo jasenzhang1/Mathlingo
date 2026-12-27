@@ -17,7 +17,7 @@ export const mEstimatorsRegressionWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "β̂ = \\arg\\min_β Σᵢ ρ\\left(\\frac{yᵢ − xᵢᵀβ}{s}\\right)  \\;⟹\\;  Σᵢ ψ\\left(\\frac{eᵢ}{s}\\right) xᵢ = 0,  ψ = ρ'",
-          caption: "s is a robust scale estimate, e.g. MAD/0.6745, so that 'large' residual is judged in standardised units.",
+          caption: "s is a robust scale estimate, e.g. MAD/0.6745 (MAD is the median absolute deviation of the residuals from their median), so that 'large' residual is judged in standardised units.",
         },
         {
           kind: "table",

@@ -30,7 +30,7 @@ export const heteroskedasticityTestsWiki: WikiArticle = {
         {
           kind: "formula",
           latex: "Var(εᵢ) = σ² h(zᵢᵀθ),   H₀: θ = 0",
-          caption: "z holds q candidate variables — often the predictors, or ŷ alone.",
+          caption: "h is a smooth positive function with h(0) = 1; z holds q candidate variables — often the predictors, or ŷ alone.",
         },
         {
           kind: "list",

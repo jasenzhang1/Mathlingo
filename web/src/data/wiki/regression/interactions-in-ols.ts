@@ -89,7 +89,7 @@ export const interactionsInOlsWiki: WikiArticle = {
         {
           kind: "list",
           items: [
-            "**Removable interaction.** If $\\mathbb{E}(\\log y)$ is additive in $x_1$ and $x_2$, then $y$ is roughly multiplicative, and a product term looks significant on the raw scale. Only a qualitative (crossover) interaction, where an effect changes sign, survives every monotone transformation.",
+            "**Removable interaction.** If $\\mathbb{E}(\\log y)$ is additive in $x_1$ and $x_2$, then $y$ is roughly multiplicative, and a product term looks significant on the raw scale. A qualitative (crossover) interaction, where an effect changes sign, survives every strictly monotone transformation; so does an effect that is zero at one level but not at another.",
             "**Main effects in the presence of interaction.** With uncentred covariates, $\\beta_1$ is the slope in $x_1$ at $x_2 = 0$, which may lie far outside the data. The average partial effect is $\\beta_1 + \\beta_{12}\\bar{x}_2$; centring makes the main-effect coefficients equal to it, while $\\hat{\\beta}_{12}$ and its standard error do not change at all.",
             "**Power.** The variance formula above means interactions are usually under-powered, so a non-significant interaction is weak evidence of none.",
             "**Spurious interaction.** Omitted curvature, such as an $x_1^2$ term, is correlated with $x_1x_2$ when the covariates are correlated, and the product term can absorb it.",

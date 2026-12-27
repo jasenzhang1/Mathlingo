@@ -44,7 +44,7 @@ export const leastSquaresViaQrWiki: WikiArticle = {
             ["Hat diagonals hᵢᵢ", "squared length of row i of Q"],
             ["(XᵀX)⁻¹ for standard errors", "R⁻¹R⁻ᵀ"],
             ["Sequential (Type I) sums of squares", "squares of the successive elements of Qᵀy"],
-            ["RSS", "sum of squares of the last n − p elements of the full Q̃ᵀy"],
+            ["RSS", "sum of squares of the last n − p elements of Q̃ᵀy, where Q̃ is the full n × n orthogonal factor"],
           ],
         },
         {

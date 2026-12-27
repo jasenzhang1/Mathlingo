@@ -35,7 +35,7 @@ export const tukeyNonadditivityTestWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Suppose the interaction has the multiplicative form γᵢⱼ = λαᵢβⱼ — typical when the effects act " +
+            "Suppose the model also has an interaction term γᵢⱼ of the multiplicative form γᵢⱼ = λαᵢβⱼ — typical when the effects act " +
             "on a scale where they would be additive after a transformation. Replace αᵢ, βⱼ by their " +
             "estimates and the test of λ = 0 is a regression of the residuals on the products:",
         },

@@ -48,8 +48,8 @@ export const caseDeletionDiagnosticsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "COVRATIO below 1 means deleting the case would make the estimates less precise (the case is " +
-            "helping); above 1 means its presence is hurting precision, typically because it is an outlier that " +
+            "COVRATIO above 1 means deleting the case would make the estimates less precise (the case is " +
+            "helping); below 1 means its presence is hurting precision, typically because it is an outlier that " +
             "inflates s². A high-leverage point that fits well has COVRATIO well above 1 — it is informative, " +
             "not harmful.",
         },

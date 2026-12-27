@@ -24,7 +24,7 @@ export const robustnessOfFTestWiki: WikiArticle = {
         },
         {
           kind: "formula",
-          latex: "\\max_i hᵢᵢ → 0  ⟹  \\text{F-test for β asymptotically valid for any error distribution with finite variance}",
+          latex: "\\max_i hᵢᵢ → 0  ⟹  \\text{F-test for β asymptotically valid for i.i.d. errors from any distribution with finite variance}",
         },
         {
           kind: "callout",

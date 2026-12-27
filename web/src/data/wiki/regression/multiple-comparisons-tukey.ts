@@ -6,7 +6,7 @@ export const multipleComparisonsTukeyWiki: WikiArticle = {
   summary:
     "After a one-way ANOVA rejects equal means, the natural question is which means differ. With k groups " +
     "there are k(k − 1)/2 pairwise differences, and testing each at 5% inflates the chance of a false " +
-    "discovery. Tukey's method gives exact simultaneous intervals for all pairwise differences using the " +
+    "discovery. Tukey's method gives simultaneous intervals for all pairwise differences (exact for equal group sizes) using the " +
     "studentized range distribution; Scheffé's covers every contrast, at a price; Bonferroni sits between " +
     "them for a short, planned list.",
 

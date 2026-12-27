@@ -85,7 +85,7 @@ export const steinShrinkageWiki: WikiArticle = {
             "Breiman's garrote starts from the least-squares estimates and shrinks each by its own factor cⱼ, " +
             "with a total budget s. Small budgets force some cⱼ to exactly zero, so it selects variables as " +
             "well as shrinking them — the direct ancestor of the lasso. In an orthonormal design the solution is " +
-            "cⱼ = (1 − λ/β̂ⱼ²)₊: large coefficients are shrunk little, small ones are killed.",
+            "cⱼ = (1 − λ/β̂ⱼ²)₊, where λ ≥ 0 is set by the budget s: large coefficients are shrunk little, small ones are killed.",
         },
         {
           kind: "table",

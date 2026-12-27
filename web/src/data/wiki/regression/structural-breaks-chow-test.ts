@@ -49,7 +49,7 @@ export const structuralBreaksChowTestWiki: WikiArticle = {
           text:
             "If you compute $F(\\tau)$ at every candidate date in a trimmed range and report the largest, you have run many correlated tests. " +
             "$\\sup_\\tau F(\\tau)$ is stochastically much larger than any single $F$, so $F$-tables reject far too often. " +
-            "Andrews (1993) derived its limit as the supremum of a squared, normalized Brownian bridge, $\\sup_\\pi \\frac{\\lVert\\mathbf{W}_p(\\pi) - \\pi\\mathbf{W}_p(1)\\rVert^2}{p\\,\\pi(1 - \\pi)}$, " +
+            "Andrews (1993) derived its limit as the supremum of a squared, normalized Brownian bridge, $\\sup_\\pi \\frac{\\lVert\\mathbf{W}_p(\\pi) - \\pi\\mathbf{W}_p(1)\\rVert^2}{p\\,\\pi(1 - \\pi)}$, where $\\mathbf{W}_p$ is $p$-dimensional standard Brownian motion and $\\pi = \\tau/T$ is the break fraction, " +
             "with critical values that depend on $p$ and the trimming.",
         },
         {

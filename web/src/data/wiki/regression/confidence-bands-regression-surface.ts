@@ -7,7 +7,7 @@ export const confidenceBandsRegressionSurfaceWiki: WikiArticle = {
     "A confidence interval for the mean response at one x₀ covers that one point. A confidence band covers " +
     "the entire regression surface at once, so you can look anywhere along the fitted line and trust what " +
     "you see. The Working–Hotelling band achieves this by using Scheffé's multiplier in place of t. " +
-    "Prediction intervals and bands do the same for new observations, which are wider because they carry " +
+    "Prediction intervals and bands do the same for a stated number of new observations, which are wider because they carry " +
     "the new observation's own error.",
 
   sections: [
@@ -88,7 +88,7 @@ export const confidenceBandsRegressionSurfaceWiki: WikiArticle = {
           tone: "warning",
           title: "Enlarging the model widens every band",
           text:
-            "Adding columns to X can only increase x₀ᵀ(XᵀX)⁻¹x₀ at a given x₀ (§5.4). Extra predictors that " +
+            "Adding columns to X can only increase x₀ᵀ(XᵀX)⁻¹x₀ at a given x₀ (by the partitioned-inverse formula). Extra predictors that " +
             "do not reduce s² enough buy wider intervals for every prediction.",
         },
       ],

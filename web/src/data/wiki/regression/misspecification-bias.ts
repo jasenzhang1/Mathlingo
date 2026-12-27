@@ -31,7 +31,7 @@ export const misspecificationBiasWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "The bias vanishes only if X₁ᵀX₂ = 0 (the omitted variables are orthogonal to the included ones) " +
+            "The bias vanishes exactly when X₁ᵀX₂β₂ = 0, for example if X₁ᵀX₂ = 0 (the omitted variables are orthogonal to the included ones) " +
             "or β₂ = 0. In observational data neither is usually true — which is the whole problem of " +
             "confounding, in matrix form.",
         },

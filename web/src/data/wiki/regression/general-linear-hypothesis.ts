@@ -116,13 +116,13 @@ export const generalLinearHypothesisWiki: WikiArticle = {
       blocks: [
         {
           kind: "prose",
-          text: "Several classical tests are special cases of $H_0: C\\boldsymbol{\\beta} = \\mathbf{0}$. Regressing on an intercept and a group dummy reproduces the pooled two-sample $t$-test, and regressing on $J$ group indicators reproduces Fisher’s one-way ANOVA $F$. With one row, $T_c^2 = F_C$. In simple regression the slope’s $t$-statistic is $\\hat{\\rho}_{xy}/\\sqrt{(1 - \\hat{\\rho}_{xy}^2)/(n - 2)}$, a function of the correlation alone.",
+          text: "Several classical tests are special cases of $H_0: C\\boldsymbol{\\beta} = \\mathbf{0}$ (the hypothesis Aβ = c with A = C and c = 0). Regressing on an intercept and a group dummy reproduces the pooled two-sample $t$-test, and regressing on $J$ group indicators reproduces Fisher’s one-way ANOVA $F$. With one row, the square of the $t$-statistic equals the $F$-statistic. In simple regression the slope’s $t$-statistic is $\\hat{\\rho}_{xy}/\\sqrt{(1 - \\hat{\\rho}_{xy}^2)/(n - 2)}$, a function of the correlation alone.",
         },
         {
           kind: "callout",
           tone: "insight",
           title: "OLS has no direction",
-          text: "Because that $t$-statistic depends only on $\\hat{\\rho}_{xy}$ and $n$, regressing $y$ on $x$ and $x$ on $y$ give identical classical $t$-statistics: the data say nothing about which variable is the “cause”. The symmetry breaks once EHW standard errors are used.",
+          text: "Because that $t$-statistic depends only on $\\hat{\\rho}_{xy}$ and $n$, regressing $y$ on $x$ and $x$ on $y$ give identical classical $t$-statistics: the data say nothing about which variable is the “cause”. The symmetry breaks once Eicker–Huber–White (heteroskedasticity-robust) standard errors are used.",
         },
       ],
     },

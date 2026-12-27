@@ -81,7 +81,7 @@ export const errorsInVariablesWiki: WikiArticle = {
             "Repeated measurements of x estimate σ_u² directly.",
             "Instrumental variables use a second variable correlated with x but not with u or ε.",
             "Orthogonal (Deming) regression applies when the ratio of error variances in y and x is known.",
-            "Round-off error in recording x behaves like a small classical error and is usually negligible (§9.6.3).",
+            "Round-off error in recording x behaves like a small classical error and is usually negligible (Seber & Lee, §9.6.3).",
           ],
         },
         {
