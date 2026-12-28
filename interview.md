@@ -225,6 +225,11 @@ own lazily loaded chunk), so the paywall controls what the app shows, not what a
 visitor could read. It would only be real protection if the bank moved to a table readable only
 by subscribers.
 
+## Question scout
+
+New questions also come from sites that a weekly agent finds and a developer certifies at
+`/dev/scout`. See [`scout.md`](scout.md).
+
 ## Dev view: `/dev/bundles`
 
 This page is for developers (the `useIsDeveloper` allowlist). It has two views.

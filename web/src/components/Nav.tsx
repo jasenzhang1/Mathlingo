@@ -120,6 +120,16 @@ function UserMenu() {
             )}
             {isDeveloper && (
               <Link
+                to="/dev/scout"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-2 text-left text-sm text-[var(--ink)] hover:bg-[var(--paper)]"
+              >
+                Question scout (dev)
+              </Link>
+            )}
+            {isDeveloper && (
+              <Link
                 to="/dev/feedback"
                 role="menuitem"
                 onClick={() => setOpen(false)}

@@ -38,6 +38,7 @@ const InterviewProblemPage = lazy(() => import("./pages/InterviewProblemPage.tsx
 const InterviewSkillsPage = lazy(() => import("./pages/InterviewSkillsPage.tsx").then((m) => ({ default: m.InterviewSkillsPage })));
 const InterviewTrainPage = lazy(() => import("./pages/InterviewTrainPage.tsx").then((m) => ({ default: m.InterviewTrainPage })));
 const DevFeedbackPage = lazy(() => import("./pages/DevFeedbackPage.tsx").then((m) => ({ default: m.DevFeedbackPage })));
+const DevScoutPage = lazy(() => import("./pages/DevScoutPage.tsx").then((m) => ({ default: m.DevScoutPage })));
 const DevBundlesPage = lazy(() => import("./pages/DevBundlesPage.tsx").then((m) => ({ default: m.DevBundlesPage })));
 
 createRoot(document.getElementById("root")!).render(
@@ -75,6 +76,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/submit/analogies" element={<SubmitAnalogyPage />} />
             <Route path="/dev/questions" element={<DevQuestionsPage />} />
             <Route path="/dev/bundles" element={<DevBundlesPage />} />
+            <Route path="/dev/scout" element={<DevScoutPage />} />
             <Route path="/dev/feedback" element={<DevFeedbackPage />} />
             <Route path="/interview" element={<InterviewPage />} />
             <Route path="/interview/mock" element={<InterviewMockPage />} />

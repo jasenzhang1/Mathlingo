@@ -1,0 +1,696 @@
+{
+ "runs": [
+  {
+   "at": "2026-12-28T23:06:44.823Z",
+   "found": [
+    "quantprof",
+    "selfmadequant",
+    "openquant",
+    "quantbattle",
+    "tradermath",
+    "quantguide",
+    "puzzledquant",
+    "quantquestions-io",
+    "quantquestions-app",
+    "brainstellar",
+    "priorslab",
+    "lambdia",
+    "leetquant",
+    "traderprep",
+    "quantvault",
+    "quantinterview",
+    "quantbrainteasers",
+    "myntbit"
+   ],
+   "note": "First run. Instagram, TikTok and YouTube accounts were read through search results only, and searches for Reddit threads returned none."
+  }
+ ],
+ "sources": [
+  {
+   "id": "quantprof",
+   "name": "QuantProf",
+   "url": "https://quantprof.org/problems",
+   "summary": "Quant interview problem list with difficulty ratings, games and courses.",
+   "foundVia": [
+    {
+     "platform": "Instagram",
+     "label": "@quantprof_dot_org",
+     "url": "https://www.instagram.com/quantprof_dot_org/"
+    },
+    {
+     "platform": "Instagram",
+     "label": "@quant_prof",
+     "url": "https://www.instagram.com/quant_prof/"
+    }
+   ],
+   "access": "partial",
+   "questionCount": 1000,
+   "topics": [
+    "Probability",
+    "Combinatorics",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found. Its robots.txt allows the problem pages."
+   },
+   "concerns": [
+    "You already import from it by hand: the tracker shows 607 of its 1,103 problems not yet in the bank.",
+    "Some content is Premium."
+   ],
+   "recommendation": "certify",
+   "reason": "Problem text opened without an account, and the bank already holds 496 of its problems.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "selfmadequant",
+   "name": "SelfMadeQuant",
+   "url": "https://selfmadequant.com/interview-prep",
+   "summary": "Quant curriculum with a large interview question bank and topic guides.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    },
+    {
+     "platform": "Instagram",
+     "label": "@selfmadequant",
+     "url": "https://www.instagram.com/selfmadequant/"
+    }
+   ],
+   "access": "partial",
+   "questionCount": 2437,
+   "topics": [
+    "Probability",
+    "Brainteasers",
+    "Finance",
+    "Machine learning"
+   ],
+   "terms": {
+    "url": "https://selfmadequant.com/terms",
+    "note": "Nothing about copying or automated access. Says source material keeps its own licence. Its robots.txt allows AI agents by name."
+   },
+   "concerns": [
+    "Part of the bank comes from published books, so expect overlap and other people’s copyright.",
+    "Hints and worked solutions need a free account."
+   ],
+   "recommendation": "certify",
+   "reason": "The expected-value guide has 40 original questions with answers, open to read. The first ten answers are right.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "openquant",
+   "name": "OpenQuant",
+   "url": "https://openquant.co/questions",
+   "summary": "Quant job board with a free question list and video solutions.",
+   "foundVia": [
+    {
+     "platform": "YouTube",
+     "label": "@OpenQuant",
+     "url": "https://www.youtube.com/@OpenQuant"
+    },
+    {
+     "platform": "TikTok",
+     "label": "@openquant",
+     "url": "https://www.tiktok.com/@openquant"
+    },
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "open",
+   "questionCount": 190,
+   "topics": [
+    "Probability",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms on the site’s terms address; it shows the job board instead."
+   },
+   "concerns": [
+    "Questions only load in a real browser."
+   ],
+   "recommendation": "certify",
+   "reason": "A full question opened without an account, and all 190 are listed.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantbattle",
+   "name": "QuantBattle",
+   "url": "https://www.quantbattle.net/",
+   "summary": "Free question list with 1v1 battles and trading games.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "open",
+   "questionCount": 168,
+   "topics": [
+    "Probability",
+    "Statistics",
+    "Brainteasers",
+    "Finance"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found."
+   },
+   "concerns": [
+    "Many are very basic, such as drawing an ace or a simple return."
+   ],
+   "recommendation": "unsure",
+   "reason": "168 problems are listed without an account, but I did not open one, and at least 20 are beginner drills.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "tradermath",
+   "name": "Tradermath",
+   "url": "https://www.tradermath.org/brainteasers",
+   "summary": "Trading interview questions, courses and firm assessments.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "partial",
+   "questionCount": null,
+   "topics": [
+    "Probability",
+    "Math",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found."
+   },
+   "concerns": [
+    "Nearly every question in the visible list is marked Premium."
+   ],
+   "recommendation": "unsure",
+   "reason": "The list is open, but few questions look readable without paying.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantguide",
+   "name": "QuantGuide",
+   "url": "https://www.quantguide.io/questions",
+   "summary": "Large question bank with playlists by role.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "partial",
+   "questionCount": 1000,
+   "topics": [
+    "Probability",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": "https://www.quantguide.io/terms",
+    "note": "The terms page loaded blank, so what it forbids is unknown."
+   },
+   "concerns": [
+    "Many questions are Premium ($20 to $35 a month).",
+    "Widely copied, so expect heavy overlap with the bank."
+   ],
+   "recommendation": "unsure",
+   "reason": "Free questions open in full without an account. Read the terms yourself before certifying.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "puzzledquant",
+   "name": "PuzzledQuant",
+   "url": "https://www.puzzledquant.com/",
+   "summary": "Question bank with games, C++ exercises and a newsletter.",
+   "foundVia": [
+    {
+     "platform": "Instagram",
+     "label": "@puzzledquant",
+     "url": "https://www.instagram.com/puzzledquant/"
+    },
+    {
+     "platform": "YouTube",
+     "label": "@puzzledquant",
+     "url": "https://www.youtube.com/@puzzledquant"
+    },
+    {
+     "platform": "Instagram",
+     "label": "@quantexplains",
+     "url": "https://www.instagram.com/quantexplains/"
+    },
+    {
+     "platform": "Instagram",
+     "label": "@mostlymarkets",
+     "url": "https://www.instagram.com/mostlymarkets/"
+    }
+   ],
+   "access": "partial",
+   "questionCount": null,
+   "topics": [
+    "Probability",
+    "Expected value",
+    "Brainteasers",
+    "Puzzles"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found."
+   },
+   "concerns": [
+    "Paid plans; how much is free is unclear."
+   ],
+   "recommendation": "unsure",
+   "reason": "The question list opens without an account. I did not open a full question.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantquestions-io",
+   "name": "Quant Questions",
+   "url": "https://quantquestions.io/questions",
+   "summary": "Question bank with firm playlists and a large YouTube channel.",
+   "foundVia": [
+    {
+     "platform": "YouTube",
+     "label": "@QuantQuestionsio",
+     "url": "https://www.youtube.com/@QuantQuestionsio"
+    },
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "account",
+   "questionCount": 1200,
+   "topics": [
+    "Probability",
+    "Statistics",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": "https://quantquestions.io/terms",
+    "note": "Forbids copying or publishing its content in violation of its intellectual property rights."
+   },
+   "concerns": [
+    "The question page only showed the sales page while signed out."
+   ],
+   "recommendation": "unsure",
+   "reason": "A real platform, but I could not see its questions without an account.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantquestions-app",
+   "name": "QuantQuestions (was CoachQuant)",
+   "url": "https://quantquestions.app/",
+   "summary": "Question bank with mental math and mock interviews. coachquant.com now leads here.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    },
+    {
+     "platform": "LinkedIn",
+     "label": "coachquant",
+     "url": "https://www.linkedin.com/company/coachquant"
+    }
+   ],
+   "access": "unknown",
+   "questionCount": 1200,
+   "topics": [
+    "Probability",
+    "Expected value",
+    "Mental math"
+   ],
+   "terms": {
+    "url": "https://quantquestions.app/terms",
+    "note": "Forbids copying or publishing its content in violation of its intellectual property rights."
+   },
+   "concerns": [
+    "Not the same company as quantquestions.io."
+   ],
+   "recommendation": "unsure",
+   "reason": "The topic pages I opened showed no question text while signed out.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "brainstellar",
+   "name": "Brainstellar",
+   "url": "https://brainstellar.com/",
+   "summary": "Free classic puzzles with hints, answers and solutions, by difficulty.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "open",
+   "questionCount": null,
+   "topics": [
+    "Probability",
+    "Strategy",
+    "Discrete math"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found, but its robots.txt blocks Claude from the whole site."
+   },
+   "concerns": [
+    "The importer will not read it while it blocks Claude.",
+    "Mostly classics the bank probably has."
+   ],
+   "recommendation": "unsure",
+   "reason": "Good open puzzles, but the site has opted out of being read by this kind of agent.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "priorslab",
+   "name": "Priors",
+   "url": "https://priorslab.com/puzzles",
+   "summary": "Free probability puzzles and trading games, with answers checked by simulation.",
+   "foundVia": [
+    {
+     "platform": "Instagram",
+     "label": "@priorslab",
+     "url": "https://www.instagram.com/priorslab/"
+    },
+    {
+     "platform": "YouTube",
+     "label": "@priors_lab",
+     "url": "https://www.youtube.com/@priors_lab"
+    },
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "open",
+   "questionCount": 1201,
+   "topics": [
+    "Probability",
+    "Combinatorics",
+    "Expected value",
+    "Markov chains",
+    "Options"
+   ],
+   "terms": {
+    "url": "https://priorslab.com/terms",
+    "note": "Forbids it: “don't copy the puzzle bank, solutions or interview questions in bulk or republish them.”"
+   },
+   "concerns": [
+    "You would need the owner’s permission."
+   ],
+   "recommendation": "unsure",
+   "reason": "The strongest free collection I found, but its terms rule out a bulk import.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "lambdia",
+   "name": "Lambdia",
+   "url": "https://lambdia.com/",
+   "summary": "Illustrated explainers of interview questions, with short videos.",
+   "foundVia": [
+    {
+     "platform": "Instagram",
+     "label": "@lambdia_com",
+     "url": "https://www.instagram.com/lambdia_com/"
+    },
+    {
+     "platform": "TikTok",
+     "label": "@lambdia",
+     "url": "https://www.tiktok.com/@lambdia"
+    },
+    {
+     "platform": "YouTube",
+     "label": "@Lambdia_com",
+     "url": "https://www.youtube.com/@Lambdia_com"
+    }
+   ],
+   "access": "open",
+   "questionCount": 165,
+   "topics": [
+    "Probability",
+    "Expected value",
+    "Options",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found."
+   },
+   "concerns": [
+    "Long explainers rather than a plain question list.",
+    "Mostly well-known classics."
+   ],
+   "recommendation": "unsure",
+   "reason": "165 worked questions are open to read, including birthday problem, broken stick and Kelly.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "leetquant",
+   "name": "LeetQuant",
+   "url": "https://www.leetquant.tech/problems",
+   "summary": "Question list with instant checking and timed firm-style tests.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "open",
+   "questionCount": 188,
+   "topics": [
+    "Probability",
+    "Brainteasers",
+    "Options",
+    "Stochastic calculus"
+   ],
+   "terms": {
+    "url": "https://www.leetquant.tech/terms",
+    "note": "Forbids it: “Do not scrape, resell or redistribute the content.”"
+   },
+   "concerns": [
+    "You would need the owner’s permission."
+   ],
+   "recommendation": "reject",
+   "reason": "Real questions with answers, but its terms forbid the import.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "traderprep",
+   "name": "TraderPrep",
+   "url": "https://traderprep.org/questions",
+   "summary": "Interview questions, exercises and guides by former SIG traders.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "open",
+   "questionCount": 343,
+   "topics": [
+    "Probability",
+    "Reasoning",
+    "Math",
+    "Options"
+   ],
+   "terms": {
+    "url": "https://traderprep.org/terms",
+    "note": "Forbids it: no copying, and no automated tools to “scrape, harvest, or bulk-download the Service or its content.”"
+   },
+   "concerns": [
+    "You would need the owner’s permission."
+   ],
+   "recommendation": "reject",
+   "reason": "All 343 questions are free to read, but its terms forbid the import.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantvault",
+   "name": "QuantVault",
+   "url": "https://quantvault.org/problems.html",
+   "summary": "Very large bank with firm tests, games and plans.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    },
+    {
+     "platform": "YouTube",
+     "label": "@Quantvault_global",
+     "url": "https://www.youtube.com/@Quantvault_global"
+    }
+   ],
+   "access": "partial",
+   "questionCount": 3400,
+   "topics": [
+    "Probability",
+    "Expected value",
+    "Coding",
+    "Statistics",
+    "Combinatorics"
+   ],
+   "terms": {
+    "url": "https://quantvault.org/terms.html",
+    "note": "Forbids it: no copying without written permission, and no bots, scrapers or crawlers."
+   },
+   "concerns": [
+    "Its robots.txt also closes the problem data."
+   ],
+   "recommendation": "reject",
+   "reason": "About 480 of 3,400 problems are free, but its terms forbid the import.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantinterview",
+   "name": "QuantInterview",
+   "url": "https://quantinterview.io/",
+   "summary": "Paid question bank with timed mock interviews.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "paid",
+   "questionCount": 1200,
+   "topics": [
+    "Probability",
+    "Brainteasers",
+    "Mental math",
+    "Options"
+   ],
+   "terms": {
+    "url": "https://quantinterview.io/legal.html",
+    "note": "Forbids it: “Don't scrape, bulk-download, republish, or redistribute it.”"
+   },
+   "concerns": [
+    "£20 a month."
+   ],
+   "recommendation": "reject",
+   "reason": "Paid, and its terms forbid the import.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "quantbrainteasers",
+   "name": "QuantBrainteasers",
+   "url": "https://quantbrainteasers.com/questions/",
+   "summary": "Question bank with mental math and mock interviews.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    }
+   ],
+   "access": "paid",
+   "questionCount": 800,
+   "topics": [
+    "Probability",
+    "Brainteasers",
+    "Mental math",
+    "Machine learning"
+   ],
+   "terms": {
+    "url": null,
+    "note": "No terms page found, but its robots.txt blocks Claude from the whole site."
+   },
+   "concerns": [
+    "About 50 of 800 questions are free."
+   ],
+   "recommendation": "reject",
+   "reason": "Mostly paid, and it blocks this kind of agent.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  },
+  {
+   "id": "myntbit",
+   "name": "MyntBit",
+   "url": "https://myntbit.com/practice",
+   "summary": "Coding, multiple choice and probability practice for quant roles.",
+   "foundVia": [
+    {
+     "platform": "Web search",
+     "label": "quant interview questions practice platform",
+     "url": null
+    },
+    {
+     "platform": "YouTube",
+     "label": "@myntbit",
+     "url": "https://www.youtube.com/@myntbit"
+    }
+   ],
+   "access": "account",
+   "questionCount": 1000,
+   "topics": [
+    "Coding",
+    "Probability",
+    "Brainteasers"
+   ],
+   "terms": {
+    "url": "https://myntbit.com/terms",
+    "note": "Forbids it: crawling and scraping “are strictly forbidden.”"
+   },
+   "concerns": [
+    "Leans toward C++ and Python coding."
+   ],
+   "recommendation": "reject",
+   "reason": "Its terms forbid the import, and much of it is coding.",
+   "visited": true,
+   "lastChecked": "2026-12-28",
+   "firstSeen": "2026-12-28"
+  }
+ ]
+}

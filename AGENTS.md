@@ -35,3 +35,6 @@ The questions live in `web/src/data/interview/`, and developers curate the mock-
 
 Signed-in students see a feedback bubble in the bottom-right corner of every page. When they open it, it records where they are and what they see: the route, the text in the viewport, what they have typed or selected, any open dialog, recent errors, the pages they came from, and a screenshot, which they can leave out. Developers read and resolve reports at `/dev/feedback`. The code is in `web/src/components/FeedbackBubble.tsx` and `web/src/lib/feedback/siteFeedback.ts`, and the table is in migration 0018. A page with a fixed bottom bar marks it `data-bottom-bar` so the bubble sits above it.
 
+## 4 Question scout
+
+A weekly agent looks for quant interview question sites on the web and social media. Developers certify or reject each one at `/dev/scout`, and a daily agent imports certified sites into the interview databank through the `add-interview-question` skill. See `scout.md`.

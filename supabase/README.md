@@ -262,3 +262,14 @@ the change once it's merged and the site is redeployed.
 The server re-checks the caller's email against `DEV_EMAILS` before touching
 GitHub — the page's own allowlist only hides the button, so this is the real
 gate.
+
+## Certifying question sites at `/dev/scout`
+
+The `question-scout` function reads and writes the scout's state on the repo's
+`question-scout` branch. It uses the `GITHUB_*` secrets set above and needs no migration:
+
+```bash
+./supabase/deploy.sh YOUR_PROJECT_REF question-scout
+```
+
+See `scout.md` for how the scout works.
