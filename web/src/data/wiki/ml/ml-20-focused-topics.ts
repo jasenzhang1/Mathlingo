@@ -218,7 +218,7 @@ const hyperparameterSearch: WikiArticle = {
   summary:
     "Tuning hyperparameters is an optimisation problem with an expensive, noisy objective (cross-validated performance). " +
     "Grid search is exhaustive but wasteful, random search covers important dimensions better for the same budget, and " +
-    "successive halving (and Hyperband) stop unpromising configurations early.",
+    "successive halving stops unpromising configurations early; Hyperband runs several successive-halving brackets with different starting budgets.",
   sections: [
     {
       heading: "Strategies",
@@ -280,7 +280,7 @@ const permutationImportance: WikiArticle = {
           items: [
             "Compute the baseline score $s$ on held-out data.",
             "For feature $j$, shuffle its column, recompute the score $s_j$ (average over several shuffles).",
-            "Importance $= s - s_j$ (or the ratio): the bigger the drop, the more the model relies on $j$.",
+            "For a score $s$ (higher is better), importance $= s - s_j$; for an error $e$, importance $= e_j - e$ (or $e_j / e$). The bigger the degradation, the more the model relies on $j$.",
           ],
         },
         {
@@ -359,8 +359,8 @@ const partialDependence: WikiArticle = {
 const shapleyValues: WikiArticle = {
   conceptId: "shapley-values",
   summary:
-    "Shapley values divide a prediction among the features, treating them as players in a cooperative game whose payout is " +
-    "the prediction. Each feature gets its average marginal contribution over all orderings — the unique allocation " +
+    "Shapley values divide the difference between a prediction and the average prediction among the features, treating them " +
+    "as players in a cooperative game. Each feature gets its average marginal contribution over all orderings — the unique allocation " +
     "satisfying efficiency, symmetry, dummy and additivity. SHAP makes them practical for ML models.",
   sections: [
     {
@@ -472,7 +472,7 @@ const mdps: WikiArticle = {
             { term: "States $\\mathcal{S}$ and actions $\\mathcal{A}$", description: "What the agent observes and can do." },
             { term: "Transitions $P(s' \\mid s, a)$", description: "The environment's dynamics." },
             { term: "Reward $R(s, a)$", description: "The immediate scalar feedback." },
-            { term: "Discount $\\gamma \\in [0, 1)$", description: "Weights future rewards; the return is $G_t = \\sum_{k \\ge 0}\\gamma^kr_{t+k+1}$." },
+            { term: "Discount $\\gamma \\in [0, 1]$ ($\\gamma = 1$ only when every episode terminates)", description: "Weights future rewards; the return is $G_t = \\sum_{k \\ge 0}\\gamma^kr_{t+k+1}$." },
             { term: "Policy $\\pi(a \\mid s)$", description: "The agent's (possibly stochastic) rule for choosing actions." },
           ],
         },
@@ -572,7 +572,7 @@ const qLearning: WikiArticle = {
         {
           kind: "formula",
           latex: "Q(s, a) \\leftarrow Q(s, a) + \\alpha\\left[r + \\gamma\\max_{a'}Q(s', a') - Q(s, a)\\right]",
-          caption: "Q-learning; SARSA replaces $\\max_{a'}Q(s', a')$ by $Q(s', a')$ for the action actually taken",
+          caption: "Q-learning, with step size $\\alpha$ and discount factor $\\gamma$; SARSA replaces $\\max_{a'}Q(s', a')$ by $Q(s', a')$ for the action actually taken",
         },
         {
           kind: "example",
@@ -590,7 +590,7 @@ const qLearning: WikiArticle = {
           kind: "list",
           items: [
             "ε-greedy: take a random action with probability ε, otherwise the greedy one; decay ε over time.",
-            "Tabular Q-learning converges to $Q^*$ if every state–action pair is visited infinitely often and step sizes satisfy the Robbins–Monro conditions.",
+            "Tabular Q-learning converges to $Q^*$ if every state–action pair is visited infinitely often and step sizes satisfy the Robbins–Monro conditions (their sum is infinite, but the sum of their squares is finite).",
             "SARSA is on-policy, so it learns safer behaviour when exploration is risky (the cliff-walking example).",
             "With function approximation, bootstrapping + off-policy learning + approximation (the “deadly triad”) can diverge; DQN stabilises it with experience replay and target networks.",
           ],
@@ -614,7 +614,7 @@ const policyGradients: WikiArticle = {
         {
           kind: "formula",
           latex: "\\nabla_\\theta J(\\theta) = \\mathbb{E}_{\\pi_\\theta}\\left[\\nabla_\\theta\\log\\pi_\\theta(a_t \\mid s_t)\\,(G_t - b(s_t))\\right]",
-          caption: "REINFORCE with a baseline $b$; any baseline independent of the action keeps the estimator unbiased",
+          caption: "REINFORCE with a baseline $b$, where $G_t$ is the return from time step $t$ onward; any baseline independent of the action keeps the estimator unbiased",
         },
         {
           kind: "example",

@@ -19251,6 +19251,1536 @@
   },
   "pca--apply-explained-variance": {
    "tolerance": 0.0067
+  },
+  "ensemble-methods--r2": {
+   "stem": "Why does averaging the predictions of several models reduce variance, and what must hold for the members' errors for this to work well?",
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "misconception",
+      "description": "claims \"more models always means more overfitting\" — the opposite of ensembling's actual variance-reduction effect",
+      "weight": 0,
+      "misconception": {
+       "id": "ensemble-methods--r2--misconception",
+       "description": "claims \"more models always means more overfitting\" — the opposite of ensembling's actual variance-reduction effect",
+       "blameConceptId": "ensemble-methods"
+      }
+     }
+    ],
+    "elements": [
+     {
+      "id": "averaging",
+      "description": "Averaging noisy estimates lets their errors partly cancel; for $n$ independent estimates of variance $\\sigma^2$ the average has variance $\\frac{\\sigma^2}{n}$ (standard error $\\frac{\\sigma}{\\sqrt{n}}$). The idea is enough without the formula.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "independence",
+      "description": "The errors must be independent, or at least not strongly correlated; perfectly correlated errors give no reduction.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "bagging--s60-transfer-oob-count": {
+   "stem": "A point is out-of-bag for each tree independently with probability $e^{-1}$. With $B = 25$ trees and $1{,}000{,}000$ training points, how many points would you expect to be in-bag for *every* tree, and so have no OOB prediction? Give $2$ decimal places.",
+   "answerKey": 10.47,
+   "tolerance": 0.01
+  },
+  "bagging--transfer-bagging-vs-cv-resampling": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "different-purposes",
+      "description": "Bagging resamples to train diverse models that are combined into one predictor; cross-validation splits the data into disjoint folds to estimate how well a fitting procedure generalises.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "overlap",
+      "description": "Bootstrap resamples share rows: each holds about $63\\%$ of the distinct original rows, some repeated. Training on some resamples and testing on another therefore scores the model on rows it was trained on, giving an optimistic estimate. Also accept an answer that says only the rows left out of a resample (out-of-bag) give a fair test.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "random-forests--s60-transfer-importance-caveat": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "substitution",
+      "description": "When one feature is permuted, the model can still use the other, so accuracy barely drops.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Bonus: suggests permuting correlated features together, or conditional or drop-column importance.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "random-forests--explain-importance-bias": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "direction-and-cause",
+      "description": "It favours high-cardinality and continuous features, because they offer more candidate split points and so more chances to reduce impurity by luck.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "the-alternatives",
+      "description": "Names a sound alternative, such as permutation importance on held-out data. SHAP values or drop-column importance also count.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "correlated-features-split-credit",
+      "description": "Bonus: correlated features divide their importance between them, so each can look unimportant.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "adaboost--explain-focus-mechanism": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "focus-mechanism",
+      "description": "Misclassified examples have their weights multiplied up relative to correct ones, by an exponential factor, so the next learner's weighted error is dominated by them.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "why-renormalise",
+      "description": "Without renormalisation only the common scale of the weights changes. If the weighted error is computed as a fraction of the total weight, the chosen learners and every $\\alpha$ are the same; if it is computed as a raw sum, $\\varepsilon$ is no longer a valid error rate and $\\alpha$ is wrong. Either observation earns credit, as does noting possible numerical overflow or underflow.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "adaboost--explain-accuracy-not-comparable-across-rounds": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "weights-differ-by-round",
+      "description": "AdaBoost judges each learner by weighted error under its own round's weights, which differ between rounds. Equal raw accuracy can therefore hide very different weighted errors (and different $\\alpha$), depending on whether the mistakes fall on heavily weighted examples.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "adaboost--s60-apply-alpha-0.1": {
+   "stem": "AdaBoost gives a weak learner with weighted error $\\varepsilon$ the vote $\\alpha = \\frac{1}{2}\\ln\\frac{1 - \\varepsilon}{\\varepsilon}$. What is $\\alpha$ for $\\varepsilon = 0.1$? Give $4$ decimal places."
+  },
+  "gradient-boosting--transfer-sequential-stacking-analogy": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "structural-resemblance",
+      "description": "Each new tree is trained on what the current ensemble gets wrong (its residual or negative gradient), so later models build on the outputs of earlier ones, as a stacked combiner does.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "where-it-breaks",
+      "description": "Names a real difference: stacking trains base models separately and then learns a combiner on their predictions (usually out-of-fold), while boosting trains members one after another and simply adds them with a fixed learning rate, with no learned combiner.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "xgboost--apply-penalty-parallel": {
+   "stem": "Cost-complexity pruning minimises training error plus $\\alpha$ times the number of leaves. XGBoost's objective adds $\\gamma T + \\frac{1}{2}\\lambda\\|\\mathbf{w}\\|^2$, where $T$ is the leaf count and $\\mathbf{w}$ the leaf values. What do these two have in common, and where do they differ?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "shared-principle",
+      "description": "Both put an explicit complexity penalty, including a cost per leaf, into the objective.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "a-difference",
+      "description": "Gives one correct difference. Examples: XGBoost's penalty enters the gain that scores each split while the tree is built, whereas cost-complexity pruning picks a subtree of an already grown tree; or XGBoost also shrinks the leaf values through $\\lambda$, which cost-complexity pruning does not.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "xgboost--s60-transfer-hist-bins": {
+   "stem": "XGBoost's histogram method puts each of $50$ features into $256$ bins, and a split can be placed only at a boundary between two neighbouring bins. Ignoring missing values, how many candidate splits does a node evaluate at most?"
+  },
+  "xgboost--s60-apply-gain-gamma": {
+   "stem": "XGBoost's split gain is $\\frac{1}{2}\\left[\\frac{G_L^{2}}{H_L + \\lambda} + \\frac{G_R^{2}}{H_R + \\lambda} - \\frac{(G_L + G_R)^{2}}{H_L + H_R + \\lambda}\\right] - \\gamma$. With $G_L = -4$, $H_L = 3$, $G_R = 6$, $H_R = 4$, $\\lambda = 1$ and $\\gamma = 5$, what is the gain?"
+  },
+  "xgboost--explain-hessian-as-trust-weight": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "curvature-sets-the-step",
+      "description": "The Hessian measures how fast the gradient changes as the prediction moves. Where curvature is large, a small change in prediction is enough; where it is small, a larger step is needed. Accept the equivalent Newton-step or Hessian-weighted least-squares argument.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "better-loss-estimate",
+      "description": "With both terms XGBoost has a second-order approximation of the loss, so the gain (built from $\\frac{G^2}{H + \\lambda}$) estimates the real loss reduction of a split; the gradient alone gives a direction but not how much the loss will fall.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "clustering-methods--s60-apply-centroid-link": {
+   "stem": "Two $1$-D clusters are $\\lbrace 1, 3 \\rbrace$ and $\\lbrace 7, 10 \\rbrace$. What is the distance between their centroids?"
+  },
+  "clustering-methods--s60-apply-average-link": {
+   "stem": "Two $1$-D clusters are $\\lbrace 1, 3 \\rbrace$ and $\\lbrace 7, 10 \\rbrace$. What is their average-linkage distance (the mean over all $4$ cross pairs)?"
+  },
+  "k-means-clustering--s60-transfer-np-hard": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "heuristic",
+      "description": "NP-hardness concerns finding the guaranteed global optimum in the worst case. Lloyd's algorithm does not promise that: it is a fast heuristic that finds a local optimum, which is often good enough in practice.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "guarantees",
+      "description": "Bonus: mentions restarts, or that $k$-means++ seeding gives an $O(\\log k)$ approximation in expectation.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "k-means-clustering--explain-why-the-mean-is-the-update": {
+   "stem": "Show that, for a fixed assignment, the mean is the exact minimiser of $\\sum_i \\|\\mathbf{x}_i - \\boldsymbol{\\mu}\\|^2$ over $\\boldsymbol{\\mu}$. Then say what the update becomes if squared distance is replaced by the sum of absolute coordinate differences.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-derivation",
+      "description": "Shows that $\\boldsymbol{\\mu} = \\frac{1}{|C|}\\sum_i \\mathbf{x}_i$ is the minimiser, for example by setting $-2\\sum_i(\\mathbf{x}_i - \\boldsymbol{\\mu})$ to zero for this convex function, or by completing the square.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "absolute-gives-median",
+      "description": "With absolute differences the update is the median of each coordinate ($k$-medians). It is not $k$-medoids, which restricts centres to data points.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "not-a-heuristic",
+      "description": "Bonus: notes that the update therefore never increases the objective.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "svd-for-clustering--x-explain-kmeans-link": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "factor",
+      "description": "$k$-means approximates the data matrix as $\\mathbf{X} \\approx \\mathbf{Z}\\mathbf{C}$, with $\\mathbf{Z}$ a one-hot assignment matrix and $\\mathbf{C}$ the centroids: a rank-at-most-$k$ approximation that minimises squared error under the cluster constraint. Words without symbols are enough.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "relax",
+      "description": "Bonus: dropping the one-hot constraint gives the truncated SVD, whose error is a lower bound for $k$-means.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "svd-for-clustering--x-explain-normalise": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "direction",
+      "description": "Row norms reflect magnitude (such as document length or node degree) rather than cluster membership; after normalising, points are compared by direction.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "example",
+      "description": "Bonus: notes that in Ng–Jordan–Weiss spectral clustering, normalised rows from the same component fall close to one point on the sphere.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "probabilistic-pca--explain-factor-analysis-difference": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-assumption",
+      "description": "PPCA uses the same noise variance $\\sigma^2$ in every dimension; factor analysis gives each dimension its own, so the noise covariance is a diagonal $\\mathbf{\\Psi}$ rather than $\\sigma^2\\mathbf{I}$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-it-buys",
+      "description": "Names a valid benefit: features may have different noise levels; or rescaling a feature (changing its units) only rescales its loading and noise, so the fit is equivalent, which is not true of PPCA. Do not require the claim that the loadings stay the same.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "probabilistic-pca--explain-two-routes": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "geometric-route",
+      "description": "Geometric: the components are the top eigenvectors of the sample covariance matrix, found by maximising retained variance or minimising reconstruction error.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "likelihood-route",
+      "description": "Likelihood: maximise the likelihood of the data under the Gaussian latent-variable model.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "same-subspace",
+      "description": "Relationship: the columns of the maximum-likelihood $\\mathbf{W}$ span the same principal subspace, for any noise level. The limit $\\sigma^2 \\to 0$ is needed only for the posterior-mean projection to become the ordinary PCA projection, and need not be mentioned.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "probabilistic-pca--s60-apply-covariance-diag": {
+   "stem": "PPCA has covariance $\\mathbf{C} = \\mathbf{W}\\mathbf{W}^\\top + \\sigma^{2}\\mathbf{I}$. With $\\mathbf{W} = [2, 1]^\\top$ (one latent dimension) and $\\sigma^{2} = 0.5$, what is $C_{11}$?"
+  },
+  "kernel-pca--transfer-pre-image-problem": {
+   "stem": "Linear PCA can denoise an image by projecting onto the top components and reconstructing. Why can kernel PCA not reconstruct the image as directly, and what extra step does it need?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-pre-image-problem",
+      "description": "The projection lies in feature space, and a point there usually has no exact counterpart in input space, so there is no direct map back to an image.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "approximate-pre-image",
+      "description": "It must find an approximate pre-image: an input whose feature vector is close to the projection, by optimisation or a learned inverse map.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "umap--x-transfer-theory": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "uniform",
+      "description": "The data are assumed to be spread uniformly on a manifold. Since real density varies, distance is measured locally: each point gets its own metric, scaled by the distances to its $k$ nearest neighbours.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "fuzzy",
+      "description": "Bonus: the local views are merged by a fuzzy union into one graph that the embedding tries to match.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "umap--x-explain-loss": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "ce",
+      "description": "A fuzzy-set cross-entropy between high- and low-dimensional edge weights, with an attractive part $w\\log\\frac{w}{v}$ and a repulsive part $(1 - w)\\log\\frac{1 - w}{1 - v}$. A correct description in words is enough.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "diff",
+      "description": "States a correct difference: the cross-entropy has an explicit term penalising non-neighbours placed close together, while t-SNE's KL has only the $p\\log\\frac{p}{q}$ part and repels through the normalisation of $q$; or UMAP's weights are not normalised over all pairs, which permits negative sampling.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "ica--x-transfer-fastica": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "update",
+      "description": "With whitened data, iterate $\\mathbf{w} \\leftarrow \\mathbb{E}[\\mathbf{x}g(\\mathbf{w}^\\top\\mathbf{x})] - \\mathbb{E}[g'(\\mathbf{w}^\\top\\mathbf{x})]\\mathbf{w}$, then normalise $\\mathbf{w}$, until its direction stops changing.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "meaning",
+      "description": "Bonus: $g$ is the derivative of a contrast that measures non-Gaussianity (such as $\\tanh$), or the update is an approximate Newton step.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "feature-scaling--recall-shape-unchanged": {
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "The shape of the distribution, such as its skewness",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "The interquartile range of the values",
+     "correct": false,
+     "misconception": {
+      "id": "feature-scaling--recall-shape-unchanged--panel-2",
+      "description": "Dividing by the standard deviation or the range rescales the interquartile range by the same factor.",
+      "blameConceptId": "feature-scaling"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "The units in which the values are measured",
+     "correct": false,
+     "misconception": {
+      "id": "feature-scaling--recall-shape-unchanged--panel-3",
+      "description": "Dividing by a quantity in the same units leaves a number without units.",
+      "blameConceptId": "feature-scaling"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "The mean of the values",
+     "correct": false,
+     "misconception": {
+      "id": "feature-scaling--recall-shape-unchanged--panel-4",
+      "description": "Standardisation moves the mean to $0$, and min-max normalisation usually moves it too.",
+      "blameConceptId": "feature-scaling"
+     }
+    }
+   ]
+  },
+  "feature-scaling--explain-monotone-is-the-invariant": {
+   "stem": "Both standardisation and min-max normalisation are increasing transforms. Explain why this property alone, and nothing else about the two formulas, means a decision tree does not need to care which one was used.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "monotone-preserves-order",
+      "description": "An increasing transform keeps the order of the values within a feature. A tree's splits depend only on that order, so the same partitions of the training rows are available, with the same impurity; only the threshold values change.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "what-it-does-not-cover",
+      "description": "Bonus: notes that methods combining features into a distance, dot product or shared penalty do depend on scale, even though the order is kept.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "feature-selection--apply-choose-family-at-scale": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "infeasible",
+      "description": "An exhaustive search must fit the model once per subset, and there are about $2^{100{,}000}$ subsets, which no computer can do.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "alternative",
+      "description": "Names a workable alternative that needs far fewer fits: a filter, an embedded method such as an $L_1$ penalty, or a greedy wrapper search (often after a filter has cut the list).",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "feature-selection--explain-lasso-vs-filter": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "filter-is-univariate",
+      "description": "A filter scores each feature on its own, so it cannot tell that two high-scoring features are redundant, or that a feature helps only alongside others.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "embedded-is-joint",
+      "description": "An embedded method fits all the features together, so it judges what each adds given the others; a redundant copy adds little and can be dropped. (Interactions are seen only if the model can represent them; do not require this.)",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "feature-selection--apply-correlated-pair": {
+   "stem": "Two features are nearly identical and jointly the strongest predictor available. You refit the model without each feature in turn, note how much the error rises, and then remove, all at once, every feature whose absence barely hurt. What happens to these two features, and to the model?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "each-drop-looks-harmless",
+      "description": "Dropping either one alone barely hurts, because the other carries the same information, so both look dispensable.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "the-trap",
+      "description": "Both are therefore removed together and the strongest signal is lost, so the model gets much worse.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "remedy",
+      "description": "Bonus: removing one feature at a time and refitting before the next decision avoids this, because the surviving twin then looks essential.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "feature-selection--explain-why-removing-helps": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "noise-versus-signal-contribution",
+      "description": "A weakly informative feature adds noise to every distance and every coefficient estimate while contributing very little signal, so its net effect on the fit can be negative.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "the-tradeoff-framing",
+      "description": "Removing it raises bias a little and lowers variance by more, so the total error falls. Any wording of this trade counts.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "feature-selection--recall-three-families": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "filter",
+      "description": "Filter: score each feature against the target independently of any model.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "wrapper",
+      "description": "Wrapper: search subsets by actually fitting the model and scoring it.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "embedded",
+      "description": "Embedded: selection happens as part of fitting, for example a lasso penalty setting coefficients to zero, or a tree choosing which features to split on.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "class-imbalance--s60-transfer-evaluation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "prevalence",
+      "description": "Both metrics depend on the share of positives, and $50/50$ is not the real share. Precision is inflated, because real use has far more negatives to raise false alarms; accuracy is averaged over the wrong mix, so it may be higher or lower than in real use.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Bonus: evaluate on data with the true class mix, or re-weight the metrics to it.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "precision-recall-curves--s60-transfer-choose-threshold": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "choose",
+      "description": "On validation data, keep only the thresholds whose recall is at least $0.95$, and among them take the highest one, which gives the fewest false alarms. Also accept choosing the best precision among those thresholds.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "check",
+      "description": "Confirm recall and precision on separate test data that has the real class mix. Monitoring after deployment is a welcome extra.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "precision-recall-curves--explain-the-denominator": {
+   "stem": "On data with very few positives, a model’s ROC curve looks excellent while its precision–recall curve looks poor. Name the single difference between the formulas for false positive rate and precision that causes this, and say how it does so.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "denominator",
+      "description": "False positive rate divides false positives by all actual negatives (FP + TN), while precision divides true positives by all flagged cases (TP + FP), so only the first involves true negatives.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "With few positives the count of negatives is huge, so many false alarms still give a tiny false positive rate, yet they swamp the true positives and make precision low.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "probability-calibration--recall-ranking-preserved": {
+   "stem": "Can a fitted calibration map (Platt scaling, isotonic regression or temperature scaling) reverse the order in which a binary classifier ranks two examples?",
+   "choices": [
+    {
+     "id": "d",
+     "text": "It depends on the dataset being calibrated",
+     "correct": false,
+     "misconception": {
+      "id": "monotonicity-thought-data-dependent",
+      "description": "Monotonicity is a property of the map itself, guaranteed by its construction, not something that depends on which dataset it is applied to.",
+      "blameConceptId": "probability-calibration"
+     }
+    },
+    {
+     "id": "a",
+     "text": "No: all three maps never decrease, so no pair swaps places",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Only isotonic regression is sure not to swap a pair",
+     "correct": false,
+     "misconception": {
+      "id": "monotonicity-thought-isotonic-only",
+      "description": "Platt scaling's sigmoid and temperature scaling's rescaling are also monotone functions; all three share the ranking-preserving property.",
+      "blameConceptId": "probability-calibration"
+     }
+    },
+    {
+     "id": "b",
+     "text": "Yes: calibration is free to reorder the examples",
+     "correct": false,
+     "misconception": {
+      "id": "calibration-thought-to-reorder",
+      "description": "All three standard calibration maps are monotone non-decreasing functions of the raw score, which by definition cannot reverse any pairwise ordering.",
+      "blameConceptId": "probability-calibration"
+     }
+    }
+   ]
+  },
+  "probability-calibration--transfer-where-to-fit-it": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "training-predictions-are-atypical",
+      "description": "The model's predictions on its own training data are unrepresentatively good, so the distortion visible there is not the distortion it exhibits on new data.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-the-map-learns",
+      "description": "The map therefore learns to correct a problem that does not occur in deployment, and can leave the model worse calibrated than before.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "the-procedure",
+      "description": "Use a dedicated calibration split or a cross-validated calibration procedure, and evaluate the result on data used for neither fitting nor calibrating.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "probability-calibration--explain-temperature-limits": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "what-it-fixes",
+      "description": "It can correct a uniform over- or under-confidence that affects every prediction the same way, since one scalar shifts the whole distribution's sharpness at once.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-it-cannot",
+      "description": "It cannot fix miscalibration that differs from place to place, for example over-confidence on one subgroup and under-confidence on another, or errors that change shape across the score range. One valid example is enough.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "probability-calibration--explain-monotone-so-ranking-survives": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "monotone",
+      "description": "The map from score to probability is monotone: a higher score never gets a lower probability.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "so-ranking-is-kept",
+      "description": "So calibration never reverses the order of two examples, and the model’s ability to separate the classes (its AUC) is kept. Accept “unchanged”; strictly, the ties isotonic regression creates can shift AUC slightly.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "nested-cross-validation--explain-winners-curse": {
+   "rubric": {
+    "forbiddenMoves": [
+     {
+      "id": "blames-overfitting",
+      "description": "Attributes the bias to the models overfitting the training data, a different mechanism that would not arise if all configurations were equal in true quality.",
+      "weight": 2
+     }
+    ],
+    "elements": [
+     {
+      "id": "maximum-of-noisy-estimates",
+      "description": "Each score is the true quality plus noise, and the maximum of many such draws sits systematically above their common mean.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "grows-with-search-size",
+      "description": "The bias grows with the number of configurations tried and shrinks with sample size — so the harder you search, the more optimistic the reported number becomes.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "nested-cross-validation--explain-same-principle": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-principle",
+      "description": "Anything fitted using the data — including the choice of which model to keep — is part of the model, and the evaluation must not have seen it.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "applied-to-the-search",
+      "description": "Nested cross-validation is that principle applied to the search itself, which is the step most often left outside because it does not look like fitting.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "learning-curves--transfer-budget-decision": {
+   "stem": "A team is deciding between a $\\$200{,}000$ labelling contract and two months of feature engineering. Explain how a learning curve built from data they already have informs that choice, and what it cannot settle.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "what-it-settles",
+      "description": "Whether more data would help at all: a validation curve still falling at the right-hand edge argues for the contract; one flat and well above target says the money will buy almost nothing.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "the-cost-of-the-diagnostic",
+      "description": "It costs only a few extra fits on subsets of existing data — trivial next to either option.",
+      "weight": 2,
+      "required": false
+     },
+     {
+      "id": "what-it-cannot-settle",
+      "description": "It cannot say whether feature engineering will succeed: it diagnoses that bias is the binding constraint without predicting whether better features are findable.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "learning-curves--recall-asymptote-and-convergence": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "convergence",
+      "description": "They converge to (approximately) the same value.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "meaning",
+      "description": "That value is the best error this model class can reach with unlimited data: the unavoidable noise in the labels plus the model’s own bias.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   },
+   "stem": "A model of fixed complexity is trained by minimising the same loss that the learning curve plots. As sample size grows without bound, what do the training and validation curves eventually do, and what does the value they converge to reflect?"
+  },
+  "learning-curves--explain-construction-errors": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first-mistake",
+      "description": "One genuine mistake with its effect on the plot. Examples: shrinking the validation set along with the training set (points are not comparable); one random subsample per size (noise looks like a trend); not stratifying (small sizes miss a rare class); tuning or selecting on the validation data (its curve is too low).",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second-mistake",
+      "description": "A second, different mistake with its effect on the plot, judged the same way.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "distribution-shift--transfer-design-for-it": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first-decision",
+      "description": "One decision made during development, with a sound reason why it reduces exposure to shift. Examples: splitting by time, preferring stable features, collecting varied data, augmentation, testing on held-out sites, preferring settings that are not fragile.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "second-decision",
+      "description": "A second, different development decision with a sound reason.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "third-decision",
+      "description": "A third, different development decision with a sound reason.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "distribution-shift--s60-transfer-label-shift-em": {
+   "stem": "On training-like data, where $20\\%$ of cases are positive, a classifier flags $80\\%$ of true positives and $10\\%$ of true negatives. On new unlabelled data it flags $38\\%$ of cases. Only the share of positives has changed (label shift). What is that share now, as a decimal?",
+   "answerKey": 0.4,
+   "tolerance": 0.01,
+   "expectedSeconds": 90
+  },
+  "distribution-shift--explain-why-reweighting-works": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-mechanism",
+      "description": "Training normally minimises expected loss under P_train(x); multiplying each example's loss by P_deploy(x)/P_train(x) turns that expectation into an (unbiased) estimate of the expected loss under P_deploy(x) instead, so the model is effectively fitted for the distribution it will actually be run on.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "the-catch",
+      "description": "This relies on estimating that density ratio accurately, which itself gets harder in high dimensions, and it assumes P(y | x) genuinely has not changed — reweighting is a covariate-shift-specific fix and does nothing for concept drift.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "distribution-shift--explain-generative-advantage": {
+   "stem": "Under label shift alone, a generative classifier can be updated by replacing one term inside the model, while a discriminative classifier has no such term. Explain why, and say how the discriminative model’s outputs can still be corrected without retraining.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "prior-is-a-separate-term",
+      "description": "A generative model stores $P(x \\mid y)$ and $P(y)$ separately, so the old class prior can be replaced with the new one while the unchanged $P(x \\mid y)$ is reused.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "discriminative-has-it-baked-in",
+      "description": "A discriminative model learns $P(y \\mid x)$ as one object with the training prior absorbed into it, so there is no prior term to replace.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "odds-correction",
+      "description": "Its output probabilities can be corrected afterwards by multiplying the odds by the ratio of new to old prior odds (or reweighting by the prior ratio and renormalising).",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "distribution-shift--s60-transfer-domain-auc": {
+   "choices": [
+    {
+     "id": "d",
+     "text": "Nothing has changed between training and deployment",
+     "correct": false,
+     "misconception": {
+      "id": "domain-auc-nothing",
+      "description": "Collapsing accuracy shows something changed.",
+      "blameConceptId": "distribution-shift"
+     }
+    },
+    {
+     "id": "b",
+     "text": "Strong covariate shift: the inputs come from new regions",
+     "correct": false,
+     "misconception": {
+      "id": "domain-auc-covariate",
+      "description": "AUC $0.5$ means the inputs are indistinguishable.",
+      "blameConceptId": "distribution-shift"
+     }
+    },
+    {
+     "id": "c",
+     "text": "The domain classifier is too accurate to be trusted",
+     "correct": false,
+     "misconception": {
+      "id": "domain-auc-accurate",
+      "description": "AUC $0.5$ is chance level.",
+      "blameConceptId": "distribution-shift"
+     }
+    },
+    {
+     "id": "a",
+     "text": "Concept drift: the link between inputs and labels changed",
+     "correct": true
+    }
+   ]
+  },
+  "performative-prediction--transfer-fairness": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "feedback",
+      "description": "Decisions change future data and opportunities (e.g. denied loans lower future credit scores), so groups can diverge over time",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "static-fails",
+      "description": "Static fairness metrics on a fixed test set miss these dynamics",
+      "weight": 1,
+      "required": false
+     },
+     {
+      "id": "remedy",
+      "description": "Evaluate with dynamic models or simulations and consider long-term outcomes",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "performative-prediction--apply-pr-gap": {
+   "stem": "Deploying $\\theta$ makes $Z$ have mean $\\mu + \\varepsilon\\theta$. The loss is $\\ell(z; \\theta) = -\\theta z + \\frac{\\theta^{2}}{2}$, so the performative risk is $\\text{PR}(\\theta) = -\\mu\\theta + \\left(\\frac{1}{2} - \\varepsilon\\right)\\theta^{2}$. With $\\mu = 1$ and $\\varepsilon = 0.25$, the stable point is $\\theta_{\\text{PS}} = \\frac{\\mu}{1 - \\varepsilon}$ and the optimum is $\\theta_{\\text{PO}} = \\frac{\\mu}{1 - 2\\varepsilon}$. How much lower is $\\text{PR}(\\theta_{\\text{PO}})$ than $\\text{PR}(\\theta_{\\text{PS}})$? Give $4$ decimal places."
+  },
+  "performative-prediction--apply-pr-at-po": {
+   "stem": "Deploying $\\theta$ makes $Z$ have mean $\\mu + \\varepsilon\\theta$. The loss is $\\ell(z; \\theta) = -\\theta z + \\frac{\\theta^{2}}{2}$, so the performative risk is $\\text{PR}(\\theta) = -\\mu\\theta + \\left(\\frac{1}{2} - \\varepsilon\\right)\\theta^{2}$. With $\\mu = 1$ and $\\varepsilon = 0.25$, find the lowest value that $\\text{PR}(\\theta)$ can take."
+  },
+  "performative-prediction--apply-gaming-cost": {
+   "stem": "Scores are $\\text{Uniform}[0, 1]$ and a lender means to accept scores of at least $0.6$. Most applicants who fall up to $0.1$ short of the threshold game their score up to it; a few honest ones do not. Compared with using $0.6$ when nobody games, what does raising the threshold to $0.7$ do?",
+   "choices": [
+    {
+     "id": "c",
+     "text": "It changes nothing: exactly the same people are accepted",
+     "correct": false,
+     "misconception": {
+      "id": "pf-cost-noeffect",
+      "description": "It changes who is accepted.",
+      "blameConceptId": "performative-prediction"
+     }
+    },
+    {
+     "id": "b",
+     "text": "It removes all errors, since gaming no longer pays anyone",
+     "correct": false,
+     "misconception": {
+      "id": "pf-cost-noerrors",
+      "description": "Honest applicants in $[0.6, 0.7)$ are now rejected.",
+      "blameConceptId": "performative-prediction"
+     }
+    },
+    {
+     "id": "a",
+     "text": "It roughly restores the intended acceptance rate, but rejects honest applicants just below $0.7$",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "It raises the acceptance rate, because more people now game",
+     "correct": false,
+     "misconception": {
+      "id": "pf-cost-increase",
+      "description": "It lowers it.",
+      "blameConceptId": "performative-prediction"
+     }
+    }
+   ]
+  },
+  "model-interpretability--explain-why-scaling-matters-for-coefficients": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "unscaled-problem",
+      "description": "An unscaled coefficient depends on the feature’s units as much as on its effect: the same length in millimetres gets a coefficient a thousand times smaller than in metres.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "scaled-fix",
+      "description": "After standardising, each coefficient is the change in the prediction for a one-standard-deviation change in that feature, so the coefficients measure the same kind of quantity and their sizes can be compared.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "model-interpretability--apply-correlated-attribution": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "credit-is-split",
+      "description": "Each looks much less important than the pair really is, because permuting one leaves the other carrying the same information. No exact fraction is needed.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "off-manifold-evaluation",
+      "description": "Permuting one while holding the other fixed creates feature combinations that never occur in reality, so the score describes the model on unrealistic inputs.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   },
+   "stem": "Two strongly correlated features jointly drive the outcome, and the fitted model spreads its weight over both. Describe what permutation importance reports for each, and the second problem permuting creates here."
+  },
+  "anomaly-detection--explain-isolation-forest": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "what-it-does",
+      "description": "Rather than modelling the normal data and measuring departure from it, it partitions the space with random splits and scores each point by how few splits are needed to isolate it.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "why-it-survives",
+      "description": "It needs neither a density estimate nor a distance measure, the two things that degrade as dimension grows, so it is less affected than methods that do. (It still weakens when many features are irrelevant.)",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "why-anomalies-isolate-fast",
+      "description": "Bonus: anomalies sit in sparse regions, so a random split is likely to separate them early, giving a short average path length.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "anomaly-detection--s60-apply-iqr-lower": {
+   "stem": "A sample has quartiles $Q_1 = 20$ and $Q_3 = 40$. What is the lower fence $Q_1 - 1.5 \\cdot \\text{IQR}$, below which a point is flagged as an outlier?"
+  },
+  "reinforcement-learning--explain-families": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "value-based",
+      "description": "Value-based methods learn $Q(s, a)$ and act by taking the action with the largest value, which requires comparing all the actions, so they suit small discrete action sets. (Some, such as Q-learning, are also off-policy and can reuse old experience; do not require this.)",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "policy-gradient",
+      "description": "Policy-gradient methods parameterise and improve the policy directly, so continuous action spaces are natural — at the cost of higher variance and usually being on-policy.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "actor-critic",
+      "description": "Bonus: names actor-critic as the practical default, learning both so the critic reduces the actor's variance.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "stacking--explain-complexity-cost": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-costs",
+      "description": "Every base model must be trained, tuned, monitored, and served at inference; the out-of-fold generation step multiplies training runs by the number of folds; and the whole pipeline must be retrained and revalidated together whenever any part changes.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "scaling",
+      "description": "Each additional base model adds its own training, tuning and serving burden, so the cost grows roughly in proportion to the number of base models.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "stacking--apply-detect-in-sample-fit": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-check",
+      "description": "Score the whole stack on rows that neither the base models nor the meta-model were fitted on, and compare with its training score, the best single base model, or a simple average. Any one comparison is enough.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "why-it-works",
+      "description": "Bonus: in-sample base predictions are unrealistically accurate, so cross-validating only the meta-model on those same predictions would still hide the leak.",
+      "weight": 3,
+      "required": false
+     }
+    ]
+   }
+  },
+  "stacking--apply-choose-a-meta-model": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "simple",
+      "description": "Simple, for example a regularised linear model.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "the-justification",
+      "description": "It is fitted on the base models’ out-of-fold predictions, which are highly correlated (all predict the same target) and already carry most of the signal. A complex meta-model would mostly fit noise in them and overfit.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "stacking--s60-apply-with-refit": {
+   "stem": "A stack has $4$ base models. Out-of-fold predictions come from $5$-fold cross-validation, and then each base model is refitted once on all the training data so it can predict on new data. How many base-model fits is that in total?"
+  },
+  "hierarchical-clustering--s60-apply-complete": {
+   "stem": "Two clusters of numbers are $\\lbrace 2, 5 \\rbrace$ and $\\lbrace 9, 14 \\rbrace$. What is their complete-linkage distance?"
+  },
+  "hierarchical-clustering--s60-apply-average": {
+   "stem": "Two clusters of numbers are $\\lbrace 2, 5 \\rbrace$ and $\\lbrace 9, 14 \\rbrace$. What is their average-linkage distance (the mean of the four cross distances)?"
+  },
+  "hierarchical-clustering--apply-read-a-cut": {
+   "stem": "A dendrogram’s merges happen at heights $0.1$, $0.2$, $0.3$, $0.9$ and $4.5$. Where would you cut it, and how many clusters result?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-cut",
+      "description": "Cut between $0.9$ and $4.5$, where the jump in merge height is largest.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "the-count",
+      "description": "Two clusters: only the merge at $4.5$ lies above the cut, and undoing one merge splits one cluster into two.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "density-based-clustering--s60-apply-noise-count": {
+   "stem": "Run DBSCAN on the $1$-D points $0, 0.5, 1, 5, 5.4, 5.8, 10$ with $\\varepsilon = 0.6$ and `minPts` $= 2$ (counting the point itself). How many points are labelled noise?"
+  },
+  "density-based-clustering--recall-density-reachable-def": {
+   "stem": "A point $q$ is “density-reachable” from a core point $p$ if:",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "There is a chain from $p$ to $q$, each point within $\\varepsilon$ of the next, and every point before $q$ is a core point",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "$q$ is within $\\varepsilon$ of $p$, regardless of whether p or $q$ is core",
+     "correct": false,
+     "misconception": {
+      "id": "density-based-clustering--recall-density-reachable-def--panel-2",
+      "description": "Plain $\\varepsilon$-proximity is not enough; density-reachability requires the chain to pass through core points.",
+      "blameConceptId": "density-based-clustering"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "$q$ and $p$ have the same number of neighbours",
+     "correct": false,
+     "misconception": {
+      "id": "density-based-clustering--recall-density-reachable-def--panel-3",
+      "description": "Density-reachability is about a chain of proximity through core points, not about the two points having matching neighbour counts.",
+      "blameConceptId": "density-based-clustering"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "$q$ is the nearest neighbour of $p$",
+     "correct": false,
+     "misconception": {
+      "id": "density-based-clustering--recall-density-reachable-def--panel-4",
+      "description": "Nearest-neighbour is a different, purely distance-based relation; density-reachability specifically requires a core-point chain.",
+      "blameConceptId": "density-based-clustering"
+     }
+    }
+   ]
+  },
+  "density-based-clustering--explain-eps-sensitivity": {
+   "stem": "DBSCAN is run with `minPts` fixed. Explain why a tiny increase in $\\varepsilon$ can change the number of clusters abruptly, and whether that number can go up as well as down.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "threshold",
+      "description": "Being within $\\varepsilon$, and so being a core point or being linked, is a yes/no fact: crossing one distance can complete a chain of core points and merge two whole clusters at once.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "both-ways",
+      "description": "The number can also go up: a larger $\\varepsilon$ can turn former noise points into core points, which start a new cluster.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "regression-losses--f-median-proof": {
+   "stem": "Let $\\mathbb{E}|Y| < \\infty$. Show that any constant $c$ minimising $\\mathbb{E}|Y - c|$ is a median of $Y$. Do not assume that $Y$ has a density.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "At a minimiser the right derivative $P(Y \\le c) - P(Y > c)$ is at least $0$ and the left derivative $P(Y < c) - P(Y \\ge c)$ is at most $0$, so $P(Y > c) \\le \\tfrac12$ and $P(Y < c) \\le \\tfrac12$: the definition of a median. Any valid argument counts, such as comparing the cost of $c$ with that of a true median.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "The objective is convex in $c$, so these conditions also guarantee a global minimum; every value in the median interval works when it isn't unique.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "distance-metrics--f-mahal-corr2": {
+   "stem": "With $\\Sigma = \\begin{bmatrix}1 & 0.5\\\\0.5 & 1\\end{bmatrix}$, compute the Mahalanobis distance from $[1, -1]$ to the origin."
+  },
+  "distance-metrics--f-gower": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Each feature contributes a dissimilarity in $[0, 1]$: $|x - y|/\\text{range}$ for numeric features and $0$/$1$ (match/mismatch) for categorical ones; these are averaged (optionally weighted).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Missing values are handled by dropping that feature from the average for that pair. The result is generally not Euclidean, so pair it with methods like PAM or hierarchical clustering.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "cosine-similarity--s60-apply-distance": {
+   "stem": "What is the cosine distance $1 - \\cos\\theta$ between $[3, 4]$ and $[4, 3]$?"
+  },
+  "cosine-similarity--s60-transfer-lsh-k": {
+   "stem": "Two vectors are $45^\\circ$ apart. Each random-hyperplane hash bit matches with probability $1 - \\frac{\\theta}{\\pi}$, and a hash has $4$ independent bits. What is the probability that all $4$ bits match? Give $4$ decimal places."
+  },
+  "hyperparameter-search--s60-transfer-validation-overfit": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "selection",
+      "description": "With many configurations, the best validation score is partly lucky noise (winner's curse)",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Use a larger validation set, nested CV or a held-out test set, and limit the effective number of comparisons",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "hyperparameter-search--f-fits": {
+   "stem": "A grid has $4$ learning rates, $3$ depths and $5$ regularisation values. Every configuration is scored with $5$-fold cross-validation. How many model fits does the search need, not counting a final refit?"
+  },
+  "permutation-importance--f-lin-x2": {
+   "stem": "$x_1, x_2$ are i.i.d. $N(0, 1)$, $y = 3x_1 + \\varepsilon$ with independent noise $\\varepsilon \\sim N(0, 1)$, and the model is $\\hat{y} = 3x_1$. What is the expected MSE after permuting $x_2$?"
+  },
+  "permutation-importance--f-not-additive": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Each feature is permuted separately, so nothing forces the drops to add up (there is no efficiency axiom). For example, an interaction is counted in the importance of every feature it involves, and information shared by correlated features is not divided between them.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "E.g. for $y = x_1x_2$ each feature's importance is large and together they exceed the total. SAGE (Shapley additive global importance) gives a decomposition that sums to the total.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "permutation-importance--f-one-copy": {
+   "stem": "In the data, $x_1 = x_2 = z$ with $z \\sim N(0, 1)$, and $y = 2z$. The model is $\\hat{y} = 2x_1$. What is the expected MSE after permuting $x_2$?"
+  },
+  "permutation-importance--s60-transfer-pvalue": {
+   "stem": "To test a feature's importance, the label is permuted $99$ times and the importance recomputed each time. Exactly $3$ of these null importances are at least as large as the observed one. What is the permutation $p$-value, counting the observed labelling as one of the permutations?"
+  },
+  "partial-dependence--f-no-data": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The grid spans the feature's whole range and every row is evaluated at every grid point, so the curve reports model predictions even where there is no data to support them.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "danger",
+      "description": "There the model is extrapolating, so the curve can be arbitrary, and readers mistake it for evidence about the real relationship.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "remedy",
+      "description": "Add a rug plot of the data, or restrict the grid to, say, the $5$th–$95$th percentiles.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "partial-dependence--f-pdp-slope": {
+   "stem": "Model $f(x_1, x_2) = x_1 + x_2$, and in the data $x_2 = x_1$ exactly. What is the slope of the PDP for $x_1$?"
+  },
+  "partial-dependence--f-pdp-calc": {
+   "stem": "Model $f(x_1, x_2) = x_1x_2$, and in the data $x_2 = x_1$ exactly with $x_1 \\sim \\mathrm{Uniform}(0, 1)$. The PDP of $x_1$ at $0.6$ minus its value at $0$ is:"
+  },
+  "shapley-values--s60-apply-two-player-b": {
+   "stem": "Two players: $v(\\varnothing) = 0$, $v(\\lbrace A \\rbrace) = 6$, $v(\\lbrace B \\rbrace) = 2$ and $v(\\lbrace A, B \\rbrace) = 10$. What is the Shapley value $\\phi_B$?"
+  },
+  "shapley-values--f-linear2": {
+   "stem": "Linear model $f = 3x_1 + 2x_2$ with independent features of means $1$ and $0$. For $\\mathbf{x} = [2, 5]$, what is the Shapley value $\\phi_2$?"
+  },
+  "shapley-values--f-not-causal": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "They attribute the model's output: intervening on the model's input isn't intervening in the world, and the model may rely on proxies or confounded features.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Causal Shapley values or asymmetric Shapley values bring in a causal graph to address this.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "shapley-values--f-correlated": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Interventional SHAP gives $\\phi_2 = 0$ — the model ignores $x_2$ (dummy property). Conditional SHAP gives $x_2$ nonzero credit, since knowing $x_2$ reveals $x_1$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Interventional is “true to the model”, conditional “true to the data” (Chen et al.); choose based on the question.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "shapley-values--f-two-b": {
+   "stem": "$v(\\emptyset) = 10$, $v(A) = 16$, $v(B) = 12$ and $v(AB) = 20$. Compute the Shapley value $\\phi_B$."
+  },
+  "isolation-forest--f-none-five": {
+   "stem": "Only $3$ of $30$ features reveal an anomaly, and each split picks a feature uniformly and independently. What is the probability that none of the first $5$ splits uses a revealing feature? Give $4$ decimal places."
+  },
+  "isolation-forest--f-depth-mid": {
+   "stem": "One-dimensional points $0$, $1$ and $2$; each cut is uniform on the current range. What is the expected depth to isolate the middle point $1$?"
+  },
+  "isolation-forest--f-density": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "A random cut separates a point from its neighbours with probability proportional to the gap around it; in low-density regions the gaps are large, so few cuts are needed.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Roughly, the expected depth grows like the log of the probability mass near the point, so depth acts as a (log-)density proxy.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "markov-decision-processes--f-belief": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The belief $b(s)$ — the posterior over hidden states — is updated by Bayes' rule, $b'(s') \\propto O(o \\mid s')\\sum_sP(s' \\mid s, a)b(s)$, and is itself a Markov state.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "It stays hard because the belief space is a continuous simplex, so values cannot be tabulated. Any valid reason counts, for example: the finite-horizon optimal value is piecewise-linear and convex but can need exponentially many pieces, or finite-horizon planning is PSPACE-hard.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "markov-decision-processes--f-hacking": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The agent maximises the shaped reward, not the intended goal, so a bonus it can collect repeatedly may beat the true objective. Any valid example counts, such as a soccer agent that keeps touching the ball for a bonus instead of scoring.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "Potential-based shaping telescopes along any trajectory, so a cycle earns nothing extra and the return changes only by the constant $-\\Phi(s_0)$.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bellman-equations--f-choice-why": {
+   "stem": "One state has two actions: action $1$ gives reward $1$ and stays; action $2$ gives reward $3$ and ends the episode. Action $1$ is optimal at $\\gamma = 0.9$, but action $2$ is optimal at $\\gamma = 0.5$. Explain why the optimal action changes with $\\gamma$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "Staying earns $1/(1 - \\gamma)$ in total, which beats the one-off $3$ when $\\gamma$ is large ($10$ at $\\gamma = 0.9$) but not when it's small ($2$ at $\\gamma = 0.5$).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "They tie when $1/(1 - \\gamma) = 3$, i.e. $\\gamma = 2/3$; the discount factor encodes how much the future counts.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bellman-equations--f-improvement": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "main",
+      "description": "The greedy policy $\\pi'$ satisfies $Q^\\pi(s, \\pi'(s)) \\ge V^\\pi(s)$ for all $s$; unrolling this one step at a time gives $V^{\\pi'} \\ge V^\\pi$ (the policy improvement theorem).",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "detail",
+      "description": "If there's no strict improvement anywhere, $V^\\pi$ satisfies the Bellman optimality equation, so $\\pi$ is optimal.",
+      "weight": 4,
+      "required": false
+     }
+    ]
+   }
+  },
+  "bellman-equations--f-two-b": {
+   "stem": "Fixed policy: $A \\to B$ with reward $1$, $B \\to A$ with reward $0$, and $\\gamma = 0.5$. Compute $V(B)$. Give $4$ decimal places."
+  },
+  "bellman-equations--f-choice-low": {
+   "stem": "One state has two actions: action $1$ gives reward $1$ and stays; action $2$ gives reward $3$ and ends the episode (value $0$). With $\\gamma = 0.5$, compute $V^*$."
+  },
+  "bellman-equations--f-tie": {
+   "stem": "One state has two actions: action $1$ gives reward $1$ and stays; action $2$ gives reward $3$ and ends the episode (value $0$). At what $\\gamma$ are always taking action $1$ and taking action $2$ equally good? Give $4$ decimal places."
+  },
+  "q-learning--f-standard": {
+   "stem": "At the next state the online network gives $Q(s', \\cdot) = [3, 5]$ and the target network gives $[4, 2]$. With $r = 1$ and $\\gamma = 0.9$, compute the standard DQN target (not double DQN)."
+  },
+  "policy-gradients--f-logit2": {
+   "stem": "A softmax policy has two actions with logits $[0, 0]$. Action $1$ is taken, $G - b = 2$ and the step size is $0.1$. By how much does logit $2$ change in one REINFORCE update?"
+  },
+  "policy-gradients--f-gauss2": {
+   "stem": "Gaussian policy $a \\sim N(\\mu, \\sigma^2)$ with $\\sigma = 0.5$. Compute $\\partial\\log\\pi/\\partial\\mu$ at $a = 1.5$, $\\mu = 1$."
+  },
+  "clustering-methods--x-apply-single": {
+   "stem": "Points on a line form the clusters $\\{1, 2\\}$ and $\\{6, 9\\}$. What is their single-linkage distance?"
+  },
+  "clustering-methods--s60-apply-complete-link": {
+   "stem": "Points on a line form the clusters $\\{1, 3\\}$ and $\\{7, 10\\}$. What is their complete-linkage (farthest-pair) distance?"
+  },
+  "bagging--apply-expected-distinct-rows": {
+   "tolerance": 0.016
+  },
+  "random-forests--apply-linear-training-cost": {
+   "tolerance": 0.031
+  },
+  "gradient-boosting--apply-shrinkage-tradeoff": {
+   "tolerance": 0.001
+  },
+  "class-imbalance--recall-trivial-classifier-accuracy": {
+   "tolerance": 0.001
   }
  },
  "difficulty": {
@@ -36775,7 +38305,1437 @@
   "mercers-theorem--transfer-string-kernel-validity": 0.5,
   "svms-for-regression--x-apply-sv": -3.5,
   "decision-tree--transfer-two-fixes": -0.5,
-  "decision-tree--explain-axis-aligned-limitation": -0.5
+  "decision-tree--explain-axis-aligned-limitation": -0.5,
+  "ensemble-methods--s60-transfer-stacking-weights": -3.5,
+  "ensemble-methods--s60-transfer-seven-majority": -0.5,
+  "ensemble-methods--s60-explain-correlation-term": -2.5,
+  "ensemble-methods--transfer-same-architecture-different-seeds": 0.0,
+  "ensemble-methods--transfer-stacking-and-its-risk": 0.0,
+  "ensemble-methods--t1": -1.5,
+  "ensemble-methods--apply-correlated-average-b9": -2.5,
+  "ensemble-methods--s60-transfer-condorcet": -2.0,
+  "ensemble-methods--s60-explain-stacking": -1.5,
+  "ensemble-methods--recall-combination-not-selection": -4.5,
+  "ensemble-methods--s60-apply-infinite-b": -3.5,
+  "ensemble-methods--s60-apply-soft-voting": -2.5,
+  "ensemble-methods--apply-averaged-variance-five": -3.5,
+  "ensemble-methods--apply-averaged-variance": -3.5,
+  "ensemble-methods--x-transfer-stacking": -1.5,
+  "ensemble-methods--recall-why-it-works": -3.5,
+  "ensemble-methods--r1": -4.5,
+  "ensemble-methods--s60-transfer-distillation": -3.5,
+  "ensemble-methods--x-transfer-diversity": 1.5,
+  "ensemble-methods--transfer-bagging-vs-boosting-philosophy": -1.0,
+  "ensemble-methods--s60-transfer-snapshot": -4.0,
+  "ensemble-methods--s60-transfer-heterogeneous": -3.0,
+  "ensemble-methods--s60-transfer-correlated-fail": -3.5,
+  "ensemble-methods--s60-transfer-weather": 0.5,
+  "ensemble-methods--s60-transfer-error-reduction": -2.0,
+  "ensemble-methods--apply-correlation-floor": -2.5,
+  "ensemble-methods--s60-transfer-weak-majority": -0.5,
+  "ensemble-methods--s60-transfer-cost": -2.0,
+  "bagging--s60-apply-average-prediction": -4.5,
+  "bagging--transfer-oob-estimate": -0.5,
+  "bagging--s60-transfer-bagging-vs-cv": -1.5,
+  "bagging--apply-expected-distinct-rows": -3.5,
+  "bagging--s60-apply-duplicates": -3.0,
+  "bagging--s60-transfer-oob-count": -1.5,
+  "bagging--s60-transfer-pasting": -4.5,
+  "bagging--apply-resampling-procedure": -1.5,
+  "bagging--s60-transfer-unique-expected": -3.5,
+  "bagging--x-transfer-oob": -1.0,
+  "bagging--s60-transfer-bias-unchanged": -1.5,
+  "bagging--apply-sample-size": -4.5,
+  "bagging--x-transfer-stable": -0.5,
+  "bagging--s60-transfer-bagging-knn": 1.0,
+  "bagging--explain-why-trees-are-the-base-learner": -0.5,
+  "bagging--r1": -3.5,
+  "bagging--x-apply-var-reduction": -1.5,
+  "bagging--s60-transfer-classification-voting": -0.5,
+  "bagging--x-apply-oob-trees": -3.5,
+  "bagging--s60-apply-stable-learner": -3.5,
+  "bagging--s60-explain-noise": -3.0,
+  "bagging--s60-transfer-random-subspace": -2.5,
+  "bagging--s60-transfer-memory": -3.0,
+  "bagging--s60-apply-in-bag": -4.0,
+  "bagging--s60-transfer-b-needed": -2.5,
+  "bagging--explain-irreducible-noise-untouched": -0.5,
+  "random-forests--s60-transfer-proximity-uses": -1.5,
+  "random-forests--s60-explain-free-lunch": -3.5,
+  "random-forests--s60-transfer-cost": -2.5,
+  "random-forests--apply-linear-training-cost": -3.5,
+  "random-forests--s60-apply-absent-feature": -3.0,
+  "random-forests--x-transfer-importance": -0.5,
+  "random-forests--s60-apply-vote-share": -4.0,
+  "random-forests--x-transfer-consistency": 0.5,
+  "random-forests--s60-apply-proximity": -4.0,
+  "random-forests--s60-transfer-imbalanced-rf": -2.5,
+  "random-forests--s60-apply-permutation-importance": -4.0,
+  "random-forests--s60-transfer-oob-reliability": -2.5,
+  "random-forests--recall-two-sources-of-randomness": -3.0,
+  "random-forests--s60-transfer-extrapolation": -2.0,
+  "random-forests--s60-apply-m-equals-p": -3.5,
+  "random-forests--s60-transfer-floor": -3.5,
+  "random-forests--s60-apply-mtry-log": -3.5,
+  "random-forests--s60-apply-chance-feature": -3.5,
+  "random-forests--recall-extra-ingredient": -3.0,
+  "random-forests--s60-transfer-importance-caveat": -0.5,
+  "random-forests--s60-transfer-extra-trees": -2.5,
+  "random-forests--explain-importance-bias": -0.5,
+  "random-forests--transfer-nearly-free-lunch": -0.5,
+  "random-forests--s60-transfer-quantile-forest": -2.5,
+  "random-forests--x-apply-limit-var": -3.5,
+  "random-forests--s60-transfer-vs-boosting": -1.5,
+  "random-forests--apply-default-mtry-sixty": -4.0,
+  "random-forests--explain-oob-vs-cv-agreement": -0.5,
+  "adaboost--x-transfer-noise": 0.5,
+  "adaboost--s60-transfer-weight-growth": -3.5,
+  "adaboost--s60-transfer-samme-alpha": -2.5,
+  "adaboost--recall-weighted-vote-combination": -4.0,
+  "adaboost--apply-weight-direction": -2.5,
+  "adaboost--recall-mechanism": -3.5,
+  "adaboost--recall-classic-weak-learner": -3.5,
+  "adaboost--s60-apply-final-vote": -3.5,
+  "adaboost--s60-apply-worse-than-chance": -2.5,
+  "adaboost--s60-transfer-robust-boosting": -1.5,
+  "adaboost--s60-explain-exponential-loss": -3.5,
+  "adaboost--s60-transfer-samme": 0.5,
+  "adaboost--recall-diversity-mechanism": -3.5,
+  "adaboost--s60-transfer-margin": -1.5,
+  "adaboost--x-apply-bound": -2.5,
+  "adaboost--s60-transfer-exp-loss": -3.5,
+  "adaboost--x-apply-upweight": -4.5,
+  "adaboost--s60-apply-sign": -4.0,
+  "adaboost--apply-vote-weight-eps-35": -3.0,
+  "adaboost--s60-transfer-boost-vs-bag-variance": -2.5,
+  "adaboost--s60-transfer-weak-to-strong": -1.0,
+  "adaboost--s60-apply-correct-multiplier": -3.5,
+  "adaboost--s60-transfer-alpha-inverse": -2.5,
+  "adaboost--s60-transfer-equal-accuracy": -1.5,
+  "adaboost--s60-transfer-normalise": -1.5,
+  "adaboost--apply-vote-weight": -3.0,
+  "adaboost--apply-weight-ratio-after-round": -2.5,
+  "gradient-boosting--recall-fit-target": -3.5,
+  "gradient-boosting--s60-apply-log-loss-gradient": -4.0,
+  "gradient-boosting--s60-transfer-shrunken-sum": -2.5,
+  "gradient-boosting--s60-apply-leaf-value-2": -2.0,
+  "gradient-boosting--apply-shrinkage-tradeoff": -2.5,
+  "gradient-boosting--s60-transfer-histogram": -2.5,
+  "gradient-boosting--s60-transfer-early-stopping": -3.5,
+  "gradient-boosting--transfer-loss-menu": 0.5,
+  "gradient-boosting--recall-mechanism": -2.5,
+  "gradient-boosting--s60-transfer-vs-adaboost": -3.5,
+  "gradient-boosting--s60-explain-too-many-trees": -3.5,
+  "gradient-boosting--x-apply-log-residual": -4.0,
+  "gradient-boosting--x-transfer-functional": 1.5,
+  "gradient-boosting--apply-residual-derivation": -1.5,
+  "gradient-boosting--s60-transfer-huber-gradient": -2.5,
+  "gradient-boosting--x-apply-init": -4.0,
+  "gradient-boosting--s60-transfer-subsampling": -1.5,
+  "gradient-boosting--s60-transfer-leakage-target": -0.5,
+  "gradient-boosting--x-transfer-logistic": 0.5,
+  "gradient-boosting--apply-shrinkage-arithmetic": -4.0,
+  "gradient-boosting--x-apply-newton-leaf": -2.0,
+  "gradient-boosting--s60-transfer-quantile": -2.5,
+  "gradient-boosting--s60-transfer-gb-vs-nn": 0.0,
+  "gradient-boosting--s60-apply-absolute-gradient": -3.5,
+  "gradient-boosting--s60-transfer-depth-interaction": -4.0,
+  "xgboost--s60-transfer-eta": -4.0,
+  "xgboost--x-transfer-sparsity": -0.5,
+  "xgboost--transfer-attribute-the-two-gains": 0.5,
+  "xgboost--recall-engineering-optimisations": -3.5,
+  "xgboost--s60-transfer-lambda-effect": -2.5,
+  "xgboost--recall-second-order-addition": -3.5,
+  "xgboost--recall-what-regularisation-targets": -3.5,
+  "xgboost--apply-leaf-weight-no-regularisation": -3.5,
+  "xgboost--apply-leaf-weight-with-lambda": -3.5,
+  "xgboost--s60-transfer-xgb-dominance": -2.5,
+  "xgboost--e1": -1.5,
+  "xgboost--x-apply-gain": -3.5,
+  "xgboost--s60-transfer-weighted-quantile": -0.5,
+  "xgboost--x-apply-hessian": -1.0,
+  "xgboost--r1": -3.5,
+  "xgboost--recall-one-sentence": -3.5,
+  "xgboost--s60-transfer-scale-pos-weight": -4.0,
+  "xgboost--s60-transfer-hist-bins": -3.0,
+  "xgboost--s60-apply-gradient-logloss": -4.0,
+  "xgboost--s60-transfer-tuning-order": -0.5,
+  "xgboost--s60-transfer-gamma-pruning": -0.5,
+  "xgboost--s60-apply-squared-gradient": -4.5,
+  "xgboost--s60-apply-squared-hessian": -3.5,
+  "xgboost--s60-apply-gain-gamma": -3.5,
+  "xgboost--s60-transfer-colsample": -3.5,
+  "xgboost--s60-apply-hessian-logloss": -4.0,
+  "xgboost--explain-engineering-vs-statistics": -0.5,
+  "xgboost--s60-transfer-min-child-weight": -2.5,
+  "xgboost--s60-transfer-gain-zero-split": -2.0,
+  "clustering-methods--s60-explain-evaluation": -2.0,
+  "clustering-methods--x-apply-laplacian": -3.5,
+  "clustering-methods--x-apply-single": -3.5,
+  "clustering-methods--x-transfer-impossibility": -1.0,
+  "clustering-methods--s60-transfer-feature-scaling": -3.0,
+  "clustering-methods--transfer-choosing-k": -0.5,
+  "clustering-methods--s60-transfer-spectral": 0.0,
+  "clustering-methods--x-explain-choose-k": -1.5,
+  "clustering-methods--x-apply-dbscan-core": -4.0,
+  "clustering-methods--recall-definition": -4.0,
+  "clustering-methods--s60-transfer-gmm-soft": -3.0,
+  "clustering-methods--s60-transfer-hierarchical-cost": -3.5,
+  "clustering-methods--s60-transfer-choose-method": 1.5,
+  "clustering-methods--s60-transfer-ari-identical": -4.0,
+  "clustering-methods--s60-transfer-stability": -0.5,
+  "clustering-methods--s60-explain-distance-choice": -3.0,
+  "clustering-methods--s60-apply-rand-index": -3.5,
+  "clustering-methods--s60-transfer-cut-height": -3.0,
+  "clustering-methods--apply-supervised-or-not": -3.5,
+  "clustering-methods--apply-silhouette-reading": -2.5,
+  "clustering-methods--s60-transfer-kleinberg": -3.5,
+  "clustering-methods--s60-apply-crescents": -3.0,
+  "clustering-methods--x-transfer-spectral": 0.5,
+  "clustering-methods--s60-apply-ward": -3.0,
+  "clustering-methods--s60-explain-chaining": -2.5,
+  "clustering-methods--s60-transfer-silhouette-average": -3.5,
+  "clustering-methods--explain-different-algorithms-differ": -1.0,
+  "clustering-methods--x-apply-ari-perfect": -4.0,
+  "clustering-methods--s60-apply-pairs-cluster": -3.5,
+  "clustering-methods--s60-apply-dbscan-core": -4.0,
+  "clustering-methods--x-apply-cophenetic": -3.0,
+  "k-means-clustering--recall-convergence": -4.0,
+  "k-means-clustering--recall-steps": -3.5,
+  "k-means-clustering--apply-centroid-update": -4.0,
+  "k-means-clustering--x-apply-decomp": -3.5,
+  "k-means-clustering--s60-explain-assumptions": -1.5,
+  "k-means-clustering--s60-transfer-em-limit": -2.0,
+  "k-means-clustering--x-transfer-consistency": 2.5,
+  "k-means-clustering--x-apply-medoid": -2.5,
+  "k-means-clustering--s60-transfer-high-dim": -2.5,
+  "k-means-clustering--transfer-shape-assumptions": -0.5,
+  "k-means-clustering--x-apply-pp-prob": -2.0,
+  "k-means-clustering--s60-transfer-scaling": -3.0,
+  "k-means-clustering--x-transfer-np-hard": 0.5,
+  "k-means-clustering--s60-transfer-np-hard": -0.5,
+  "k-means-clustering--x-explain-kmeanspp": -1.5,
+  "k-means-clustering--s60-apply-2d-centroid": -4.0,
+  "k-means-clustering--s60-apply-cost": -3.5,
+  "k-means-clustering--s60-transfer-gap-wss": -3.5,
+  "k-means-clustering--x-apply-elbow": -4.0,
+  "k-means-clustering--s60-transfer-assignments-count": -1.5,
+  "k-means-clustering--s60-apply-iterations-total": -4.5,
+  "k-means-clustering--s60-transfer-minibatch": -3.5,
+  "k-means-clustering--s60-apply-elbow": -3.5,
+  "k-means-clustering--x-recall-local": -4.0,
+  "k-means-clustering--s60-transfer-medoid": -2.5,
+  "k-means-clustering--s60-transfer-outliers": -1.5,
+  "k-means-clustering--apply-restarts": -1.5,
+  "k-means-clustering--s60-transfer-k-equals-n": -3.0,
+  "k-means-clustering--s60-apply-kmeanspp": -2.0,
+  "k-means-clustering--s60-transfer-choosing-k": -0.5,
+  "k-means-clustering--s60-explain-mean-optimal": -3.0,
+  "svd-for-clustering--s60-transfer-choose-r": -1.5,
+  "svd-for-clustering--s60-transfer-nmf": -3.0,
+  "svd-for-clustering--x-transfer-nmf": 0.5,
+  "svd-for-clustering--s60-explain-denoise": -1.5,
+  "svd-for-clustering--s60-transfer-scree-gap": -2.5,
+  "svd-for-clustering--s60-explain-lsa-synonyms": -2.5,
+  "svd-for-clustering--x-apply-flops": -3.5,
+  "svd-for-clustering--r1": -3.5,
+  "svd-for-clustering--apply-eigengap": -3.0,
+  "svd-for-clustering--s60-transfer-kmeans-lowrank": -1.5,
+  "svd-for-clustering--x-transfer-randomized": 1.0,
+  "svd-for-clustering--x-transfer-biclustering": 1.5,
+  "svd-for-clustering--s60-apply-full-cost": -4.0,
+  "svd-for-clustering--s60-apply-centring": -2.5,
+  "svd-for-clustering--s60-apply-eckart-young": -3.0,
+  "svd-for-clustering--s60-apply-projection": -3.5,
+  "svd-for-clustering--transfer-spectral-clustering": 0.5,
+  "svd-for-clustering--recall-basic-idea": -3.5,
+  "svd-for-clustering--s60-explain-risk": -1.5,
+  "svd-for-clustering--s60-transfer-randomised-cost": -4.0,
+  "svd-for-clustering--transfer-choosing-r": 0.5,
+  "svd-for-clustering--x-apply-sigma-count": -3.5,
+  "svd-for-clustering--s60-transfer-sparse": -1.5,
+  "svd-for-clustering--x-apply-center": -4.0,
+  "svd-for-clustering--s60-apply-sv-from-eig": -4.0,
+  "svd-for-clustering--recall-why-reduced-space": -3.0,
+  "svd-for-clustering--s60-apply-storage": -4.0,
+  "svd-for-clustering--explain-latent-semantic-case": 0.0,
+  "svd-for-clustering--s60-transfer-energy-tail": -2.0,
+  "svd-for-clustering--explain-the-risk": -0.5,
+  "probabilistic-pca--explain-factor-analysis-difference": -0.5,
+  "probabilistic-pca--x-apply-w-scale": -3.5,
+  "probabilistic-pca--s60-transfer-outlier": -3.5,
+  "probabilistic-pca--transfer-stepping-stone": -0.5,
+  "probabilistic-pca--s60-apply-latent-sample": -3.5,
+  "probabilistic-pca--s60-transfer-noise-model": -0.5,
+  "probabilistic-pca--s60-transfer-bayesian-pca": -2.5,
+  "probabilistic-pca--a1": -1.5,
+  "probabilistic-pca--s60-transfer-vae-link": -1.5,
+  "probabilistic-pca--s60-explain-generative-uses": -2.5,
+  "probabilistic-pca--transfer-rotation-unidentifiability": 0.5,
+  "probabilistic-pca--x-transfer-rotation": 1.5,
+  "probabilistic-pca--s60-explain-em": -2.5,
+  "probabilistic-pca--s60-apply-std-from-var": -4.0,
+  "probabilistic-pca--s60-apply-posterior-mean": -3.0,
+  "probabilistic-pca--s60-transfer-likelihood-selection": -0.5,
+  "probabilistic-pca--x-transfer-mixture": -1.5,
+  "probabilistic-pca--s60-transfer-cov-det": -3.0,
+  "probabilistic-pca--s60-apply-covariance-entry": -3.0,
+  "probabilistic-pca--s60-apply-covariance-diag": -3.0,
+  "probabilistic-pca--s60-transfer-loglik-dims": -4.0,
+  "probabilistic-pca--s60-apply-missing": -3.5,
+  "probabilistic-pca--s60-transfer-noise-variance-sum": -2.5,
+  "probabilistic-pca--s60-transfer-bic-params": -2.5,
+  "probabilistic-pca--x-transfer-choose-q": -0.5,
+  "probabilistic-pca--recall-model": -3.5,
+  "probabilistic-pca--apply-two-advantages": -1.5,
+  "probabilistic-pca--s60-transfer-explained": -2.5,
+  "kernel-pca--s60-transfer-visualisation": -2.5,
+  "kernel-pca--s60-transfer-denoising": -1.5,
+  "kernel-pca--r1": -3.5,
+  "kernel-pca--x-recall-preimage": -3.5,
+  "kernel-pca--a1": -1.5,
+  "kernel-pca--s60-apply-projection": -3.5,
+  "kernel-pca--s60-explain-scaling": -3.5,
+  "kernel-pca--s60-apply-gram-symmetric": -4.0,
+  "kernel-pca--s60-transfer-landmark-error": -3.0,
+  "kernel-pca--s60-apply-memory": -2.5,
+  "kernel-pca--s60-transfer-spectral-link": -2.5,
+  "kernel-pca--s60-transfer-cost-ratio": -3.5,
+  "kernel-pca--x-transfer-choose": 0.5,
+  "kernel-pca--transfer-pre-image-problem": 0.5,
+  "kernel-pca--apply-spiral": -1.5,
+  "kernel-pca--s60-explain-preimage": -1.5,
+  "kernel-pca--explain-validity-requirement": -0.5,
+  "kernel-pca--x-transfer-spectral-link": 1.5,
+  "kernel-pca--s60-transfer-scaled-eigenvalue": -4.0,
+  "kernel-pca--s60-apply-centring-entry": -3.0,
+  "kernel-pca--explain-double-centring": -0.5,
+  "kernel-pca--s60-transfer-bandwidth": 0.5,
+  "kernel-pca--s60-transfer-variance-check": -3.0,
+  "kernel-pca--transfer-vs-neighbour-embeddings": -0.5,
+  "kernel-pca--s60-apply-poly-kpca": -3.5,
+  "kernel-pca--recall-describe": -3.5,
+  "kernel-pca--s60-apply-circles": -3.5,
+  "kernel-pca--recall-when-useful": -4.0,
+  "kernel-pca--x-apply-nystrom": -4.5,
+  "kernel-pca--s60-transfer-out-of-sample": 0.5,
+  "kernel-pca--s60-apply-nystrom": -3.5,
+  "kernel-pca--s60-transfer-rff-features": -3.5,
+  "t-sne--s60-transfer-perplexity-limit": -3.5,
+  "t-sne--transfer-no-transform-for-new-points": 0.5,
+  "t-sne--x-apply-sym": -3.5,
+  "t-sne--x-explain-stochastic": -0.5,
+  "t-sne--s60-apply-heavy-tail": -2.5,
+  "t-sne--s60-transfer-clustering-on-tsne": -2.5,
+  "t-sne--recall-goal": -3.5,
+  "t-sne--s60-apply-exaggeration": -4.0,
+  "t-sne--recall-what-it-preserves": -3.5,
+  "t-sne--s60-transfer-pca-init": -0.5,
+  "t-sne--s60-transfer-perplexity-effect": -0.5,
+  "t-sne--s60-apply-kl-term": -3.0,
+  "t-sne--s60-transfer-different-runs": -2.5,
+  "t-sne--x-transfer-no-embedding": -0.5,
+  "t-sne--s60-apply-perplexity-uniform": -3.0,
+  "t-sne--explain-kl-role": -0.5,
+  "t-sne--x-apply-complexity": -3.5,
+  "t-sne--s60-apply-pairs": -3.0,
+  "t-sne--s60-transfer-parametric": -1.5,
+  "t-sne--x-apply-crowding": -2.5,
+  "t-sne--s60-apply-student-t": -4.0,
+  "t-sne--s60-explain-kl": -2.0,
+  "t-sne--s60-apply-affinity-d1": -4.5,
+  "t-sne--s60-apply-new-points": -2.5,
+  "t-sne--apply-read-a-plot": -1.5,
+  "t-sne--s60-transfer-reading": -2.5,
+  "t-sne--s60-transfer-q-normalisation": -1.0,
+  "t-sne--x-transfer-barnes-hut": 0.5,
+  "umap--a1": -2.0,
+  "umap--s60-explain-vs-tsne": -2.5,
+  "umap--s60-transfer-density": -1.5,
+  "umap--x-apply-fuzzy-union": -3.5,
+  "umap--transfer-speed-changed-practice": 0.5,
+  "umap--s60-transfer-clustering": -0.5,
+  "umap--s60-transfer-densmap": -1.5,
+  "umap--x-explain-caution": -2.5,
+  "umap--s60-transfer-supervised": -3.5,
+  "umap--s60-transfer-linear-alternative": -2.5,
+  "umap--recall-comparison": -4.0,
+  "umap--x-transfer-theory": -0.5,
+  "umap--s60-apply-repulsive-term": -3.0,
+  "umap--recall-relationship-to-tsne": -2.5,
+  "umap--x-apply-edges": -4.0,
+  "umap--e1": -0.5,
+  "umap--apply-knobs": -1.5,
+  "umap--s60-apply-low-dim-similarity": -3.5,
+  "umap--explain-visualisation-not-preprocessing": -0.5,
+  "umap--transfer-millions-of-points": -1.5,
+  "umap--x-transfer-clustering": -0.5,
+  "umap--s60-apply-cross-entropy-term": -3.5,
+  "umap--s60-transfer-graph-memory": -2.5,
+  "umap--s60-apply-negative-samples": -4.0,
+  "umap--s60-transfer-ab-fit": -3.5,
+  "umap--s60-explain-manifold": -3.5,
+  "umap--x-transfer-supervised": 1.5,
+  "umap--s60-transfer-union-symmetric": -3.5,
+  "umap--s60-transfer-reproducibility": -1.5,
+  "umap--x-apply-local-weight": -3.5,
+  "umap--s60-transfer-sigma": -3.5,
+  "umap--x-apply-low-dim": -4.0,
+  "umap--s60-apply-new-points": -3.5,
+  "ica--s60-transfer-more-sources": -2.5,
+  "ica--x-transfer-mle": 2.0,
+  "ica--s60-apply-mixing": -4.0,
+  "ica--x-transfer-identifiability": 1.5,
+  "ica--transfer-eeg-artefact-removal": 0.0,
+  "ica--x-apply-kurt-laplace": -3.5,
+  "ica--s60-apply-sources-count": -4.0,
+  "ica--s60-transfer-eeg": -2.5,
+  "ica--s60-transfer-whitened-params": -3.5,
+  "ica--s60-transfer-det": -3.0,
+  "ica--s60-apply-whitening": -4.0,
+  "ica--s60-transfer-scale-ambiguity": -3.5,
+  "ica--recall-key-difference": -3.5,
+  "ica--explain-whitening-first": -0.5,
+  "ica--s60-transfer-ordering": -1.5,
+  "ica--s60-transfer-mixture-kurtosis": -3.5,
+  "ica--s60-apply-mixture-value": -4.0,
+  "ica--s60-transfer-negentropy": -4.0,
+  "ica--x-transfer-fastica": -1.5,
+  "ica--x-apply-sources": -4.0,
+  "ica--apply-identifiability-ambiguities": -2.5,
+  "ica--s60-transfer-fmri": -1.5,
+  "ica--recall-goal-vs-pca": -2.5,
+  "ica--transfer-cocktail-party": -0.5,
+  "ica--s60-apply-sign-flip": -4.0,
+  "ica--s60-apply-kurtosis-uniform": -4.0,
+  "ica--s60-explain-uncorrelated-not-independent": -1.5,
+  "ica--s60-explain-clt": -3.0,
+  "ica--s60-transfer-fastica": -0.5,
+  "feature-scaling--s60-explain-fit-transform": -2.0,
+  "feature-scaling--apply-compute-z": -3.5,
+  "feature-scaling--apply-compute-minmax-instance": -3.5,
+  "feature-scaling--s60-transfer-pipeline": -2.0,
+  "feature-scaling--transfer-fit-inside-the-split": 0.0,
+  "feature-scaling--recall-robust-scaling-formula": -4.0,
+  "feature-scaling--apply-distance-domination": -1.5,
+  "feature-scaling--recall-tree-exempt-again": -3.0,
+  "feature-scaling--recall-target-not-scaled": -3.0,
+  "feature-scaling--s60-apply-log-transform": -4.0,
+  "feature-scaling--s60-transfer-batchnorm": -2.5,
+  "feature-scaling--recall-two-transforms": -3.5,
+  "feature-scaling--s60-apply-minmax-custom": -3.0,
+  "feature-scaling--recall-minmax-range": -4.5,
+  "feature-scaling--recall-fit-vs-transform": -3.5,
+  "feature-scaling--s60-transfer-nn-gradient": -1.5,
+  "feature-scaling--recall-shape-unchanged": -2.0,
+  "feature-scaling--s60-transfer-coef-rescale": -2.0,
+  "feature-scaling--transfer-pca-requires-scaling": -0.5,
+  "feature-scaling--recall-order-of-operations": -3.5,
+  "feature-scaling--s60-transfer-sparse-data": -1.5,
+  "feature-scaling--s60-apply-maxabs": -3.0,
+  "feature-scaling--s60-transfer-drift": 0.0,
+  "feature-scaling--recall-formula-symbols": -4.0,
+  "feature-scaling--s60-transfer-pca-variance-share": -2.0,
+  "feature-scaling--apply-compute-robust": -3.5,
+  "feature-scaling--s60-transfer-quantile": -3.5,
+  "feature-scaling--recall-distance-based-models": -3.5,
+  "feature-scaling--apply-house-price-scenario": -1.5,
+  "feature-scaling--s60-transfer-regularisation-link": 0.0,
+  "feature-scaling--s60-transfer-outliers": -3.0,
+  "feature-scaling--recall-why-robust-name": -3.5,
+  "feature-scaling--s60-transfer-unit-norm": -3.0,
+  "feature-selection--apply-count-exhaustive-subsets": -3.5,
+  "feature-selection--recall-where-it-belongs": -3.5,
+  "feature-selection--s60-transfer-exhaustive": -3.5,
+  "feature-selection--apply-threshold-decision": -4.0,
+  "feature-selection--recall-cheapest-family": -4.0,
+  "feature-selection--apply-count-forward-round": -4.0,
+  "feature-selection--s60-apply-noise-hits": -3.5,
+  "feature-selection--recall-define-embedded": -3.5,
+  "feature-selection--recall-mutual-information": -2.5,
+  "feature-selection--recall-l1-example": -3.5,
+  "feature-selection--recall-univariate-meaning": -4.0,
+  "feature-selection--s60-transfer-not-causal": -2.5,
+  "feature-selection--s60-transfer-mrmr": -3.0,
+  "feature-selection--recall-wrapper-risk": -2.5,
+  "feature-selection--s60-transfer-vs-regularisation": 0.5,
+  "feature-selection--s60-transfer-genomics": 1.5,
+  "feature-selection--recall-selection-is-a-search": -3.5,
+  "feature-selection--s60-transfer-bonferroni": -2.5,
+  "feature-selection--s60-apply-rfe-steps": -3.5,
+  "feature-selection--s60-apply-lasso-zero": -4.0,
+  "feature-selection--transfer-prediction-vs-explanation": 0.5,
+  "feature-selection--s60-apply-redundant": -2.5,
+  "feature-selection--s60-explain-l1-sparsity": -2.5,
+  "feature-selection--recall-purpose": -4.0,
+  "feature-selection--s60-transfer-instability": -1.5,
+  "feature-selection--recall-three-families": -3.0,
+  "feature-selection--s60-transfer-expected-max-noise": -2.5,
+  "feature-selection--recall-rfe-family": -3.5,
+  "feature-selection--transfer-p-greater-than-n": 0.5,
+  "feature-selection--recall-correlation-is-linear-only": -2.5,
+  "feature-selection--recall-filter-scores-no-model": -4.0,
+  "feature-selection--recall-backward-elimination": -3.5,
+  "feature-selection--explain-fast-but-blind": -1.5,
+  "class-imbalance--s60-transfer-precision-real": -1.5,
+  "class-imbalance--s60-apply-imbalance-ratio": -4.0,
+  "class-imbalance--recall-imbalance-ratio": -4.5,
+  "class-imbalance--explain-resampling-leakage": -0.5,
+  "class-imbalance--recall-two-response-categories": -2.5,
+  "class-imbalance--recall-definition": -3.5,
+  "class-imbalance--recall-undersampling-definition": -4.5,
+  "class-imbalance--recall-oversampling-definition": -4.5,
+  "class-imbalance--recall-informative-metrics": -4.0,
+  "class-imbalance--s60-apply-balanced-weight": -3.5,
+  "class-imbalance--s60-transfer-expected-cost-threshold": -2.5,
+  "class-imbalance--recall-trivial-classifier-accuracy": -4.0,
+  "class-imbalance--s60-transfer-focal-loss": -2.5,
+  "class-imbalance--recall-real-world-example": -4.5,
+  "class-imbalance--s60-explain-imbalance-not-hard": -3.5,
+  "class-imbalance--recall-class-weighting": -4.0,
+  "class-imbalance--s60-transfer-prior-correction": -1.5,
+  "class-imbalance--apply-compute-precision-recall": -2.5,
+  "class-imbalance--s60-transfer-effective-number": -3.0,
+  "class-imbalance--recall-cost-sensitive-learning": -3.5,
+  "class-imbalance--s60-transfer-anomaly-framing": -1.5,
+  "class-imbalance--s60-apply-smote-point": -3.5,
+  "class-imbalance--recall-first-move": -2.5,
+  "class-imbalance--recall-two-resampling-strategies": -4.5,
+  "class-imbalance--recall-threshold-pull": -3.5,
+  "class-imbalance--s60-apply-recall-trivial": -4.0,
+  "class-imbalance--s60-transfer-metric-choice": -2.0,
+  "class-imbalance--s60-apply-positives-in-test": -3.5,
+  "class-imbalance--s60-transfer-evaluation": -0.5,
+  "class-imbalance--s60-transfer-smote-pitfall": -2.5,
+  "class-imbalance--apply-set-class-weights": -2.5,
+  "class-imbalance--s60-apply-split-first": -3.5,
+  "precision-recall-curves--recall-operating-point": -4.0,
+  "precision-recall-curves--recall-perfect-point": -4.5,
+  "precision-recall-curves--recall-precision-formula": -4.5,
+  "precision-recall-curves--recall-f1-formula": -4.5,
+  "precision-recall-curves--recall-precision-at-full-recall": -3.5,
+  "precision-recall-curves--s60-transfer-choose-threshold": 0.5,
+  "precision-recall-curves--recall-baseline-depends-on-prevalence": -3.5,
+  "precision-recall-curves--recall-axes": -4.5,
+  "precision-recall-curves--s60-transfer-calibration-irrelevant": -3.5,
+  "precision-recall-curves--s60-transfer-precision-from-rates": -1.5,
+  "precision-recall-curves--recall-baseline": -4.0,
+  "precision-recall-curves--transfer-choose-the-curve": -0.5,
+  "precision-recall-curves--explain-why-harmonic-mean": -0.5,
+  "precision-recall-curves--recall-x-axis": -4.5,
+  "precision-recall-curves--s60-transfer-averaging-multilabel": -0.5,
+  "precision-recall-curves--apply-compute-both-views": -3.0,
+  "precision-recall-curves--s60-apply-tp-from-recall": -3.5,
+  "precision-recall-curves--recall-recall-formula": -4.5,
+  "precision-recall-curves--recall-compute-recall": -3.5,
+  "precision-recall-curves--s60-apply-dominates": -3.5,
+  "precision-recall-curves--s60-apply-budget": -3.5,
+  "precision-recall-curves--s60-transfer-f-beta-best": -2.5,
+  "precision-recall-curves--s60-transfer-ppv-at-recall": -1.5,
+  "precision-recall-curves--recall-compute-precision": -3.5,
+  "precision-recall-curves--s60-transfer-ap-vs-auc": -3.5,
+  "precision-recall-curves--apply-compute-f1": -3.5,
+  "precision-recall-curves--transfer-fixed-review-budget": 0.5,
+  "precision-recall-curves--recall-needs-labels": -3.5,
+  "precision-recall-curves--explain-labels-required": -0.5,
+  "precision-recall-curves--s60-apply-flag-all": -3.5,
+  "precision-recall-curves--s60-transfer-ap-baseline": -3.5,
+  "probability-calibration--recall-overconfident-vs-underconfident": -3.5,
+  "probability-calibration--s60-transfer-ece-three": -2.5,
+  "probability-calibration--recall-ranking-preserved": -2.5,
+  "probability-calibration--s60-transfer-modern-nets": -3.5,
+  "probability-calibration--s60-transfer-log-loss-gain": -1.0,
+  "probability-calibration--s60-apply-bin-gap": -4.0,
+  "probability-calibration--s60-transfer-brier-decomposition": -3.5,
+  "probability-calibration--recall-brier-formula": -4.0,
+  "probability-calibration--s60-apply-platt": -3.0,
+  "probability-calibration--apply-compute-brier-second": -2.5,
+  "probability-calibration--transfer-where-to-fit-it": 0.0,
+  "probability-calibration--apply-brier": -2.5,
+  "probability-calibration--apply-underconfident-bin": -2.5,
+  "probability-calibration--recall-temperature-direction": -3.5,
+  "probability-calibration--s60-transfer-shift": -0.5,
+  "probability-calibration--recall-platt-scaling": -3.5,
+  "probability-calibration--s60-transfer-multiclass": 1.0,
+  "probability-calibration--s60-transfer-ensembles-calibration": -1.5,
+  "probability-calibration--recall-isotonic-regression": -3.5,
+  "probability-calibration--s60-transfer-decision-threshold": -0.5,
+  "probability-calibration--s60-apply-ece": -3.0,
+  "probability-calibration--s60-transfer-proper-score": -2.5,
+  "probability-calibration--recall-ranking-vs-calibration": -2.5,
+  "probability-calibration--apply-temperature-value": -3.0,
+  "probability-calibration--s60-apply-temperature": -4.0,
+  "probability-calibration--s60-apply-inverse-temperature": -4.0,
+  "probability-calibration--recall-parametric-vs-nonparametric": -3.5,
+  "probability-calibration--s60-apply-isotonic-small": -2.5,
+  "probability-calibration--apply-small-sample-choice": -1.5,
+  "probability-calibration--recall-temperature-scaling": -3.5,
+  "probability-calibration--explain-monotone-so-ranking-survives": -1.0,
+  "probability-calibration--s60-apply-sigmoid": -3.5,
+  "probability-calibration--recall-calibration-needs-labels": -3.5,
+  "probability-calibration--recall-reliability-diagram": -3.5,
+  "probability-calibration--recall-brier-lower-is-better": -4.5,
+  "probability-calibration--recall-which-models-need-it": -3.5,
+  "nested-cross-validation--s60-transfer-nested-time-series": -2.5,
+  "nested-cross-validation--recall-when-used": -3.5,
+  "nested-cross-validation--s60-transfer-leakage-in-nested": 0.5,
+  "nested-cross-validation--apply-count-fits": -3.0,
+  "nested-cross-validation--recall-inner-uses-training-portion-only": -3.5,
+  "nested-cross-validation--s60-apply-inner-reps": -4.5,
+  "nested-cross-validation--recall-double-cv-synonym": -4.5,
+  "nested-cross-validation--recall-what-it-estimates": -2.5,
+  "nested-cross-validation--recall-winners-curse-name": -4.0,
+  "nested-cross-validation--s60-transfer-selection-optimism": -2.5,
+  "nested-cross-validation--recall-grows-with-search-size": -3.0,
+  "nested-cross-validation--s60-transfer-model-comparison": -1.5,
+  "nested-cross-validation--apply-deployment-model": -0.5,
+  "nested-cross-validation--recall-hyperparameter-definition": -4.0,
+  "nested-cross-validation--s60-apply-optimism": -4.0,
+  "nested-cross-validation--recall-variance-reduction": -2.5,
+  "nested-cross-validation--s60-transfer-not-a-model": -2.5,
+  "nested-cross-validation--s60-apply-inside-everything": -2.5,
+  "nested-cross-validation--s60-transfer-cost-hours": -1.5,
+  "nested-cross-validation--recall-what-each-loop-does": -3.0,
+  "nested-cross-validation--explain-same-principle": -0.5,
+  "nested-cross-validation--recall-no-single-final-model": -3.0,
+  "nested-cross-validation--recall-what-the-outer-loop-outputs": -1.5,
+  "nested-cross-validation--recall-flat-vs-nested": -3.5,
+  "nested-cross-validation--s60-transfer-repeated-nested": -2.5,
+  "nested-cross-validation--apply-summarise-outer-scores": -1.5,
+  "nested-cross-validation--s60-transfer-variance-est": -3.0,
+  "nested-cross-validation--recall-outer-loop-count": -3.5,
+  "nested-cross-validation--apply-count-all-fits": -2.5,
+  "nested-cross-validation--s60-explain-varying-choices": -2.5,
+  "nested-cross-validation--recall-inner-loop-objective": -2.5,
+  "nested-cross-validation--recall-inner-loop-is-plain-cv": -3.5,
+  "learning-curves--apply-both-high-and-close": -1.5,
+  "learning-curves--s60-apply-power-law": -3.5,
+  "learning-curves--s60-apply-decision": -2.5,
+  "learning-curves--s60-apply-cost-per-point": -3.5,
+  "learning-curves--s60-transfer-data-for-target": -1.5,
+  "learning-curves--s60-explain-epochs-vs-size": -3.5,
+  "learning-curves--recall-log-scale-axis": -4.0,
+  "learning-curves--s60-transfer-distribution": 0.5,
+  "learning-curves--s60-transfer-scaling-exponent": -1.0,
+  "learning-curves--recall-asymptote-and-convergence": -1.5,
+  "learning-curves--recall-flattened-implication": -3.0,
+  "learning-curves--explain-why-cross-validate-each-point": -0.5,
+  "learning-curves--apply-diagnose-flat-and-high": -1.0,
+  "learning-curves--s60-apply-gain": -4.0,
+  "learning-curves--s60-transfer-asymptote": -3.5,
+  "learning-curves--s60-transfer-noise-floor": -3.5,
+  "learning-curves--s60-apply-gap": -4.5,
+  "learning-curves--apply-compute-relative-improvement": -3.0,
+  "learning-curves--s60-explain-noise": -1.5,
+  "learning-curves--recall-not-a-convergence-diagnostic": -3.5,
+  "learning-curves--s60-transfer-leaky-curve": -2.0,
+  "learning-curves--recall-two-uses": -3.0,
+  "learning-curves--s60-transfer-complex-model": -2.5,
+  "learning-curves--apply-diagnose-falling-gap": -1.0,
+  "learning-curves--explain-construction-errors": 0.0,
+  "learning-curves--recall-y-axis-can-be-any-metric": -3.5,
+  "learning-curves--s60-transfer-extrapolation-check": -3.0,
+  "distribution-shift--recall-label-shift-definition": -4.0,
+  "distribution-shift--s60-transfer-psi-total": -1.5,
+  "distribution-shift--recall-which-needs-labels": -2.5,
+  "distribution-shift--s60-explain-importance-limits": -2.5,
+  "distribution-shift--s60-transfer-ess": -2.5,
+  "distribution-shift--s60-transfer-recommender-loop": -2.5,
+  "distribution-shift--recall-monitoring-without-labels": -3.5,
+  "distribution-shift--recall-three-kinds": -3.5,
+  "distribution-shift--s60-apply-accuracy-drop": -4.5,
+  "distribution-shift--s60-transfer-domain-classifier": -3.5,
+  "distribution-shift--recall-what-stays-fixed-covariate": -4.0,
+  "distribution-shift--s60-transfer-robustness": -2.5,
+  "distribution-shift--s60-transfer-label-shift-em": -0.5,
+  "distribution-shift--recall-typical-cause-of-covariate-shift": -3.5,
+  "distribution-shift--recall-covariate-shift-definition": -4.5,
+  "distribution-shift--recall-classify-new-region": -3.5,
+  "distribution-shift--recall-importance-weighting": -3.5,
+  "distribution-shift--recall-three-monitoring-layers": -3.5,
+  "distribution-shift--apply-classify-scenarios": -2.0,
+  "distribution-shift--recall-iid-assumption": -3.5,
+  "distribution-shift--s60-apply-label-shift-odds": -3.0,
+  "distribution-shift--s60-explain-detect-concept": -2.5,
+  "distribution-shift--s60-apply-gradual-vs-sudden": -4.5,
+  "distribution-shift--s60-transfer-feedback": -2.5,
+  "distribution-shift--recall-sudden-vs-gradual": -3.5,
+  "distribution-shift--recall-what-stays-fixed-label-shift": -4.0,
+  "distribution-shift--explain-why-guarantees-break": -0.5,
+  "distribution-shift--s60-apply-prevalence-change": -4.5,
+  "distribution-shift--recall-dataset-shift-umbrella": -4.5,
+  "distribution-shift--transfer-ab-test-shift": 0.5,
+  "distribution-shift--apply-compute-reweighting-factor": -4.5,
+  "distribution-shift--s60-transfer-domain-auc": -0.5,
+  "performative-prediction--apply-gradient-term": -2.5,
+  "performative-prediction--transfer-fairness": 0.5,
+  "performative-prediction--apply-gap-bound": -3.5,
+  "performative-prediction--apply-label-vs-feature": -3.5,
+  "performative-prediction--apply-rounds-to-tol": -1.0,
+  "performative-prediction--apply-max-eps": -3.5,
+  "performative-prediction--apply-multiplayer": -2.5,
+  "performative-prediction--apply-outcome-performativity": -2.5,
+  "performative-prediction--explain-contraction": 2.0,
+  "performative-prediction--apply-rgd": -3.5,
+  "performative-prediction--apply-pr-value": -3.5,
+  "performative-prediction--apply-strategic-share": -3.0,
+  "performative-prediction--apply-extra-term": -3.0,
+  "performative-prediction--explain-performative-power": -2.5,
+  "performative-prediction--apply-pr-at-ps": -2.5,
+  "performative-prediction--apply-echo": -2.5,
+  "performative-prediction--apply-pr-at-po": -1.5,
+  "performative-prediction--apply-ps-po-gap": -2.0,
+  "performative-prediction--apply-stochastic": -2.5,
+  "performative-prediction--transfer-monitoring": 1.0,
+  "performative-prediction--apply-sq-equal": -2.0,
+  "performative-prediction--apply-diverge": -2.0,
+  "performative-prediction--apply-strategic": -2.5,
+  "performative-prediction--apply-estimate-po": -3.5,
+  "performative-prediction--explain-sharp": 1.5,
+  "performative-prediction--transfer-credit": 0.5,
+  "performative-prediction--apply-gaming-cost": 0.5,
+  "performative-prediction--apply-two-stage": -3.0,
+  "performative-prediction--apply-rgd-step": -3.0,
+  "performative-prediction--apply-w1-shift": -3.5,
+  "performative-prediction--apply-estimate-eps": -3.0,
+  "performative-prediction--apply-merely-convex": -3.5,
+  "performative-prediction--apply-convexity-pr": -2.5,
+  "model-interpretability--s60-transfer-pdp-cost": -3.5,
+  "model-interpretability--s60-apply-ice": -2.5,
+  "model-interpretability--recall-inherently-interpretable-examples": -4.0,
+  "model-interpretability--recall-permutation-importance": -2.5,
+  "model-interpretability--s60-transfer-importance-not-causal": -2.5,
+  "model-interpretability--s60-transfer-counterfactual-actionable": -2.0,
+  "model-interpretability--s60-transfer-rashomon": -1.5,
+  "model-interpretability--transfer-try-the-simple-model": -0.5,
+  "model-interpretability--apply-global-vs-local-choice": -2.5,
+  "model-interpretability--recall-pdp-definition": -4.0,
+  "model-interpretability--recall-counterfactual-explanation": -4.0,
+  "model-interpretability--recall-baseline-in-shap": -3.5,
+  "model-interpretability--s60-apply-counterfactual": -3.0,
+  "model-interpretability--s60-explain-fidelity": -2.5,
+  "model-interpretability--apply-surrogate-fidelity-check": -1.5,
+  "model-interpretability--recall-partial-dependence-averages-over-others": -3.5,
+  "model-interpretability--recall-impurity-bias": -3.0,
+  "model-interpretability--s60-transfer-shap-baseline-change": -3.5,
+  "model-interpretability--transfer-shap-limits": 0.5,
+  "model-interpretability--recall-linear-coefficients-as-importance": -3.0,
+  "model-interpretability--recall-shap-name": -3.5,
+  "model-interpretability--recall-model-agnostic": -4.0,
+  "model-interpretability--s60-explain-global-local": -3.0,
+  "model-interpretability--s60-transfer-debugging": 0.0,
+  "model-interpretability--recall-post-hoc-definition": -4.0,
+  "model-interpretability--transfer-regulatory-vs-debugging-standard": 0.5,
+  "model-interpretability--recall-surrogate-model": -4.0,
+  "model-interpretability--s60-transfer-explanation-gaming": 1.5,
+  "model-interpretability--recall-permutation-vs-impurity": -3.0,
+  "model-interpretability--s60-transfer-shapley-orderings": -3.5,
+  "model-interpretability--recall-ice-definition": -3.5,
+  "model-interpretability--s60-apply-standardised-coef": -3.0,
+  "model-interpretability--s60-explain-correlated-features": -1.5,
+  "model-interpretability--s60-transfer-lime-weight": -3.0,
+  "model-interpretability--recall-feature-importance-not-sign": -2.5,
+  "model-interpretability--s60-apply-pdp-point": -3.5,
+  "model-interpretability--s60-transfer-regulated-choice": -0.5,
+  "model-interpretability--s60-transfer-shapley-two": -1.5,
+  "anomaly-detection--s60-transfer-lof": -3.5,
+  "anomaly-detection--recall-contamination-parameter": -3.0,
+  "anomaly-detection--recall-distance-based-method": -4.0,
+  "anomaly-detection--s60-transfer-masking": -3.5,
+  "anomaly-detection--recall-score-not-probability": -3.5,
+  "anomaly-detection--s60-transfer-scaling": -2.5,
+  "anomaly-detection--recall-two-application-domains": -4.5,
+  "anomaly-detection--s60-transfer-threshold-percentile": -2.5,
+  "anomaly-detection--recall-density-based-idea": -4.0,
+  "anomaly-detection--recall-local-outlier-factor": -3.5,
+  "anomaly-detection--s60-transfer-concept-of-normal": -0.5,
+  "anomaly-detection--recall-threshold-is-a-choice": -3.5,
+  "anomaly-detection--s60-transfer-false-alarms": -1.5,
+  "anomaly-detection--s60-transfer-high-dim": -0.5,
+  "anomaly-detection--s60-apply-iforest-path": -3.0,
+  "anomaly-detection--s60-explain-novelty-outlier": -3.0,
+  "anomaly-detection--s60-apply-knn-score": -4.0,
+  "anomaly-detection--s60-transfer-ensemble-scores": -3.5,
+  "anomaly-detection--s60-apply-multivariate": -3.0,
+  "anomaly-detection--s60-transfer-mahalanobis": -2.5,
+  "anomaly-detection--s60-explain-iforest-idea": -3.5,
+  "anomaly-detection--recall-isolation-forest-scoring": -4.0,
+  "anomaly-detection--recall-two-more-names": -4.5,
+  "anomaly-detection--recall-univariate-vs-multivariate": -2.5,
+  "anomaly-detection--recall-the-standard-move": -4.0,
+  "anomaly-detection--recall-reconstruction-based-idea": -4.0,
+  "anomaly-detection--s60-apply-precision-topk": -4.0,
+  "anomaly-detection--s60-apply-percent-flagged": -4.0,
+  "anomaly-detection--recall-novelty-vs-outlier": -3.5,
+  "anomaly-detection--s60-transfer-semi-supervised": -0.5,
+  "anomaly-detection--s60-apply-reconstruction": -3.5,
+  "anomaly-detection--s60-transfer-base-rate": -1.5,
+  "anomaly-detection--recall-one-class-svm": -3.0,
+  "reinforcement-learning--s60-transfer-sample-efficiency": -0.5,
+  "reinforcement-learning--recall-model-based-vs-free": -3.5,
+  "reinforcement-learning--s60-apply-v-from-q": -3.0,
+  "reinforcement-learning--recall-define": -4.0,
+  "reinforcement-learning--recall-elements": -3.5,
+  "reinforcement-learning--recall-mdp-acronym": -4.5,
+  "reinforcement-learning--recall-environment-term": -4.0,
+  "reinforcement-learning--s60-transfer-offline-rl": -0.5,
+  "reinforcement-learning--recall-discount-role": -4.0,
+  "reinforcement-learning--recall-trajectory-term": -4.0,
+  "reinforcement-learning--recall-evaluative-feedback": -3.5,
+  "reinforcement-learning--apply-discounted-return": -3.5,
+  "reinforcement-learning--s60-transfer-average-reward": -3.0,
+  "reinforcement-learning--apply-classify-method": -3.0,
+  "reinforcement-learning--s60-transfer-rlhf": -3.5,
+  "reinforcement-learning--recall-onpolicy-offpolicy-def": -2.5,
+  "reinforcement-learning--s60-transfer-reward-shaping": -4.0,
+  "reinforcement-learning--apply-episodic-vs-continuing": -1.5,
+  "reinforcement-learning--transfer-reward-specification": -0.5,
+  "reinforcement-learning--s60-transfer-sim2real": -3.5,
+  "reinforcement-learning--s60-apply-steps-episode": -4.0,
+  "reinforcement-learning--s60-transfer-gamma-horizon": -3.5,
+  "reinforcement-learning--recall-value-function-def": -3.5,
+  "reinforcement-learning--s60-apply-on-off-policy": -3.0,
+  "reinforcement-learning--apply-identify-elements": -3.0,
+  "reinforcement-learning--recall-policy-def": -4.5,
+  "reinforcement-learning--apply-discounted-return-two": -2.5,
+  "reinforcement-learning--explain-why-discounting": -1.5,
+  "reinforcement-learning--s60-apply-q-greedy": -4.5,
+  "reinforcement-learning--s60-transfer-safety": -0.5,
+  "reinforcement-learning--s60-transfer-bootstrap-target": -3.0,
+  "reinforcement-learning--s60-transfer-discount-for-horizon": -3.0,
+  "reinforcement-learning--recall-return-term": -4.0,
+  "reinforcement-learning--recall-exploration-exploitation-def": -4.0,
+  "reinforcement-learning--s60-apply-td-target": -3.5,
+  "reinforcement-learning--s60-transfer-potential-shaping": -3.0,
+  "reinforcement-learning--recall-q-function-def": -4.0,
+  "multi-armed-bandits--recall-stationarity-assumption": -4.0,
+  "multi-armed-bandits--s60-transfer-ab-vs-bandit": -3.5,
+  "multi-armed-bandits--s60-transfer-beta-variance": -3.0,
+  "multi-armed-bandits--recall-epsilon-greedy-def": -4.0,
+  "multi-armed-bandits--apply-compute-regret": -2.5,
+  "multi-armed-bandits--s60-apply-pull-share": -4.0,
+  "multi-armed-bandits--s60-apply-beta-mean": -3.5,
+  "multi-armed-bandits--s60-transfer-hoeffding-bound": -2.0,
+  "multi-armed-bandits--apply-epsilon-greedy-count": -3.5,
+  "multi-armed-bandits--s60-transfer-off-policy-eval": -2.0,
+  "multi-armed-bandits--explain-thompson-vs-ucb": -0.5,
+  "multi-armed-bandits--recall-define": -4.5,
+  "multi-armed-bandits--recall-exploration-bonus-term": -3.0,
+  "multi-armed-bandits--recall-contextual-bandit-def": -3.5,
+  "multi-armed-bandits--s60-transfer-delayed-feedback": 0.5,
+  "multi-armed-bandits--recall-best-arm-identification": -2.5,
+  "multi-armed-bandits--recall-what-makes-it-a-bandit": -2.5,
+  "multi-armed-bandits--s60-transfer-lower-bound": -3.0,
+  "multi-armed-bandits--recall-arm-term": -4.5,
+  "multi-armed-bandits--recall-regret": -4.0,
+  "multi-armed-bandits--explain-ucb-optimism": -0.5,
+  "multi-armed-bandits--recall-pull-term": -4.5,
+  "multi-armed-bandits--s60-transfer-nonstationary": -0.5,
+  "multi-armed-bandits--recall-reward-distribution-term": -4.0,
+  "multi-armed-bandits--recall-ucb-acronym": -4.5,
+  "multi-armed-bandits--apply-ucb-score": -1.5,
+  "multi-armed-bandits--s60-transfer-explore-cost": 0.5,
+  "multi-armed-bandits--recall-greedy-def": -3.5,
+  "multi-armed-bandits--s60-transfer-ip-weight": -2.5,
+  "multi-armed-bandits--recall-thompson-def": -3.5,
+  "multi-armed-bandits--s60-apply-gap": -4.0,
+  "multi-armed-bandits--recall-stochastic-vs-adversarial": -4.0,
+  "multi-armed-bandits--apply-thompson-mechanics": -0.5,
+  "multi-armed-bandits--apply-choose-algorithm": -2.0,
+  "multi-armed-bandits--recall-optimal-arm-def": -4.5,
+  "multi-armed-bandits--s60-apply-contextual": -3.5,
+  "multi-armed-bandits--apply-epsilon-greedy-regret": -0.5,
+  "multi-armed-bandits--s60-transfer-log-regret": -2.5,
+  "multi-armed-bandits--s60-explain-thompson": -3.5,
+  "multi-armed-bandits--s60-apply-greedy-pick": -4.5,
+  "stacking--s60-transfer-production-cost": -3.5,
+  "stacking--recall-what-it-combines": -3.5,
+  "stacking--recall-blending-vs-stacking": -3.5,
+  "stacking--recall-meta-model-term": -4.5,
+  "stacking--s60-transfer-select-base": 0.5,
+  "stacking--s60-explain-vs-voting": -2.5,
+  "stacking--s60-transfer-constrained-weights": -4.0,
+  "stacking--recall-define": -4.5,
+  "stacking--s60-transfer-correlation-gain": -3.5,
+  "stacking--recall-construction": -3.0,
+  "stacking--recall-features-passthrough": -3.5,
+  "stacking--s60-transfer-vs-boosting": -0.5,
+  "stacking--apply-weighted-combination": -3.5,
+  "stacking--s60-transfer-parallel-latency": -2.5,
+  "stacking--s60-transfer-nested-cost": -2.5,
+  "stacking--transfer-is-it-worth-it": 0.5,
+  "stacking--recall-source-of-diversity": -3.5,
+  "stacking--s60-transfer-meta-features-original": -2.5,
+  "stacking--recall-base-model-term": -4.5,
+  "stacking--recall-out-of-fold-term": -4.0,
+  "stacking--recall-level-naming": -4.5,
+  "stacking--s60-apply-gain": -4.0,
+  "stacking--s60-transfer-latency": -3.5,
+  "stacking--s60-transfer-time-series-stacking": -2.5,
+  "stacking--apply-choose-a-meta-model": -1.5,
+  "stacking--s60-apply-weighted-error": -3.0,
+  "stacking--recall-what-meta-model-learns": -3.5,
+  "stacking--s60-transfer-small-data": -0.5,
+  "stacking--recall-ensemble-category": -4.5,
+  "stacking--recall-meta-model-input-dimension": -4.0,
+  "stacking--transfer-model-selection-vs-stacking": 0.5,
+  "stacking--recall-original-name": -4.5,
+  "stacking--s60-apply-blend-holdout": -3.5,
+  "hierarchical-clustering--recall-single-linkage-behaviour": -3.5,
+  "hierarchical-clustering--s60-explain-greedy": -2.5,
+  "hierarchical-clustering--apply-count-merges": -4.0,
+  "hierarchical-clustering--s60-transfer-no-single-answer": -0.5,
+  "hierarchical-clustering--apply-choose-linkage-compact": -1.5,
+  "hierarchical-clustering--recall-dendrogram-def": -4.5,
+  "hierarchical-clustering--recall-linkage-def": -4.0,
+  "hierarchical-clustering--s60-explain-cophenetic": -4.0,
+  "hierarchical-clustering--s60-transfer-dendrogram-reading": -2.5,
+  "hierarchical-clustering--recall-define": -4.5,
+  "hierarchical-clustering--s60-transfer-merge-count-cut": -3.0,
+  "hierarchical-clustering--explain-greedy-irreversible": -1.0,
+  "hierarchical-clustering--recall-distance-matrix-symmetry": -3.5,
+  "hierarchical-clustering--recall-naive-complexity": -3.5,
+  "hierarchical-clustering--explain-dendrogram-ordering": -1.5,
+  "hierarchical-clustering--apply-pairwise-distance-count": -3.5,
+  "hierarchical-clustering--transfer-cost-limits": -0.5,
+  "hierarchical-clustering--s60-transfer-scaling": 0.5,
+  "hierarchical-clustering--recall-complete-linkage-def": -4.5,
+  "hierarchical-clustering--s60-transfer-divisive": -2.5,
+  "hierarchical-clustering--s60-transfer-cophenetic-corr": -0.5,
+  "hierarchical-clustering--recall-cutting-for-k": -3.5,
+  "hierarchical-clustering--recall-agglomerative-steps": -3.0,
+  "hierarchical-clustering--s60-apply-ward-cost": -3.5,
+  "hierarchical-clustering--s60-transfer-phylogeny": -3.0,
+  "hierarchical-clustering--s60-transfer-gap-cut": -2.5,
+  "hierarchical-clustering--recall-average-linkage-def": -4.0,
+  "hierarchical-clustering--recall-agglomerative-vs-divisive": -4.0,
+  "hierarchical-clustering--s60-transfer-ward-merge": -3.0,
+  "hierarchical-clustering--s60-transfer-time-complexity": -3.5,
+  "hierarchical-clustering--recall-leaf-term": -4.5,
+  "hierarchical-clustering--recall-ward-def": -4.0,
+  "hierarchical-clustering--s60-explain-chaining": -1.0,
+  "hierarchical-clustering--apply-read-a-cut": -1.5,
+  "density-based-clustering--s60-apply-minpts-2d": -4.0,
+  "density-based-clustering--explain-outlier-notion-differs": 0.0,
+  "density-based-clustering--recall-hdbscan-acronym": -4.5,
+  "density-based-clustering--s60-apply-kdistance": -3.5,
+  "density-based-clustering--recall-epsilon-def": -4.5,
+  "density-based-clustering--s60-transfer-region-query": -3.0,
+  "density-based-clustering--s60-transfer-scaling": -3.0,
+  "density-based-clustering--recall-core-point-def": -4.0,
+  "density-based-clustering--transfer-evaluation-consequence": 0.5,
+  "density-based-clustering--recall-three-point-types": -3.0,
+  "density-based-clustering--s60-explain-border": -2.5,
+  "density-based-clustering--s60-transfer-core-fraction": -3.5,
+  "density-based-clustering--s60-explain-varying-density": -1.0,
+  "density-based-clustering--recall-two-hyperparameters": -4.5,
+  "density-based-clustering--s60-apply-noise-count": -3.5,
+  "density-based-clustering--s60-transfer-high-dim": -2.0,
+  "density-based-clustering--apply-classify-a-point": -2.5,
+  "density-based-clustering--recall-density-reachable-def": -2.5,
+  "density-based-clustering--apply-standardize-first": -1.5,
+  "density-based-clustering--recall-no-k-needed": -4.0,
+  "density-based-clustering--apply-choose-for-anomaly-detection": -2.0,
+  "density-based-clustering--s60-explain-no-k": -3.0,
+  "density-based-clustering--s60-apply-noise-fraction": -4.0,
+  "density-based-clustering--s60-transfer-indexed-cost": -2.5,
+  "density-based-clustering--recall-density-connected-def": -2.5,
+  "density-based-clustering--s60-transfer-vs-kmeans": -1.0,
+  "density-based-clustering--s60-transfer-streaming": 0.0,
+  "density-based-clustering--s60-apply-rings": -3.5,
+  "density-based-clustering--s60-transfer-optics": -2.5,
+  "density-based-clustering--recall-arbitrary-shape": -4.0,
+  "density-based-clustering--recall-eps-neighborhood-def": -4.5,
+  "density-based-clustering--s60-transfer-eps-sensitivity": -2.5,
+  "density-based-clustering--recall-robust-to-outliers": -3.5,
+  "density-based-clustering--apply-minpts-heuristic": -4.0,
+  "density-based-clustering--explain-choosing-epsilon": -1.5,
+  "density-based-clustering--s60-transfer-anomaly": -1.0,
+  "density-based-clustering--s60-transfer-hdbscan-min-size": -2.5,
+  "regression-losses--f-critical-fractile": -2.5,
+  "regression-losses--f-huber-small": -3.5,
+  "regression-losses--s60-transfer-r2": -4.0,
+  "regression-losses--f-logcosh": -1.5,
+  "regression-losses--s60-transfer-asymmetric": -1.5,
+  "regression-losses--s60-apply-mape": -3.0,
+  "regression-losses--f-quantile-interval": -2.0,
+  "regression-losses--s60-apply-mse-constant": -3.5,
+  "regression-losses--s60-apply-huber-small": -4.0,
+  "regression-losses--s60-transfer-loss-vs-metric": -2.5,
+  "regression-losses--s60-apply-pinball-over": -3.5,
+  "regression-losses--s60-transfer-rmsle": -3.0,
+  "regression-losses--f-outlier-shift": -2.5,
+  "regression-losses--f-quantile-opt": -3.5,
+  "regression-losses--f-min-mae": -2.0,
+  "regression-losses--s60-transfer-match-business": 1.0,
+  "regression-losses--f-newsvendor": -1.0,
+  "regression-losses--s60-transfer-huber-gradient": -3.5,
+  "regression-losses--f-huber-grad": -3.0,
+  "regression-losses--f-huber-big": -3.5,
+  "regression-losses--s60-transfer-pinball-minimiser": -1.0,
+  "regression-losses--f-lognormal-mean": -2.0,
+  "regression-losses--s60-apply-huber-large": -4.0,
+  "regression-losses--s60-transfer-coverage": -3.5,
+  "regression-losses--s60-transfer-mse-decomposition": -3.0,
+  "regression-losses--f-mae-gd": -2.5,
+  "regression-losses--f-metric-choice": 1.5,
+  "regression-losses--s60-apply-mae-constant": -3.5,
+  "regression-losses--s60-apply-mse-gradient": -4.0,
+  "regression-losses--f-min-mse": -2.0,
+  "regression-losses--s60-apply-quantile-choice": -3.5,
+  "regression-losses--s60-explain-huber": -1.5,
+  "regression-losses--s60-apply-mape-zero": -3.5,
+  "regression-losses--f-mse-const": -4.0,
+  "regression-losses--s60-transfer-zero-inflated": 0.0,
+  "regression-losses--s60-transfer-poisson": -2.5,
+  "regression-losses--f-pinball-over": -3.5,
+  "regression-losses--f-pinball-under": -3.5,
+  "regression-losses--f-crossing": 0.5,
+  "regression-losses--s60-transfer-log-target": -1.5,
+  "regression-losses--f-huber-total": -2.5,
+  "hinge-loss--s60-apply-subgradient": -3.5,
+  "hinge-loss--f-vs-01": -3.5,
+  "hinge-loss--f-squared": -3.0,
+  "hinge-loss--f-linear": -3.0,
+  "hinge-loss--s60-apply-margin-value": -4.5,
+  "hinge-loss--s60-transfer-pegasos-inactive": -2.5,
+  "hinge-loss--f-objective": -1.5,
+  "hinge-loss--f-bound": -3.5,
+  "hinge-loss--f-slack": -1.5,
+  "hinge-loss--s60-transfer-minimise": -0.5,
+  "hinge-loss--s60-explain-nondifferentiable": -3.0,
+  "hinge-loss--s60-transfer-loss-ratio": -3.5,
+  "hinge-loss--s60-transfer-ranking": -3.0,
+  "hinge-loss--s60-apply-vs-zero-one": -3.5,
+  "hinge-loss--f-cs-calc": -3.5,
+  "hinge-loss--s60-transfer-large-c": -2.5,
+  "hinge-loss--s60-apply-margin-width": -3.5,
+  "hinge-loss--f-ww-calc": -2.5,
+  "hinge-loss--s60-transfer-probabilities": -1.0,
+  "hinge-loss--s60-transfer-pegasos-active": -2.5,
+  "hinge-loss--f-1d-opt": -0.5,
+  "hinge-loss--s60-transfer-outliers": -0.5,
+  "hinge-loss--s60-transfer-loo-bound": -3.5,
+  "hinge-loss--f-dual-box": -1.5,
+  "hinge-loss--f-cs-def": -3.5,
+  "hinge-loss--s60-apply-logistic-at-one": -3.5,
+  "hinge-loss--f-large-c": -2.5,
+  "hinge-loss--s60-transfer-perceptron": -3.0,
+  "hinge-loss--s60-apply-logistic-contrast": -3.0,
+  "hinge-loss--s60-apply-objective": -1.5,
+  "hinge-loss--s60-apply-inside-margin": -3.5,
+  "hinge-loss--s60-transfer-crammer-singer": -3.5,
+  "hinge-loss--f-sgd-step": -2.0,
+  "hinge-loss--f-bayes-derive": 2.5,
+  "hinge-loss--f-proper": 1.5,
+  "hinge-loss--f-subgrad": -3.0,
+  "hinge-loss--f-support": -1.5,
+  "distance-metrics--s60-transfer-squared-triangle": -3.5,
+  "distance-metrics--s60-transfer-kdtree": -1.5,
+  "distance-metrics--f-concentrate-proof": 2.5,
+  "distance-metrics--f-whiten": -2.5,
+  "distance-metrics--s60-apply-mahalanobis-diag": -2.5,
+  "distance-metrics--s60-explain-mixed": -1.5,
+  "distance-metrics--f-mahal-why": -1.5,
+  "distance-metrics--s60-apply-triangle": -3.5,
+  "distance-metrics--s60-transfer-emd": -2.0,
+  "distance-metrics--s60-transfer-choose": -0.5,
+  "distance-metrics--f-emd": -1.5,
+  "distance-metrics--f-jaccard": -3.0,
+  "distance-metrics--f-l1-highdim": 0.5,
+  "distance-metrics--f-levenshtein": -2.5,
+  "distance-metrics--s60-apply-chebyshev": -4.0,
+  "distance-metrics--s60-transfer-dtw": -3.5,
+  "distance-metrics--f-mahal-corr2": -2.0,
+  "distance-metrics--f-gower": -1.5,
+  "distance-metrics--s60-transfer-concentration": -1.5,
+  "distance-metrics--s60-apply-text": -3.5,
+  "distance-metrics--s60-transfer-unit-euclid": -4.0,
+  "distance-metrics--s60-transfer-jaccard-sparse": -2.5,
+  "distance-metrics--f-minkowski3": -3.5,
+  "distance-metrics--f-mahal-diag": -3.0,
+  "distance-metrics--f-metric-learning": -0.5,
+  "distance-metrics--f-mahal-corr1": -1.5,
+  "distance-metrics--f-scale": -4.0,
+  "distance-metrics--s60-transfer-metric-learning": -1.0,
+  "distance-metrics--f-concentration": -3.5,
+  "distance-metrics--s60-transfer-contrast": -3.5,
+  "distance-metrics--f-mahal-diag2": -3.0,
+  "distance-metrics--s60-apply-mahalanobis-why": -3.5,
+  "distance-metrics--s60-transfer-mahalanobis-corr": -1.5,
+  "distance-metrics--f-expected-sq": -0.5,
+  "distance-metrics--s60-transfer-squared-not-metric": -0.5,
+  "distance-metrics--s60-apply-levenshtein": -3.5,
+  "distance-metrics--s60-explain-manhattan": -2.5,
+  "distance-metrics--f-age-income": -2.5,
+  "distance-metrics--s60-apply-onehot": -3.5,
+  "cosine-similarity--f-hubness": 0.5,
+  "cosine-similarity--s60-transfer-temperature": -4.0,
+  "cosine-similarity--s60-explain-centring": -3.5,
+  "cosine-similarity--f-centre-or-not": 0.5,
+  "cosine-similarity--s60-apply-distance": -3.5,
+  "cosine-similarity--s60-apply-34-43": -3.5,
+  "cosine-similarity--s60-transfer-random-sd": -4.0,
+  "cosine-similarity--f-random-var": -2.0,
+  "cosine-similarity--s60-apply-unit-dot": -4.0,
+  "cosine-similarity--s60-transfer-3d": -3.0,
+  "cosine-similarity--s60-transfer-meaning": -2.5,
+  "cosine-similarity--f-tfidf": -3.0,
+  "cosine-similarity--s60-transfer-anisotropy": -0.5,
+  "cosine-similarity--s60-apply-angle-zero": -4.5,
+  "cosine-similarity--f-angle": -4.0,
+  "cosine-similarity--s60-apply-unit-euclid": -2.5,
+  "cosine-similarity--f-ratings": -1.0,
+  "cosine-similarity--f-to-euclid": -3.0,
+  "cosine-similarity--s60-transfer-when-fails": -1.5,
+  "cosine-similarity--s60-explain-documents": -2.0,
+  "cosine-similarity--f-triangle-gap": -1.5,
+  "cosine-similarity--s60-transfer-lsh-bit": -3.5,
+  "cosine-similarity--s60-transfer-popularity": 0.5,
+  "cosine-similarity--s60-transfer-mips": -3.0,
+  "cosine-similarity--s60-transfer-angular-bound": -2.5,
+  "cosine-similarity--f-mips": -2.5,
+  "cosine-similarity--f-simhash": -3.0,
+  "cosine-similarity--f-adjusted": -2.5,
+  "cosine-similarity--s60-transfer-lsh-k": -2.5,
+  "cosine-similarity--s60-apply-normalise": -4.0,
+  "cosine-similarity--f-simhash-calc": -2.0,
+  "cosine-similarity--f-infonce": -1.5,
+  "cosine-similarity--s60-apply-parallel": -4.0,
+  "cosine-similarity--f-temperature": 0.5,
+  "hyperparameter-search--s60-transfer-noise": -1.5,
+  "hyperparameter-search--s60-explain-parallel": -3.0,
+  "hyperparameter-search--f-early-risk": -2.5,
+  "hyperparameter-search--s60-apply-distinct-values": -3.0,
+  "hyperparameter-search--f-sh-count": -3.0,
+  "hyperparameter-search--s60-apply-halving": -4.0,
+  "hyperparameter-search--f-sh-budget": -2.5,
+  "hyperparameter-search--f-fidelity": 1.0,
+  "hyperparameter-search--f-conditional": -2.0,
+  "hyperparameter-search--s60-transfer-expected-max": -3.5,
+  "hyperparameter-search--s60-transfer-warm-start": -3.0,
+  "hyperparameter-search--s60-transfer-hyperband-brackets": -3.0,
+  "hyperparameter-search--s60-transfer-validation-overfit": -0.5,
+  "hyperparameter-search--s60-transfer-budget": -0.5,
+  "hyperparameter-search--s60-transfer-report": -1.5,
+  "hyperparameter-search--s60-transfer-nested-fits": -1.5,
+  "hyperparameter-search--f-prior-shape": 0.5,
+  "hyperparameter-search--f-nested": -3.5,
+  "hyperparameter-search--s60-transfer-log-scale": -3.0,
+  "hyperparameter-search--f-pi": -1.0,
+  "hyperparameter-search--s60-apply-hours": -3.0,
+  "hyperparameter-search--f-why-random": -2.5,
+  "hyperparameter-search--s60-transfer-low-effective-dim": -2.5,
+  "hyperparameter-search--f-bo-highdim": 2.0,
+  "hyperparameter-search--f-coarse-fine": -4.0,
+  "hyperparameter-search--s60-apply-top5": -4.5,
+  "hyperparameter-search--s60-explain-bo-tradeoff": -1.5,
+  "hyperparameter-search--s60-apply-grid-explosion": -3.5,
+  "hyperparameter-search--f-winner-bias": -1.5,
+  "hyperparameter-search--s60-apply-halving-budget": -2.5,
+  "hyperparameter-search--f-brackets": -3.5,
+  "hyperparameter-search--f-val-overfit": 0.5,
+  "hyperparameter-search--s60-transfer-ucb": -3.5,
+  "hyperparameter-search--s60-transfer-interaction": -2.5,
+  "hyperparameter-search--f-pbt": -2.0,
+  "hyperparameter-search--f-ei-tie": -0.5,
+  "permutation-importance--s60-transfer-rashomon": 0.5,
+  "permutation-importance--f-formula": -4.0,
+  "permutation-importance--s60-apply-share": -4.0,
+  "permutation-importance--s60-transfer-se": -3.0,
+  "permutation-importance--s60-transfer-conditional": -2.5,
+  "permutation-importance--f-grouped": -3.0,
+  "permutation-importance--s60-apply-negative": -3.5,
+  "permutation-importance--s60-transfer-model-not-data": -0.5,
+  "permutation-importance--f-leak": 0.5,
+  "permutation-importance--s60-transfer-cost": -3.5,
+  "permutation-importance--f-lin-x2": -2.5,
+  "permutation-importance--f-not-additive": 1.5,
+  "permutation-importance--f-loco": -3.5,
+  "permutation-importance--s60-transfer-time-series": 0.0,
+  "permutation-importance--s60-apply-unused": -3.0,
+  "permutation-importance--s60-apply-linear-mse": -4.0,
+  "permutation-importance--f-both-copies": -0.5,
+  "permutation-importance--f-one-copy": -1.5,
+  "permutation-importance--s60-transfer-selection": 0.5,
+  "permutation-importance--s60-transfer-vs-shap": -2.0,
+  "permutation-importance--f-rashomon": -3.0,
+  "permutation-importance--s60-transfer-pvalue": -2.5,
+  "permutation-importance--f-negative": -3.0,
+  "permutation-importance--f-heldout": -4.0,
+  "permutation-importance--f-mean": -4.0,
+  "permutation-importance--s60-transfer-binary-drop": -3.5,
+  "permutation-importance--f-corr-distractor": -1.0,
+  "permutation-importance--f-dup": -2.5,
+  "permutation-importance--s60-explain-mdi": -2.5,
+  "permutation-importance--s60-transfer-shift": -2.5,
+  "partial-dependence--s60-transfer-slope-interaction": -2.5,
+  "partial-dependence--s60-transfer-ale": -2.5,
+  "partial-dependence--f-no-data": -0.5,
+  "partial-dependence--s60-transfer-steps": -0.5,
+  "partial-dependence--s60-transfer-marginal-conditional": -2.5,
+  "partial-dependence--f-cost-2d": -3.5,
+  "partial-dependence--f-tree-recursion": -1.5,
+  "partial-dependence--f-pdp-slope": -2.5,
+  "partial-dependence--s60-transfer-h-statistic": 0.5,
+  "partial-dependence--f-ale": -3.5,
+  "partial-dependence--s60-transfer-monotonic": 0.5,
+  "partial-dependence--s60-apply-indicator": -2.5,
+  "partial-dependence--s60-transfer-x2z": -2.5,
+  "partial-dependence--s60-transfer-heterogeneity": -1.5,
+  "partial-dependence--f-cice": -3.5,
+  "partial-dependence--s60-transfer-not-causal": -3.0,
+  "partial-dependence--s60-apply-2d-cost": -4.0,
+  "partial-dependence--f-cluster-ice": 0.5,
+  "partial-dependence--f-mplot": -2.5,
+  "partial-dependence--f-pdp-calc": -1.5,
+  "partial-dependence--f-quad": -2.5,
+  "partial-dependence--s60-apply-cost": -4.0,
+  "partial-dependence--f-cost": -3.5,
+  "partial-dependence--s60-transfer-mplot": -1.5,
+  "partial-dependence--s60-explain-scale": -1.5,
+  "partial-dependence--f-ale-calc": -1.0,
+  "partial-dependence--f-product": 2.0,
+  "partial-dependence--f-hstat": -3.5,
+  "partial-dependence--f-mplot-slope": -2.5,
+  "partial-dependence--s60-transfer-rug": -3.5,
+  "partial-dependence--f-hstat-calc": 0.5,
+  "shapley-values--s60-apply-orderings": -4.0,
+  "shapley-values--s60-transfer-additive-three": -2.0,
+  "shapley-values--f-symmetry": -4.0,
+  "shapley-values--s60-apply-two-player-b": -3.0,
+  "shapley-values--s60-apply-symmetric-three": -2.5,
+  "shapley-values--s60-transfer-additivity": -3.0,
+  "shapley-values--s60-transfer-product": -2.5,
+  "shapley-values--s60-transfer-disagreement": -0.5,
+  "shapley-values--f-weight": -3.5,
+  "shapley-values--s60-transfer-global": -1.5,
+  "shapley-values--s60-transfer-mc-cost": -3.5,
+  "shapley-values--f-interaction-values": -3.5,
+  "shapley-values--s60-apply-coalitions": -4.0,
+  "shapley-values--f-kernelshap": -3.5,
+  "shapley-values--f-symmetric3": -2.5,
+  "shapley-values--s60-transfer-axioms": -4.0,
+  "shapley-values--s60-explain-treeshap": -3.5,
+  "shapley-values--s60-transfer-fairness": 0.5,
+  "shapley-values--s60-apply-symmetry": -4.0,
+  "shapley-values--f-cond-calc": -0.5,
+  "shapley-values--s60-apply-weight": -3.0,
+  "shapley-values--f-coalitions": -3.5,
+  "shapley-values--s60-explain-baseline": -1.5,
+  "shapley-values--f-interaction": -2.0,
+  "shapley-values--f-unanimity": -3.0,
+  "shapley-values--s60-transfer-interventional": -3.5,
+  "shapley-values--f-three-calc": -1.0,
+  "shapley-values--s60-transfer-unused": -3.5,
+  "shapley-values--f-not-causal": 0.5,
+  "shapley-values--f-kernel-inf": 1.0,
+  "shapley-values--f-linear-sum": -2.5,
+  "shapley-values--s60-transfer-groups": -3.5,
+  "shapley-values--f-data-shapley": 0.0,
+  "shapley-values--f-mean-abs": -0.5,
+  "shapley-values--f-kernel-w1": -3.0,
+  "shapley-values--f-additive-proof": 1.5,
+  "isolation-forest--f-score-calc": -3.5,
+  "isolation-forest--s60-apply-ratio-from-score": -3.5,
+  "isolation-forest--s60-transfer-vs-autoencoder": 0.0,
+  "isolation-forest--s60-apply-score-half": -3.5,
+  "isolation-forest--s60-transfer-trees": -3.5,
+  "isolation-forest--s60-transfer-not-probability": -2.5,
+  "isolation-forest--s60-explain-short-path": -2.5,
+  "isolation-forest--f-none-five": -2.5,
+  "isolation-forest--f-height": -4.5,
+  "isolation-forest--f-relative": -3.0,
+  "isolation-forest--f-irrelevant": 0.0,
+  "isolation-forest--f-depth-mid": -2.5,
+  "isolation-forest--f-small-sub": -3.5,
+  "isolation-forest--f-contamination": -4.0,
+  "isolation-forest--f-score-one": -4.5,
+  "isolation-forest--f-cut-prob": -3.5,
+  "isolation-forest--s60-apply-score-long": -4.0,
+  "isolation-forest--s60-transfer-threshold": -4.5,
+  "isolation-forest--s60-transfer-categorical": -2.5,
+  "isolation-forest--s60-transfer-local": 0.0,
+  "isolation-forest--f-depth-end": -1.0,
+  "isolation-forest--s60-apply-subsample": -3.0,
+  "isolation-forest--s60-transfer-labels-help": -1.5,
+  "isolation-forest--f-normalise": -0.5,
+  "isolation-forest--s60-transfer-irrelevant": -2.0,
+  "isolation-forest--s60-transfer-first-split": -3.5,
+  "isolation-forest--f-bst": -2.5,
+  "isolation-forest--f-stop": -4.0,
+  "isolation-forest--s60-transfer-max-path": -2.0,
+  "isolation-forest--s60-explain-axis-artifacts": -1.5,
+  "isolation-forest--f-lof": 1.0,
+  "isolation-forest--f-new-country": 1.5,
+  "isolation-forest--f-invert": -2.5,
+  "isolation-forest--s60-transfer-shift": -1.0,
+  "isolation-forest--f-density": 1.0,
+  "isolation-forest--f-relevant-prob": -4.5,
+  "isolation-forest--s60-apply-scaling": -3.0,
+  "isolation-forest--s60-apply-cost": -3.5,
+  "isolation-forest--s60-explain-high-dim": -3.0,
+  "isolation-forest--f-leaf-adjust": -2.5,
+  "isolation-forest--s60-transfer-clustered": -0.5,
+  "isolation-forest--s60-apply-score-zero": -4.0,
+  "isolation-forest--f-extended": -3.5,
+  "markov-decision-processes--f-constrained": -0.5,
+  "markov-decision-processes--f-deterministic": -2.5,
+  "markov-decision-processes--f-shaping-calc": -3.5,
+  "markov-decision-processes--f-horizon": -4.0,
+  "markov-decision-processes--f-absorbing": -3.0,
+  "markov-decision-processes--f-exp-reward": -3.5,
+  "markov-decision-processes--f-pomdp": -3.5,
+  "markov-decision-processes--f-recursive": -3.5,
+  "markov-decision-processes--s60-transfer-cycle": -1.5,
+  "markov-decision-processes--f-episodic": -3.5,
+  "markov-decision-processes--f-average": -2.5,
+  "markov-decision-processes--s60-explain-pomdp": -3.0,
+  "markov-decision-processes--s60-transfer-termination": -3.0,
+  "markov-decision-processes--s60-transfer-frame-stack": -2.5,
+  "markov-decision-processes--f-belief": 2.5,
+  "markov-decision-processes--f-chain": -3.0,
+  "markov-decision-processes--s60-apply-gamma-zero": -3.5,
+  "markov-decision-processes--s60-transfer-stochastic-policy": -3.5,
+  "markov-decision-processes--s60-apply-next-value": -3.5,
+  "markov-decision-processes--f-count": -3.5,
+  "markov-decision-processes--s60-transfer-finite-horizon": -2.5,
+  "markov-decision-processes--s60-transfer-stationary-dist": -1.5,
+  "markov-decision-processes--f-termination": -2.5,
+  "markov-decision-processes--f-visitation": -2.5,
+  "markov-decision-processes--s60-transfer-reward-hypothesis": -3.5,
+  "markov-decision-processes--s60-transfer-inventory": -0.5,
+  "markov-decision-processes--f-shaping": -2.5,
+  "markov-decision-processes--s60-explain-terminal": -4.0,
+  "markov-decision-processes--s60-apply-absorbing": -3.0,
+  "markov-decision-processes--f-step-cost": -3.5,
+  "markov-decision-processes--s60-apply-stationary": -3.5,
+  "markov-decision-processes--s60-transfer-hidden": -1.5,
+  "markov-decision-processes--s60-transfer-average-reward": -2.5,
+  "markov-decision-processes--s60-transfer-reward-design": -0.5,
+  "markov-decision-processes--s60-transfer-occupancy": -3.0,
+  "markov-decision-processes--s60-apply-two-step-prob": -3.5,
+  "markov-decision-processes--f-policy-count": 0.5,
+  "bellman-equations--s60-transfer-residual": -3.5,
+  "bellman-equations--f-choice-why": -0.5,
+  "bellman-equations--s60-transfer-soft-value": -2.5,
+  "bellman-equations--s60-apply-contraction": -3.5,
+  "bellman-equations--s60-transfer-bootstrap": -4.0,
+  "bellman-equations--s60-apply-vi-second": -3.0,
+  "bellman-equations--f-q-det": -4.0,
+  "bellman-equations--f-choice-high": -2.0,
+  "bellman-equations--f-q-stoch": -3.0,
+  "bellman-equations--f-greedy-loss": -3.5,
+  "bellman-equations--f-finite-horizon": -1.5,
+  "bellman-equations--s60-apply-solve": -3.5,
+  "bellman-equations--s60-transfer-solve-loop": -2.5,
+  "bellman-equations--f-matrix": -1.5,
+  "bellman-equations--s60-transfer-two-state": -2.0,
+  "bellman-equations--f-improvement": 0.5,
+  "bellman-equations--s60-apply-q-deterministic": -4.0,
+  "bellman-equations--s60-transfer-projection": 2.0,
+  "bellman-equations--f-linear": -3.5,
+  "bellman-equations--f-two-b": -3.0,
+  "bellman-equations--s60-apply-iterations": -1.5,
+  "bellman-equations--s60-transfer-finite-horizon": -2.5,
+  "bellman-equations--f-approx": -1.5,
+  "bellman-equations--s60-transfer-unique": -2.5,
+  "bellman-equations--f-pi": -3.5,
+  "bellman-equations--f-residual-bound": -1.5,
+  "bellman-equations--s60-apply-greedy-index": -4.5,
+  "bellman-equations--s60-transfer-greedy-bound": -3.5,
+  "bellman-equations--s60-apply-vi-first": -3.5,
+  "bellman-equations--s60-transfer-soft": -3.0,
+  "bellman-equations--f-contraction": -3.5,
+  "bellman-equations--s60-transfer-distributional": -1.5,
+  "bellman-equations--s60-explain-q-learning-link": -2.5,
+  "bellman-equations--f-choice-low": -2.5,
+  "bellman-equations--f-tie": -2.0,
+  "q-learning--f-optimistic": -3.0,
+  "q-learning--s60-apply-alpha-decay": -4.0,
+  "q-learning--f-dueling": -1.5,
+  "q-learning--s60-transfer-robbins-monro": -1.5,
+  "q-learning--s60-transfer-cql": -2.5,
+  "q-learning--s60-transfer-random-behaviour": -0.5,
+  "q-learning--f-replay": -3.5,
+  "q-learning--s60-apply-non-greedy": -3.0,
+  "q-learning--s60-transfer-reward-clipping": -0.5,
+  "q-learning--f-ucb": 0.5,
+  "q-learning--f-exp-update": -2.5,
+  "q-learning--s60-apply-td-error": -4.0,
+  "q-learning--f-chain": -2.0,
+  "q-learning--s60-explain-continuous": -2.5,
+  "q-learning--s60-explain-target-network": -1.0,
+  "q-learning--f-offline": 1.5,
+  "q-learning--f-cql": -2.5,
+  "q-learning--f-divergence": 0.0,
+  "q-learning--f-soft": -2.5,
+  "q-learning--s60-transfer-dueling": -3.0,
+  "q-learning--s60-transfer-soft-max": -2.5,
+  "q-learning--f-exp-next": -3.5,
+  "q-learning--s60-transfer-prioritised": -3.0,
+  "q-learning--f-target-net": -3.5,
+  "q-learning--f-double": -2.0,
+  "q-learning--f-nstep": -2.5,
+  "q-learning--s60-transfer-sparse": -0.5,
+  "q-learning--s60-transfer-n-step": -2.5,
+  "q-learning--s60-transfer-large-alpha": -3.5,
+  "q-learning--f-convergence": -3.5,
+  "q-learning--s60-apply-cliff": -2.0,
+  "q-learning--s60-transfer-max-bias": -1.5,
+  "q-learning--f-terminal": -3.0,
+  "q-learning--s60-transfer-divergence": 0.5,
+  "q-learning--f-standard": -2.5,
+  "q-learning--s60-apply-double": -2.5,
+  "q-learning--f-on-off": -0.5,
+  "q-learning--s60-apply-terminal": -3.5,
+  "q-learning--f-max-noise": 1.5,
+  "policy-gradients--s60-apply-baseline": -3.5,
+  "policy-gradients--s60-apply-on-policy": -3.5,
+  "policy-gradients--f-ppo2": -2.0,
+  "policy-gradients--s60-apply-td-advantage": -3.5,
+  "policy-gradients--f-score": -4.0,
+  "policy-gradients--s60-transfer-normalise": -0.5,
+  "policy-gradients--s60-transfer-se": -3.0,
+  "policy-gradients--f-ppo1": -2.5,
+  "policy-gradients--s60-transfer-trpo": -3.5,
+  "policy-gradients--s60-transfer-rlhf": -0.5,
+  "policy-gradients--s60-transfer-local": -3.0,
+  "policy-gradients--f-entropy": -3.0,
+  "policy-gradients--s60-transfer-ppo-negative": -2.0,
+  "policy-gradients--s60-apply-entropy": -3.5,
+  "policy-gradients--f-gae-calc": -2.0,
+  "policy-gradients--f-rlhf": -3.0,
+  "policy-gradients--f-softmax": -3.5,
+  "policy-gradients--s60-apply-step": -3.5,
+  "policy-gradients--f-natural": -3.0,
+  "policy-gradients--s60-apply-uniform": -4.0,
+  "policy-gradients--s60-transfer-gae": -2.5,
+  "policy-gradients--s60-apply-score-own": -4.0,
+  "policy-gradients--f-logit2": -3.0,
+  "policy-gradients--f-gae": -2.0,
+  "policy-gradients--s60-transfer-importance": -1.0,
+  "policy-gradients--s60-transfer-ratio": -4.0,
+  "policy-gradients--s60-explain-entropy-bonus": -2.0,
+  "policy-gradients--f-ppo": -2.5,
+  "policy-gradients--f-reward-to-go": 2.0,
+  "policy-gradients--s60-apply-actor-critic": -4.0,
+  "policy-gradients--f-gauss2": -3.0,
+  "policy-gradients--s60-apply-gaussian-score": -3.5,
+  "policy-gradients--s60-transfer-dpg": -2.0,
+  "policy-gradients--s60-transfer-premature": 0.0,
+  "policy-gradients--f-is": -3.0,
+  "policy-gradients--s60-transfer-kl": -2.0,
+  "k-means-clustering--explain-why-the-mean-is-the-update": 2.5,
+  "feature-selection--apply-choose-family-at-scale": -1.5,
+  "feature-selection--apply-correlated-pair": -0.5,
+  "probability-calibration--explain-temperature-limits": -0.5,
+  "distribution-shift--transfer-design-for-it": -0.5,
+  "model-interpretability--explain-why-scaling-matters-for-coefficients": -0.5,
+  "reinforcement-learning--explain-families": -0.5,
+  "stacking--explain-complexity-cost": -1.5,
+  "stacking--apply-detect-in-sample-fit": -0.5,
+  "markov-decision-processes--f-hacking": -0.5
  },
  "retired": {
   "basis--x4l-same-size": "Same question as `basis--x-transfer-exchange` in the same lesson.",
@@ -40126,6 +43086,380 @@
   "qda--s60-explain-log-det-role": "Pure duplicate of 1809, and its rubric wrongly says a wider class has lower density everywhere.",
   "svm--x-apply-classify": "The weights and bias were missing.",
   "svm--x-transfer-kkt": "Pure duplicate of 2252, which already has the correct condition for zero dual variables.",
-  "svm--s60-recall-margin": "“Margin” also names the full width between the two classes elsewhere, so say which is meant."
+  "svm--s60-recall-margin": "“Margin” also names the full width between the two classes elsewhere, so say which is meant.",
+  "xgboost--s60-apply-leaf-weight-lambda": "All three raters dropped it as a repeat of `xgboost--x-apply-leaf-lambda`.",
+  "svd-for-clustering--e1": "All three raters dropped it as a repeat of `svd-for-clustering--s60-explain-risk`.",
+  "ensemble-methods--e1": "All three raters dropped it as a repeat of `ensemble-methods--explain-diversity-requirement`.",
+  "bagging--a1": "All three raters dropped it as a repeat of `bagging--r1`.",
+  "random-forests--e1": "All three raters dropped it as a repeat of `random-forests--s60-explain-decorrelation`.",
+  "random-forests--a1": "All three raters dropped it as a repeat of `random-forests--apply-dominant-feature`.",
+  "xgboost--a1": "All three raters dropped it as a repeat of `xgboost--s60-transfer-gamma-pruning`.",
+  "xgboost--r2": "All three raters dropped it as a repeat of `xgboost--recall-what-regularisation-targets`.",
+  "k-means-clustering--x-explain-assumptions": "All three raters dropped it as a repeat of `k-means-clustering--s60-explain-assumptions`.",
+  "k-means-clustering--a1": "All three raters dropped it as a repeat of `k-means-clustering--apply-restarts`.",
+  "probabilistic-pca--r2": "All three raters dropped it as a repeat of `probabilistic-pca--s60-recall-limit`.",
+  "t-sne--e1": "All three raters dropped it as a repeat of `t-sne--explain-kl-role`.",
+  "umap--t1": "All three raters dropped it as a repeat of `umap--transfer-millions-of-points`.",
+  "ica--a1": "All three raters dropped it as a repeat of `ica--apply-uncorrelated-not-independent`.",
+  "stacking--explain-vs-boosting": "All three raters dropped it as a repeat of `stacking--s60-transfer-vs-boosting`.",
+  "svd-for-clustering--s60-transfer-randomised": "All three raters voted to drop it.",
+  "probabilistic-pca--x-apply-loglik-dims": "All three raters voted to drop it.",
+  "ica--x-apply-kurtosis-uniform": "All three raters voted to drop it.",
+  "feature-selection--s60-apply-feature-reduction": "All three raters voted to drop it.",
+  "learning-curves--s60-apply-sizes": "All three raters voted to drop it.",
+  "distribution-shift--s60-transfer-psi-threshold": "All three raters voted to drop it.",
+  "permutation-importance--s60-apply-rank": "All three raters voted to drop it.",
+  "partial-dependence--f-three-plots": "All three raters voted to drop it.",
+  "partial-dependence--f-explain-slopes": "All three raters voted to drop it.",
+  "partial-dependence--f-cancel-meaning": "All three raters voted to drop it.",
+  "policy-gradients--s60-apply-score-other": "All three raters voted to drop it.",
+  "nested-cross-validation--s60-recall-final-model": "All three raters dropped it as a repeat of `nested-cross-validation--apply-deployment-model`.",
+  "ensemble-methods--s60-apply-variance-correlated": "All three raters dropped it as a repeat of `ensemble-methods--apply-correlated-average-b9`.",
+  "ensemble-methods--a1": "All three raters dropped it as a repeat of `ensemble-methods--apply-averaged-variance`.",
+  "bagging--apply-oob-fraction": "All three raters dropped it as a repeat of `bagging--s60-apply-oob-fraction`.",
+  "bagging--e1": "All three raters dropped it as a repeat of `bagging--x-transfer-stable`.",
+  "bagging--s60-explain-oob": "All three raters dropped it as a repeat of `bagging--transfer-oob-estimate`.",
+  "random-forests--r2": "All three raters dropped it as a repeat of `random-forests--x-recall-why-subset`.",
+  "adaboost--s60-apply-alpha-0.4": "All three raters dropped it as a repeat of `adaboost--s60-apply-alpha-0.1`.",
+  "adaboost--x-apply-alpha": "All three raters dropped it as a repeat of `adaboost--s60-apply-alpha`.",
+  "adaboost--s60-explain-noise": "All three raters dropped it as a repeat of `adaboost--x-transfer-noise`.",
+  "gradient-boosting--e1": "All three raters dropped it as a repeat of `gradient-boosting--s60-explain-functional-gd`.",
+  "gradient-boosting--x-recall-idea": "All three raters dropped it as a repeat of `gradient-boosting--recall-fit-target`.",
+  "gradient-boosting--explain-function-space": "All three raters dropped it as a repeat of `gradient-boosting--s60-explain-functional-gd`.",
+  "xgboost--apply-leaf-weight-formula": "All three raters dropped it as a repeat of `xgboost--apply-leaf-weight-no-regularisation`.",
+  "k-means-clustering--t1": "All three raters dropped it as a repeat of `k-means-clustering--s60-explain-assumptions`.",
+  "k-means-clustering--r2": "All three raters dropped it as a repeat of `k-means-clustering--recall-convergence`.",
+  "k-means-clustering--s60-recall-local": "All three raters dropped it as a repeat of `k-means-clustering--recall-convergence`.",
+  "svd-for-clustering--x-recall-idea": "All three raters dropped it as a repeat of `svd-for-clustering--r1`.",
+  "t-sne--x-recall-preserve": "All three raters dropped it as a repeat of `t-sne--recall-what-it-preserves`.",
+  "t-sne--t1": "All three raters dropped it as a repeat of `t-sne--x-explain-stochastic`.",
+  "feature-scaling--s60-apply-minmax": "All three raters dropped it as a repeat of `feature-scaling--apply-compute-minmax-instance`.",
+  "feature-scaling--recall-which-methods": "All three raters dropped it as a repeat of `feature-scaling--recall-tree-exempt-again`.",
+  "precision-recall-curves--recall-threshold-is-swept": "All three raters dropped it as a repeat of `precision-recall-curves--recall-axes`.",
+  "nested-cross-validation--s60-recall-outer": "All three raters dropped it as a repeat of `nested-cross-validation--s60-recall-inner`.",
+  "learning-curves--recall-single-draw-noisy": "All three raters dropped it as a repeat of `learning-curves--explain-why-cross-validate-each-point`.",
+  "stacking--recall-voting-vs-stacking": "All three raters dropped it as a repeat of `stacking--s60-explain-vs-voting`.",
+  "density-based-clustering--apply-classify-core": "All three raters dropped it as a repeat of `density-based-clustering--apply-classify-a-point`.",
+  "density-based-clustering--s60-apply-not-core": "All three raters dropped it as a repeat of `density-based-clustering--s60-apply-core`.",
+  "hinge-loss--s60-transfer-bayes-sign": "All three raters dropped it as a repeat of `hinge-loss--f-calibrated`.",
+  "ensemble-methods--s60-apply-majority-accuracy": "All three raters dropped it as a repeat of `ensemble-methods--x-apply-majority-prob`.",
+  "ensemble-methods--x-apply-average": "All three raters dropped it as a repeat of `ensemble-methods--s60-apply-average`.",
+  "ensemble-methods--x-apply-many": "All three raters dropped it as a repeat of `ensemble-methods--s60-apply-five-majority`.",
+  "ensemble-methods--recall-definition": "All three raters dropped it as a repeat of `ensemble-methods--r1`.",
+  "ensemble-methods--x-apply-corr-var": "All three raters dropped it as a repeat of `ensemble-methods--s60-apply-infinite-b`.",
+  "ensemble-methods--x-recall-definition": "All three raters dropped it as a repeat of `ensemble-methods--s60-recall-idea`.",
+  "bagging--r2": "All three raters dropped it as a repeat of `bagging--s60-recall-reduces`.",
+  "bagging--s60-recall-name": "All three raters dropped it as a repeat of `bagging--x-recall-name`.",
+  "bagging--s60-transfer-time-series": "All three raters dropped it as a repeat of `bagging--transfer-time-series-block-bootstrap`.",
+  "bagging--x-recall-bootstrap": "All three raters dropped it as a repeat of `bagging--s60-recall-bootstrap`.",
+  "bagging--x-apply-oob-fraction": "All three raters dropped it as a repeat of `bagging--s60-apply-oob-fraction`.",
+  "bagging--recall-name-meaning": "All three raters dropped it as a repeat of `bagging--x-recall-name`.",
+  "bagging--s60-apply-oob-trees": "All three raters dropped it as a repeat of `bagging--x-apply-oob-trees`.",
+  "bagging--s60-apply-small-n": "All three raters dropped it as a repeat of `bagging--x-apply-exact-oob`.",
+  "bagging--s60-apply-unique": "All three raters dropped it as a repeat of `bagging--x-apply-unique`.",
+  "bagging--recall-describe": "All three raters dropped it as a repeat of `bagging--r1`.",
+  "bagging--recall-what-it-reduces": "All three raters dropped it as a repeat of `bagging--s60-recall-reduces`.",
+  "bagging--t1": "All three raters dropped it as a repeat of `bagging--transfer-oob-estimate`.",
+  "random-forests--apply-default-mtry": "All three raters dropped it as a repeat of `random-forests--s60-apply-mtry-classification`.",
+  "random-forests--x-apply-mtry": "All three raters dropped it as a repeat of `random-forests--s60-apply-mtry-classification`.",
+  "random-forests--recall-why-subsample": "All three raters dropped it as a repeat of `random-forests--x-recall-why-subset`.",
+  "random-forests--t1": "All three raters dropped it as a repeat of `random-forests--transfer-nearly-free-lunch`.",
+  "random-forests--r1": "All three raters dropped it as a repeat of `random-forests--recall-extra-ingredient`.",
+  "random-forests--s60-recall-forest-definition": "All three raters dropped it as a repeat of `random-forests--x-recall-idea`.",
+  "random-forests--recall-distinguishing-addition": "All three raters dropped it as a repeat of `random-forests--s60-recall-two-sources`.",
+  "random-forests--s60-apply-mtry-regression": "All three raters dropped it as a repeat of `random-forests--x-apply-mtry-reg`.",
+  "random-forests--s60-explain-full-depth": "All three raters dropped it as a repeat of `random-forests--explain-full-depth-default`.",
+  "random-forests--x-apply-mtry-bagging": "All three raters dropped it as a repeat of `random-forests--s60-apply-m-equals-p`.",
+  "adaboost--r2": "All three raters dropped it as a repeat of `adaboost--recall-diversity-mechanism`.",
+  "adaboost--t1": "All three raters dropped it as a repeat of `adaboost--transfer-noise-sensitivity`.",
+  "adaboost--s60-apply-multiplier": "All three raters dropped it as a repeat of `adaboost--x-apply-upweight`.",
+  "adaboost--s60-apply-training-bound": "All three raters dropped it as a repeat of `adaboost--x-apply-bound`.",
+  "adaboost--s60-recall-weak": "All three raters dropped it as a repeat of `adaboost--x-recall-weak`.",
+  "adaboost--a1": "All three raters dropped it as a repeat of `adaboost--apply-weight-direction`.",
+  "adaboost--x-apply-rounds": "All three raters dropped it as a repeat of `adaboost--s60-apply-rounds`.",
+  "adaboost--s60-recall-sequential": "All three raters dropped it as a repeat of `adaboost--x-recall-idea`.",
+  "adaboost--s60-recall-reweight": "All three raters dropped it as a repeat of `adaboost--x-recall-idea`.",
+  "adaboost--x-apply-alpha-half": "All three raters dropped it as a repeat of `adaboost--s60-apply-alpha-half`.",
+  "adaboost--explain-why-bias-reduction": "All three raters dropped it as a repeat of `adaboost--s60-explain-bias`.",
+  "adaboost--r1": "All three raters dropped it as a repeat of `adaboost--recall-mechanism`.",
+  "adaboost--e1": "All three raters dropped it as a repeat of `adaboost--s60-explain-bias`.",
+  "gradient-boosting--s60-explain-lr-trees": "All three raters dropped it as a repeat of `gradient-boosting--explain-small-lr-generalises-better`.",
+  "gradient-boosting--t1": "All three raters dropped it as a repeat of `gradient-boosting--transfer-overfitting-with-rounds`.",
+  "gradient-boosting--s60-transfer-trees-halving": "All three raters dropped it as a repeat of `gradient-boosting--apply-shrinkage-tradeoff`.",
+  "gradient-boosting--a1": "All three raters dropped it as a repeat of `gradient-boosting--apply-residual-derivation`.",
+  "gradient-boosting--recall-generalisation": "All three raters dropped it as a repeat of `gradient-boosting--s60-transfer-vs-adaboost`.",
+  "gradient-boosting--r1": "All three raters dropped it as a repeat of `gradient-boosting--recall-mechanism`.",
+  "gradient-boosting--s60-apply-update": "All three raters dropped it as a repeat of `gradient-boosting--x-apply-update`.",
+  "gradient-boosting--s60-apply-initial": "All three raters dropped it as a repeat of `gradient-boosting--x-apply-init`.",
+  "gradient-boosting--r2": "All three raters dropped it as a repeat of `gradient-boosting--s60-transfer-vs-adaboost`.",
+  "xgboost--s60-explain-missing": "All three raters dropped it as a repeat of `xgboost--x-transfer-sparsity`.",
+  "xgboost--x-recall-gamma": "All three raters dropped it as a repeat of `xgboost--s60-recall-gamma`.",
+  "xgboost--s60-explain-engineering": "All three raters dropped it as a repeat of `xgboost--recall-engineering-optimisations`.",
+  "xgboost--t1": "All three raters dropped it as a repeat of `xgboost--transfer-tabular-vs-unstructured`.",
+  "xgboost--s60-explain-second-order": "All three raters dropped it as a repeat of `xgboost--transfer-second-order-payoff`.",
+  "xgboost--s60-recall-second-order": "All three raters dropped it as a repeat of `xgboost--x-recall-second-order`.",
+  "clustering-methods--s60-transfer-spectral-zero": "All three raters dropped it as a repeat of `clustering-methods--x-apply-laplacian`.",
+  "clustering-methods--t1": "All three raters dropped it as a repeat of `clustering-methods--transfer-choosing-k`.",
+  "clustering-methods--r2": "All three raters dropped it as a repeat of `clustering-methods--s60-explain-evaluation`.",
+  "clustering-methods--r1": "All three raters dropped it as a repeat of `clustering-methods--recall-definition`.",
+  "clustering-methods--e1": "All three raters dropped it as a repeat of `clustering-methods--explain-different-algorithms-differ`.",
+  "clustering-methods--x-apply-ward": "All three raters dropped it as a repeat of `clustering-methods--s60-apply-ward`.",
+  "clustering-methods--a1": "All three raters dropped it as a repeat of `clustering-methods--apply-supervised-or-not`.",
+  "clustering-methods--recall-evaluation-challenge": "All three raters dropped it as a repeat of `clustering-methods--s60-explain-evaluation`.",
+  "clustering-methods--s60-recall-hierarchical-types": "All three raters dropped it as a repeat of `clustering-methods--x-recall-hierarchical`.",
+  "clustering-methods--x-explain-chaining": "All three raters dropped it as a repeat of `clustering-methods--s60-explain-chaining`.",
+  "k-means-clustering--s60-apply-centroid": "All three raters dropped it as a repeat of `k-means-clustering--apply-centroid-update`.",
+  "k-means-clustering--s60-apply-explained": "All three raters dropped it as a repeat of `k-means-clustering--x-apply-decomp`.",
+  "k-means-clustering--x-apply-centroid": "All three raters dropped it as a repeat of `k-means-clustering--apply-centroid-update`.",
+  "k-means-clustering--x-apply-wss": "All three raters dropped it as a repeat of `k-means-clustering--s60-apply-wss`.",
+  "k-means-clustering--r1": "All three raters dropped it as a repeat of `k-means-clustering--recall-steps`.",
+  "k-means-clustering--x-apply-cost": "All three raters dropped it as a repeat of `k-means-clustering--s60-apply-cost`.",
+  "k-means-clustering--s60-recall-objective": "All three raters dropped it as a repeat of `k-means-clustering--x-recall-objective`.",
+  "k-means-clustering--s60-explain-restarts": "All three raters dropped it as a repeat of `k-means-clustering--apply-restarts`.",
+  "svd-for-clustering--x-apply-storage": "All three raters dropped it as a repeat of `svd-for-clustering--s60-apply-storage`.",
+  "svd-for-clustering--r2": "All three raters dropped it as a repeat of `svd-for-clustering--recall-why-reduced-space`.",
+  "svd-for-clustering--s60-transfer-normalise-rows": "All three raters dropped it as a repeat of `svd-for-clustering--x-explain-normalise`.",
+  "svd-for-clustering--x-apply-proj": "All three raters dropped it as a repeat of `svd-for-clustering--s60-apply-projection`.",
+  "svd-for-clustering--x-apply-error": "All three raters dropped it as a repeat of `svd-for-clustering--s60-apply-reconstruction-error`.",
+  "svd-for-clustering--apply-optimal-truncation": "All three raters dropped it as a repeat of `svd-for-clustering--a1`.",
+  "svd-for-clustering--s60-transfer-co-clustering": "All three raters dropped it as a repeat of `svd-for-clustering--x-transfer-biclustering`.",
+  "svd-for-clustering--x-recall-lsa": "All three raters dropped it as a repeat of `svd-for-clustering--s60-recall-lsa`.",
+  "svd-for-clustering--s60-apply-max-rank": "All three raters dropped it as a repeat of `svd-for-clustering--x-apply-rank`.",
+  "svd-for-clustering--s60-transfer-mp-edge": "All three raters dropped it as a repeat of `svd-for-clustering--x-apply-sigma-count`.",
+  "svd-for-clustering--x-apply-elbow": "All three raters dropped it as a repeat of `svd-for-clustering--s60-apply-rank-needed`.",
+  "svd-for-clustering--x-recall-why": "All three raters dropped it as a repeat of `svd-for-clustering--s60-recall-why`.",
+  "probabilistic-pca--s60-apply-sigma-mle": "All three raters dropped it as a repeat of `probabilistic-pca--x-apply-sigma-mle`.",
+  "probabilistic-pca--x-recall-limit": "All three raters dropped it as a repeat of `probabilistic-pca--s60-recall-limit`.",
+  "probabilistic-pca--x-apply-params": "All three raters dropped it as a repeat of `probabilistic-pca--s60-apply-params`.",
+  "probabilistic-pca--x-apply-posterior-mean": "All three raters dropped it as a repeat of `probabilistic-pca--s60-apply-posterior-mean`.",
+  "probabilistic-pca--s60-apply-scale": "All three raters dropped it as a repeat of `probabilistic-pca--x-apply-w-scale`.",
+  "probabilistic-pca--recall-limit": "All three raters dropped it as a repeat of `probabilistic-pca--s60-recall-limit`.",
+  "probabilistic-pca--s60-transfer-mixture": "All three raters dropped it as a repeat of `probabilistic-pca--x-transfer-mixture`.",
+  "probabilistic-pca--x-recall-model": "All three raters dropped it as a repeat of `probabilistic-pca--s60-recall-model`.",
+  "probabilistic-pca--t1": "All three raters dropped it as a repeat of `probabilistic-pca--transfer-stepping-stone`.",
+  "probabilistic-pca--s60-apply-marginal-variance": "All three raters dropped it as a repeat of `probabilistic-pca--x-apply-cov`.",
+  "probabilistic-pca--r1": "All three raters dropped it as a repeat of `probabilistic-pca--recall-model`.",
+  "kernel-pca--x-apply-scale": "All three raters dropped it as a repeat of `kernel-pca--s60-explain-scaling`.",
+  "kernel-pca--s60-apply-rbf-self": "All three raters dropped it as a repeat of `kernel-pca--x-apply-rbf-entry`.",
+  "kernel-pca--s60-apply-max-components": "All three raters dropped it as a repeat of `kernel-pca--x-apply-max-comp`.",
+  "kernel-pca--s60-transfer-mercer-link": "All three raters dropped it as a repeat of `kernel-pca--explain-validity-requirement`.",
+  "kernel-pca--e1": "All three raters dropped it as a repeat of `kernel-pca--explain-validity-requirement`.",
+  "kernel-pca--x-recall-idea": "All three raters dropped it as a repeat of `kernel-pca--s60-recall-what`.",
+  "kernel-pca--t1": "All three raters dropped it as a repeat of `kernel-pca--transfer-vs-neighbour-embeddings`.",
+  "kernel-pca--x-recall-linear-kernel": "All three raters dropped it as a repeat of `kernel-pca--s60-recall-linear-kernel`.",
+  "kernel-pca--r2": "All three raters dropped it as a repeat of `kernel-pca--s60-recall-nonlinear`.",
+  "kernel-pca--x-apply-size": "All three raters dropped it as a repeat of `kernel-pca--s60-apply-gram-size`.",
+  "kernel-pca--s60-recall-matrix": "All three raters dropped it as a repeat of `kernel-pca--x-recall-matrix`.",
+  "t-sne--r1": "All three raters dropped it as a repeat of `t-sne--recall-goal`.",
+  "t-sne--x-recall-perplexity": "All three raters dropped it as a repeat of `t-sne--s60-recall-perplexity`.",
+  "t-sne--x-apply-kl": "All three raters dropped it as a repeat of `t-sne--s60-apply-kl-term`.",
+  "t-sne--r2": "All three raters dropped it as a repeat of `t-sne--recall-what-it-preserves`.",
+  "t-sne--x-apply-cauchy": "All three raters dropped it as a repeat of `t-sne--s60-apply-student-t`.",
+  "t-sne--s60-recall-output-dims": "All three raters dropped it as a repeat of `t-sne--x-apply-dims`.",
+  "t-sne--s60-transfer-crowding": "All three raters dropped it as a repeat of `t-sne--x-apply-crowding`.",
+  "t-sne--s60-apply-symmetrise": "All three raters dropped it as a repeat of `t-sne--x-apply-sym`.",
+  "t-sne--s60-recall-use": "All three raters dropped it as a repeat of `t-sne--x-recall-purpose`.",
+  "t-sne--a1": "All three raters dropped it as a repeat of `t-sne--apply-intercluster-distance`.",
+  "t-sne--s60-apply-perplexity": "All three raters dropped it as a repeat of `t-sne--x-apply-perp`.",
+  "t-sne--x-apply-early-exag": "All three raters dropped it as a repeat of `t-sne--s60-apply-exaggeration`.",
+  "umap--x-recall-graph": "All three raters dropped it as a repeat of `umap--s60-recall-graph`.",
+  "umap--apply-trusting-distances": "All three raters dropped it as a repeat of `umap--a1`.",
+  "umap--s60-apply-edges": "All three raters dropped it as a repeat of `umap--x-apply-edges`.",
+  "umap--r1": "All three raters dropped it as a repeat of `umap--recall-relationship-to-tsne`.",
+  "umap--s60-explain-cautions": "All three raters dropped it as a repeat of `umap--x-explain-caution`.",
+  "umap--s60-apply-fuzzy-union": "All three raters dropped it as a repeat of `umap--x-apply-fuzzy-union`.",
+  "umap--r2": "All three raters dropped it as a repeat of `umap--recall-comparison`.",
+  "umap--x-apply-neg-samples": "All three raters dropped it as a repeat of `umap--s60-apply-negative-samples`.",
+  "umap--x-recall-min-dist": "All three raters dropped it as a repeat of `umap--s60-recall-min-dist`.",
+  "umap--s60-recall-n-neighbors": "All three raters dropped it as a repeat of `umap--x-recall-nneighbors`.",
+  "ica--r2": "All three raters dropped it as a repeat of `ica--recall-key-difference`.",
+  "ica--x-recall-goal": "All three raters dropped it as a repeat of `ica--s60-recall-goal`.",
+  "ica--x-apply-components": "All three raters dropped it as a repeat of `ica--s60-apply-sources-count`.",
+  "ica--x-apply-mix": "All three raters dropped it as a repeat of `ica--s60-apply-mixing`.",
+  "ica--s60-recall-ambiguities": "All three raters dropped it as a repeat of `ica--x-recall-ambiguity`.",
+  "ica--s60-apply-pca-vs-ica": "All three raters dropped it as a repeat of `ica--recall-key-difference`.",
+  "ica--s60-transfer-likelihood": "All three raters dropped it as a repeat of `ica--x-transfer-mle`.",
+  "ica--explain-gaussian-restriction": "All three raters dropped it as a repeat of `ica--x-transfer-identifiability`.",
+  "ica--x-apply-kurtosis": "All three raters dropped it as a repeat of `ica--s60-apply-kurtosis-gaussian`.",
+  "ica--r1": "All three raters dropped it as a repeat of `ica--recall-goal-vs-pca`.",
+  "ica--x-recall-gaussian": "All three raters dropped it as a repeat of `ica--s60-recall-gaussian`.",
+  "ica--t1": "All three raters dropped it as a repeat of `ica--transfer-cocktail-party`.",
+  "ica--x-recall-cocktail": "All three raters dropped it as a repeat of `ica--s60-recall-cocktail`.",
+  "feature-scaling--s60-apply-zscore": "All three raters dropped it as a repeat of `feature-scaling--apply-compute-z`.",
+  "feature-scaling--recall-compute-minmax": "All three raters dropped it as a repeat of `feature-scaling--apply-compute-minmax-instance`.",
+  "feature-scaling--recall-standardisation-target": "All three raters dropped it as a repeat of `feature-scaling--s60-recall-standardisation`.",
+  "feature-scaling--s60-recall-minmax": "All three raters dropped it as a repeat of `feature-scaling--recall-minmax-range`.",
+  "feature-scaling--explain-fit-transform-separation": "All three raters dropped it as a repeat of `feature-scaling--s60-explain-fit-transform`.",
+  "feature-scaling--recall-compute-zscore": "All three raters dropped it as a repeat of `feature-scaling--apply-compute-z`.",
+  "feature-scaling--s60-recall-robust": "All three raters dropped it as a repeat of `feature-scaling--recall-robust-scaling-formula`.",
+  "feature-scaling--s60-apply-robust": "All three raters dropped it as a repeat of `feature-scaling--apply-compute-robust`.",
+  "feature-scaling--recall-minmax-formula": "All three raters dropped it as a repeat of `feature-scaling--recall-two-transforms`.",
+  "feature-selection--s60-transfer-selection-bias": "All three raters dropped it as a repeat of `feature-selection--transfer-noise-only-experiment`.",
+  "feature-selection--s60-apply-cv-placement": "All three raters dropped it as a repeat of `feature-selection--recall-where-it-belongs`.",
+  "feature-selection--s60-recall-mutual-information": "All three raters dropped it as a repeat of `feature-selection--recall-mutual-information`.",
+  "feature-selection--s60-recall-embedded": "All three raters dropped it as a repeat of `feature-selection--recall-l1-example`.",
+  "feature-selection--apply-filter-on-xor": "All three raters dropped it as a repeat of `feature-selection--s60-explain-xor`.",
+  "feature-selection--s60-explain-filter-tradeoff": "All three raters dropped it as a repeat of `feature-selection--explain-fast-but-blind`.",
+  "feature-selection--s60-apply-subsets": "All three raters dropped it as a repeat of `feature-selection--apply-count-exhaustive-subsets`.",
+  "feature-selection--recall-define-wrapper": "All three raters dropped it as a repeat of `feature-selection--s60-recall-wrapper`.",
+  "feature-selection--recall-forward-selection": "All three raters dropped it as a repeat of `feature-selection--s60-recall-forward`.",
+  "class-imbalance--recall-minority-majority-terms": "All three raters dropped it as a repeat of `class-imbalance--recall-imbalance-ratio`.",
+  "class-imbalance--recall-accuracy-misleads": "All three raters dropped it as a repeat of `class-imbalance--s60-recall-misleading-metric`.",
+  "class-imbalance--apply-trivial-classifier": "All three raters dropped it as a repeat of `class-imbalance--recall-trivial-classifier-accuracy`.",
+  "class-imbalance--recall-smote-what-it-does": "All three raters dropped it as a repeat of `class-imbalance--s60-recall-smote`.",
+  "class-imbalance--apply-compute-imbalance-ratio": "All three raters dropped it as a repeat of `class-imbalance--s60-apply-imbalance-ratio`.",
+  "class-imbalance--s60-apply-baseline-accuracy": "All three raters dropped it as a repeat of `class-imbalance--recall-trivial-classifier-accuracy`.",
+  "precision-recall-curves--recall-recall-monotone": "All three raters dropped it as a repeat of `precision-recall-curves--s60-recall-threshold-direction`.",
+  "precision-recall-curves--s60-transfer-prevalence-change": "All three raters dropped it as a repeat of `precision-recall-curves--transfer-deployment-prevalence-shift`.",
+  "precision-recall-curves--recall-average-precision": "All three raters dropped it as a repeat of `precision-recall-curves--s60-recall-ap`.",
+  "precision-recall-curves--apply-compute-recall-from-counts": "All three raters dropped it as a repeat of `precision-recall-curves--recall-compute-recall`.",
+  "precision-recall-curves--s60-apply-recall": "All three raters dropped it as a repeat of `precision-recall-curves--recall-compute-recall`.",
+  "probability-calibration--s60-explain-held-out": "All three raters dropped it as a repeat of `probability-calibration--transfer-where-to-fit-it`.",
+  "probability-calibration--recall-definition": "All three raters dropped it as a repeat of `probability-calibration--s60-recall-definition`.",
+  "probability-calibration--apply-read-a-reliability-bin": "All three raters dropped it as a repeat of `probability-calibration--apply-underconfident-bin`.",
+  "probability-calibration--s60-recall-ranking": "All three raters dropped it as a repeat of `probability-calibration--recall-ranking-preserved`.",
+  "probability-calibration--recall-perfect-line": "All three raters dropped it as a repeat of `probability-calibration--s60-recall-perfect-line`.",
+  "probability-calibration--s60-recall-brier-better": "All three raters dropped it as a repeat of `probability-calibration--recall-brier-lower-is-better`.",
+  "probability-calibration--s60-explain-temperature-over-one": "All three raters dropped it as a repeat of `probability-calibration--recall-temperature-direction`.",
+  "nested-cross-validation--s60-recall-also-known": "All three raters dropped it as a repeat of `nested-cross-validation--recall-double-cv-synonym`.",
+  "nested-cross-validation--s60-transfer-large-data": "All three raters dropped it as a repeat of `nested-cross-validation--apply-decide-if-needed`.",
+  "nested-cross-validation--s60-recall-purpose": "All three raters dropped it as a repeat of `nested-cross-validation--recall-what-it-estimates`.",
+  "nested-cross-validation--s60-recall-when": "All three raters dropped it as a repeat of `nested-cross-validation--recall-when-used`.",
+  "nested-cross-validation--s60-apply-fits": "All three raters dropped it as a repeat of `nested-cross-validation--apply-count-fits`.",
+  "nested-cross-validation--s60-apply-outer-test-size": "All three raters dropped it as a repeat of `nested-cross-validation--s60-apply-outer-train-size`.",
+  "nested-cross-validation--s60-explain-flat-bias": "All three raters dropped it as a repeat of `nested-cross-validation--explain-winners-curse`.",
+  "nested-cross-validation--apply-count-fits-second": "All three raters dropped it as a repeat of `nested-cross-validation--apply-count-fits`.",
+  "nested-cross-validation--s60-recall-estimates-what": "All three raters dropped it as a repeat of `nested-cross-validation--recall-what-it-estimates`.",
+  "nested-cross-validation--recall-outer-test-isolation": "All three raters dropped it as a repeat of `nested-cross-validation--recall-inner-uses-training-portion-only`.",
+  "learning-curves--recall-training-error-direction": "All three raters dropped it as a repeat of `learning-curves--s60-recall-train-rises`.",
+  "learning-curves--apply-compute-gap": "All three raters dropped it as a repeat of `learning-curves--s60-apply-gap`.",
+  "learning-curves--recall-two-curves-on-one-plot": "All three raters dropped it as a repeat of `learning-curves--s60-recall-axes`.",
+  "learning-curves--recall-still-falling-implication": "All three raters dropped it as a repeat of `learning-curves--recall-flattened-implication`.",
+  "learning-curves--recall-high-bias-signature": "All three raters dropped it as a repeat of `learning-curves--s60-recall-high-bias`.",
+  "learning-curves--recall-not-epochs": "All three raters dropped it as a repeat of `learning-curves--s60-explain-epochs-vs-size`.",
+  "learning-curves--recall-high-variance-signature": "All three raters dropped it as a repeat of `learning-curves--s60-recall-high-variance`.",
+  "learning-curves--recall-axes": "All three raters dropped it as a repeat of `learning-curves--s60-recall-axes`.",
+  "learning-curves--recall-purpose-of-multiple-sizes": "All three raters dropped it as a repeat of `learning-curves--s60-recall-multiple-sizes`.",
+  "learning-curves--s60-transfer-budget-decision": "All three raters dropped it as a repeat of `learning-curves--transfer-budget-decision`.",
+  "learning-curves--recall-validation-error-direction": "All three raters dropped it as a repeat of `learning-curves--s60-recall-val-falls`.",
+  "distribution-shift--s60-transfer-monitoring-design": "All three raters dropped it as a repeat of `distribution-shift--apply-design-a-monitor`.",
+  "distribution-shift--recall-concept-drift-definition": "All three raters dropped it as a repeat of `distribution-shift--s60-recall-concept`.",
+  "distribution-shift--s60-recall-label-shift": "All three raters dropped it as a repeat of `distribution-shift--recall-label-shift-definition`.",
+  "distribution-shift--recall-hardest-to-detect-quickly": "All three raters dropped it as a repeat of `distribution-shift--recall-which-needs-labels`.",
+  "distribution-shift--s60-explain-why-holdout-fails": "All three raters dropped it as a repeat of `distribution-shift--explain-why-guarantees-break`.",
+  "model-interpretability--recall-global-vs-local": "All three raters dropped it as a repeat of `model-interpretability--s60-explain-global-local`.",
+  "anomaly-detection--s60-apply-zscore-low": "All three raters dropped it as a repeat of `anomaly-detection--s60-apply-zscore`.",
+  "anomaly-detection--recall-labels-not-required": "All three raters dropped it as a repeat of `anomaly-detection--s60-recall-unlabelled`.",
+  "anomaly-detection--s60-explain-evaluation": "All three raters dropped it as a repeat of `anomaly-detection--explain-evaluation-problem`.",
+  "anomaly-detection--s60-recall-synonym": "All three raters dropped it as a repeat of `anomaly-detection--recall-two-more-names`.",
+  "reinforcement-learning--recall-agent-term": "All three raters dropped it as a repeat of `reinforcement-learning--s60-recall-agent`.",
+  "reinforcement-learning--s60-explain-markov": "All three raters dropped it as a repeat of `reinforcement-learning--explain-why-markov-property-needed`.",
+  "reinforcement-learning--s60-explain-vs-supervised": "All three raters dropped it as a repeat of `reinforcement-learning--recall-evaluative-feedback`.",
+  "reinforcement-learning--s60-explain-model-based": "All three raters dropped it as a repeat of `reinforcement-learning--recall-model-based-vs-free`.",
+  "reinforcement-learning--recall-episode-term": "All three raters dropped it as a repeat of `reinforcement-learning--s60-recall-episode`.",
+  "multi-armed-bandits--s60-recall-state": "All three raters dropped it as a repeat of `multi-armed-bandits--recall-what-makes-it-a-bandit`.",
+  "multi-armed-bandits--s60-transfer-best-arm": "All three raters dropped it as a repeat of `multi-armed-bandits--recall-best-arm-identification`.",
+  "multi-armed-bandits--s60-recall-arm": "All three raters dropped it as a repeat of `multi-armed-bandits--recall-arm-term`.",
+  "stacking--s60-recall-original-name": "All three raters dropped it as a repeat of `stacking--recall-original-name`.",
+  "stacking--s60-explain-same-family": "All three raters dropped it as a repeat of `stacking--explain-diversity-test`.",
+  "stacking--recall-why-not-simple-average": "All three raters dropped it as a repeat of `stacking--s60-explain-vs-voting`.",
+  "stacking--s60-recall-levels": "All three raters dropped it as a repeat of `stacking--recall-construction`.",
+  "stacking--s60-apply-linear-meta": "All three raters dropped it as a repeat of `stacking--apply-weighted-combination`.",
+  "stacking--s60-apply-in-sample-meta": "All three raters dropped it as a repeat of `stacking--apply-spot-the-leak`.",
+  "hierarchical-clustering--s60-apply-merges": "All three raters dropped it as a repeat of `hierarchical-clustering--apply-count-merges`.",
+  "hierarchical-clustering--recall-bottom-up-description": "All three raters dropped it as a repeat of `hierarchical-clustering--s60-recall-agglomerative`.",
+  "hierarchical-clustering--apply-merge-count-200": "All three raters dropped it as a repeat of `hierarchical-clustering--apply-count-merges`.",
+  "hierarchical-clustering--recall-merge-height-meaning": "All three raters dropped it as a repeat of `hierarchical-clustering--s60-recall-dendrogram-height`.",
+  "hierarchical-clustering--s60-transfer-linkage-assumptions": "All three raters dropped it as a repeat of `hierarchical-clustering--explain-linkage-choice-encodes-belief`.",
+  "hierarchical-clustering--explain-why-no-single-correct-cut": "All three raters dropped it as a repeat of `hierarchical-clustering--s60-transfer-no-single-answer`.",
+  "hierarchical-clustering--s60-apply-merges-small": "All three raters dropped it as a repeat of `hierarchical-clustering--apply-count-merges`.",
+  "hierarchical-clustering--s60-apply-pairwise": "All three raters dropped it as a repeat of `hierarchical-clustering--apply-pairwise-distance-count`.",
+  "hierarchical-clustering--recall-cophenetic-distance-term": "All three raters dropped it as a repeat of `hierarchical-clustering--s60-explain-cophenetic`.",
+  "hierarchical-clustering--s60-apply-linkage-choice": "All three raters dropped it as a repeat of `hierarchical-clustering--apply-choose-linkage-compact`.",
+  "density-based-clustering--recall-border-point-def": "All three raters dropped it as a repeat of `density-based-clustering--recall-three-point-types`.",
+  "density-based-clustering--recall-define": "All three raters dropped it as a repeat of `density-based-clustering--s60-recall-idea`.",
+  "density-based-clustering--recall-minpts-def": "All three raters dropped it as a repeat of `density-based-clustering--recall-core-point-def`.",
+  "density-based-clustering--s60-apply-minpts-rule": "All three raters dropped it as a repeat of `density-based-clustering--s60-apply-minpts-2d`.",
+  "density-based-clustering--recall-border-order-dependence": "All three raters dropped it as a repeat of `density-based-clustering--s60-explain-border`.",
+  "density-based-clustering--recall-noise-output": "All three raters dropped it as a repeat of `density-based-clustering--s60-recall-noise`.",
+  "regression-losses--s60-recall-mse": "All three raters dropped it as a repeat of `regression-losses--f-mse-def`.",
+  "regression-losses--f-mae-calc": "All three raters dropped it as a repeat of `regression-losses--s60-apply-mae`.",
+  "hinge-loss--s60-apply-on-margin": "All three raters dropped it as a repeat of `hinge-loss--s60-apply-correct-negative`.",
+  "hinge-loss--s60-apply-negative-score": "All three raters dropped it as a repeat of `hinge-loss--f-calc-pos`.",
+  "hinge-loss--s60-recall-formula": "All three raters dropped it as a repeat of `hinge-loss--f-def`.",
+  "distance-metrics--f-sq-triangle": "All three raters dropped it as a repeat of `distance-metrics--s60-transfer-squared-triangle`.",
+  "distance-metrics--f-linf": "All three raters dropped it as a repeat of `distance-metrics--s60-apply-chebyshev`.",
+  "distance-metrics--f-l1": "All three raters dropped it as a repeat of `distance-metrics--s60-apply-manhattan`.",
+  "distance-metrics--s60-apply-euclid": "All three raters dropped it as a repeat of `distance-metrics--f-l2`.",
+  "cosine-similarity--f-calc-orth": "All three raters dropped it as a repeat of `cosine-similarity--s60-apply-orthogonal`.",
+  "cosine-similarity--f-same": "All three raters dropped it as a repeat of `cosine-similarity--s60-recall-opposite`.",
+  "cosine-similarity--f-binary": "All three raters dropped it as a repeat of `cosine-similarity--f-calc3d`.",
+  "cosine-similarity--s60-apply-orthogonal": "All three raters dropped it as a repeat of `cosine-similarity--f-orth`.",
+  "cosine-similarity--f-anisotropy": "All three raters dropped it as a repeat of `cosine-similarity--s60-transfer-anisotropy`.",
+  "cosine-similarity--s60-apply-nonnegative": "All three raters dropped it as a repeat of `cosine-similarity--f-nonneg`.",
+  "cosine-similarity--s60-transfer-angle-60": "All three raters dropped it as a repeat of `cosine-similarity--f-angle`.",
+  "cosine-similarity--f-pearson": "All three raters dropped it as a repeat of `cosine-similarity--s60-explain-centring`.",
+  "cosine-similarity--s60-apply-12-21": "All three raters dropped it as a repeat of `cosine-similarity--s60-apply-34-43`.",
+  "hyperparameter-search--s60-recall-not-test": "All three raters dropped it as a repeat of `hyperparameter-search--f-score-on`.",
+  "hyperparameter-search--s60-apply-coarse-fine": "All three raters dropped it as a repeat of `hyperparameter-search--f-coarse-fine`.",
+  "hyperparameter-search--f-grid-distinct": "All three raters dropped it as a repeat of `hyperparameter-search--s60-apply-distinct-values`.",
+  "permutation-importance--f-mcr": "All three raters dropped it as a repeat of `permutation-importance--s60-transfer-rashomon`.",
+  "permutation-importance--s60-transfer-leak": "All three raters dropped it as a repeat of `permutation-importance--f-leak`.",
+  "permutation-importance--s60-recall-agnostic": "All three raters dropped it as a repeat of `permutation-importance--f-agnostic`.",
+  "permutation-importance--s60-apply-mean-repeats": "All three raters dropped it as a repeat of `permutation-importance--f-mean`.",
+  "permutation-importance--f-diff": "All three raters dropped it as a repeat of `permutation-importance--s60-apply-drop`.",
+  "permutation-importance--s60-apply-auc-drop": "All three raters dropped it as a repeat of `permutation-importance--s60-apply-drop`.",
+  "permutation-importance--f-conditional": "All three raters dropped it as a repeat of `permutation-importance--s60-transfer-conditional`.",
+  "permutation-importance--s60-apply-holdout": "All three raters dropped it as a repeat of `permutation-importance--f-train-set`.",
+  "permutation-importance--f-vs-mdi": "All three raters dropped it as a repeat of `permutation-importance--s60-explain-mdi`.",
+  "partial-dependence--s60-transfer-causal-condition": "All three raters dropped it as a repeat of `partial-dependence--f-causal`.",
+  "partial-dependence--f-correlated": "All three raters dropped it as a repeat of `partial-dependence--s60-explain-extrapolation`.",
+  "partial-dependence--s60-recall-ice": "All three raters dropped it as a repeat of `partial-dependence--f-ice`.",
+  "partial-dependence--s60-apply-centred-ice": "All three raters dropped it as a repeat of `partial-dependence--f-cice`.",
+  "partial-dependence--s60-apply-additive": "All three raters dropped it as a repeat of `partial-dependence--f-additive1`.",
+  "partial-dependence--s60-apply-additive-zero": "All three raters dropped it as a repeat of `partial-dependence--f-additive1`.",
+  "shapley-values--s60-transfer-exact-cost": "All three raters dropped it as a repeat of `shapley-values--f-coalitions`.",
+  "shapley-values--s60-apply-kernelshap": "All three raters dropped it as a repeat of `shapley-values--f-kernelshap`.",
+  "shapley-values--f-treeshap": "All three raters dropped it as a repeat of `shapley-values--s60-explain-treeshap`.",
+  "isolation-forest--f-differs": "All three raters dropped it as a repeat of `isolation-forest--s60-recall-no-distance`.",
+  "isolation-forest--s60-recall-split": "All three raters dropped it as a repeat of `isolation-forest--f-split`.",
+  "isolation-forest--s60-apply-path-from-score": "All three raters dropped it as a repeat of `isolation-forest--f-invert`.",
+  "markov-decision-processes--f-bound": "All three raters dropped it as a repeat of `markov-decision-processes--s60-apply-bound`.",
+  "markov-decision-processes--f-geometric": "All three raters dropped it as a repeat of `markov-decision-processes--s60-apply-constant`.",
+  "bellman-equations--s60-apply-vstar": "All three raters dropped it as a repeat of `bellman-equations--f-vstar`.",
+  "bellman-equations--s60-recall-recursion": "All three raters dropped it as a repeat of `bellman-equations--f-idea`.",
+  "bellman-equations--s60-apply-linear-system": "All three raters dropped it as a repeat of `bellman-equations--f-linear`.",
+  "policy-gradients--f-td-adv": "All three raters dropped it as a repeat of `policy-gradients--s60-apply-td-advantage`.",
+  "policy-gradients--f-ac": "All three raters dropped it as a repeat of `policy-gradients--s60-apply-actor-critic`.",
+  "policy-gradients--f-gauss1": "All three raters dropped it as a repeat of `policy-gradients--s60-apply-gaussian-score`.",
+  "policy-gradients--f-softmax-uniform": "All three raters dropped it as a repeat of `policy-gradients--s60-apply-uniform`.",
+  "random-forests--s60-apply-trees-per-core": "Plain division that tests nothing about random forests.",
+  "random-forests--s60-transfer-correlated-features": "It was unclear whether the three copies included the original.",
+  "xgboost--x-apply-leaf-lambda": "Refers to another question and repeats the one-step leaf-weight drill already asked three times.",
+  "svd-for-clustering--t1": "Duplicate of the question on how spectral clustering separates crescents, and its rubric wrongly rules out all distance-based methods.",
+  "probabilistic-pca--x-apply-marginal-22": "The setting was not given.",
+  "probabilistic-pca--s60-apply-posterior-variance": "The setting was not given.",
+  "probabilistic-pca--e1": "The stem showed an internal id and the rubric wrongly needed a zero-noise limit.",
+  "t-sne--s60-transfer-barnes-hut": "Plain division with the formula and the logarithm both supplied.",
+  "t-sne--s60-transfer-gradient-term": "The sign depended on the unstated order of the two points.",
+  "umap--s60-transfer-embedding-dims": "Plain division of two dimensions that tests nothing about UMAP.",
+  "ica--e1": "Duplicate of the other question on why at most one source may be Gaussian, which already credits the rotation argument.",
+  "class-imbalance--s60-apply-undersample-count": "The number of negatives was missing.",
+  "precision-recall-curves--explain-non-monotone-precision": "Duplicate of 1028, and its extra required point about interpolated average precision is wrong.",
+  "nested-cross-validation--s60-apply-fits-with-refit": "The number of outer folds was missing.",
+  "performative-prediction--apply-rrm-step2": "One-step arithmetic that repeats 1375 and 1358.",
+  "performative-prediction--apply-strategic-share-2": "Duplicate of 1338 with one number changed.",
+  "model-interpretability--s60-apply-linear-prediction": "Substituting two numbers into a formula; nothing is left to ask once the model is restored.",
+  "multi-armed-bandits--s60-apply-ucb-score": "A single addition whose two terms are both given; 1604 and 1598 already cover it.",
+  "stacking--explain-out-of-fold-discipline": "Duplicate of 1622, and its “only way” claim is false because a blending holdout also works.",
+  "density-based-clustering--explain-varying-density": "Duplicate of 1758, and its rubric wrongly says a larger epsilon shatters the dense cluster.",
+  "hinge-loss--s60-explain-sparsity": "Duplicate of 1920, which already treats points exactly on the margin correctly.",
+  "hyperparameter-search--s60-apply-cv-fits": "Once restated it is the same one-step product as 2068.",
+  "permutation-importance--s60-apply-ratio": "Once restated it is the same single division as 2114.",
+  "partial-dependence--f-additive2": "Once restated it repeats 2176 and 2216 with another number.",
+  "partial-dependence--s60-apply-interaction-ice": "Restated the model.",
+  "shapley-values--f-kernel-w2": "Restated the kernel formula.",
+  "bellman-equations--f-residual-calc": "Wrote out the residual bound, which is the one that gives the key 2.",
+  "q-learning--f-target": "Once restated it is the first line of 2469 and of the wiki's worked example."
  }
 }

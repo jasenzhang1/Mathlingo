@@ -47,7 +47,7 @@ const featureScaling: WikiArticle = {
             ["Ridge, lasso, elastic net", "Yes", "The penalty charges coefficients equally, so a feature in small units gets an artificially large coefficient and pays more"],
             ["PCA", "Usually", "It maximises variance, and variance is in the feature's units — an unscaled large-range feature becomes PC1 by arithmetic"],
             ["Decision trees, forests, boosting", "No", "Each split compares values within one feature, and any monotone rescaling leaves the ordering unchanged"],
-            ["Naive Bayes, LDA", "No", "Each feature is modelled with its own distribution and its own parameters"],
+            ["Naive Bayes, LDA", "No", "Naive Bayes models each feature separately; LDA combines features, but its covariance matrix absorbs any rescaling"],
           ],
         },
         {
@@ -137,7 +137,7 @@ const featureSelection: WikiArticle = {
             {
               term: "Embedded methods",
               description:
-                "Selection falls out of fitting: a lasso penalty drives coefficients to exactly zero, a tree ensemble simply never splits on a useless feature. One fit, and the selection is consistent with the model that will be used.",
+                "Selection falls out of fitting: a lasso penalty drives coefficients to exactly zero, a tree ensemble tends to split less often on useless features. One fit, and the selection is consistent with the model that will be used.",
             },
           ],
         },
@@ -149,7 +149,8 @@ const featureSelection: WikiArticle = {
             "Score each of x₁ and x₂ against an XOR target and both score zero — neither is " +
             "informative alone. A filter discards both, and the model then cannot learn the pattern " +
             "at all. Any method that evaluates features one at a time has this blind spot, which is " +
-            "the strongest argument for embedded or wrapper approaches when interactions are " +
+            "the strongest argument for wrapper or embedded approaches built on a model that can " +
+            "represent interactions, when these are " +
             "plausible.",
         },
       ],
@@ -342,7 +343,7 @@ const precisionRecallCurves: WikiArticle = {
             "Precision = 500/5,500 ≈ 0.091.",
           ],
           answer:
-            "Ten analyst hours wasted for every real fraud found. The ROC view calls this excellent; the precision-recall view calls it what it is. Nothing about the model changed — only which denominator the metric used.",
+            "Ten wasted investigations for every real fraud found. The ROC view calls this excellent; the precision-recall view calls it what it is. Nothing about the model changed — only which denominator the metric used.",
         },
         {
           kind: "callout",
@@ -350,7 +351,7 @@ const precisionRecallCurves: WikiArticle = {
           title: "TN is the largest number in the table, and it is doing the flattering",
           text:
             "Under heavy imbalance the negatives dominate the dataset, so any false-positive count " +
-            "divided by them is small. Going from 100 to 1,000 false positives barely moves FPR and " +
+            "divided by them is small. With 100 true positives, going from 100 to 1,000 false positives barely moves FPR and " +
             "collapses precision from 0.5 to 0.09. Choosing between ROC and precision-recall is " +
             "choosing whether that vast TN count is allowed into the score.",
         },
@@ -431,7 +432,7 @@ const probabilityCalibration: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Reliability diagram", description: "Bin predictions by their stated probability and plot observed frequency against it. Perfect calibration is the diagonal; below it means over-confident." },
+            { term: "Reliability diagram", description: "Bin predictions by their stated probability and plot observed frequency against it. Perfect calibration is the diagonal; below it means the stated probabilities are too high (over-confident, when they are above 0.5)." },
             { term: "Expected calibration error", description: "The average gap between stated and observed probability across bins, weighted by bin size. Sensitive to the binning choice." },
             { term: "Brier score", description: "Mean squared difference between the stated probability and the 0/1 outcome. A proper scoring rule that decomposes into calibration and refinement." },
             { term: "Log loss", description: "Also a proper scoring rule, and far harsher on confident mistakes — which is why it is the training objective as well as an evaluation one." },
@@ -473,7 +474,7 @@ const probabilityCalibration: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Platt scaling", description: "Fit a one-parameter-per-term logistic function mapping the model's score to a probability. Few parameters, so it works on small calibration sets; assumes a sigmoidal distortion." },
+            { term: "Platt scaling", description: "Fit a two-parameter (slope and intercept) logistic function mapping the model's score to a probability. Few parameters, so it works on small calibration sets; assumes a sigmoidal distortion." },
             { term: "Isotonic regression", description: "Fit any non-decreasing mapping from score to probability. Far more flexible, and it overfits on small calibration sets." },
             { term: "Temperature scaling", description: "Divide the logits by a single learned scalar before the softmax. One parameter, leaves the argmax and therefore the accuracy exactly unchanged — the standard fix for deep networks." },
           ],
@@ -483,8 +484,9 @@ const probabilityCalibration: WikiArticle = {
           tone: "insight",
           title: "Calibration is a monotone rescaling, so ranking survives it",
           text:
-            "All three methods map scores to probabilities monotonically. That means AUC is " +
-            "unchanged, and so is accuracy at the corresponding threshold — calibration adds " +
+            "All three methods map scores to probabilities monotonically, so order is never " +
+            "reversed. AUC is unchanged, apart from small shifts when isotonic regression creates ties, " +
+            "and so is accuracy at the corresponding threshold — calibration adds " +
             "trustworthy numbers without costing discrimination. It is close to a free improvement, " +
             "which is why it is worth doing whenever probabilities are consumed rather than just " +
             "ranked.",
@@ -839,7 +841,7 @@ const modelInterpretability: WikiArticle = {
           tone: "warning",
           title: "Correlated features break attribution in a specific way",
           text:
-            "Two strongly correlated features share the credit, so each looks half as important as " +
+            "Two strongly correlated features share the credit, so each looks much less important than " +
             "the pair really is — and dropping either changes little, which reads as \"neither " +
             "matters\". Permuting one also creates input combinations that never occur in reality, " +
             "so the model is evaluated off its training manifold and the resulting number is about " +
@@ -933,7 +935,7 @@ const anomalyDetection: WikiArticle = {
           headers: ["Approach", "Score", "Suits"],
           rows: [
             ["Density estimation (Gaussian, KDE, GMM)", "Low probability under the fitted density", "Low dimension, roughly parametric normal data"],
-            ["Distance / neighbour-based (k-NN, LOF)", "Far from its neighbours, or in a sparser region than they are", "Moderate dimension; LOF handles varying density"],
+            ["Distance / neighbour-based (k-NN, Local Outlier Factor or LOF)", "Far from its neighbours, or in a sparser region than they are", "Moderate dimension; LOF handles varying density"],
             ["One-class SVM", "Outside a fitted boundary enclosing the normal data", "Moderate dimension, non-parametric shapes"],
             ["Isolation Forest", "Isolated by few random splits", "High dimension, large n; fast and a strong default"],
             ["Reconstruction-based (PCA, autoencoder)", "Large reconstruction error", "High dimension with strong structure — images, sensor arrays"],
@@ -947,8 +949,8 @@ const anomalyDetection: WikiArticle = {
             "Rather than modelling the normal data and measuring departure from it, it partitions " +
             "the space with random splits and asks how few are needed to isolate each point. " +
             "Anomalies sit in sparse regions and separate almost immediately, so the score is " +
-            "average path length. It needs no density estimate and no distance metric, which is " +
-            "exactly why it survives high dimensions where both degrade.",
+            "average path length. It needs no density estimate and no distance metric, so it " +
+            "often copes better in high dimensions, though many irrelevant features still weaken it.",
         },
       ],
     },

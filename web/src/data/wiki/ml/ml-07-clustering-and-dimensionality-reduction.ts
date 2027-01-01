@@ -156,7 +156,7 @@ const kMeansClustering: WikiArticle = {
             "So μ = (1/|C|)Σᵢxᵢ, the sample mean.",
           ],
           answer:
-            "The update step is not a heuristic — it is the exact minimiser given the assignment. Swap squared error for absolute error and the same argument returns the median, which is k-medoids and is far more robust to outliers.",
+            "The update step is not a heuristic — it is the exact minimiser given the assignment. Swap squared error for absolute error and the same argument returns the median of each coordinate, which is k-medians and is far more robust to outliers (k-medoids instead restricts centres to data points).",
         },
       ],
     },
@@ -173,8 +173,8 @@ const svdForClustering: WikiArticle = {
   conceptId: "svd-for-clustering",
   summary:
     "Applying the SVD before clustering — the core of spectral clustering and of latent semantic " +
-    "analysis — projects data into a low-dimensional space where groups that were tangled in the " +
-    "original coordinates become linearly separable. The change of representation, not the " +
+    "analysis — projects data into a low-dimensional space where much of the noise is removed, so " +
+    "groups are often easier to separate. The change of representation, not the " +
     "clustering algorithm, does the work.",
 
   sections: [
@@ -357,14 +357,14 @@ const kernelPca: WikiArticle = {
           text:
             "Ordinary PCA eigendecomposes the d × d covariance matrix. The dual formulation " +
             "eigendecomposes the n × n Gram matrix instead and recovers the same components, because " +
-            "the two matrices share their non-zero eigenvalues. Since the Gram matrix is built " +
+            "the non-zero eigenvalues of the Gram matrix are n times those of the covariance matrix (which carries a factor 1/n). Since the Gram matrix is built " +
             "entirely from inner products, replacing them with a kernel performs PCA in the " +
             "feature space without ever computing φ.",
         },
         {
           kind: "formula",
           latex: "K̃ = K − 1ₙK − K1ₙ + 1ₙK1ₙ,   then eigendecompose K̃",
-          caption: "Centring must be done in feature space, since φ(x) cannot be centred directly",
+          caption: "Centring must be done in feature space, since φ(x) cannot be centred directly; 1ₙ is the n × n matrix with every entry 1/n",
         },
         {
           kind: "callout",
@@ -387,7 +387,7 @@ const kernelPca: WikiArticle = {
           headers: ["", "PCA", "Kernel PCA"],
           rows: [
             ["Eigenproblem size", "d × d", "n × n"],
-            ["Components available", "at most d", "up to n"],
+            ["Components available", "at most d", "up to n − 1"],
             ["Structure captured", "Linear subspaces only", "Any structure the kernel can express"],
             ["Projecting a new point", "One matrix multiply", "n kernel evaluations against the training set"],
             ["Reconstructing input space", "Exact and trivial", "The pre-image problem — no closed form"],
@@ -470,9 +470,9 @@ const tSne: WikiArticle = {
           kind: "list",
           items: [
             "Cluster sizes are meaningless — the algorithm expands dense clusters and contracts sparse ones.",
-            "Distances between clusters are meaningless. Two clusters far apart in the map are not more different than two adjacent ones.",
+            "Distances between clusters are meaningless. Two clusters far apart in the map are not necessarily more different than two adjacent ones.",
             "Apparent clusters can appear in data with no cluster structure at all, especially at low perplexity.",
-            "The result changes between runs (it is a non-convex optimisation with random initialisation) and changes a lot with perplexity, typically 5–50.",
+            "The result changes between runs (it is a non-convex optimisation with random initialisation) and changes a lot with perplexity (roughly the number of neighbours each point attends to), typically 5–50.",
             "There is no `transform` for new points: the embedding is fitted to a fixed dataset, not learned as a function.",
           ],
         },
@@ -592,14 +592,14 @@ const ica: WikiArticle = {
         {
           kind: "formula",
           latex: "x = As    (observed mixtures x, unknown mixing A, independent sources s)",
-          caption: "ICA estimates an unmixing matrix W ≈ A⁻¹ from x alone",
+          caption: "ICA estimates an unmixing matrix W from x alone, with W ≈ A⁻¹ up to the order, scale and sign of its rows",
         },
         {
           kind: "prose",
           text:
             "Several microphones record several simultaneous speakers; each microphone hears a " +
-            "different linear mixture. ICA recovers the individual voices using only the assumption " +
-            "that the speakers are statistically independent of one another. The same structure " +
+            "different linear mixture. ICA recovers the individual voices by assuming " +
+            "that the speakers are statistically independent, that at most one is Gaussian and that the mixing is linear and instantaneous. The same structure " +
             "recovers artefact-free sources from EEG and MEG recordings, which is where the method " +
             "is most heavily used.",
         },
@@ -645,7 +645,7 @@ const ica: WikiArticle = {
             "distribution, so the mixing is unidentifiable in the Gaussian case — there is no " +
             "preferred rotation to find. Non-Gaussianity is not a technical nicety here; it is the " +
             "only thing that makes the problem solvable, which is why ICA algorithms maximise " +
-            "kurtosis or negentropy as their objective.",
+            "absolute kurtosis or negentropy as their objective.",
         },
         {
           kind: "list",

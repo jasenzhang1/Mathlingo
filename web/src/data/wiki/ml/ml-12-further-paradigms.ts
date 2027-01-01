@@ -212,8 +212,8 @@ const reinforcementLearning: WikiArticle = {
         },
         {
           kind: "formula",
-          latex: "Q(s, a) = E[ r + γ·maxₐ′ Q(s′, a′) ]",
-          caption: "The Bellman equation: today's value in terms of tomorrow's, which is what makes learning from single steps possible",
+          latex: "Q*(s, a) = E[ r + γ·maxₐ′ Q*(s′, a′) ]",
+          caption: "The Bellman equation for Q*, the Q of the best policy: today's value in terms of tomorrow's, which is what makes learning from single steps possible",
         },
       ],
     },
@@ -544,7 +544,7 @@ const stacking: WikiArticle = {
           text:
             "Bagging manufactures diversity by resampling one algorithm; boosting by aiming each " +
             "member at the last one's errors. Stacking gets it by combining families whose " +
-            "inductive biases genuinely differ — a tree ensemble and a linear model fail on " +
+            "inductive biases (built-in assumptions about the pattern) genuinely differ — a tree ensemble and a linear model fail on " +
             "different examples because they assume different things. Stacking five variants of the " +
             "same gradient-boosted model recovers very little, which is the practical test of " +
             "whether your base set is diverse.",
@@ -688,7 +688,7 @@ const densityBasedClustering: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Core point", description: "Has at least minPts neighbours within distance ε. These are the points dense enough to grow a cluster from." },
+            { term: "Core point", description: "Has at least minPts points, including itself, within distance ε. These are the points dense enough to grow a cluster from." },
             { term: "Border point", description: "Within ε of a core point but without enough neighbours of its own. It joins that cluster and cannot extend it." },
             { term: "Noise point", description: "Neither. It is assigned to no cluster at all, which is an output the method is willing to give." },
           ],
@@ -732,9 +732,9 @@ const densityBasedClustering: WikiArticle = {
           tone: "warning",
           title: "A single global ε cannot serve clusters of different densities",
           text:
-            "This is DBSCAN's characteristic failure. One ε that correctly separates a dense cluster " +
-            "will merge two sparser ones, and one that separates the sparse pair will shatter the " +
-            "dense cluster into fragments and noise. HDBSCAN exists precisely for this: it builds a " +
+            "This is DBSCAN's characteristic failure. An ε small enough to keep close, dense " +
+            "clusters apart will shatter sparser clusters into fragments and noise, and one large " +
+            "enough to hold the sparse clusters together can merge the dense ones. HDBSCAN exists precisely for this: it builds a " +
             "hierarchy over density levels and extracts clusters that are stable across them, " +
             "removing ε as a parameter altogether.",
         },

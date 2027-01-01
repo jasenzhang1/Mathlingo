@@ -18,13 +18,14 @@ not measurements. Nothing was posted to the live site.
 | Regression (second half) | 52 | 2,125 | 5.3 → 3.3 | 1,158 | 70 | 311 | 104 | 26 |
 | Deep Learning and Functional Data | 74 | 3,791 | 5.6 → 3.3 | 2,198 | 128 | 438 | 146 | 57 |
 | Machine Learning (first half) | 42 | 2,500 | 5.4 → 3.3 | 1,322 | 66 | 414 | 83 | 42 |
-| **Total** | 573 | 24,822 | | 14,029 | 1,108 | 2,703 | 1138 | 385 |
+| Machine Learning (second half) | 43 | 2,580 | 5.6 → 3.2 | 1,430 | 107 | 374 | 86 | 36 |
+| **Total** | 616 | 27,402 | | 15,459 | 1,215 | 3,077 | 1,224 | 421 |
 
-“Repaired” includes 122 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
+“Repaired” includes 126 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
 looked like absolute tolerances entered by mistake; they were converted and capped at 2% (5% where the question asks for an estimate).
 
 Every lesson keeps at least 27 counted questions. In each course the three raters were within one level of each other
-on 90–98% of questions.
+on 89–98% of questions.
 
 The rules:
 
@@ -41,6 +42,7 @@ The rules:
 - **Foundations:** the wiki said one squeeze argument proves both trigonometric limits; it proves only the sine limit.
 - **Regression:** a quantile-regression key and the wiki table were reversed; at $\tau = 0.1$, predicting too high costs more. Two survival questions counted fewer earlier events than was possible.
 - **Deep Learning:** a graph question counted $10000$ nodes four hops away; it is $7290$. The wiki said temperature scaling keeps the ratios between class probabilities; it changes them.
+- **Machine Learning:** a DBSCAN rubric and the wiki said a larger $\epsilon$ breaks up dense clusters; it can only merge them. A dendrogram rubric gave five clusters instead of two. Two small answers were keyed to one significant figure, so the accurate value was marked wrong.
 - **Everywhere:** questions that opened with “Same setting” or “the previous result” and could not be answered on their own.
 
 ## Before this goes live

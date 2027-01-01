@@ -449,7 +449,8 @@ const bagging: WikiArticle = {
           title: "Bagged trees stay correlated, and that caps the gain",
           text:
             "If one feature is strongly predictive, nearly every bootstrap tree splits on it at the " +
-            "root and the trees end up similar. The ρσ² floor from the ensemble variance formula " +
+            "root and the trees end up similar. The floor ρσ² in the ensemble variance " +
+            "ρσ² + (1 − ρ)σ²/B (σ² is one tree's variance, ρ the correlation between trees) " +
             "then dominates, and adding trees stops helping. Random forests exist to attack exactly " +
             "this: restricting the candidate features at each split forces trees apart even when one " +
             "feature is dominant.",
@@ -477,7 +478,7 @@ const randomForests: WikiArticle = {
   conceptId: "random-forests",
   summary:
     "A random forest is bagged trees plus one extra source of randomness: at every split, only a " +
-    "random subset of features is considered. That single addition breaks the correlation between " +
+    "random subset of features is considered. That single addition lowers the correlation between " +
     "trees that plain bagging cannot escape, and it is the reason forests outperform bagging " +
     "essentially always.",
 
@@ -504,7 +505,8 @@ const randomForests: WikiArticle = {
           title: "Why deliberately handicapping each tree improves the forest",
           text:
             "Restricting features makes every individual tree worse — higher bias, lower accuracy " +
-            "on its own. But it lowers ρ, and in ρσ² + (1 − ρ)σ²/B the ρ term is the binding " +
+            "on its own. But it lowers ρ, and in ρσ² + (1 − ρ)σ²/B (σ² is one tree's variance, ρ the correlation " +
+            "between trees) the ρ term is the binding " +
             "constraint. Trading a little individual quality for a large drop in correlation is a " +
             "net win, and it is one of the cleanest examples in machine learning of an ensemble " +
             "property that no member possesses.",
@@ -783,7 +785,7 @@ const xgboost: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Approximate split finding on feature histograms rather than exhaustive scans over every candidate threshold.",
+            "Optional approximate split finding on feature histograms, as an alternative to an exact scan over every candidate threshold.",
             "A sparsity-aware split finder that learns a default direction for missing values instead of requiring imputation.",
             "Column blocks stored in compressed sorted order, enabling parallel split evaluation across features within a single tree.",
             "Cache-aware access patterns and out-of-core computation for datasets larger than memory.",
