@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { items } from "../src/data/items.ts";
-import { buildTestScript } from "../src/lib/assessment/codeTests.ts";
+import { buildTestScript, wrapForIsolatedExec } from "../src/lib/assessment/codeTests.ts";
 import {
   canInstantiate,
   hasPlaceholders,
@@ -221,9 +221,9 @@ for (const item of templated) {
 }
 
 // --- 5. Code items: the reference solution actually passes its own tests ----
-// Runs on real CPython (not Pyodide, which the browser uses) — a subprocess
-// per test is already fully isolated, so no namespace-clearing trick is
-// needed here the way pythonSandbox.ts needs one for a long-lived interpreter.
+// Runs on real CPython (not Pyodide, which the browser uses), but through the
+// same wrapper as pythonSandbox.ts: code there runs in a namespace without
+// `__name__ == "__main__"`, so a test that relies on it must fail here too.
 console.log("\ncode items (reference solution vs. its own tests):");
 const codeItems = items.filter((i) => i.format === "code");
 
@@ -260,7 +260,7 @@ for (const item of codeItems) {
     continue;
   }
   for (const test of item.codeTests) {
-    const script = buildTestScript(item.referenceSolution, test);
+    const script = wrapForIsolatedExec(buildTestScript(item.referenceSolution, test));
     const result = spawnSync("python3", ["-c", script], { encoding: "utf8", timeout: 5000 });
     if (result.error) {
       fail(`${item.id} / ${test.id}: couldn't run python3 (${result.error.message})`);
@@ -281,7 +281,7 @@ for (const item of codeItems) {
     // Assertions of the form "the input was not mutated" are the usual
     // offenders — trivially true of an empty function body.
     if (item.starterCode) {
-      const stubScript = buildTestScript(item.starterCode, test);
+      const stubScript = wrapForIsolatedExec(buildTestScript(item.starterCode, test));
       const stub = spawnSync("python3", ["-c", stubScript], { encoding: "utf8", timeout: 5000 });
       if (!stub.error && stub.stdout.trim().endsWith("__MATHLINGO_TEST_PASS__")) {
         fail(

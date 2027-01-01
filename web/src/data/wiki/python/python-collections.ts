@@ -2,7 +2,7 @@ import type { WikiArticle } from "../types";
 
 export const pythonCollectionsWiki: WikiArticle = {
   conceptId: "python-collections",
-  summary: "Four containers in the collections module replace patterns people otherwise rewrite by hand: Counter for tallying, defaultdict for grouping, namedtuple for a small fixed record, and deque for a queue. Each is a drop-in for the dict-or-list code it replaces, and each is faster and shorter than that code.",
+  summary: "Four containers in the collections module replace patterns people otherwise rewrite by hand: Counter for tallying, defaultdict for grouping, namedtuple for a small fixed record, and deque for a queue. Each is a drop-in for the dict-or-list code it replaces, and each makes that code shorter or clearer; deque is also much faster than a list for taking items from the front.",
 
   sections: [
     {

@@ -136,6 +136,7 @@ import { dlEvseq01Items } from "./items/dl-evseq-01";
 import { dlJepa01Items } from "./items/dl-jepa-01";
 import { laPanelItems } from "./items/la-panel";
 import { probabilityPanelItems } from "./items/probability-panel";
+import { pythonPanelItems } from "./items/python-panel";
 import { machineLearning2PanelItems } from "./items/machine-learning-2-panel";
 import { machineLearning1PanelItems } from "./items/machine-learning-1-panel";
 import { deepLearningPanelItems } from "./items/deep-learning-panel";
@@ -5344,6 +5345,7 @@ export const items: Item[] = [
   ...dlJepa01Items,
   ...laPanelItems,
   ...probabilityPanelItems,
+  ...pythonPanelItems,
   ...machineLearning2PanelItems,
   ...machineLearning1PanelItems,
   ...deepLearningPanelItems,

@@ -15,7 +15,7 @@ export const pythonIteratorsWiki: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Iterable", description: "Anything you can call iter() on: a list, a string, a dict, a file. It can produce a fresh iterator on demand, so it can be looped many times." },
+            { term: "Iterable", description: "Anything you can call iter() on: a list, a string, a dict, a file. A container such as a list gives a fresh iterator each time, so it can be looped many times; a file is its own iterator and is used up." },
             { term: "Iterator", description: "Has __next__ and returns itself from __iter__. It holds the position, so it is consumed as you go and is spent once exhausted." },
             { term: "StopIteration", description: "The signal that there is nothing left. The for loop catches it; calling next() by hand does not, which is why next(it, default) exists." },
           ],

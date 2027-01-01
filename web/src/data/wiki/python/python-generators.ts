@@ -2,7 +2,7 @@ import type { WikiArticle } from "../types";
 
 export const pythonGeneratorsWiki: WikiArticle = {
   conceptId: "python-generators",
-  summary: "A generator function contains yield instead of return. Calling it runs none of the body — it hands back a generator object. Each next() runs the body until the next yield, produces that value, and freezes the function exactly where it stood, locals intact. That is what lets a generator describe a sequence larger than memory, or one with no end at all.",
+  summary: "A generator function is any function whose body contains yield. Calling it runs none of the body — it hands back a generator object. Each next() runs the body until the next yield, produces that value, and freezes the function exactly where it stood, locals intact. That is what lets a generator describe a sequence larger than memory, or one with no end at all.",
 
   sections: [
     {

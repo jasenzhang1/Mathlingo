@@ -6,7 +6,7 @@ export const pythonArgumentsWiki: WikiArticle = {
 
   sections: [
     {
-      heading: "Four ways to make the same call",
+      heading: "How calls bind to parameters",
       blocks: [
         {
           kind: "code",
@@ -44,7 +44,7 @@ export const pythonArgumentsWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "An immutable default — 0, None, \"\", a tuple — is safe for the same reason: sharing one object between calls cannot matter if nothing can change it. The rule of thumb is that a default should be immutable, and None stands in whenever you actually want a fresh container.",
+          text: "An immutable default — 0, None, \"\", a tuple — is shared in the same way but is safe: sharing one object between calls cannot matter if nothing can change it. The rule of thumb is that a default should be immutable, and None stands in whenever you actually want a fresh container.",
         },
       ],
     },

@@ -28,7 +28,7 @@ export const pythonRaisingWiki: WikiArticle = {
             ["Argument of the right type but an unusable value", "ValueError"],
             ["Argument of the wrong type entirely", "TypeError"],
             ["A key or index that is not there", "KeyError / IndexError"],
-            ["An operation this object does not support", "NotImplementedError"],
+            ["A method that a subclass must override", "NotImplementedError"],
             ["A precondition about program state, not arguments", "RuntimeError, or a custom type"],
           ],
         },

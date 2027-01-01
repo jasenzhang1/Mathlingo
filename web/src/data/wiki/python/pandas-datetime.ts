@@ -29,14 +29,14 @@ export const pandasDatetimeWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "resample is groupby for time: it buckets rows by a calendar frequency and aggregates each bucket. It requires a DatetimeIndex, which is the practical reason to set_index on the time column. Unlike groupby it emits empty buckets too, so a day with no rows appears as 0 or NaN rather than vanishing — which is exactly what you want in a chart.",
+          text: "resample is groupby for time: it buckets rows by a calendar frequency and aggregates each bucket. It needs a datetime-like index, or a datetime column given with on=, which is the practical reason to set_index on the time column. Unlike groupby it emits empty buckets too, so a day with no rows appears as 0 or NaN rather than vanishing — which is exactly what you want in a chart.",
         },
         {
           kind: "definitions",
           items: [
             { term: "NaT", description: "Not-a-Time — the datetime equivalent of NaN, and detected by the same isna()." },
             { term: "Timedelta", description: "The result of subtracting two datetimes; .dt.days pulls the whole days out." },
-            { term: "tz-aware vs naive", description: "Comparing an aware timestamp with a naive one raises. Pick one convention per pipeline and convert at the boundary." },
+            { term: "tz-aware vs naive", description: "An aware timestamp has a time zone; a naive one does not. Ordering them with < or > raises, while == just returns False. Pick one convention per pipeline and convert at the boundary." },
           ],
         },
       ],

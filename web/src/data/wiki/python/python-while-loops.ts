@@ -6,7 +6,7 @@ export const pythonWhileLoopsWiki: WikiArticle = {
     "A while loop repeats a block for as long as its condition stays true, re-checking that condition " +
     "before every iteration — including the very first one, so a while loop can run zero times. It's the " +
     "right tool when you don't know in advance how many repetitions you'll need, unlike a for loop, which " +
-    "walks a sequence whose length is already fixed.",
+    "takes its items one at a time from an iterable.",
 
   sections: [
     {
@@ -20,7 +20,7 @@ export const pythonWhileLoopsWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Something inside the loop body must eventually make the condition `False`, or the loop never " +
+            "Something must eventually make the condition `False` or leave the loop (with `break`, `return` or an exception), or it never " +
             "ends. Here that's `count += 1` — forgetting it is the single most common way to write an " +
             "infinite loop, since `count < 3` would then stay `True` forever.",
         },

@@ -27,7 +27,7 @@ export const pythonListOperationsWiki: WikiArticle = {
         {
           kind: "callout",
           tone: "insight",
-          title: "The methods that return None are the mutating ones",
+          title: "A list method that returns None has changed the list in place",
           text:
             "`a.sort()` sorts in place and returns `None`; `sorted(a)` leaves `a` alone and returns a new list " +
             "(covered next). Writing `a = a.sort()` is the single most common way to lose a list, and it " +

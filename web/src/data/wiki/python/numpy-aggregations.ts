@@ -2,7 +2,7 @@ import type { WikiArticle } from "../types";
 
 export const numpyAggregationsWiki: WikiArticle = {
   conceptId: "numpy-aggregations",
-  summary: "sum, mean, min, max, std and the arg* family reduce an array to fewer numbers. The axis argument names the dimension being collapsed, which is the single thing worth getting straight: axis=0 collapses rows and leaves one value per column, axis=1 collapses columns and leaves one per row.",
+  summary: "sum, mean, min, max, std, argmin and argmax reduce an array to fewer numbers. The axis argument names the dimension being collapsed, which is the single thing worth getting straight: axis=0 collapses rows and leaves one value per column, axis=1 collapses columns and leaves one per row.",
 
   sections: [
     {

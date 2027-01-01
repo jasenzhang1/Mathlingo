@@ -47,8 +47,8 @@ export const pythonTypeConversionWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "`bool()` follows a specific rule rather than looking at what a value 'means': `0`, `0.0`, the " +
-            "empty string `\"\"`, the empty list `[]`, and `None` all convert to `False`. Every other value — " +
+            "`bool()` follows a specific rule rather than looking at what a value 'means': `False`, `None`, " +
+            "zero of any numeric type, and empty strings and containers (`\"\"`, `[]`, `()`, `{}`, `set()`) convert to `False`. Every other built-in value — " +
             "including any non-empty string, even `\"False\"` or `\"0\"` — converts to `True`.",
         },
         {

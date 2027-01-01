@@ -40,7 +40,7 @@ export const pythonStringMethodsWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "find and index differ only in how they fail: find returns -1, index raises. Prefer index when absence is a genuine error and you want it to stop the program, and find when absence is expected — but remember that -1 is a valid index, so `if s.find(x):` is wrong for a match at position 0. Compare against -1 explicitly, or just use `in`.",
+          text: "find and index differ only in how they fail: find returns -1, index raises. Prefer index when absence is a genuine error and you want it to stop the program, and find when absence is expected — but `if s.find(x):` is wrong: a match at position 0 gives 0, which is falsy, and a miss gives -1, which is truthy. Compare against -1 explicitly, or just use `in`.",
         },
       ],
     },

@@ -43,8 +43,8 @@ export const pythonFunctionsWiki: WikiArticle = {
           title: "A `def` with no call is inert",
           text:
             "Defining a function costs nothing and does nothing observable — it just binds the name " +
-            "to a function object. A syntax error inside a body you never call still raises at `def` " +
-            "time (Python must parse it), but a name error or a bad calculation inside stays silent " +
+            "to a function object. A syntax error inside a body you never call still stops the whole file from " +
+            "running (Python must parse it all first), but a name error or a bad calculation inside stays silent " +
             "until something actually calls the function.",
         },
       ],
@@ -137,7 +137,7 @@ export const pythonFunctionsWiki: WikiArticle = {
             "loop variable — is local to that call: it exists only while the function runs, and it " +
             "does not affect a variable of the same name outside it. Reading a name that isn't local " +
             "falls back to the enclosing (usually global) scope, but assigning to a name inside the " +
-            "function always creates a local, even if a global of the same name exists.",
+            "function creates a local, even if a global of the same name exists, unless the name is declared `global` or `nonlocal`.",
         },
         {
           kind: "example",

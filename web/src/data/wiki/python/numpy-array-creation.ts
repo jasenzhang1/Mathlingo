@@ -26,10 +26,10 @@ export const numpyArrayCreationWiki: WikiArticle = {
         {
           kind: "callout",
           tone: "warning",
-          title: "arange with a float step accumulates rounding error",
+          title: "arange with a float step can give an extra element",
           text:
-            "`np.arange(0, 1, 0.1)` can produce 10 or 11 elements depending on floating-point rounding, " +
-            "because it's built by repeated addition of the step. `linspace(0, 1, 11)` asks for a count " +
+            "`np.arange(1, 1.3, 0.1)` gives four elements, not three: the length is ceil((stop - start) / step), " +
+            "and rounding pushes that quotient just above 3. `linspace(0, 1, 11)` asks for a count " +
             "instead of a step, sidestepping the problem entirely — prefer it whenever you know how many " +
             "points you want rather than how far apart they should be.",
         },
@@ -59,7 +59,8 @@ export const numpyArrayCreationWiki: WikiArticle = {
         {
           kind: "prose",
           text:
-            "Every one of these takes a shape (a tuple of dimension sizes) rather than data — `np.zeros(5)` " +
+            "`zeros`, `ones` and `full` take a shape (a tuple of dimension sizes) rather than data, while `eye` and " +
+            "`random.rand` take each dimension as a separate argument. `np.zeros(5)` " +
             "and `np.zeros((5,))` are the same 1-D array of five zeros, while `np.zeros((5, 1))` is a 5x1 " +
             "column instead. Getting the shape argument right here is what most often determines whether " +
             "a later broadcast succeeds or fails.",

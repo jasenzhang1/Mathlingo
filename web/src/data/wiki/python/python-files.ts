@@ -27,7 +27,7 @@ export const pythonFilesWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "Always pass encoding=",
-          text: "Without it, text mode uses a platform default that differs between machines and between Python versions. The same code then reads a file correctly on your laptop and raises UnicodeDecodeError in production — or worse, decodes to plausible nonsense. utf-8 is the right default for almost everything.",
+          text: "Without it, text mode uses a default that depends on the Python version (UTF-8 from 3.15) and, before that, on the platform. The same code then reads a file correctly on your laptop and raises UnicodeDecodeError in production — or worse, decodes to plausible nonsense. utf-8 is the right default for almost everything.",
         },
       ],
     },

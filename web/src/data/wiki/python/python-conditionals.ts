@@ -3,10 +3,10 @@ import type { WikiArticle } from "../types";
 export const pythonConditionalsWiki: WikiArticle = {
   conceptId: "python-conditionals",
   summary:
-    "`if`, `elif`, and `else` let a program run different code depending on a condition — the first logical " +
-    "expression that actually changes what a program does rather than just what value it computes. " +
-    "Python has no separate 'switch' statement and no braces: indentation itself marks which lines belong " +
-    "to which branch, and exactly one branch of an `if`/`elif`/.../`else` chain ever runs.",
+    "`if`, `elif`, and `else` let a program run different code depending on a condition, so " +
+    "a test can change what a program does, not just what value it computes. " +
+    "Python has no C-style 'switch' statement (3.10 added `match`) and no braces: indentation itself marks which lines belong " +
+    "to which branch, and at most one branch of an `if`/`elif` chain runs — exactly one if it ends in `else`.",
 
   sections: [
     {

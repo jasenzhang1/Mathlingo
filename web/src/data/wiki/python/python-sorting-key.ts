@@ -16,7 +16,7 @@ export const pythonSortingKeyWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: ".sort() returns None",
-          text: "Every in-place list method returns None — sort, reverse, append, extend. Assigning the result silently gives you None rather than the list. sorted() is the one that hands back a new list, and it works on any iterable, not just lists.",
+          text: "In-place list methods such as sort, reverse, append and extend return None. Assigning the result silently gives you None rather than the list. sorted() is the one that hands back a new list, and it works on any iterable, not just lists.",
         },
       ],
     },

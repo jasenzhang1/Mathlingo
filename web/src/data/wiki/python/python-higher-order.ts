@@ -16,7 +16,7 @@ export const pythonHigherOrderWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "shout and shout() are different things",
-          text: "shout is the function object; shout() calls it and evaluates to its result. Passing sorted(words, key=len()) instead of key=len is the same slip — it calls len with no arguments and passes the error, rather than passing the function for sorted to call.",
+          text: "shout is the function object; shout() calls it and evaluates to its result. Passing sorted(words, key=len()) instead of key=len is the same slip — it calls len with no arguments, which raises TypeError before sorted ever runs, rather than passing the function for sorted to call.",
         },
       ],
     },

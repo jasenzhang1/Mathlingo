@@ -2,7 +2,7 @@ import type { WikiArticle } from "../types";
 
 export const pandasFilteringWiki: WikiArticle = {
   conceptId: "pandas-filtering",
-  summary: "Filtering is selection with a boolean Series. The mechanics are simple; the two things that trip people are the operators — & and | rather than and/or, with parentheses around each comparison — and remembering that a filtered frame is a view onto the same rows, keeping the original index.",
+  summary: "Filtering is selection with a boolean Series. The mechanics are simple; the two things that trip people are the operators — & and | rather than and/or, with parentheses around each comparison — and remembering that a filtered frame is a new copy of the matching rows, keeping the original index.",
 
   sections: [
     {

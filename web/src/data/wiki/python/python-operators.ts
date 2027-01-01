@@ -4,7 +4,7 @@ export const pythonOperatorsWiki: WikiArticle = {
   conceptId: "python-operators",
   summary:
     "Arithmetic operators compute values; comparison operators compare them and always produce a `bool`; " +
-    "and `and`/`or`/`not` combine booleans, short-circuiting so the right side is only evaluated when it can " +
+    "`not` returns a `bool`; and `and`/`or` return one of their operands, short-circuiting so the right side is only evaluated when it can " +
     "still change the answer. Two arithmetic operators — `//` and `%` — and one string-building idiom, the " +
     "f-string, are worth knowing cold, because loops, conditionals, and formatted output all lean on them " +
     "constantly.",
@@ -41,8 +41,8 @@ export const pythonOperatorsWiki: WikiArticle = {
           kind: "prose",
           text:
             "`==` compares values; `=` assigns one. Mixing them up is the single most common typo among " +
-            "people new to the language, and Python won't catch it for you inside an expression context " +
-            "where both would be syntactically odd but not always invalid. Ordering operators (`<`, `>`, `<=`, " +
+            "people new to the language, and Python catches it only one way round: `if x = 5:` is a `SyntaxError`, " +
+            "but a line `x == 5` written where you meant `x = 5` runs and assigns nothing. Ordering operators (`<`, `>`, `<=`, " +
             "  `>=`) work on numbers as expected and on strings alphabetically. Comparing across types, like " +
             "`5 == \"5\"`, is legal and simply evaluates to `False`.",
         },

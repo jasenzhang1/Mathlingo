@@ -2,7 +2,7 @@ import type { WikiArticle } from "../types";
 
 export const pandasStringsWiki: WikiArticle = {
   conceptId: "pandas-strings",
-  summary: "The .str accessor applies string methods down a Series without a Python-level loop. The methods mirror the built-in string methods, with two differences worth internalising: missing values stay missing rather than raising, and several methods can return a DataFrame rather than a Series.",
+  summary: "The .str accessor applies string methods down a Series without you writing a loop. The methods mirror the built-in string methods, with two differences worth internalising: missing values stay missing rather than raising, and several methods can return a DataFrame rather than a Series.",
 
   sections: [
     {
@@ -33,7 +33,7 @@ export const pandasStringsWiki: WikiArticle = {
           problem: "A \"name\" column holds \"Ada Lovelace\". You want first and last as separate columns.",
           steps: [
             "parts = df[\"name\"].str.split(\" \", n=1, expand=True)",
-            "df[\"first\"] = parts[0] and df[\"last\"] = parts[1]",
+            "df[\"first\"] = parts[0]; df[\"last\"] = parts[1]",
             "n=1 limits the split, so a middle name stays attached to the last rather than creating a third column that misaligns everything.",
           ],
           answer: "expand=True is what turns the Series of lists into assignable columns.",

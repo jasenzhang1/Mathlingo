@@ -90,9 +90,9 @@ export const pandasDataframesWiki: WikiArticle = {
           kind: "prose",
           text:
             "Chained indexing — `df[df.x > 0]['y'] = 1` — asks pandas for a subset and then writes to " +
-            "it. Whether that write reaches the original frame depends on whether the subset was a " +
-            "view or a copy, which pandas does not promise. The warning is telling you the assignment " +
-            "may have gone nowhere. Do the selection in one `.loc` call, where the target is unambiguous.",
+            "it. In pandas 3 (Copy-on-Write) that write never reaches the original frame; in older versions " +
+            "it depended on whether the subset was a view or a copy. The warning is telling you the assignment " +
+            "has gone nowhere, or may have in older versions. Do the selection in one `.loc` call, where the target is unambiguous.",
         },
         {
           kind: "code",

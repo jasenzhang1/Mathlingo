@@ -41,7 +41,7 @@ export const pythonRegexWiki: WikiArticle = {
           items: [
             { term: "\\d \\w \\s", description: "Digit, word character, whitespace. Capitalised negates: \\D is any non-digit." },
             { term: "+ * ?", description: "One or more, zero or more, zero or one. Append ? to any of them to make it lazy." },
-            { term: "^ $", description: "Start and end of the string — or of each line, under re.MULTILINE." },
+            { term: "^ $", description: "Start and end of the string — or of each line, under re.MULTILINE. $ also matches just before a final newline, so use fullmatch to validate." },
             { term: "(...)", description: "A capture group, retrievable with .group(n). (?:...) groups without capturing." },
           ],
         },

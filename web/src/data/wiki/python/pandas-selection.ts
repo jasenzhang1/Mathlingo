@@ -39,7 +39,7 @@ export const pandasSelectionWiki: WikiArticle = {
         },
         {
           kind: "prose",
-          text: "The first line is two operations. df[mask] produces something pandas may treat as a copy, and the assignment then lands on that temporary rather than on df. Whether it works depends on memory layout, which is why the symptom is intermittent and the warning is worded so cautiously. The single-call .loc form has no intermediate object to lose the write to.",
+          text: "The first line is two operations. df[mask] produces something pandas may treat as a copy, and the assignment then lands on that temporary rather than on df. Under Copy-on-Write (pandas 3) the write never reaches df; in older versions some chained writes did, depending on the selection and memory layout, which is why the old warning was worded so cautiously. The single-call .loc form has no intermediate object to lose the write to.",
         },
       ],
     },

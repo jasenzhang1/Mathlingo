@@ -20,7 +20,7 @@ export const pythonClassesWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "__init__ does not create the object",
-          text: "It initialises one that already exists — __new__ created it. This matters mostly because __init__ must not return anything: returning a value from it raises TypeError. It is an initialiser, not a constructor in the C++ or Java sense.",
+          text: "It initialises one that already exists — __new__ created it. This matters mostly because __init__ must not return anything: returning anything other than None from it raises TypeError. It is an initialiser, not a constructor in the C++ or Java sense.",
         },
       ],
     },

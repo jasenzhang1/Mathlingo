@@ -5,7 +5,7 @@ export const pythonSlicingWiki: WikiArticle = {
   summary:
     "A slice pulls out a range of items at once, using the half-open convention: `a[i:j]` includes index `i` " +
     "but stops before index `j`. That one design choice is what makes `len(a[i:j]) == j - i` and " +
-    "`a[:k] + a[k:] == a` true for every `k` — and it's also why a slice, unlike an index, never raises on " +
+    "`a[:k] + a[k:] == a` true for every `k`. As a separate rule, a slice, unlike an index, never raises on " +
     "out-of-range bounds.",
 
   sections: [

@@ -47,7 +47,7 @@ export const pythonTuplesWiki: WikiArticle = {
             },
             {
               term: "Safe to share",
-              description: "Handing a tuple to another function guarantees that function cannot alter your data, unlike a list passed by reference.",
+              description: "Handing a tuple to another function guarantees that function cannot add, remove or replace its elements, unlike a list; a mutable element, such as a list inside it, can still be changed.",
             },
             {
               term: "Hashable",

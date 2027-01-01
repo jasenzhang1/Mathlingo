@@ -21,7 +21,7 @@ export const pythonSetsWiki: WikiArticle = {
           text:
             "Checking `x in some_list` scans every element: O(n). Checking `x in some_set` hashes `x` and looks " +
             "in one bucket: O(1) on average. Do that check inside a loop over m items and the difference " +
-            "is O(nm) against O(m) — one of the most common asymptotic wins available in everyday Python, " +
+            "is O(nm) against O(n + m) on average, counting the cost of building the set — one of the most common asymptotic wins available in everyday Python, " +
             "and it costs one call to `set()`.",
         },
         {
@@ -71,7 +71,7 @@ export const pythonSetsWiki: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Hashable", description: "Has a `hash()` that never changes, and an `==` consistent with it. All immutable built-ins qualify." },
+            { term: "Hashable", description: "Has a `hash()` that never changes, and an `==` consistent with it. Immutable built-ins qualify, provided everything they contain is hashable too." },
             { term: "Usable as a key or set member", description: "`str`, `int`, `float`, `bool`, `tuple` (of hashables), `frozenset`, `None`." },
             { term: "Not usable", description: "`list`, `dict`, `set` — mutable, so `TypeError`: unhashable type." },
             { term: "The fix", description: "`tuple(my_list)` for a sequence, `frozenset(my_set)` for an unordered one." },

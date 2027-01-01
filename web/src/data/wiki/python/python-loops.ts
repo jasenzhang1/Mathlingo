@@ -95,7 +95,7 @@ export const pythonLoopsWiki: WikiArticle = {
           title: "`zip(*rows)` transposes",
           text:
             "Unpacking a list of rows into `zip` pairs up the first element of each row, then the " +
-            "second, and so on — turning rows into columns. `zip(*zip(*rows))` gets you back, up to " +
+            "second, and so on — turning rows into columns. For rows of equal, nonzero length, `zip(*zip(*rows))` gets you back, up to " +
             "tuples replacing lists.",
         },
       ],

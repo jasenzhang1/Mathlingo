@@ -17,7 +17,7 @@ export const pythonExceptionsWiki: WikiArticle = {
           items: [
             { term: "try", description: "Keep it as small as possible. A large try block makes it unclear which line the except is protecting against." },
             { term: "except SpecificError", description: "Catch by type. Several types at once: except (ValueError, TypeError). Bind with `as e` to inspect it." },
-            { term: "else", description: "Runs when try completed without an exception. Useful for keeping the non-error path out of the protected block." },
+            { term: "else", description: "Runs when try finishes normally: no exception and no return, break or continue. Useful for keeping the non-error path out of the protected block." },
             { term: "finally", description: "Runs on the way out however that happens — success, handled exception, unhandled exception, even return." },
           ],
         },

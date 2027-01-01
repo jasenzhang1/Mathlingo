@@ -81,8 +81,8 @@ export const numpyIndexingWiki: WikiArticle = {
           title: "Boolean masking copies too",
           text:
             "Like fancy indexing, `a[mask]` returns a copy, not a view — the set of `True` positions isn't a " +
-            "regular stride either. Only a plain slice (`start:stop:step`, on one or more axes) is guaranteed " +
-            "to be a view.",
+            "regular stride either. Basic indexing (integers, slices, `...` and `np.newaxis`) gives a view " +
+            "whenever the result is an array.",
         },
       ],
     },

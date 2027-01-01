@@ -16,7 +16,7 @@ export const pythonFstringsWiki: WikiArticle = {
           kind: "callout",
           tone: "warning",
           title: "The f prefix is not optional",
-          text: "\"{name}\" without the f is the literal five characters {name}. This fails silently — you get a plausible-looking string with braces in it rather than an error — which is why it survives into log output and user-facing messages.",
+          text: "\"{name}\" without the f is the literal six characters {name}. This fails silently — you get a plausible-looking string with braces in it rather than an error — which is why it survives into log output and user-facing messages.",
         },
       ],
     },

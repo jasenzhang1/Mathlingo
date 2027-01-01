@@ -5,7 +5,7 @@ export const pythonForLoopsWiki: WikiArticle = {
   summary:
     "A for loop walks through an iterable one item at a time, binding each item to a name in turn — it's " +
     "the natural way to repeat something a known number of times, or once per element of a sequence. " +
-    "Unlike a while loop, a for loop's number of iterations is fixed by what it's iterating over, not by " +
+    "Unlike a while loop, a for loop's number of iterations is set by what it's iterating over (unless you `break` or change that collection), not by " +
     "a condition re-checked each time.",
 
   sections: [

@@ -726,8 +726,8 @@ export const pythonCodeIterationClassesItems: Item[] = [
       {
         id: "base-ran",
         description: "the base initialiser actually ran rather than the name being set directly",
-        run: "d = Dog(\"Fido\", \"lab\")",
-        check: "hasattr(d, \"name\") and d.name == \"Fido\"",
+        run: "calls = []\noriginal = Animal.__init__\n\ndef spy(self, name):\n    calls.append(name)\n    original(self, name)\n\nAnimal.__init__ = spy\nd = Dog(\"Fido\", \"lab\")",
+        check: "calls == [\"Fido\"] and d.name == \"Fido\"",
       },
       {
         id: "still-an-animal",
