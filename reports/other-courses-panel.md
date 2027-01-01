@@ -17,9 +17,10 @@ not measurements. Nothing was posted to the live site.
 | Regression (first half) | 51 | 2,186 | 5.6 → 3.7 | 1,169 | 95 | 230 | 101 | 46 |
 | Regression (second half) | 52 | 2,125 | 5.3 → 3.3 | 1,158 | 70 | 311 | 104 | 26 |
 | Deep Learning and Functional Data | 74 | 3,791 | 5.6 → 3.3 | 2,198 | 128 | 438 | 146 | 57 |
-| **Total** | 531 | 22,322 | | 12,707 | 1,042 | 2,289 | 1055 | 343 |
+| Machine Learning (first half) | 42 | 2,500 | 5.4 → 3.3 | 1,322 | 66 | 414 | 83 | 42 |
+| **Total** | 573 | 24,822 | | 14,029 | 1,108 | 2,703 | 1138 | 385 |
 
-“Repaired” includes 120 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
+“Repaired” includes 122 numeric questions whose tolerance was above 5%. Tolerance is relative, and most of these
 looked like absolute tolerances entered by mistake; they were converted and capped at 2% (5% where the question asks for an estimate).
 
 Every lesson keeps at least 27 counted questions. In each course the three raters were within one level of each other
@@ -37,6 +38,9 @@ The rules:
 - **Finance:** a put price keyed as $3.76$ broke put–call parity; it is $3.24$.
 - **Bayesian:** a key of $0.5714$ ignored the priors; it is $0.5$. One rubric used the wrong distribution's CDF.
 - **Stochastic:** a key of $9$ should have been $18$. One rubric said investors with different views get different risk-neutral measures; they share one.
+- **Foundations:** the wiki said one squeeze argument proves both trigonometric limits; it proves only the sine limit.
+- **Regression:** a quantile-regression key and the wiki table were reversed; at $\tau = 0.1$, predicting too high costs more. Two survival questions counted fewer earlier events than was possible.
+- **Deep Learning:** a graph question counted $10000$ nodes four hops away; it is $7290$. The wiki said temperature scaling keeps the ratios between class probabilities; it changes them.
 - **Everywhere:** questions that opened with “Same setting” or “the previous result” and could not be answered on their own.
 
 ## Before this goes live

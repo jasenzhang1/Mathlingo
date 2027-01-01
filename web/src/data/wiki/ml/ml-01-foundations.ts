@@ -95,7 +95,7 @@ const mlIntroduction: WikiArticle = {
           text:
             "Almost every method in this domain is one choice of F (what functions are allowed), one " +
             "choice of L (what counts as a mistake), and one algorithm for doing the minimising. A " +
-            "decision tree, an SVM, and a neural network differ mainly in F. Squared error and " +
+            "decision tree, an SVM, and a neural network differ in F, and often in L and the fitting algorithm too. Squared error and " +
             "cross-entropy differ only in L. Recognising the template is what makes the rest of the " +
             "curriculum feel like variations rather than fifty unrelated recipes.",
         },
@@ -405,7 +405,7 @@ const lossFunctions: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "L(y, ŷ) ≥ 0", description: "Non-negative, and zero exactly when the prediction is right." },
+            { term: "L(y, ŷ) ≥ 0", description: "Non-negative, and zero when the prediction is exactly right. Some losses, like hinge, are zero over a whole region." },
             { term: "Monotone in error", description: "A worse prediction never scores lower than a better one." },
             { term: "Differentiable (usually)", description: "Gradient methods need a slope. Where it fails — the hinge, absolute error — subgradients stand in." },
           ],
@@ -458,7 +458,7 @@ const lossFunctions: WikiArticle = {
           title: "Which statistic you recover follows from the loss",
           text:
             "Minimising expected squared error returns E[y|x]; minimising expected absolute error " +
-            "returns the conditional median; minimising pinball loss at quantile τ returns the τ-th " +
+            "returns the conditional median; minimising pinball loss, τ(y − ŷ) if y ≥ ŷ and (1 − τ)(ŷ − y) otherwise, returns the τ-th " +
             "conditional quantile. You are not choosing a convenience — you are choosing which " +
             "summary of the conditional distribution the model will report.",
         },
@@ -530,7 +530,7 @@ const curseOfDimensionality: WikiArticle = {
             "d = 100, r = 0.1: s ≈ 0.977.",
           ],
           answer:
-            "In 100 dimensions, capturing a tenth of the data means covering 98% of every axis. \"Local\" methods have stopped being local, which is precisely why k-NN falls apart in high dimensions.",
+            "For data spread uniformly over a cube in 100 dimensions, capturing a tenth of it means covering 98% of every axis. \"Local\" methods have stopped being local, which is precisely why k-NN falls apart in high dimensions.",
         },
       ],
     },

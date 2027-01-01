@@ -74,8 +74,8 @@ const rademacherComplexity: WikiArticle = {
           tone: "insight",
           title: "Hoeffding is the one-function case",
           text:
-            "For a single function, $\\hat{R} = 0$ and the bound is Hoeffding's inequality, $\\Pr(|\\bar{X} - \\mu| \\ge t) " +
-            "\\le 2e^{-2nt^{2}}$. Rademacher complexity is the price of choosing among many.",
+            "For a single function, $\\hat{R} = 0$ and the bound is the one-sided Hoeffding inequality, $\\Pr(\\mu - \\bar{X} \\ge t) " +
+            "\\le e^{-2nt^{2}}$. Rademacher complexity is the price of choosing among many.",
         },
       ],
     },

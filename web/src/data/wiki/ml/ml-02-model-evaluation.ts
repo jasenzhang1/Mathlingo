@@ -120,7 +120,7 @@ const confusionMatrices: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "Accuracy", description: "(TP + TN) / total. Useless under class imbalance." },
+            { term: "Accuracy", description: "(TP + TN) / total. Misleading on its own under class imbalance; compare it with the majority-class rate." },
             { term: "Precision", description: "TP / (TP + FP). Of the alarms raised, what fraction were real?" },
             { term: "Recall / sensitivity / TPR", description: "TP / (TP + FN). Of the real positives, what fraction did we catch?" },
             { term: "Specificity / TNR", description: "TN / (TN + FP). Of the real negatives, what fraction did we leave alone?" },
@@ -220,7 +220,7 @@ const rocCurves: WikiArticle = {
         {
           kind: "prose",
           text:
-            "At threshold 1 nothing is called positive: TPR = FPR = 0, the bottom-left corner. At " +
+            "At a threshold above every score nothing is called positive: TPR = FPR = 0, the bottom-left corner. At " +
             "threshold 0 everything is: TPR = FPR = 1, the top-right. In between, each threshold " +
             "gives one point, and the curve is their locus. Every ROC curve therefore passes through " +
             "both corners regardless of how good the model is — the shape in between is the " +
@@ -257,7 +257,7 @@ const rocCurves: WikiArticle = {
           steps: [
             "Both models rank all positives above all negatives.",
             "AUC counts only the ordering of pairs, and both order all 4 positive–negative pairs correctly.",
-            "AUC = 1.0 for both, despite B's probabilities being far less confident and far less useful for a fixed 0.5 threshold.",
+            "AUC = 1.0 for both, despite B's probabilities being far less confident, with much less margin around a fixed 0.5 threshold.",
           ],
           answer:
             "Identical AUC, very different calibration. If you need the probabilities themselves to be trustworthy, AUC is not the metric that checks it — a reliability diagram or Brier score is.",
@@ -347,7 +347,7 @@ const kFoldCrossValidation: WikiArticle = {
             "LOOCV trains on n − 1 points every time, so its bias is tiny. But the n training sets " +
             "are nearly identical, so the n error estimates are highly positively correlated, and " +
             "averaging correlated quantities reduces variance far less than averaging independent " +
-            "ones. The result is a low-bias, high-variance estimate — plus n model fits.",
+            "ones. The result is a low-bias estimate whose variance can be high, especially for unstable learners — plus n model fits.",
         },
         {
           kind: "prose",
@@ -421,8 +421,8 @@ const hyperparameters: WikiArticle = {
           title: "Why you cannot tune λ on the training set",
           text:
             "Training loss is monotone in flexibility: λ = 0 always gives the lowest training error, " +
-            "max depth = ∞ always fits the training data best, k = 1 always achieves zero training " +
-            "error for k-NN. Optimising a hyperparameter against training loss therefore selects the " +
+            "max depth = ∞ always fits the training data best, k = 1 achieves zero training " +
+            "error for k-NN unless identical inputs carry different labels. Optimising a hyperparameter against training loss therefore selects the " +
             "most overfit model available, every time. Held-out data is not a nicety here — it is " +
             "the only signal that discriminates.",
         },
@@ -525,7 +525,7 @@ const sensitivityAnalysis: WikiArticle = {
       blocks: [
         {
           kind: "example",
-          title: "Two models with the same validation score",
+          title: "Two models with nearly the same validation score",
           problem:
             "Model A scores 0.87 at its best λ, dropping to 0.61 if λ moves by a factor of two. Model B scores 0.85 across three orders of magnitude of λ. Which do you ship?",
           steps: [

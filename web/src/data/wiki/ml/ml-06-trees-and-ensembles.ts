@@ -167,7 +167,7 @@ const splittingCriteria: WikiArticle = {
             "ΔI(A) = 0.5 − 0.32 = 0.18;  ΔI(B) = 0.5 − 0.286 ≈ 0.214.",
           ],
           answer:
-            "Split B, because one perfectly pure child of reasonable size buys more than two moderately improved ones. This is also why the child weights matter: without them A's symmetric split would look competitive.",
+            "Split B, because one perfectly pure child of reasonable size buys more than two moderately improved ones. The child weights matter in other cases: without them, a tiny pure child would count as much as a large mixed one.",
         },
       ],
     },
@@ -264,7 +264,8 @@ const pruningTrees: WikiArticle = {
           kind: "prose",
           text:
             "As α increases from 0, the minimising subtree shrinks through a finite nested sequence " +
-            "from the full tree to the root. That sequence can be computed once, and " +
+            "from the full tree to the root. That sequence can be computed once, by repeatedly collapsing the node t " +
+            "with the smallest g(t) = (R(t) − R(T_t)) / (|leaves(T_t)| − 1), where T_t is the subtree below t, and " +
             "cross-validation then picks the α whose subtree generalises best. It is the same " +
             "structure as ridge or lasso: one penalty parameter indexing a path of models, chosen " +
             "on held-out data.",

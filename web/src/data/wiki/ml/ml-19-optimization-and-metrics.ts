@@ -66,7 +66,7 @@ const argmaxVsSoftmax: WikiArticle = {
           items: [
             "Low temperature sharpens the distribution (greedier sampling from a language model); high temperature flattens it (more diverse samples).",
             "Temperature never changes the argmax, so it leaves accuracy untouched — which is why it can be tuned after training for calibration.",
-            "Softmax is the gradient of $\\operatorname{logsumexp}$, a smooth approximation to $\\max$; the name “soft-argmax” would be more accurate.",
+            "Softmax is the gradient of $\\operatorname{logsumexp}(z) = \\log\\sum_k e^{z_k}$, a smooth approximation to $\\max$; the name “soft-argmax” would be more accurate.",
           ],
         },
         {
@@ -108,7 +108,7 @@ const stochasticGradientDescent: WikiArticle = {
           items: [
             "Unbiased: $\\mathbb{E}_{i}[\\nabla \\ell_i(\\theta)] = \\nabla L(\\theta)$.",
             "Noisy: the gradient noise has covariance $\\tfrac{1}{n}\\sum_i (\\nabla \\ell_i - \\nabla L)(\\nabla \\ell_i - \\nabla L)^\\top$, which does not vanish at the minimum unless every example is fit perfectly.",
-            "Cheap: each step costs $O(1)$ examples rather than $O(n)$, so SGD makes $n$ updates in the time full-batch descent makes one.",
+            "Cheap: each step costs $O(1)$ examples rather than $O(n)$, so SGD makes $n$ updates for the gradient cost of one full-batch step.",
           ],
         },
       ],
@@ -176,7 +176,7 @@ const miniBatchSgd: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Doubling $B$ halves the gradient variance but doubles the computation per step — the noise-per-example trade is the same.",
+            "Doubling $B$ halves the gradient variance but doubles the computation per step — variance times computation is unchanged.",
             "An epoch is one pass through the data: $n/B$ steps. Shuffling each epoch and sampling without replacement usually beats sampling with replacement in practice.",
             "On a GPU, a batch of $64$ can cost about the same wall-clock time as a batch of $1$, so moderate batches are nearly free variance reduction.",
           ],
@@ -213,7 +213,7 @@ const miniBatchSgd: WikiArticle = {
 const sgdStepSizes: WikiArticle = {
   conceptId: "sgd-step-sizes",
   summary:
-    "With a constant step size, SGD converges only to a neighbourhood of the minimum whose size is proportional to the " +
+    "With a constant step size and gradient noise that does not vanish at the minimum, SGD converges only to a neighbourhood of the minimum whose size is proportional to the " +
     "step: the gradient noise keeps kicking it out. To converge exactly, steps must shrink — but not so fast that SGD " +
     "stalls before it arrives. The Robbins–Monro conditions make that precise.",
   sections: [
@@ -249,7 +249,7 @@ const sgdStepSizes: WikiArticle = {
           kind: "definitions",
           items: [
             { term: "Polyak–Ruppert averaging", description: "Report $\\bar{\\theta}_T = \\tfrac{1}{T}\\sum_t \\theta_t$ instead of the last iterate. Averaging cancels the noise, allowing larger steps such as $c/\\sqrt{t}$ with optimal asymptotic rates." },
-            { term: "Rates", description: "Convex, Lipschitz: $O(1/\\sqrt{T})$ in expected suboptimality. Strongly convex with $\\eta_t \\propto 1/t$: $O(1/T)$. Neither matches full-batch descent's linear rate — the price of noise." },
+            { term: "Rates", description: "Convex, Lipschitz: $O(1/\\sqrt{T})$ in expected suboptimality. Strongly convex with $\\eta_t = c/t$ and $c$ large enough: $O(1/T)$, up to a logarithm for the last iterate if the loss is not smooth. On smooth, strongly convex losses full-batch descent converges linearly, which SGD does not match — the price of noise." },
           ],
         },
       ],
@@ -264,7 +264,7 @@ const sgdStepSizes: WikiArticle = {
 const momentum: WikiArticle = {
   conceptId: "momentum",
   summary:
-    "Momentum replaces the raw gradient with an exponentially weighted average of recent gradients. In a long, narrow " +
+    "Momentum replaces the raw gradient with an exponentially weighted sum of recent gradients. In a long, narrow " +
     "valley the components along the valley agree from step to step and accumulate, while the components across it flip " +
     "sign and cancel — so the iterate speeds up where progress is consistent and stops zig-zagging where it is not.",
   sections: [
@@ -297,7 +297,7 @@ const momentum: WikiArticle = {
           kind: "prose",
           text:
             "Nesterov evaluates the gradient at the look-ahead point the momentum is about to carry you to, so it can brake " +
-            "before overshooting. On smooth convex problems it achieves the optimal $O(1/T^2)$ rate for first-order methods, " +
+            "before overshooting. On smooth convex problems, with a small enough step and $\\beta$ rising towards $1$ (for example $\\frac{t-1}{t+2}$), it achieves the optimal $O(1/T^2)$ rate for first-order methods, " +
             "versus $O(1/T)$ for gradient descent; on an ill-conditioned quadratic its iteration count scales with $\\sqrt{\\kappa}$ " +
             "rather than $\\kappa$, the condition number.",
         },
@@ -433,7 +433,7 @@ const predictiveValues: WikiArticle = {
           kind: "list",
           items: [
             "As prevalence falls, PPV falls and NPV rises. In a population where the condition is rare, a negative is very reassuring and a positive is weak evidence.",
-            "PPV and NPV computed in a case-control study (often $50\\%$ cases) do not transfer to the field, where prevalence differs; sensitivity and specificity do.",
+            "PPV and NPV computed in a case-control study (often $50\\%$ cases) do not transfer to the field, where prevalence differs; sensitivity and specificity usually do, provided the mix of cases is similar.",
           ],
         },
         {
@@ -486,7 +486,7 @@ const precisionRecallF1: WikiArticle = {
           items: [
             { term: "Macro-F1", description: "Compute $F_1$ per class and average them unweighted. Every class counts equally, so rare classes matter." },
             { term: "Micro-F1", description: "Pool $TP$, $FP$, $FN$ over all classes, then compute $F_1$. Dominated by frequent classes; for single-label multiclass problems it equals accuracy." },
-            { term: "Weighted-F1", description: "Average per-class $F_1$ weighted by class support — between the two." },
+            { term: "Weighted-F1", description: "Average per-class $F_1$ weighted by class support, so frequent classes count more." },
           ],
         },
       ],
@@ -510,7 +510,7 @@ const precisionRecallF1: WikiArticle = {
           tone: "warning",
           title: "F1 depends on the threshold and the prevalence",
           text:
-            "Like PPV, precision changes with prevalence, so $F_1$ is not comparable across datasets with different class " +
+            "Precision (PPV) changes with prevalence, so $F_1$ is not comparable across datasets with different class " +
             "balance. Report the threshold used, or show the whole precision-recall curve.",
         },
       ],
@@ -527,7 +527,7 @@ const qda: WikiArticle = {
   summary:
     "Quadratic discriminant analysis models each class as a Gaussian with its own mean and its own covariance matrix. " +
     "Dropping LDA's shared-covariance assumption makes the log-ratio of class densities quadratic in $x$, so decision " +
-    "boundaries become conics — ellipses, parabolas, hyperbolas. The price is many more parameters to estimate.",
+    "boundaries become quadric surfaces (in two dimensions, conics: ellipses, parabolas, hyperbolas). The price is many more parameters to estimate.",
   sections: [
     {
       heading: "The discriminant",
@@ -587,8 +587,8 @@ const multidimensionalScaling: WikiArticle = {
   conceptId: "multidimensional-scaling",
   summary:
     "Multidimensional scaling starts from a table of pairwise distances — no coordinates at all — and finds points in a " +
-    "low-dimensional space whose distances match them as closely as possible. Classical MDS does this in closed form " +
-    "with an eigendecomposition, and on Euclidean distances it gives exactly the PCA scores; metric and non-metric MDS " +
+    "low-dimensional space whose distances approximate them. Classical MDS does this in closed form, taking the best " +
+    "low-rank fit to the double-centred matrix by an eigendecomposition, and on Euclidean distances it gives exactly the PCA scores; metric and non-metric MDS " +
     "minimise a stress function instead.",
   sections: [
     {

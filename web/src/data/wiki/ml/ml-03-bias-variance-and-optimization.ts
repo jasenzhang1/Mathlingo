@@ -61,7 +61,7 @@ const biasVarianceTradeoff: WikiArticle = {
           kind: "prose",
           text:
             "Training error decreases monotonically with flexibility; test error falls, bottoms out, " +
-            "and rises. The gap between the two curves is essentially the variance term. This is why " +
+            "and rises. A widening gap between the two curves is the usual symptom of high variance, though it does not equal the variance term. This is why " +
             "\"my training accuracy is 100%\" is a neutral fact at best and a warning at worst.",
         },
         {
@@ -150,7 +150,7 @@ const overfittingUnderfitting: WikiArticle = {
           tone: "insight",
           title: "The gap is the diagnostic, not the level",
           text:
-            "A model at 30% training error and 32% validation error is underfitting even though the " +
+            "A model at 30% training error and 32% validation error, where 5% is achievable, is underfitting even though the " +
             "gap is tiny. A model at 1% and 9% is overfitting even though both numbers look good. " +
             "Read the level to judge bias and the gap to judge variance — that is the decomposition " +
             "made operational.",
@@ -191,7 +191,7 @@ const overfittingUnderfitting: WikiArticle = {
         {
           kind: "definitions",
           items: [
-            { term: "More data", description: "The most reliable fix for overfitting, and the only one with no downside. It does nothing for underfitting." },
+            { term: "More data", description: "The most reliable fix for overfitting, and it adds no bias, but it can be expensive to collect. It does nothing for underfitting." },
             { term: "Regularisation", description: "L1/L2 penalties, dropout, weight decay: shrink the effective capacity without changing the architecture." },
             { term: "Early stopping", description: "Halt training when validation error turns up. Cheap, and mathematically close to an L2 penalty for gradient descent on linear models." },
             { term: "Structural simplification", description: "Shallower trees, fewer features, fewer parameters — reduce capacity directly." },
@@ -316,8 +316,8 @@ const gradientDescent: WikiArticle = {
           tone: "insight",
           title: "Convexity is what makes convergence a guarantee",
           text:
-            "On a convex loss — linear regression, logistic regression, SVMs — every local minimum " +
-            "is global, so a well-chosen step size converges to the answer. Neural network losses " +
+            "On a convex loss with a finite minimiser — linear regression, regularised logistic regression, SVMs — every local minimum " +
+            "is global, so a well-chosen step-size schedule converges to the answer. Neural network losses " +
             "are not convex, so gradient descent finds *a* minimum, not *the* minimum. In practice " +
             "the many minima of a large network tend to be of similar quality, which is why the " +
             "distinction troubles theory more than it troubles practice.",
@@ -385,7 +385,7 @@ const crossEntropyLoss: WikiArticle = {
             "At p̂ = 0.5 the two are 0.25 and 0.693.",
           ],
           answer:
-            "Squared error treats a confidently wrong prediction as barely worse than an uncertain one; cross-entropy makes it catastrophic. That is the behaviour you want from a probabilistic classifier.",
+            "Squared error scores a confidently wrong prediction at most 1, only about four times an uncertain one; cross-entropy makes it catastrophic. That is the behaviour you want from a probabilistic classifier.",
         },
         {
           kind: "prose",

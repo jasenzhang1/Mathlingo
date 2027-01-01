@@ -460,7 +460,7 @@ const dtypes: Item[] = [
     "import pandas as pd\n\ndef shrink(df):\n    pass\n",
     "import pandas as pd\n\ndef shrink(df):\n    out = df.copy()\n    for c in out.select_dtypes(\"object\").columns:\n        if out[c].nunique() < 0.5 * len(out):\n            out[c] = out[c].astype(\"category\")\n    return out\n",
     [
-      ["converts", "import pandas as pd\nd = pd.DataFrame({\"r\": [\"n\", \"s\", \"n\", \"n\", \"s\"], \"u\": list(\"abcde\"), \"x\": [1, 2, 3, 4, 5]})\nr = shrink(d)\nresult = [str(t) for t in r.dtypes]", "result == [\"category\", \"object\", \"int64\"]"],
+      ["converts", "import pandas as pd\nd = pd.DataFrame({\"r\": [\"n\", \"s\", \"n\", \"n\", \"s\"], \"u\": list(\"abcde\"), \"x\": [1, 2, 3, 4, 5]}).astype({\"r\": object, \"u\": object})\nr = shrink(d)\nresult = [str(t) for t in r.dtypes]", "result == [\"category\", \"object\", \"int64\"]"],
     ], PD),
   code(s(DT, "code-clean-prices", "apply", 5, 90, "Write `to_price(s)` converting a Series of strings like `\"$1,200\"` and `\"$35\"` to floats, with anything unparseable becoming `NaN`."),
     "import pandas as pd\n\ndef to_price(s):\n    pass\n",

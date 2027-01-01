@@ -68,7 +68,7 @@ const kernel: WikiArticle = {
           text:
             "Read K(x, z) as \"how similar are these two points\" and the kernelised algorithms " +
             "become intuitive: an SVM's prediction is a weighted vote of similarities to the support " +
-            "vectors. The positive-semidefiniteness requirement is what upgrades an arbitrary " +
+            "vectors. The positive-semidefiniteness requirement (cᵀKc ≥ 0 for every vector c, where K is the matrix of kernel values between any set of points) is what upgrades an arbitrary " +
             "similarity function into one that corresponds to a genuine geometry — which is what " +
             "Mercer's theorem certifies.",
         },
@@ -114,8 +114,8 @@ const mercersTheorem: WikiArticle = {
             "The condition is exactly what an inner product must satisfy, which is why it is both " +
             "necessary and sufficient. Necessity is one line: if K(x, z) = ⟨φ(x), φ(z)⟩ then " +
             "ΣᵢΣⱼ cᵢcⱼ⟨φ(xᵢ), φ(xⱼ)⟩ = ‖Σᵢ cᵢφ(xᵢ)‖² ≥ 0, since a squared norm cannot be negative. " +
-            "Sufficiency is the substantial half of the theorem: it constructs the feature space " +
-            "from the kernel's eigenfunctions.",
+            "Sufficiency is the substantial half of the theorem: for a continuous kernel on a " +
+            "compact domain, it constructs the feature space from the kernel's eigenfunctions.",
         },
         {
           kind: "callout",
@@ -177,8 +177,8 @@ const rbf: WikiArticle = {
   summary:
     "The radial basis function kernel, exp(−γ‖x − z‖²), measures similarity as a Gaussian bump " +
     "around each point. It is the default kernel for good reason — it can approximate any " +
-    "continuous decision boundary — and its single bandwidth parameter γ controls the whole " +
-    "bias–variance trade-off on its own.",
+    "continuous decision boundary — and its bandwidth parameter γ, tuned jointly with the " +
+    "regularisation strength, controls the bias–variance trade-off.",
 
   sections: [
     {
@@ -187,7 +187,7 @@ const rbf: WikiArticle = {
         {
           kind: "formula",
           latex: "K(x, z) = exp(−γ‖x − z‖²),   equivalently exp(−‖x − z‖² / 2σ²) with γ = 1/(2σ²)",
-          caption: "Both parameterisations appear constantly; they are reciprocal, which is the usual source of confusion",
+          caption: "Both parameterisations appear constantly; γ grows as σ shrinks, which is the usual source of confusion",
         },
         {
           kind: "prose",

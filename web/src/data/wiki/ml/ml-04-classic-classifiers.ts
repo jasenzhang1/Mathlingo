@@ -57,10 +57,10 @@ const generativeVsDiscriminative: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Generative models can sample new x, handle missing features by marginalising them out, and detect out-of-distribution inputs — none of which a discriminative model can do.",
+            "Generative models can sample new x, handle missing features by marginalising them out, and detect out-of-distribution inputs through p(x) — which a discriminative model does not represent.",
             "Discriminative models spend all their capacity on the boundary, so they are not penalised for getting the shape of the input density wrong far from it.",
-            "Naive Bayes and logistic regression form a generative–discriminative pair: same parametric form for P(y | x), different fitting criterion.",
-            "Class priors are explicit in a generative model, so re-weighting for a shifted prior is a one-line change rather than a refit.",
+            "Naive Bayes and logistic regression form a generative–discriminative pair: for discrete features, or Gaussian features with variances shared across classes, they have the same parametric form for P(y | x) but a different fitting criterion.",
+            "Class priors are explicit in a generative model, so re-weighting for a shifted prior means swapping one term; a probabilistic discriminative model needs its log-odds shifted instead.",
           ],
         },
         {
@@ -147,7 +147,7 @@ const naiveBayes: WikiArticle = {
             "P(spam | email) = 0 regardless of how many other strong spam indicators are present.",
           ],
           answer:
-            "Laplace (add-one) smoothing: P(word | y) = (count + α) / (total + α·V). One unseen word can no longer veto every other piece of evidence.",
+            "Laplace (add-one) smoothing: P(word | y) = (count + α) / (total + α·V), where count is how often the word occurs in class y, total is the number of words in class y, V is the vocabulary size and α is the pseudo-count (1 for add-one). One unseen word can no longer veto every other piece of evidence.",
         },
         {
           kind: "callout",
@@ -213,7 +213,7 @@ const lda: WikiArticle = {
         {
           kind: "prose",
           text:
-            "The same machinery yields at most K − 1 discriminant directions that maximise the ratio " +
+            "The same machinery yields at most min(K − 1, d) discriminant directions (d is the number of features) that maximise the ratio " +
             "of between-class scatter to within-class scatter. Those directions are what you plot " +
             "when you want a low-dimensional picture in which the classes are as separated as a " +
             "linear projection can make them.",
@@ -361,8 +361,8 @@ const svm: WikiArticle = {
   conceptId: "svm",
   summary:
     "A support vector machine finds the separating hyperplane with the largest margin — the widest " +
-    "gap to the nearest points of either class. The solution depends only on those nearest points, " +
-    "the support vectors, and the optimisation is expressible entirely in inner products, which is " +
+    "gap to the nearest points of either class. The solution depends only on the support vectors " +
+    "(the points on the margin and, with a soft margin, those that violate it), and the optimisation is expressible entirely in inner products, which is " +
     "what lets the kernel trick apply.",
 
   sections: [
@@ -388,7 +388,7 @@ const svm: WikiArticle = {
           title: "Only the support vectors matter",
           text:
             "In the dual solution, every training point carries a coefficient αᵢ, and αᵢ = 0 for " +
-            "every point outside the margin. Delete all of those and refit: the boundary is " +
+            "every correctly classified point strictly beyond the margin. Delete all of those and refit: the boundary is " +
             "identical. This sparsity is why SVMs are memory-efficient at prediction time and why " +
             "they are far less sensitive to distant outliers than, say, logistic regression.",
         },
