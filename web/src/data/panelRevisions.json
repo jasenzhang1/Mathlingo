@@ -6998,7 +6998,7 @@
   },
   "cramer-rao-lower-bound--t4": {
    "answerKey": 0.0071,
-   "tolerance": 0.01,
+   "tolerance": 0.00036,
    "stem": "An A/B test has two independent arms with $n = 10{,}000$ users each and estimates $\\theta = p_B - p_A$. In each arm, one user carries Fisher information of about $4$ about that arm’s conversion rate. What is the smallest standard error (not variance) that the Cramér–Rao bound allows for an unbiased estimator of $\\theta$? Give $4$ decimal places.",
    "expectedSeconds": 100
   },
@@ -7090,11 +7090,11 @@
   },
   "bivariate-normal--density-evaluation": {
    "answerKey": 0.0944,
-   "tolerance": 0.01,
+   "tolerance": 0.0019,
    "stem": "$(X, Y)$ is bivariate normal with $\\mu_X = \\mu_Y = 0$, $\\sigma_X = \\sigma_Y = 1$ and $\\rho = 0.5$. Evaluate the joint density $f(1, 1)$. Give $4$ decimal places."
   },
   "central-limit-theorem--x4-apply-tail": {
-   "tolerance": 0.005
+   "tolerance": 0.0011
   },
   "central-limit-theorem--difference-of-means": {
    "format": "numeric",
@@ -7149,7 +7149,7 @@
   },
   "gaussian-and-t-copulas--b-t-zero": {
    "answerKey": 0.076,
-   "tolerance": 0.01,
+   "tolerance": 0.0015,
    "stem": "A $t$ copula has tail dependence $\\lambda = 2\\,t_{\\nu+1}\\left(-\\sqrt{\\frac{(\\nu + 1)(1 - \\rho)}{1 + \\rho}}\\right)$, where $t_{\\nu+1}$ is the $t$ CDF with $\\nu + 1$ degrees of freedom. For $5$ degrees of freedom, the CDF is $0.0510$ at $-2$, $0.0378$ at $-\\sqrt{5}$ and $0.0021$ at $-5$. Find $\\lambda$ for $\\nu = 4$ and $\\rho = 0$. Give $3$ decimal places.",
    "expectedSeconds": 60
   },
@@ -7266,7 +7266,7 @@
    "stem": "A fixed target $\\mathbf{F}$ is combined with an unbiased estimate $\\mathbf{S}$ as $\\rho\\mathbf{F} + (1 - \\rho)\\mathbf{S}$. The expected squared error is $L(\\rho) = (1 - \\rho)^2(0.2) + \\rho^2(0.6)$, where $0.2$ is the error of $\\mathbf{S}$ and $0.6$ is the error of $\\mathbf{F}$. Find the smallest value of $L(\\rho)$."
   },
   "covariance-shrinkage--apply-mvp-var-shrunk": {
-   "tolerance": 0.004,
+   "tolerance": 0.00024,
    "stem": "Shrink the sample covariance $\\text{diag}(0.01, 0.04)$ halfway ($\\rho = 0.5$) toward $\\mu\\mathbf{I}$, where $\\mu = 0.025$ is the average sample variance. Find the true variance (truth $\\text{diag}(0.02, 0.03)$) of the resulting fully invested minimum-variance portfolio. Give $4$ decimal places."
   },
   "random-matrix-theory--explain-threshold-meaning": {
@@ -7749,7 +7749,7 @@
   "type-i-ii-error--x4b-types": {
    "stem": "The true effect is $1$, its estimate is normal with standard error $1$, and a two-sided $z$-test of no effect is run at $\\alpha = 0.05$. Given that the result is significant, what is the probability that the estimate has the wrong sign? Give $3$ decimal places.",
    "answerKey": 0.009,
-   "tolerance": 0.02
+   "tolerance": 0.0005
   },
   "type-i-ii-error--x4b-alpha-n": {
    "rubric": {
@@ -7770,7 +7770,7 @@
    }
   },
   "confidence-interval--apply-proportion-halfwidth": {
-   "tolerance": 0.01
+   "tolerance": 0.00094
   },
   "confidence-interval--t1": {
    "rubric": {
@@ -8115,19 +8115,20 @@
    }
   },
   "fischers-exact-test--f-trial-two-sided": {
-   "stem": "A table has rows $(5, 0)$ and $(1, 4)$. Compute Fisher’s two-sided p-value by summing the probabilities of all tables with the same margins that are no more probable than the observed one. Give $4$ decimal places."
+   "stem": "A table has rows $(5, 0)$ and $(1, 4)$. Compute Fisher’s two-sided p-value by summing the probabilities of all tables with the same margins that are no more probable than the observed one. Give $4$ decimal places.",
+   "tolerance": 0.00095
   },
   "fischers-exact-test--apply-exact-p-new-numbers": {
    "stem": "A taster gets ten cups, five milk-first and five tea-first, and must name exactly five as milk-first. All five choices are correct. Compute the one-sided exact p-value. Give $4$ decimal places.",
    "answerKey": 0.004,
-   "tolerance": 0.01
+   "tolerance": 0.0005
   },
   "fischers-exact-test--x4c-two": {
    "stem": "A table has rows $(3, 1)$ and $(1, 3)$. Compute Fisher’s two-sided p-value by summing the probabilities of all tables with the same margins that are no more probable than the observed one. Give $4$ decimal places."
   },
   "fischers-exact-test--apply-one-sided-p": {
    "stem": "A trial has $10$ treated and $10$ control patients, with $9$ recoveries and $11$ non-recoveries in total. With these margins fixed, compute the one-sided exact p-value for observing $8$ or more recoveries among the treated. Give $4$ decimal places.",
-   "tolerance": 0.02
+   "tolerance": 5.4e-05
   },
   "fischers-exact-test--explain-exact-still-usable-at-any-n": {
    "stem": "Explain why Fisher’s exact test remains valid at any sample size, and why it is nonetheless not the default choice for large tables with many rows and columns.",
@@ -8288,11 +8289,11 @@
   "two-sample-proportions-z-test--apply-ci-unpooled": {
    "stem": "A campaign has $\\hat{p}_A = 0.095$ and $\\hat{p}_B = 0.115$, with $4{,}000$ users in each arm. Compute the margin of error of the $95\\%$ confidence interval for $p_B - p_A$, using the unpooled standard error $\\sqrt{\\hat{p}_A(1 - \\hat{p}_A)/n_A + \\hat{p}_B(1 - \\hat{p}_B)/n_B}$. Give $4$ decimal places.",
    "answerKey": 0.0134,
-   "tolerance": 0.005
+   "tolerance": 0.00027
   },
   "two-sample-proportions-z-test--apply-allocation-effect-on-se": {
    "stem": "With $p_A = 0.10$, $p_B = 0.13$ and $8{,}000$ users in total, compute the unpooled standard error $\\sqrt{p_A(1 - p_A)/n_A + p_B(1 - p_B)/n_B}$ for a split with $n_A = 6{,}000$ and $n_B = 2{,}000$. Give $4$ decimal places.",
-   "tolerance": 0.01
+   "tolerance": 0.00017
   },
   "two-sample-proportions-z-test--x4d-unpooled": {
    "stem": "Group $1$ has $60$ successes out of $200$ and group $2$ has $40$ out of $200$. Compute the unpooled standard error used for the confidence interval for $p_1 - p_2$. Give $5$ decimal places.",
@@ -8392,7 +8393,8 @@
    "stem": "One observation $X$ is exponential with rate $\\lambda$. The most powerful size-$0.05$ test of $H_0: \\lambda = 1$ against $H_1: \\lambda = 2$ rejects when $x < c = -\\ln 0.95$. Compute its power. Give $4$ decimal places."
   },
   "neyman-pearson-lemma--x-apply-randomise": {
-   "stem": "$X \\sim \\text{Binomial}(5, p)$, testing $H_0: p = 0.5$ against $H_1: p = 0.8$. Rejecting only when $X = 5$ has size $1/32$. To reach size exactly $0.05$, also reject with probability $\\gamma$ when $X = 4$, which has probability $5/32$ under $H_0$. Find $\\gamma$."
+   "stem": "$X \\sim \\text{Binomial}(5, p)$, testing $H_0: p = 0.5$ against $H_1: p = 0.8$. Rejecting only when $X = 5$ has size $1/32$. To reach size exactly $0.05$, also reject with probability $\\gamma$ when $X = 4$, which has probability $5/32$ under $H_0$. Find $\\gamma$.",
+   "tolerance": 0.005
   },
   "neyman-pearson-lemma--x4b-c9": {
    "stem": "$n = 9$ observations come from $\\mathcal{N}(\\mu, 1)$. The most powerful size-$0.05$ test of $\\mu = 0$ against $\\mu = 1$ rejects when $\\bar{x} > c$. Compute $c$. Give $4$ decimal places."
@@ -8431,7 +8433,8 @@
    "stem": "$5$ observations come from $\\mathrm{Uniform}(0, \\theta)$. The UMP size-$0.05$ test of $\\theta \\le 1$ against $\\theta > 1$ rejects when $\\max_i x_i > 0.95^{1/5}$. Compute its power at $\\theta = 1.2$. Give $4$ decimal places."
   },
   "uniformly-most-powerful-test--f-inside-null": {
-   "stem": "$36$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.2742$. Find the rejection probability at $\\mu = -0.1$, inside the null. Give $5$ decimal places."
+   "stem": "$36$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.2742$. Find the rejection probability at $\\mu = -0.1$, inside the null. Give $5$ decimal places.",
+   "tolerance": 0.00025
   },
   "uniformly-most-powerful-test--x4b-pow": {
    "stem": "$16$ observations come from $\\mathcal{N}(\\mu, 4)$, so $\\sigma = 2$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.8225$. Compute its power at $\\mu = 1$. Give $4$ decimal places."
@@ -8440,22 +8443,26 @@
    "stem": "$36$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.2742$. Find the power at $\\mu = 0.5$. Give $4$ decimal places."
   },
   "uniformly-most-powerful-test--x-apply-null-size": {
-   "stem": "$25$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.329$. What is the rejection probability at $\\mu = -0.2$, inside the null? Give $4$ decimal places."
+   "stem": "$25$ observations come from $\\mathcal{N}(\\mu, 1)$. The UMP size-$0.05$ test of $\\mu \\le 0$ against $\\mu > 0$ rejects when $\\bar{x} > 0.329$. What is the rejection probability at $\\mu = -0.2$, inside the null? Give $4$ decimal places.",
+   "tolerance": 8.2e-05
   },
   "family-wise-error-rate--x4d-holm": {
    "stem": "Three tests give p-values $0.02$, $0.03$ and $0.04$. How many hypotheses does Holm's procedure reject at $\\alpha = 0.05$?"
   },
   "family-wise-error-rate--f-holm-adjusted": {
-   "stem": "Sorted p-values are $0.004, 0.011, 0.013, 0.04$ ($m = 4$). Compute the Holm-adjusted p-value of the second smallest, $\\max(4p_{(1)}, 3p_{(2)})$. Give $3$ decimal places."
+   "stem": "Sorted p-values are $0.004, 0.011, 0.013, 0.04$ ($m = 4$). Compute the Holm-adjusted p-value of the second smallest, $\\max(4p_{(1)}, 3p_{(2)})$. Give $3$ decimal places.",
+   "tolerance": 0.00066
   },
   "false-discovery-rate--x-apply-qvalue-third": {
-   "stem": "Sorted p-values are $0.001, 0.01, 0.02, 0.2$ ($m = 4$). What is the Benjamini–Hochberg adjusted p-value of $0.02$? Give $4$ decimal places."
+   "stem": "Sorted p-values are $0.001, 0.01, 0.02, 0.2$ ($m = 4$). What is the Benjamini–Hochberg adjusted p-value of $0.02$? Give $4$ decimal places.",
+   "tolerance": 0.00053
   },
   "false-discovery-rate--x4d-adj": {
    "stem": "Sorted p-values are $0.001, 0.008, 0.039, 0.041, 0.2$ ($m = 5$). Compute the Benjamini–Hochberg adjusted p-value of the smallest, $\\min_{k \\ge 1} m\\,p_{(k)}/k$. Give $3$ decimal places."
   },
   "false-discovery-rate--f-q-value": {
-   "stem": "Sorted p-values are $0.001, 0.006, 0.019, 0.022, 0.07$ ($m = 5$). Compute the Benjamini–Hochberg adjusted p-value of $0.019$, $\\min_{j \\ge 3} m\\,p_{(j)}/j$. Give $4$ decimal places."
+   "stem": "Sorted p-values are $0.001, 0.006, 0.019, 0.022, 0.07$ ($m = 5$). Compute the Benjamini–Hochberg adjusted p-value of $0.019$, $\\min_{j \\ge 3} m\\,p_{(j)}/j$. Give $4$ decimal places.",
+   "tolerance": 0.00055
   },
   "equivalence-testing--transfer-vs-mcnemar-paired-design": {
    "stem": "The same people answer two survey instruments, and each instrument classifies them as support or oppose. A McNemar test of the paired results is not significant, and the team concludes that the instruments are equivalent. Explain what the McNemar test compares, why this conclusion doesn't follow, and how to set up an equivalence test instead.",
@@ -8562,7 +8569,7 @@
    }
   },
   "sequential-testing--x4d-pocock": {
-   "tolerance": 0.005,
+   "tolerance": 0.00079,
    "stem": "Pocock's boundary for $5$ looks at overall $\\alpha = 0.05$ is about $z = 2.413$. What nominal two-sided p-value is used at each look? Give $4$ decimal places."
   },
   "prediction-interval--transfer-model-accuracy": {
@@ -8631,7 +8638,8 @@
    "stem": "$80\\%$ of points have $\\mathbb{E}[(Y - f)^{2} \\mid X] = 0.01$ and $20\\%$ have $0.16$. Labels are requested uniformly with $\\pi = 0.1$. Find the extra variance term $\\mathbb{E}\\left[(Y - f)^{2}\\left(\\frac{1}{\\pi} - 1\\right)\\right]$."
   },
   "active-statistical-inference--apply-uniform-match": {
-   "stem": "An active labeling rule that labels $10\\%$ of points has extra variance term $0.216$. Over all points, $\\mathbb{E}[(Y - f)^{2}] = 0.04$. With uniform labeling at fraction $b$, the extra term is $0.04\\left(\\frac{1}{b} - 1\\right)$. What $b$ matches the active rule? Give $3$ decimal places."
+   "stem": "An active labeling rule that labels $10\\%$ of points has extra variance term $0.216$. Over all points, $\\mathbb{E}[(Y - f)^{2}] = 0.04$. With uniform labeling at fraction $b$, the extra term is $0.04\\left(\\frac{1}{b} - 1\\right)$. What $b$ matches the active rule? Give $3$ decimal places.",
+   "tolerance": 0.0031
   },
   "missing-data-mechanisms--apply-mar-mean": {
    "stem": "Half of units have $X = 1$. Response rates are $0.9$ for $X = 0$ and $0.5$ for $X = 1$. Respondent means are $4$ ($X = 0$) and $8$ ($X = 1$). Assuming the data are MAR given $X$, estimate $\\mathbb{E}[Y]$."
@@ -8640,7 +8648,8 @@
    "stem": "Half of units have $X = 1$. Response rates are $0.9$ for $X = 0$ and $0.5$ for $X = 1$. What fraction of all outcomes is missing?"
   },
   "missing-data-mechanisms--apply-mnar-bias": {
-   "stem": "Binary $Y$ has $\\mathbb{P}(Y = 1) = 0.5$. Units with $Y = 1$ respond with probability $0.4$ and units with $Y = 0$ with probability $0.8$. Find the bias of the respondent mean as an estimate of $\\mathbb{P}(Y = 1)$ (respondent mean minus truth). Give $4$ decimal places."
+   "stem": "Binary $Y$ has $\\mathbb{P}(Y = 1) = 0.5$. Units with $Y = 1$ respond with probability $0.4$ and units with $Y = 0$ with probability $0.8$. Find the bias of the respondent mean as an estimate of $\\mathbb{P}(Y = 1)$ (respondent mean minus truth). Give $4$ decimal places.",
+   "tolerance": 0.0083
   },
   "missing-data-mechanisms--apply-delta": {
    "stem": "Half of units have $X = 1$. Response rates are $0.9$ for $X = 0$ and $0.5$ for $X = 1$, and respondent means are $4$ and $8$. In a pattern-mixture model, non-respondents average $1$ lower than respondents with the same $X$. Find $\\mathbb{E}[Y]$."
@@ -8846,7 +8855,8 @@
   },
   "mcnemar-test--f-se": {
    "answerKey": 0.0327,
-   "stem": "Of $N = 200$ pairs, $b = 30$ are discordant one way and $c = 14$ the other. Compute the standard error of the difference in marginal proportions, $\\frac{\\sqrt{b + c - (b - c)^{2}/N}}{N}$. Give $4$ decimal places."
+   "stem": "Of $N = 200$ pairs, $b = 30$ are discordant one way and $c = 14$ the other. Compute the standard error of the difference in marginal proportions, $\\frac{\\sqrt{b + c - (b - c)^{2}/N}}{N}$. Give $4$ decimal places.",
+   "tolerance": 0.00065
   },
   "kolmogorov-smirnov-test--apply-compute-d-six-points": {
    "answerKey": 0.1333,
@@ -9027,7 +9037,8 @@
    "stem": "In a table of party by vote, the Dem/Yes cell has observed count 50 and expected count 41.905. Compute its standardized residual (O − E)/√E, to two decimal places."
   },
   "fischers-exact-test--apply-mid-p": {
-   "stem": "In a $2 \\times 2$ table with $8$ recoveries observed, P(8 recoveries) = 0.002679 and P(9 recoveries) = 0.0000595 under the hypergeometric null, where 9 is the most possible. Compute the one-sided mid-p value P(9) + ½·P(8), to four decimal places."
+   "stem": "In a $2 \\times 2$ table with $8$ recoveries observed, P(8 recoveries) = 0.002679 and P(9 recoveries) = 0.0000595 under the hypergeometric null, where 9 is the most possible. Compute the one-sided mid-p value P(9) + ½·P(8), to four decimal places.",
+   "tolerance": 5e-05
   },
   "two-sample-proportions-z-test--transfer-z-squared-equals-chi-square": {
    "stem": "A two-proportion test comparing two campaigns gives z ≈ 2.92 and the equivalent 2×2 table (conversions vs. non-conversions by variant) gives a chi-square statistic of about 8.51. Verify the relationship between these two numbers and explain why it must hold."
@@ -9165,7 +9176,8 @@
    }
   },
   "bond-duration-and-convexity--x4-apply-convex": {
-   "stem": "A bond has modified duration $D = 7$ and convexity $C = 60$. Use $\\Delta P/P \\approx -D\\Delta y + \\frac{1}{2}C(\\Delta y)^2$ to approximate $\\Delta P/P$ for $\\Delta y = +0.01$. Give a decimal with $3$ decimal places."
+   "stem": "A bond has modified duration $D = 7$ and convexity $C = 60$. Use $\\Delta P/P \\approx -D\\Delta y + \\frac{1}{2}C(\\Delta y)^2$ to approximate $\\Delta P/P$ for $\\Delta y = +0.01$. Give a decimal with $3$ decimal places.",
+   "tolerance": 0.0034
   },
   "bond-duration-and-convexity--x4-apply-hedge": {
    "stem": "A bond position has a DV01 (value change per basis point) of $6{,}500$ dollars. You hedge it with futures that have a DV01 of $80$ dollars per contract. How many contracts match the DV01 exactly, before rounding to whole contracts?"
@@ -9235,7 +9247,8 @@
    ]
   },
   "equities-and-stock-markets--x4-apply-implied-r": {
-   "stem": "A stock trades at $40$ dollars. Its next annual dividend is $2$ dollars, and dividends are expected to grow at $4\\%$ a year forever. What required annual return does the market price imply? Give a decimal."
+   "stem": "A stock trades at $40$ dollars. Its next annual dividend is $2$ dollars, and dividends are expected to grow at $4\\%$ a year forever. What required annual return does the market price imply? Give a decimal.",
+   "tolerance": 0.005
   },
   "etfs-and-index-funds--explain-intraday-vs-forward-pricing": {
    "stem": "Explain why an ETF can trade all day while a traditional index mutual fund cannot. Then explain why forward pricing (settling orders at a NAV not yet known when the order is placed) protects the mutual fund’s existing shareholders.",
@@ -9282,13 +9295,15 @@
    "expectedSeconds": 60
   },
   "mutual-funds-and-nav--x4-apply-turnover": {
-   "stem": "A fund’s annual turnover is $80\\%$, and each purchase or sale costs $0.5\\%$ of the amount traded. Each unit of turnover is a round trip: one sale and one purchase. What is the approximate annual trading cost as a fraction of the fund’s assets? Give a decimal with $3$ decimal places."
+   "stem": "A fund’s annual turnover is $80\\%$, and each purchase or sale costs $0.5\\%$ of the amount traded. Each unit of turnover is a round trip: one sale and one purchase. What is the approximate annual trading cost as a fraction of the fund’s assets? Give a decimal with $3$ decimal places.",
+   "tolerance": 0.0005
   },
   "mutual-funds-and-nav--x4-apply-share-class": {
    "stem": "Class A shares charge a $5\\%$ front load plus $0.25\\%$ a year. Class C shares charge no load but $1\\%$ a year. Ignoring compounding and investment growth, after how many years do class A shares become cheaper? Give $2$ decimal places."
   },
   "mutual-funds-and-nav--x4-apply-alpha": {
-   "stem": "A fund returned $12\\%$ with beta $1.1$. The risk-free rate was $2\\%$ and the market returned $10\\%$. What is Jensen’s alpha? Give a decimal with $3$ decimal places, not a percentage."
+   "stem": "A fund returned $12\\%$ with beta $1.1$. The risk-free rate was $2\\%$ and the market returned $10\\%$. What is Jensen’s alpha? Give a decimal with $3$ decimal places, not a percentage.",
+   "tolerance": 0.0005
   },
   "mutual-funds-and-nav--transfer-nav-built-from-residual-claims": {
    "stem": "A mutual fund holds only stocks, with no cash and no liabilities. Every stock it holds falls by the same percentage on the same day, and no fund shares are bought or redeemed. What happens to its NAV per share, and why? How would your answer change if the fund also held some cash?",
@@ -10796,7 +10811,8 @@
   },
   "backdoor-adjustment--x4-apply-bias": {
    "stem": "A binary confounder $Z$ satisfies the backdoor criterion, with $P(z = 1) = 0.4$ overall but $P(z = 1 \\mid x) = 0.8$ among units with $X = x$. The outcome rates are $P(y \\mid x, z = 1) = 0.9$ and $P(y \\mid x, z = 0) = 0.5$. What is the confounding bias $P(y \\mid x) - P(y \\mid do(x))$?",
-   "expectedSeconds": 120
+   "expectedSeconds": 120,
+   "tolerance": 0.005
   },
   "mediation-analysis--x4-apply-proportion": {
    "stem": "In a linear mediation model without interaction, $X \\to M$ has coefficient $a = 0.5$, $M \\to Y$ has coefficient $b = 0.4$, and the direct effect of $X$ on $Y$ is $c' = 0.3$. What proportion of the total effect is mediated?"
@@ -10998,7 +11014,7 @@
   "mixtures--apply-three-component-responsibility": {
    "stem": "A box holds coins of three types in proportions $0.2$, $0.3$ and $0.5$, with heads probabilities $0.1$, $0.5$ and $0.9$. You draw a coin at random, flip it once and see heads. What is the probability that the coin was the first type? Give $4$ decimal places.",
    "answerKey": 0.0323,
-   "tolerance": 0.01
+   "tolerance": 0.00065
   },
   "mixture-models-and-latent-variables--x4-apply-resp0": {
    "stem": "A variable $X$ has the mixture density $0.3N(0, 1) + 0.7N(2, 1)$. What is the responsibility of the first component at $x = 0$? Give $3$ decimal places."
@@ -11345,7 +11361,8 @@
    "stem": "Prior $u \\sim N(1, 4)$, $y = u + \\eta$ with $\\eta \\sim N(0, 1)$, and $y = 3$. What is the posterior variance of $u$?"
   },
   "linear-gaussian-inverse-problems--b-postvar-strong": {
-   "stem": "A linear inverse problem $\\mathbf{y} = \\mathbf{A}\\mathbf{u} + \\boldsymbol{\\eta}$ has noise covariance $\\sigma^2\\mathbf{I}$ with $\\sigma^2 = 0.01$ and prior covariance $\\tau^2\\mathbf{I}$ with $\\tau^2 = 1$. What is the posterior variance along a singular direction of $\\mathbf{A}$ with singular value $s = 1$ (to $4$ decimals)?"
+   "stem": "A linear inverse problem $\\mathbf{y} = \\mathbf{A}\\mathbf{u} + \\boldsymbol{\\eta}$ has noise covariance $\\sigma^2\\mathbf{I}$ with $\\sigma^2 = 0.01$ and prior covariance $\\tau^2\\mathbf{I}$ with $\\tau^2 = 1$. What is the posterior variance along a singular direction of $\\mathbf{A}$ with singular value $s = 1$ (to $4$ decimals)?",
+   "tolerance": 0.0002
   },
   "linear-gaussian-inverse-problems--b-cov12": {
    "stem": "Prior $\\mathbf{u} \\sim N(\\mathbf{0}, \\mathbf{I}_2)$; you observe $y = u_1 + u_2 + \\eta$ with $\\eta \\sim N(0, 1)$. What is the posterior covariance of $u_1$ and $u_2$ (to $4$ decimals)? Use $\\mathbf{C} = \\mathbf{C}_0 - \\mathbf{K}\\mathbf{A}\\mathbf{C}_0$ with $\\mathbf{K} = [1/3, 1/3]^\\top$."
@@ -11519,7 +11536,7 @@
    "stem": "With a $\\text{Beta}(2, 8)$ prior, a unit has $3$ successes in $10$ trials. Its posterior mean is a weighted average of the prior mean and the unit’s own proportion. What is the weight on the unit’s own proportion?"
   },
   "robbins-formula--apply-posterior-var": {
-   "tolerance": 0.002
+   "tolerance": 0.0016
   },
   "tweedies-formula--apply-mixture-6": {
    "stem": "The prior on $\\mu$ puts mass $0.9$ at $0$ and mass $0.1$ on $\\mathcal{N}(0, 9)$, and $z \\mid \\mu \\sim \\mathcal{N}(\\mu, 1)$. Compute $\\mathbb{E}[\\mu \\mid z = 6]$. Give $3$ decimal places."
@@ -11671,22 +11688,22 @@
   },
   "monte-carlo-integration--x4-apply-se": {
    "stem": "For $f(U) = U$ with $U$ uniform on $[0, 1]$, $\\operatorname{Var}(f) = 1/12$. What is the standard error of the Monte Carlo estimate with $n = 100$ samples? Give $4$ decimal places.",
-   "tolerance": 0.005
+   "tolerance": 0.0014
   },
   "monte-carlo-integration--x-apply-relative": {
    "stem": "You estimate a probability $p = 0.01$ by Monte Carlo with $N = 10{,}000$ samples. What is the relative error, $\\mathrm{SE}/p$? Give $4$ decimal places.",
-   "tolerance": 0.01
+   "tolerance": 0.005
   },
   "monte-carlo-integration--x4-explain-infinite": {
    "stem": "What happens to plain Monte Carlo for $\\int_0^1x^{-0.6}\\,dx$, whose integrand has finite integral but infinite variance, and how would you fix it?"
   },
   "variance-reduction--x4-apply-antithetic-sq": {
    "stem": "Let $U$ be uniform on $[0, 1]$ and $f(U) = U^2$. What is $\\operatorname{Var}\\left(\\frac{1}{2}(U^2 + (1 - U)^2)\\right)$? Give $4$ decimal places.",
-   "tolerance": 0.02
+   "tolerance": 0.00011
   },
   "variance-reduction--x4-apply-strat": {
    "stem": "Let $U$ be uniform on $[0, 1]$. Estimate $\\mathbb{E}[U]$ by averaging one uniform draw from each of $4$ equal strata of $[0, 1]$. What is the variance of this stratified estimator? Give $4$ decimal places.",
-   "tolerance": 0.02
+   "tolerance": 6.5e-05
   },
   "importance-sampling--x-explain-mixture-proposal": {
    "rubric": {
@@ -11729,7 +11746,7 @@
   },
   "importance-sampling--x-apply-rare": {
    "stem": "To estimate $P(X > 4)$ for $X \\sim N(0, 1)$ you sample from the proposal $N(4, 1)$, so the importance weight is $e^{-4x + 8}$. What is the weight at $x = 4$? Give $6$ decimal places.",
-   "tolerance": 0.005
+   "tolerance": 1.7e-05
   },
   "importance-sampling--x4-apply-selfnorm": {
    "stem": "Two samples have $f$ values $1$ and $2$ and unnormalised importance weights $2$ and $0.5$. What is the self-normalised estimate $\\sum w_if_i/\\sum w_i$?"
@@ -11799,7 +11816,8 @@
    ]
   },
   "stick-breaking-construction--x-apply-remaining": {
-   "stem": "A stick of length $1$ is broken with proportions $\\beta_1 = 0.4$, $\\beta_2 = 0.5$ and $\\beta_3 = 0.5$. How much of the stick remains after these three breaks?"
+   "stem": "A stick of length $1$ is broken with proportions $\\beta_1 = 0.4$, $\\beta_2 = 0.5$ and $\\beta_3 = 0.5$. How much of the stick remains after these three breaks?",
+   "tolerance": 0.005
   },
   "gaussian-process--x-transfer-nn-limit": {
    "rubric": {
@@ -12022,7 +12040,8 @@
    "stem": "In a box of coins, half are type 1 (heads with probability 0.3), half type 2 (heads with probability 0.8). You draw one, flip it, and see heads. What is the probability it was a type 1 coin? Give a decimal to three places."
   },
   "laplace--apply-beta-variance": {
-   "stem": "A posterior for $p$ has log-density, up to a constant, 2·log(p) + log(1 − p), with its mode at p = 2/3. What variance does the Laplace approximation assign? Give a decimal to three places."
+   "stem": "A posterior for $p$ has log-density, up to a constant, 2·log(p) + log(1 − p), with its mode at p = 2/3. What variance does the Laplace approximation assign? Give a decimal to three places.",
+   "tolerance": 0.0037
   },
   "laplace-approximation--x-apply-var-2": {
    "stem": "A log-posterior is $\\ell(\\theta) = -(\\theta - 3)^2$. What variance does the Laplace approximation give ($-1/\\ell''$)?"
@@ -12064,7 +12083,8 @@
    "stem": "In a Normal–Normal empirical Bayes model, the estimated prior variance is $\\hat{\\tau}^2 = 3$ and the sampling variance is $\\sigma^2 = 2$. What is the shrinkage factor $\\hat{B} = \\frac{\\sigma^2}{\\sigma^2 + \\hat{\\tau}^2}$?"
   },
   "bayesian-ab-testing--b-loss-normal": {
-   "stem": "In an A/B test the posterior of $p_B - p_A$ is approximately $N(0.02994, 0.01528^2)$. With $D = p_B - p_A$, the expected loss of shipping B is $\\mathbb{E}[\\max(-D, 0)] = s\\varphi(\\mu/s) - \\mu\\Phi(-\\mu/s)$. What is it (to $2$ significant figures)?"
+   "stem": "In an A/B test the posterior of $p_B - p_A$ is approximately $N(0.02994, 0.01528^2)$. With $D = p_B - p_A$, the expected loss of shipping B is $\\mathbb{E}[\\max(-D, 0)] = s\\varphi(\\mu/s) - \\mu\\Phi(-\\mu/s)$. What is it (to $2$ significant figures)?",
+   "tolerance": 7.3e-06
   },
   "dirichlet-process--x-apply-crp-join": {
    "stem": "A Chinese restaurant process has $\\alpha = 2$ and $n = 8$ customers seated. A table with $4$ customers is joined with probability $n_k/(\\alpha + n)$. Compute it."
@@ -12384,7 +12404,8 @@
    }
   },
   "poisson-thinning-superposition--apply-none-escalated": {
-   "stem": "A call centre receives calls at rate $3$ per minute from customers and $1$ per minute from partners, as independent Poisson processes. Each call is escalated with probability $0.4$, independently. What is the probability that no escalated call arrives in a $2$-minute window? Give $4$ decimal places."
+   "stem": "A call centre receives calls at rate $3$ per minute from customers and $1$ per minute from partners, as independent Poisson processes. Each call is escalated with probability $0.4$, independently. What is the probability that no escalated call arrives in a $2$-minute window? Give $4$ decimal places.",
+   "tolerance": 0.00082
   },
   "poisson-thinning-superposition--x-apply-gamma-var": {
    "stem": "Keeping every second event of a Poisson process with rate $\\lambda = 2$ gives Gamma$(2, 2)$ gaps (shape $2$, rate $2$). What is the coefficient of variation (standard deviation divided by mean) of a gap? Give $4$ decimal places."
@@ -12393,7 +12414,7 @@
    "stem": "Event times are transformed with the fitted cumulative intensity, so under a correct model the transformed gaps should be Exponential($1$). The mean transformed gap turns out to be $1.6$. By what factor is the fitted intensity too high on average?"
   },
   "nonhomogeneous-poisson-process--x4-apply-first-tail": {
-   "tolerance": 0.01
+   "tolerance": 0.00037
   },
   "compound-poisson-process--x-transfer-heavy": {
    "stem": "How does the ruin probability decay with initial capital when claims are heavy-tailed (subexponential), compared with the light-tailed case? What typically causes ruin in each case?",
@@ -12542,7 +12563,7 @@
   "cox-process--apply-void-poisson": {
    "stem": "A mixed Poisson process has a random rate $L$ equal to $1$ or $3$, each with probability $\\tfrac12$. A Poisson process has the same mean rate $2$. By how much does $P(N(0, 1] = 0)$ for the mixed process exceed the value for the Poisson process? Give $4$ decimal places.",
    "answerKey": 0.0735,
-   "tolerance": 0.005,
+   "tolerance": 0.0015,
    "expectedSeconds": 90
   },
   "log-pair-correlation-estimator--psd-check": {
@@ -12627,7 +12648,7 @@
   "state-classification--c-stirling": {
    "stem": "A symmetric simple random walk on $\\mathbb{Z}$ starts at $0$. Use $P^{(2n)}_{00} \\approx 1/\\sqrt{\\pi n}$ to estimate the probability that it is at $0$ after $200$ steps. Give $4$ decimal places.",
    "answerKey": 0.0564,
-   "tolerance": 0.005
+   "tolerance": 0.0028
   },
   "state-classification--c-visits": {
    "stem": "A walk on $\\mathbb{Z}$ starts at $0$ and steps up with probability $p = 0.6$ and down with probability $q = 0.4$. Its probability of ever returning to $0$ is $f = 1 - |p - q|$. What is the expected number of visits to $0$, counting time $0$?"
@@ -12810,7 +12831,7 @@
   },
   "birth-death-processes--r-inf-empty": {
    "stem": "An M/M/$\\infty$ queue has $\\lambda = 5$ and $\\mu = 1$. What is the stationary probability that the system is empty? Give $6$ decimal places.",
-   "tolerance": 0.001
+   "tolerance": 0.00013
   },
   "birth-death-processes--r-extinct3": {
    "stem": "A linear birth–death process has birth rate $\\lambda = 2$ and death rate $\\mu = 1$ per individual. Starting from $3$ individuals, what is the extinction probability? Give $3$ decimal places."
@@ -13045,7 +13066,8 @@
    "stem": "$dX = 2\\,dt + dB$ with $X_0 = 5$. What is $\\text{Var}(X_3)$?"
   },
   "geometric-brownian-motion--x4-apply-leverage": {
-   "stem": "An asset follows geometric Brownian motion with $\\mu = 0.05$ and $\\sigma = 0.2$, and $r = 0$. A fund holds it at constant leverage $2$. What is the growth rate (the drift of log wealth) of the fund?"
+   "stem": "An asset follows geometric Brownian motion with $\\mu = 0.05$ and $\\sigma = 0.2$, and $r = 0$. A fund holds it at constant leverage $2$. What is the growth rate (the drift of log wealth) of the fund?",
+   "tolerance": 0.005
   },
   "geometric-brownian-motion--x4-apply-prob-up": {
    "stem": "A stock follows geometric Brownian motion with $\\mu = 0.05$ and $\\sigma = 0.2$. What is $P(S_1 > S_0)$? Give $4$ decimal places."
@@ -13177,7 +13199,7 @@
   },
   "black-scholes-merton-equation--x4-apply-gamma": {
    "stem": "A European call has $S = K = 100$, $r = 0$, $\\sigma = 0.2$ and $T = 1$, so $d_1 = 0.1$. What is its gamma, $\\Gamma = \\phi(d_1)/(S\\sigma\\sqrt{T})$? Give $5$ decimal places.",
-   "tolerance": 0.001
+   "tolerance": 0.0004
   },
   "girsanov-theorem--x4-transfer-infinite": {
    "rubric": {
@@ -13400,7 +13422,8 @@
    "stem": "A geometric Brownian motion has $S_0 = 100$, $\\mu = 0.05$, $\\sigma = 0.2$. What is the median of $S_1$ (to $2$ decimals)?"
   },
   "black-scholes-merton-equation--apply-compute-d2": {
-   "stem": "For a European option ($S = \\$100$, $K = \\$100$, $r = 5\\%$, $\\sigma = 20\\%$, $T - t = 1$ year) with $d_1 = 0.35$, compute $d_2 = d_1 - \\sigma\\sqrt{T - t}$."
+   "stem": "For a European option ($S = \\$100$, $K = \\$100$, $r = 5\\%$, $\\sigma = 20\\%$, $T - t = 1$ year) with $d_1 = 0.35$, compute $d_2 = d_1 - \\sigma\\sqrt{T - t}$.",
+   "tolerance": 0.005
   },
   "black-scholes-merton-equation--apply-put-price-from-call": {
    "stem": "Using put–call parity $C - P = S - Ke^{-r(T - t)}$ with $C = 10.45$, $S = 100$, $K = 100$, $r = 5\\%$, $T - t = 1$, find the price $P$ of the European put."
@@ -14497,7 +14520,8 @@
    }
   },
   "implicit-differentiation--transfer-bowl": {
-   "stem": "Water drains from a hemispherical bowl of radius $10$ cm at $5$ cm$^{3}$/s. The volume at depth $h$ is $V = \\frac{\\pi h^{2}(30 - h)}{3}$. Find $\\frac{dh}{dt}$ (cm/s) when $h = 5$ cm, with its sign (negative if the depth is falling). Give $4$ decimal places."
+   "stem": "Water drains from a hemispherical bowl of radius $10$ cm at $5$ cm$^{3}$/s. The volume at depth $h$ is $V = \\frac{\\pi h^{2}(30 - h)}{3}$. Find $\\frac{dh}{dt}$ (cm/s) when $h = 5$ cm, with its sign (negative if the depth is falling). Give $4$ decimal places.",
+   "tolerance": 0.00042
   },
   "curve-sketching--transfer-above-tangents": {
    "rubric": {
@@ -14645,7 +14669,8 @@
    "stem": "For $f(x) = (x - 1)^{2}$, which has a double root, take one modified Newton step $x_1 = x_0 - 2\\frac{f(x_0)}{f'(x_0)}$ from $x_0 = 3$. What is $x_1$?"
   },
   "newton-raphson-method--transfer-implied-step": {
-   "stem": "You compute implied volatility by Newton's method. At the current volatility estimate the model price is $0.4$ above the market price, and vega (the derivative of price with respect to volatility) is $20$. What signed change does one Newton step make to the volatility estimate?"
+   "stem": "You compute implied volatility by Newton's method. At the current volatility estimate the model price is $0.4$ above the market price, and vega (the derivative of price with respect to volatility) is $20$. What signed change does one Newton step make to the volatility estimate?",
+   "tolerance": 0.005
   },
   "secant-method--transfer-irr": {
    "rubric": {
@@ -15954,7 +15979,8 @@
    "stem": "A survival time $T$ has a discrete distribution (masses $0.1, 0.05, 0.15, 0.2, 0.3, 0.2$ at $1, \\dots, 6$). The discrete hazard at $t = 3$ is $f(3)/S(3^{-})$, where $S(3^{-}) = \\Pr(T \\ge 3)$. Give $4$ decimal places."
   },
   "restricted-least-squares--x-apply-sse-increase": {
-   "stem": "Least squares is refitted under a linear constraint ($X^\\top X = I$, OLS $(0.8, 0.6)$, constraint $\\beta_1 + \\beta_2 = 1$). By how much does SSE increase? (It equals $\\|\\hat{\\boldsymbol{\\beta}}_R - \\hat{\\boldsymbol{\\beta}}\\|^2$ when $X^\\top X = I$.)"
+   "stem": "Least squares is refitted under a linear constraint ($X^\\top X = I$, OLS $(0.8, 0.6)$, constraint $\\beta_1 + \\beta_2 = 1$). By how much does SSE increase? (It equals $\\|\\hat{\\boldsymbol{\\beta}}_R - \\hat{\\boldsymbol{\\beta}}\\|^2$ when $X^\\top X = I$.)",
+   "tolerance": 0.005
   },
   "less-than-full-rank-models--x-apply-baseline": {
    "stem": "The one-way model $y_{ij} = \\mu + \\alpha_i + \\varepsilon_{ij}$ is fitted to two groups with means $10$ and $14$, under the constraint $\\alpha_1 = 0$. What is $\\hat{\\alpha}_2$?"
@@ -16056,7 +16082,8 @@
    "stem": "An estimator breaks down as soon as $25\\%$ of the observations are replaced by arbitrary values, and not before. With $n = 40$, what is the largest number of arbitrary outliers it can tolerate?"
   },
   "breakdown-point-and-influence-function--apply-trimmed": {
-   "stem": "A trimmed mean discards the $5$ smallest and $5$ largest of $n = 50$ values. Define the finite-sample breakdown point as the smallest number of values that must be moved to $+\\infty$ to make the estimate infinite, divided by $n$. What is it?"
+   "stem": "A trimmed mean discards the $5$ smallest and $5$ largest of $n = 50$ values. Define the finite-sample breakdown point as the smallest number of values that must be moved to $+\\infty$ to make the estimate infinite, divided by $n$. What is it?",
+   "tolerance": 0.006
   },
   "high-breakdown-regression--f40-exact-fit": {
    "rubric": {
@@ -16663,7 +16690,7 @@
    }
   },
   "post-selection-inference--ding-freedman-r2-sd": {
-   "tolerance": 0.02
+   "tolerance": 0.005
   },
   "structural-breaks-chow-test--apply-expanding-bias": {
    "stem": "A slope jumps up by $\\Delta\\beta = 0.5$ after observation $T^* = 200$. The regressor has the same variance before and after. Approximately what is the bias of the expanding-window estimate at $t = 250$, defined as the expected estimate minus the new slope?"
@@ -16742,13 +16769,13 @@
    }
   },
   "partial-least-squares--apply-correlated-pls": {
-   "tolerance": 0.02
+   "tolerance": 0.0054
   },
   "partial-least-squares--apply-best-one": {
    "stem": "One-component PLS fits along the direction $\\mathbf{X}^\\top\\mathbf{y}$ in coefficient space. What is $\\mathbf{X}^\\top\\mathbf{y}$ the direction of?"
   },
   "least-angle-regression--apply-path-b2": {
-   "tolerance": 0.05,
+   "tolerance": 0.005,
    "stem": "Unit-norm predictors have $\\mathbf{x}_1^\\top\\mathbf{x}_2 = 0.5$ and $\\mathbf{X}^\\top\\mathbf{y} = [0.8, 0.6]$. LARS reaches $\\boldsymbol{\\beta} = [0.4, 0]$ when the common correlation is $0.4$, then moves along $[1, 1]$, which lowers the common correlation by $1.5$ per unit step. Find the lasso $\\beta_2$ at $\\lambda/2 = 0.3$, where $\\lambda/2$ is the common correlation. Give $2$ decimal places."
   },
   "least-angle-regression--explain-implicit-l1": {
@@ -16892,7 +16919,8 @@
    }
   },
   "dropout--s60-transfer-mc-sd": {
-   "stem": "Four MC-dropout passes predict $0.6$, $0.8$, $0.7$ and $0.9$. What is the population standard deviation of these predictions? Give $4$ decimal places."
+   "stem": "Four MC-dropout passes predict $0.6$, $0.8$, $0.7$ and $0.9$. What is the population standard deviation of these predictions? Give $4$ decimal places.",
+   "tolerance": 0.0022
   },
   "dropout--transfer-training-loss-above-validation": {
    "rubric": {
@@ -17990,7 +18018,7 @@
   },
   "contrastive-learning--apply-single-negative-temperature": {
    "stem": "An anchor has cosine similarity $0.6$ with its positive and $0.2$ with the single negative, at temperature $\\tau = 0.1$. What is the InfoNCE loss in nats? Give $4$ decimal places.",
-   "tolerance": 0.01
+   "tolerance": 0.00036
   },
   "parameter-efficient-fine-tuning--explain-rank-saturation": {
    "rubric": {
@@ -18705,10 +18733,12 @@
    "stem": "Mini-batches are drawn independently with replacement. Raising the batch size from $B = 16$ to $B = 64$ divides the standard deviation of the mini-batch gradient by what factor?"
   },
   "sgd-step-sizes--s60-apply-cosine-quarter": {
-   "stem": "A cosine schedule sets $\\eta_t = \\frac{\\eta_0}{2}\\left(1 + \\cos\\frac{\\pi t}{T}\\right)$ with $\\eta_0 = 0.2$. What is $\\eta_t$ at $t = \\frac{T}{4}$? Give $4$ decimal places."
+   "stem": "A cosine schedule sets $\\eta_t = \\frac{\\eta_0}{2}\\left(1 + \\cos\\frac{\\pi t}{T}\\right)$ with $\\eta_0 = 0.2$. What is $\\eta_t$ at $t = \\frac{T}{4}$? Give $4$ decimal places.",
+   "tolerance": 0.0034
   },
   "sgd-step-sizes--x-apply-adagrad": {
-   "stem": "AdaGrad updates one coordinate by $\\frac{\\eta g}{\\sqrt{G}}$, where $G$ sums the squares of all its gradients so far, including the current $g$. With $\\eta = 0.1$, one earlier gradient of $3$ and a current gradient of $g = 4$, how large is the step?"
+   "stem": "AdaGrad updates one coordinate by $\\frac{\\eta g}{\\sqrt{G}}$, where $G$ sums the squares of all its gradients so far, including the current $g$. With $\\eta = 0.1$, one earlier gradient of $3$ and a current gradient of $g = 4$, how large is the step?",
+   "tolerance": 0.005
   },
   "sgd-step-sizes--x-transfer-adaptive": {
    "rubric": {
@@ -18770,7 +18800,7 @@
   "predictive-values--x-apply-bayes-ppv": {
    "stem": "A screening programme produces $9$ true positives and $99$ false positives. What is the PPV? Give $3$ decimal places.",
    "answerKey": 0.083,
-   "tolerance": 0.01
+   "tolerance": 0.0017
   },
   "precision-recall-f1--s60-apply-macro-precision": {
    "stem": "A two-class problem has per-class precisions $0.8$ and $0.25$. What is the macro-averaged precision? Give $3$ decimal places."
@@ -19165,7 +19195,8 @@
    }
   },
   "splitting-criteria--s60-apply-gini-gain": {
-   "stem": "A parent of $100$ examples has Gini $0.48$. A split sends $60$ examples to a child with Gini $0.2$ and $40$ to a child with Gini $0.45$. What is the Gini decrease?"
+   "stem": "A parent of $100$ examples has Gini $0.48$. A split sends $60$ examples to a child with Gini $0.2$ and $40$ to a child with Gini $0.45$. What is the Gini decrease?",
+   "tolerance": 0.005
   },
   "splitting-criteria--s60-transfer-entropy-proof": {
    "rubric": {
@@ -20205,7 +20236,8 @@
    }
   },
   "performative-prediction--apply-pr-gap": {
-   "stem": "Deploying $\\theta$ makes $Z$ have mean $\\mu + \\varepsilon\\theta$. The loss is $\\ell(z; \\theta) = -\\theta z + \\frac{\\theta^{2}}{2}$, so the performative risk is $\\text{PR}(\\theta) = -\\mu\\theta + \\left(\\frac{1}{2} - \\varepsilon\\right)\\theta^{2}$. With $\\mu = 1$ and $\\varepsilon = 0.25$, the stable point is $\\theta_{\\text{PS}} = \\frac{\\mu}{1 - \\varepsilon}$ and the optimum is $\\theta_{\\text{PO}} = \\frac{\\mu}{1 - 2\\varepsilon}$. How much lower is $\\text{PR}(\\theta_{\\text{PO}})$ than $\\text{PR}(\\theta_{\\text{PS}})$? Give $4$ decimal places."
+   "stem": "Deploying $\\theta$ makes $Z$ have mean $\\mu + \\varepsilon\\theta$. The loss is $\\ell(z; \\theta) = -\\theta z + \\frac{\\theta^{2}}{2}$, so the performative risk is $\\text{PR}(\\theta) = -\\mu\\theta + \\left(\\frac{1}{2} - \\varepsilon\\right)\\theta^{2}$. With $\\mu = 1$ and $\\varepsilon = 0.25$, the stable point is $\\theta_{\\text{PS}} = \\frac{\\mu}{1 - \\varepsilon}$ and the optimum is $\\theta_{\\text{PO}} = \\frac{\\mu}{1 - 2\\varepsilon}$. How much lower is $\\text{PR}(\\theta_{\\text{PO}})$ than $\\text{PR}(\\theta_{\\text{PS}})$? Give $4$ decimal places.",
+   "tolerance": 0.0022
   },
   "performative-prediction--apply-pr-at-po": {
    "stem": "Deploying $\\theta$ makes $Z$ have mean $\\mu + \\varepsilon\\theta$. The loss is $\\ell(z; \\theta) = -\\theta z + \\frac{\\theta^{2}}{2}$, so the performative risk is $\\text{PR}(\\theta) = -\\mu\\theta + \\left(\\frac{1}{2} - \\varepsilon\\right)\\theta^{2}$. With $\\mu = 1$ and $\\varepsilon = 0.25$, find the lowest value that $\\text{PR}(\\theta)$ can take."
@@ -20523,7 +20555,8 @@
    }
   },
   "cosine-similarity--s60-apply-distance": {
-   "stem": "What is the cosine distance $1 - \\cos\\theta$ between $[3, 4]$ and $[4, 3]$?"
+   "stem": "What is the cosine distance $1 - \\cos\\theta$ between $[3, 4]$ and $[4, 3]$?",
+   "tolerance": 0.005
   },
   "cosine-similarity--s60-transfer-lsh-k": {
    "stem": "Two vectors are $45^\\circ$ apart. Each random-hyperplane hash bit matches with probability $1 - \\frac{\\theta}{\\pi}$, and a hash has $4$ independent bits. What is the probability that all $4$ bits match? Give $4$ decimal places."
@@ -20574,7 +20607,8 @@
    "stem": "In the data, $x_1 = x_2 = z$ with $z \\sim N(0, 1)$, and $y = 2z$. The model is $\\hat{y} = 2x_1$. What is the expected MSE after permuting $x_2$?"
   },
   "permutation-importance--s60-transfer-pvalue": {
-   "stem": "To test a feature's importance, the label is permuted $99$ times and the importance recomputed each time. Exactly $3$ of these null importances are at least as large as the observed one. What is the permutation $p$-value, counting the observed labelling as one of the permutations?"
+   "stem": "To test a feature's importance, the label is permuted $99$ times and the importance recomputed each time. Exactly $3$ of these null importances are at least as large as the observed one. What is the permutation $p$-value, counting the observed labelling as one of the permutations?",
+   "tolerance": 0.005
   },
   "partial-dependence--f-no-data": {
    "rubric": {
@@ -22409,7 +22443,8 @@
    }
   },
   "ml-introduction--s60-transfer-pac-epsilon": {
-   "stem": "A learner picks a rule from a finite class $\\mathcal{H}$ and the rule makes no mistakes on $n$ independent training examples. With probability at least $1 - \\delta$, its true error is at most $\\varepsilon$ whenever $n \\ge \\frac{1}{\\varepsilon}\\left(\\ln|\\mathcal{H}| + \\ln\\frac{1}{\\delta}\\right)$. With $|\\mathcal{H}| = 2^{20}$, $\\delta = 0.01$ and $n = 2000$, what is the smallest $\\varepsilon$ this guarantees? Give $4$ decimal places."
+   "stem": "A learner picks a rule from a finite class $\\mathcal{H}$ and the rule makes no mistakes on $n$ independent training examples. With probability at least $1 - \\delta$, its true error is at most $\\varepsilon$ whenever $n \\ge \\frac{1}{\\varepsilon}\\left(\\ln|\\mathcal{H}| + \\ln\\frac{1}{\\delta}\\right)$. With $|\\mathcal{H}| = 2^{20}$, $\\delta = 0.01$ and $n = 2000$, what is the smallest $\\varepsilon$ this guarantees? Give $4$ decimal places.",
+   "tolerance": 0.00018
   },
   "ml-introduction--x-apply-accuracy": {
    "stem": "A model gets $45$ of $50$ test examples right. What is its accuracy, as a decimal between $0$ and $1$?"
@@ -22804,7 +22839,8 @@
   },
   "curse-of-dimensionality--s60-transfer-ball-ratio": {
    "stem": "What fraction of the cube $[-1, 1]^{10}$ does the inscribed unit ball occupy? Use ball volume $\\frac{\\pi^{5}}{120}$ and cube volume $2^{10}$. Give $5$ decimal places.",
-   "answerKey": 0.00249
+   "answerKey": 0.00249,
+   "tolerance": 5e-05
   },
   "curse-of-dimensionality--apply-sample-blowup": {
    "stem": "On a line, $100$ evenly spaced points cover a range well. A $10$-dimensional cube needs the same spacing along every axis. The number of points needed is $10^k$. What is $k$?"
@@ -23239,7 +23275,8 @@
    }
   },
   "rbf--s60-apply-median-heuristic": {
-   "stem": "The median heuristic sets $\\sigma$ to the median pairwise distance. With median distance $3$, what is $\\gamma$ when the kernel $e^{-\\|\\mathbf{x} - \\mathbf{z}\\|^2/(2\\sigma^2)}$ is rewritten as $e^{-\\gamma\\|\\mathbf{x} - \\mathbf{z}\\|^2}$? Give $4$ decimal places."
+   "stem": "The median heuristic sets $\\sigma$ to the median pairwise distance. With median distance $3$, what is $\\gamma$ when the kernel $e^{-\\|\\mathbf{x} - \\mathbf{z}\\|^2/(2\\sigma^2)}$ is rewritten as $e^{-\\gamma\\|\\mathbf{x} - \\mathbf{z}\\|^2}$? Give $4$ decimal places.",
+   "tolerance": 0.0011
   },
   "rbf--transfer-anisotropic-generalisation": {
    "stem": "A dataset has one feature that is far more informative than the rest. Explain why replacing the single $\\gamma$ of the RBF kernel with a separate $\\gamma_j$ per feature, $e^{-\\sum_j \\gamma_j(x_j - z_j)^2}$, could help, and what it costs to tune.",
@@ -23392,7 +23429,8 @@
   },
   "adaboost--s60-transfer-alpha-inverse": {
    "stem": "AdaBoost gives a weak learner with weighted error $\\varepsilon$ the vote weight $\\alpha = \\frac{1}{2}\\ln\\frac{1 - \\varepsilon}{\\varepsilon}$. What $\\varepsilon$ gives $\\alpha = 1$? Give $4$ decimal places.",
-   "expectedSeconds": 75
+   "expectedSeconds": 75,
+   "tolerance": 0.0024
   },
   "adaboost--transfer-weak-to-strong-mechanism": {
    "stem": "AdaBoost's training error is at most $\\prod_m 2\\sqrt{\\varepsilon_m(1 - \\varepsilon_m)}$, where $\\varepsilon_m$ is the weighted error of the weak learner in round $m$. Every weak learner is only slightly better than chance. What must hold in every round for this bound to guarantee that the training error reaches zero, and why does it then do so?",
@@ -23978,7 +24016,8 @@
    ]
   },
   "anomaly-detection--s60-transfer-false-alarms": {
-   "stem": "A detector screens $10^{7}$ transactions, of which $0.01\\%$ are fraud. It has $99\\%$ specificity and $100\\%$ recall. What is its precision? Give $4$ decimal places."
+   "stem": "A detector screens $10^{7}$ transactions, of which $0.01\\%$ are fraud. It has $99\\%$ specificity and $100\\%$ recall. What is its precision? Give $4$ decimal places.",
+   "tolerance": 0.0002
   },
   "anomaly-detection--apply-multivariate-example": {
    "stem": "Across all customers of a bank, a $\\$2{,}000$ card payment is unremarkable. Explain why it might still be flagged as anomalous for one particular customer, and what the detector must take into account to do this.",
@@ -27104,6 +27143,1479 @@
      }
     ]
    }
+  },
+  "bernoulli-binomial--apply-overbooking": {
+   "tolerance": 0.0029
+  },
+  "bernoulli-binomial--apply-quality-control-exactly-k": {
+   "tolerance": 0.0027
+  },
+  "bernoulli-binomial--f-guess-exam": {
+   "tolerance": 0.00028
+  },
+  "bayes-rule--three-machines": {
+   "tolerance": 0.0071
+  },
+  "bayes-rule--x-apply-screening": {
+   "tolerance": 0.0017
+  },
+  "bayes-rule--pw-second-test-cross-reacts": {
+   "tolerance": 0.0025
+  },
+  "ols-properties--x-apply-var-slope": {
+   "tolerance": 0.005
+  },
+  "aic-bic--f40-gauss": {
+   "tolerance": 0.00082
+  },
+  "sandwich-estimator--x-apply-scalar": {
+   "tolerance": 0.005
+  },
+  "misspecification-bias--x-apply-mse": {
+   "tolerance": 0.005
+  },
+  "outliers-leverage-influence--x-apply-cutoff": {
+   "tolerance": 0.005
+  },
+  "updating-and-sweep-operator--apply-sm": {
+   "tolerance": 0.005
+  },
+  "updating-and-sweep-operator--x-apply-sm-formula": {
+   "tolerance": 0.0025
+  },
+  "updating-and-sweep-operator--x-apply-downdate": {
+   "tolerance": 0.005
+  },
+  "post-selection-inference--f40-bonf": {
+   "tolerance": 0.0005
+  },
+  "probit-regression--f40-5pct": {
+   "tolerance": 0.005
+  },
+  "generalized-estimating-equations--x-apply-ar1": {
+   "tolerance": 0.0025
+  },
+  "mixed-effect-models--x-apply-mixture": {
+   "tolerance": 0.005
+  },
+  "simultaneous-confidence-intervals--apply-family-miss": {
+   "tolerance": 0.0037
+  },
+  "simultaneous-confidence-intervals--x-apply-bonf": {
+   "tolerance": 0.005
+  },
+  "simultaneous-confidence-intervals--x-apply-bonf-20": {
+   "tolerance": 0.0005
+  },
+  "simultaneous-confidence-intervals--x-apply-bonf-t-df": {
+   "tolerance": 0.00013
+  },
+  "simultaneous-confidence-intervals--x-apply-bonf-three": {
+   "tolerance": 0.005
+  },
+  "robustness-of-f-test--x-apply-simulated": {
+   "tolerance": 0.0041
+  },
+  "robustness-of-f-test--f40-mcse": {
+   "tolerance": 9.8e-05
+  },
+  "studentized-residuals--x-apply-bonferroni": {
+   "tolerance": 5e-05
+  },
+  "heteroskedasticity-tests--apply-weight": {
+   "tolerance": 0.0031
+  },
+  "heteroskedasticity-tests--x-apply-auxiliary-r2": {
+   "tolerance": 0.005
+  },
+  "normal-probability-plots--apply-blom-first": {
+   "tolerance": 0.0012
+  },
+  "breakdown-point-and-influence-function--x-apply-mean-finite": {
+   "tolerance": 0.005
+  },
+  "least-squares-via-qr--x-apply-var": {
+   "tolerance": 0.005
+  },
+  "least-squares-via-svd--f40-tol": {
+   "tolerance": 5e-12
+  },
+  "numerical-accuracy-least-squares--x-apply-rel-error": {
+   "tolerance": 5e-09
+  },
+  "stochastic-processes--x4-apply-ar-mean-var": {
+   "tolerance": 0.009
+  },
+  "stationarity-white-noise--x-apply-wn-mean-var": {
+   "tolerance": 0.005
+  },
+  "acf--apply-bartlett-band": {
+   "tolerance": 0.0049
+  },
+  "acf--x-apply-neg": {
+   "tolerance": 0.0025
+  },
+  "ar-models--x4-apply-se-phi": {
+   "tolerance": 0.005
+  },
+  "ma-models--x-apply-invert-pi": {
+   "tolerance": 0.0025
+  },
+  "poisson-process--apply-prob-zero-events": {
+   "tolerance": 0.001
+  },
+  "poisson-process--apply-superposition-numeric": {
+   "tolerance": 0.00037
+  },
+  "poisson-process--x4-apply-order-stats": {
+   "tolerance": 0.0025
+  },
+  "poisson-process--pw-red-and-blue-buses": {
+   "tolerance": 0.0011
+  },
+  "ctmc--apply-small-time-approximation": {
+   "tolerance": 0.005
+  },
+  "ctmc--apply-holding-time-tail": {
+   "tolerance": 0.0027
+  },
+  "bm--apply-tail-probability": {
+   "tolerance": 0.0032
+  },
+  "brownian-motion--x-apply-max": {
+   "tolerance": 0.005
+  },
+  "brownian-motion--x4-apply-bridge-var": {
+   "tolerance": 0.0037
+  },
+  "quadratic-variation--x4-apply-rv": {
+   "tolerance": 0.005
+  },
+  "quadratic-variation--x4-apply-var-sum": {
+   "tolerance": 0.005
+  },
+  "ito-doeblin-formula--x-apply-gbm-log": {
+   "tolerance": 0.005
+  },
+  "ito-doeblin-formula--x4-apply-log-drift": {
+   "tolerance": 0.005
+  },
+  "multidimensional-ito-calculus--x-apply-ratio": {
+   "tolerance": 0.005
+  },
+  "geometric-brownian-motion--apply-log-drift": {
+   "tolerance": 0.0018
+  },
+  "geometric-brownian-motion--x-apply-log-mean": {
+   "tolerance": 0.005
+  },
+  "geometric-brownian-motion--x-apply-drag": {
+   "tolerance": 0.0015
+  },
+  "geometric-brownian-motion--x-apply-mu-se": {
+   "tolerance": 0.005
+  },
+  "geometric-brownian-motion--x4-apply-drag": {
+   "tolerance": 0.005
+  },
+  "yield-to-maturity--apply-two-year-zero-ytm": {
+   "tolerance": 0.02
+  },
+  "yield-to-maturity--x-apply-approx": {
+   "tolerance": 0.0028
+  },
+  "yield-to-maturity--x-apply-bey": {
+   "tolerance": 0.005
+  },
+  "yield-curve-and-term-structure--x4-apply-fwd-cont": {
+   "tolerance": 0.005
+  },
+  "equities-and-stock-markets--x-apply-return": {
+   "tolerance": 0.005
+  },
+  "equities-and-stock-markets--x4-apply-yield": {
+   "tolerance": 0.005
+  },
+  "equities-and-stock-markets--x4-apply-sgr": {
+   "tolerance": 0.005
+  },
+  "etfs-and-index-funds--x-apply-decay": {
+   "tolerance": 0.005
+  },
+  "etfs-and-index-funds--x4-apply-capweight": {
+   "tolerance": 0.005
+  },
+  "mutual-funds-and-nav--x-apply-return": {
+   "tolerance": 0.0015
+  },
+  "mutual-funds-and-nav--x-apply-discount": {
+   "tolerance": 0.005
+  },
+  "interest-rate-and-currency-swaps--x-apply-swap-rate": {
+   "tolerance": 0.00063
+  },
+  "credit-default-swaps--x4-apply-hazard": {
+   "tolerance": 0.0013
+  },
+  "credit-default-swaps--x4-apply-upfront": {
+   "tolerance": 0.005
+  },
+  "pie-boole--bonferroni-correction": {
+   "tolerance": 0.0005
+  },
+  "probability-function--exactly-one-machines": {
+   "tolerance": 0.005
+  },
+  "probability-function--marketer-excess": {
+   "tolerance": 0.005
+  },
+  "probability-function--x-apply-sum-seven": {
+   "tolerance": 0.0033
+  },
+  "conditional-probability--face-card-king": {
+   "tolerance": 0.0067
+  },
+  "conditional-probability--two-child-problem": {
+   "tolerance": 0.0067
+  },
+  "conditional-probability--x-apply-aces": {
+   "tolerance": 0.0012
+  },
+  "conditional-probability--x-apply-multiplication": {
+   "tolerance": 0.005
+  },
+  "conditional-probability--f-three-hearts": {
+   "tolerance": 0.00026
+  },
+  "mutual-independence--x-apply-all-three": {
+   "tolerance": 0.0025
+  },
+  "mutual-independence--f-common-cause": {
+   "tolerance": 0.0002
+  },
+  "random-variables--x-apply-max-dice": {
+   "tolerance": 0.0039
+  },
+  "random-variables--f-empty-boxes": {
+   "tolerance": 0.0012
+  },
+  "pmf--x-apply-die": {
+   "tolerance": 0.0033
+  },
+  "pmf--x-apply-sum-dice": {
+   "tolerance": 0.0028
+  },
+  "pdf--apply-find-normalizing-constant": {
+   "tolerance": 0.0019
+  },
+  "poisson-distribution--apply-cable-defects-two-meters": {
+   "tolerance": 0.0039
+  },
+  "poisson-distribution--x-apply-zero": {
+   "tolerance": 0.0027
+  },
+  "poisson-distribution--a1": {
+   "tolerance": 0.0029
+  },
+  "hypergeometric-distribution--apply-batch-inspection-zero-defective": {
+   "tolerance": 0.0039
+  },
+  "hypergeometric-distribution--x-apply-lottery-three": {
+   "tolerance": 0.00035
+  },
+  "hypergeometric-distribution--f-lotto-four": {
+   "tolerance": 9.3e-06
+  },
+  "hypergeometric-distribution--pw-queue-fisher-tail": {
+   "tolerance": 0.0012
+  },
+  "geometric-distribution--apply-four-failures-before": {
+   "tolerance": 0.0016
+  },
+  "geometric-distribution--apply-quality-inspection-tail": {
+   "tolerance": 0.0059
+  },
+  "geometric-distribution--a1": {
+   "tolerance": 0.0016
+  },
+  "negative-binomial-distribution--apply-fourth-defective-on-25th": {
+   "tolerance": 0.00044
+  },
+  "negative-binomial-distribution--apply-fifth-three-pointer": {
+   "tolerance": 0.0017
+  },
+  "negative-binomial-distribution--apply-failures-before-convention": {
+   "tolerance": 0.0021
+  },
+  "negative-binomial-distribution--x-apply-pmf": {
+   "tolerance": 0.0037
+  },
+  "negative-binomial-distribution--a1": {
+   "tolerance": 0.0012
+  },
+  "normal-distribution--a5": {
+   "tolerance": 0.0042
+  },
+  "normal-distribution--x-apply-196": {
+   "tolerance": 0.0005
+  },
+  "normal-distribution--x-apply-iq": {
+   "tolerance": 0.00046
+  },
+  "normal-distribution--x-apply-sum": {
+   "tolerance": 0.0032
+  },
+  "normal-distribution--f-sample-mean": {
+   "tolerance": 0.0013
+  },
+  "uniform-distribution--a5": {
+   "tolerance": 0.0067
+  },
+  "uniform-distribution--t4": {
+   "tolerance": 0.0025
+  },
+  "exponential-distribution--a3": {
+   "tolerance": 0.0079
+  },
+  "exponential-distribution--a4": {
+   "tolerance": 0.0027
+  },
+  "exponential-distribution--a6": {
+   "tolerance": 0.0077
+  },
+  "gamma-distribution--pw-moments-to-tail": {
+   "tolerance": 0.0018
+  },
+  "beta-distribution--x-apply-uniform-variance": {
+   "tolerance": 0.0017
+  },
+  "beta-distribution--x-apply-posterior-variance": {
+   "tolerance": 0.00034
+  },
+  "chi-square-distribution--f-sample-variance": {
+   "tolerance": 0.0019
+  },
+  "f-distribution--f-two-d-tail": {
+   "tolerance": 0.0019
+  },
+  "variance--x-apply-uniform-square": {
+   "tolerance": 0.0018
+  },
+  "marginal-distribution--x-apply-8xy": {
+   "tolerance": 0.0013
+  },
+  "conditional-distribution--a6": {
+   "tolerance": 0.0044
+  },
+  "conditional-distribution--x-transfer-poisson-binomial": {
+   "tolerance": 0.0027
+  },
+  "covariance--x-transfer-max-min": {
+   "tolerance": 0.00056
+  },
+  "covariance--f-two-aces": {
+   "tolerance": 2.8e-05
+  },
+  "law-of-total-expectation--a6": {
+   "tolerance": 0.005
+  },
+  "law-of-total-expectation--t4": {
+   "tolerance": 0.0017
+  },
+  "mgf--f-chernoff-normal": {
+   "tolerance": 0.00022
+  },
+  "mgf-properties--x-apply-binomial-zero": {
+   "tolerance": 0.00056
+  },
+  "likelihood-vs-probability--x-apply-three-heads": {
+   "tolerance": 0.0025
+  },
+  "likelihood-vs-probability--x-apply-integral": {
+   "tolerance": 0.0017
+  },
+  "distribution-transformations--f-inverse-cdf": {
+   "tolerance": 0.001
+  },
+  "exponential-family--x-apply-variance-from-a": {
+   "tolerance": 0.005
+  },
+  "power--x-apply-two-sided": {
+   "tolerance": 0.005
+  },
+  "sufficient-statistic--x-transfer-rao-blackwell-poisson": {
+   "tolerance": 0.0021
+  },
+  "markov-inequality--x-transfer-chernoff-poisson": {
+   "tolerance": 0.0005
+  },
+  "markov-inequality--f-chernoff-poisson": {
+   "tolerance": 0.0015
+  },
+  "markov-inequality--f-las-vegas": {
+   "tolerance": 0.00063
+  },
+  "chebyshev-inequality--x-apply-numeric": {
+   "tolerance": 0.0022
+  },
+  "modes-of-convergence--f-noise": {
+   "tolerance": 0.00091
+  },
+  "law-of-large-numbers--f-monte-carlo-se": {
+   "tolerance": 0.00015
+  },
+  "fisher-information--f-observed": {
+   "tolerance": 0.00092
+  },
+  "cramer-rao-lower-bound--x-apply-bound": {
+   "tolerance": 5e-05
+  },
+  "sampling-methods--pw-cluster-break-even": {
+   "tolerance": 0.0011
+  },
+  "sampling-distribution--x-apply-probability": {
+   "tolerance": 0.0079
+  },
+  "sampling-distribution--x-apply-proportion-sd": {
+   "tolerance": 0.00092
+  },
+  "sampling-distribution--f-below": {
+   "tolerance": 0.0013
+  },
+  "sampling-distribution--f-difference": {
+   "tolerance": 0.00077
+  },
+  "standard-error--x-apply-delta": {
+   "tolerance": 0.005
+  },
+  "standard-error--f-delta-odds": {
+   "tolerance": 0.00063
+  },
+  "standard-error--x4-apply-prop": {
+   "tolerance": 0.005
+  },
+  "standard-error--apply-difference-in-quadrature": {
+   "tolerance": 0.00021
+  },
+  "rejection-region--x-apply-binomial-size": {
+   "tolerance": 0.00021
+  },
+  "rejection-region--f-binomial-size": {
+   "tolerance": 0.00039
+  },
+  "hypothesis-test--f-p-negative-z": {
+   "tolerance": 0.0014
+  },
+  "hypothesis-test--f-z-then-p": {
+   "tolerance": 0.00091
+  },
+  "hypothesis-test--f-exact-binom": {
+   "tolerance": 0.00083
+  },
+  "hypothesis-test--f-lr-chi2": {
+   "tolerance": 0.0006
+  },
+  "hypothesis-test--f-bayes-bound": {
+   "tolerance": 0.00084
+  },
+  "p-value--x-apply-one-sided": {
+   "tolerance": 0.005
+  },
+  "p-value--f-one-sided": {
+   "tolerance": 0.0002
+  },
+  "p-value--f-t-two-sided": {
+   "tolerance": 0.00063
+  },
+  "p-value--f-fisher": {
+   "tolerance": 0.00073
+  },
+  "p-value--a1": {
+   "tolerance": 0.00025
+  },
+  "type-i-ii-error--x-apply-alpha": {
+   "tolerance": 0.005
+  },
+  "confidence-interval--f-proportion": {
+   "tolerance": 0.00098
+  },
+  "one-sample-z-test--f-p-one-sided": {
+   "tolerance": 0.00028
+  },
+  "one-sample-z-test--f-true-size": {
+   "tolerance": 0.0016
+  },
+  "one-sample-z-test--apply-one-sided-p-value": {
+   "tolerance": 8.6e-05
+  },
+  "one-sample-z-test--pw-stale-sigma": {
+   "tolerance": 0.0023
+  },
+  "one-sample-t-test--f-p-value": {
+   "tolerance": 0.00018
+  },
+  "one-sample-proportions-z-test--f-p-value": {
+   "tolerance": 0.00056
+  },
+  "one-sample-proportions-z-test--f-exact-all": {
+   "tolerance": 7.8e-05
+  },
+  "two-sample-z-test--f-prop-se": {
+   "tolerance": 0.00018
+  },
+  "two-sample-z-test--f-prop-ci": {
+   "tolerance": 5.3e-05
+  },
+  "two-sample-z-test--apply-compute-z": {
+   "tolerance": 0.02
+  },
+  "fischers-exact-test--f-one-sided": {
+   "tolerance": 0.0014
+  },
+  "fischers-exact-test--f-trial-one-sided": {
+   "tolerance": 0.00048
+  },
+  "two-sample-proportions-z-test--x-apply-pooled-se": {
+   "tolerance": 0.0012
+  },
+  "effect-size--x-apply-r-squared": {
+   "tolerance": 0.005
+  },
+  "multiple-testing--pw-alpha-for-target-fdr": {
+   "tolerance": 6.2e-05
+  },
+  "sequential-testing--f-obf-spend": {
+   "tolerance": 0.00011
+  },
+  "permutation-test--x-apply-min-p": {
+   "tolerance": 0.005
+  },
+  "permutation-test--f-min-p": {
+   "tolerance": 0.00016
+  },
+  "permutation-test--f-monte-carlo": {
+   "tolerance": 0.0005
+  },
+  "permutation-test--f-mc-se": {
+   "tolerance": 7e-05
+  },
+  "wilcoxon-signed-rank-test--f-exact": {
+   "tolerance": 0.00063
+  },
+  "kruskal-wallis-test--apply-h-when-interleaved": {
+   "tolerance": 0.012
+  },
+  "mcnemar-test--x-apply-exact": {
+   "tolerance": 0.0022
+  },
+  "mcnemar-test--f-exact": {
+   "tolerance": 0.0014
+  },
+  "kolmogorov-smirnov-test--f-dkw": {
+   "tolerance": 0.0019
+  },
+  "bivariate-normal--pw-blood-pressure-given-age": {
+   "tolerance": 0.0032
+  },
+  "central-limit-theorem--apply-tail-of-mean": {
+   "tolerance": 0.0028
+  },
+  "central-limit-theorem--apply-tail-probability": {
+   "tolerance": 0.0041
+  },
+  "distribution-of-beta-hat--x4-apply-var": {
+   "tolerance": 0.005
+  },
+  "hmm--x-apply-joint": {
+   "tolerance": 0.0017
+  },
+  "hmm--x-apply-forward": {
+   "tolerance": 0.0025
+  },
+  "mixture-models-and-latent-variables--x-apply-density": {
+   "tolerance": 0.0035
+  },
+  "laplace-approximation--x-apply-beta": {
+   "tolerance": 0.00025
+  },
+  "conjugate-priors--x-apply-var-beta": {
+   "tolerance": 0.005
+  },
+  "dirichlet-process--x4-apply-var": {
+   "tolerance": 0.00084
+  },
+  "stick-breaking-construction--x-apply-third": {
+   "tolerance": 0.005
+  },
+  "stick-breaking-construction--x-apply-expected-pi2": {
+   "tolerance": 0.005
+  },
+  "stick-breaking-construction--x-apply-geometric": {
+   "tolerance": 0.0025
+  },
+  "stick-breaking-construction--x-apply-pi4": {
+   "tolerance": 0.0013
+  },
+  "family-wise-error-rate--x-apply-bonferroni": {
+   "tolerance": 0.0005
+  },
+  "family-wise-error-rate--x-apply-independent": {
+   "tolerance": 0.00098
+  },
+  "family-wise-error-rate--x-apply-adjusted": {
+   "tolerance": 0.005
+  },
+  "family-wise-error-rate--x-apply-holm-adjusted": {
+   "tolerance": 0.005
+  },
+  "family-wise-error-rate--x-apply-expected-v": {
+   "tolerance": 0.005
+  },
+  "family-wise-error-rate--f-bonferroni": {
+   "tolerance": 0.00013
+  },
+  "family-wise-error-rate--f-uncorrected": {
+   "tolerance": 0.0012
+  },
+  "false-discovery-rate--x-apply-fdp": {
+   "tolerance": 0.005
+  },
+  "false-discovery-rate--x-apply-threshold": {
+   "tolerance": 0.005
+  },
+  "false-discovery-rate--x-apply-adaptive": {
+   "tolerance": 0.0013
+  },
+  "data-processing-inequality--x-apply-cascade": {
+   "tolerance": 0.005
+  },
+  "differential-entropy--x-apply-zero-normal": {
+   "tolerance": 0.0012
+  },
+  "maximum-entropy--x-apply-die": {
+   "tolerance": 0.0033
+  },
+  "random-vectors--apply-joint-pmf-cov": {
+   "tolerance": 0.005
+  },
+  "random-vectors--transfer-portfolio-sd": {
+   "tolerance": 0.005
+  },
+  "linear-transformations-random-vectors--apply-uniform-scaled-density": {
+   "tolerance": 0.0022
+  },
+  "linear-transformations-random-vectors--apply-gaussian-density-at-zero": {
+   "tolerance": 0.0016
+  },
+  "uniformly-most-powerful-test--x-apply-exponential": {
+   "tolerance": 0.0021
+  },
+  "uniformly-most-powerful-test--x-apply-binomial-size": {
+   "tolerance": 0.00041
+  },
+  "uniformly-most-powerful-test--f-binomial-size": {
+   "tolerance": 0.00035
+  },
+  "qq-plots--x-apply-position-first": {
+   "tolerance": 0.0005
+  },
+  "argmax-vs-softmax--s60-transfer-softmax-off-diagonal": {
+   "tolerance": 0.005
+  },
+  "stochastic-gradient-descent--x-apply-noise-level": {
+   "tolerance": 0.005
+  },
+  "stochastic-gradient-descent--s60-transfer-noise-floor": {
+   "tolerance": 0.005
+  },
+  "stochastic-gradient-descent--s60-transfer-strongly-convex-rate": {
+   "tolerance": 0.0005
+  },
+  "mini-batch-sgd--x-apply-sqrt-scaling": {
+   "tolerance": 0.0005
+  },
+  "mini-batch-sgd--s60-transfer-finite-population": {
+   "tolerance": 0.002
+  },
+  "sgd-step-sizes--apply-floor": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--x-apply-inverse-t": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--x-apply-exp-decay": {
+   "tolerance": 0.0016
+  },
+  "sgd-step-sizes--x-apply-one-cycle": {
+   "tolerance": 0.0011
+  },
+  "sgd-step-sizes--x-apply-poly-decay": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--s60-apply-step-decay": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--s60-apply-exponential-decay": {
+   "tolerance": 0.0012
+  },
+  "sgd-step-sizes--s60-apply-linear-warmup": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--s60-apply-adagrad": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--s60-transfer-stability-bound": {
+   "tolerance": 0.005
+  },
+  "sgd-step-sizes--s60-transfer-one-cycle": {
+   "tolerance": 0.0011
+  },
+  "sgd-step-sizes--s60-transfer-adagrad-decay": {
+   "tolerance": 0.005
+  },
+  "sensitivity-and-specificity--x-apply-fnr": {
+   "tolerance": 0.005
+  },
+  "sensitivity-and-specificity--x-apply-lr-minus": {
+   "tolerance": 0.0025
+  },
+  "sensitivity-and-specificity--x-apply-ci": {
+   "tolerance": 0.005
+  },
+  "sensitivity-and-specificity--s60-apply-fpr-from-spec": {
+   "tolerance": 0.005
+  },
+  "predictive-values--s60-transfer-npv-from-lr": {
+   "tolerance": 0.00082
+  },
+  "precision-recall-f1--x-apply-baseline": {
+   "tolerance": 0.005
+  },
+  "multidimensional-scaling--s60-transfer-sammon": {
+   "tolerance": 0.0025
+  },
+  "odds-and-log-odds--x-apply-derivative": {
+   "tolerance": 0.005
+  },
+  "backdoor-adjustment--x-apply-weighted-mean": {
+   "tolerance": 0.0019
+  },
+  "variance-reduction--x-apply-cv-var": {
+   "tolerance": 0.005
+  },
+  "variance-reduction--x4-apply-cv-factor": {
+   "tolerance": 0.005
+  },
+  "quasi-monte-carlo--x-apply-disc": {
+   "tolerance": 0.005
+  },
+  "reversible-jump-mcmc--x-apply-switch": {
+   "tolerance": 0.005
+  },
+  "poisson-thinning-superposition--x4-apply-first-two": {
+   "tolerance": 0.005
+  },
+  "nonhomogeneous-poisson-process--apply-no-arrivals": {
+   "tolerance": 0.0016
+  },
+  "conditional-intensity--x-apply-prob": {
+   "tolerance": 0.005
+  },
+  "log-gaussian-cox-process--apply-exceed": {
+   "tolerance": 0.0005
+  },
+  "joint-graphical-lasso--apply-group-shrink": {
+   "tolerance": 0.005
+  },
+  "joint-graphical-lasso--x4-apply-gst": {
+   "tolerance": 0.005
+  },
+  "joint-graphical-lasso--pw-full-fused-step": {
+   "tolerance": 0.005
+  },
+  "hilbert-space--transfer-best-constant": {
+   "tolerance": 0.0042
+  },
+  "hilbert-space--apply-gram-schmidt-quadratic": {
+   "tolerance": 0.0033
+  },
+  "functional-data-analysis--apply-l2-distance": {
+   "tolerance": 0.0037
+  },
+  "hilbert-schmidt-operators--apply-kernel-hs-norm": {
+   "tolerance": 0.0022
+  },
+  "multivariate-fpca--apply-weight": {
+   "tolerance": 0.005
+  },
+  "matrix-stability--x-apply-error-bound": {
+   "tolerance": 0.0005
+  },
+  "moore-penrose-inverse--x-apply-column": {
+   "tolerance": 0.005
+  },
+  "loss-functions--s60-transfer-focal": {
+   "tolerance": 2.1e-05
+  },
+  "curse-of-dimensionality--s60-transfer-cosine-std": {
+   "tolerance": 0.005
+  },
+  "supervised-vs-unsupervised-learning--x-apply-labels": {
+   "tolerance": 0.005
+  },
+  "classification-vs-regression--s60-transfer-brier": {
+   "tolerance": 0.0027
+  },
+  "training-validation-test-set--x-apply-max-noise": {
+   "tolerance": 0.0011
+  },
+  "training-validation-test-set--s60-apply-accuracy-se": {
+   "tolerance": 0.005
+  },
+  "training-validation-test-set--s60-apply-ci-width": {
+   "tolerance": 0.00039
+  },
+  "training-validation-test-set--s60-transfer-wilson-se": {
+   "tolerance": 0.00044
+  },
+  "training-validation-test-set--s60-transfer-false-discovery": {
+   "tolerance": 5e-05
+  },
+  "multiclass-classification--s60-apply-error-rate-multiclass": {
+   "tolerance": 0.0025
+  },
+  "k-fold-cross-validation--x-apply-se": {
+   "tolerance": 0.005
+  },
+  "k-fold-cross-validation--s60-apply-fold-sd": {
+   "tolerance": 0.00052
+  },
+  "k-fold-cross-validation--s60-apply-validation-share": {
+   "tolerance": 0.0025
+  },
+  "hyperparameters--s60-transfer-validation-noise": {
+   "tolerance": 0.00089
+  },
+  "sensitivity-analysis--s60-transfer-sobol-sum": {
+   "tolerance": 0.005
+  },
+  "roc-curves--s60-transfer-partial-auc": {
+   "tolerance": 0.00013
+  },
+  "bias-variance-tradeoff--s60-apply-noise-floor": {
+   "tolerance": 0.005
+  },
+  "bias-variance-tradeoff--s60-apply-bagging-variance": {
+   "tolerance": 0.005
+  },
+  "overfitting-underfitting--x-apply-gap": {
+   "tolerance": 0.005
+  },
+  "cross-entropy-loss--pw-large-logit-loss": {
+   "tolerance": 0.005
+  },
+  "generative-vs-discriminative-models--s60-apply-joint": {
+   "tolerance": 0.005
+  },
+  "knn--x-apply-cover-hart": {
+   "tolerance": 0.005
+  },
+  "knn--s60-apply-cover-hart": {
+   "tolerance": 0.0019
+  },
+  "svm--x-apply-sv-count": {
+   "tolerance": 0.005
+  },
+  "naive-bayes--x-apply-score": {
+   "tolerance": 0.005
+  },
+  "naive-bayes--s60-apply-gaussian-two-features": {
+   "tolerance": 0.005
+  },
+  "naive-bayes--s60-apply-laplace": {
+   "tolerance": 0.0005
+  },
+  "naive-bayes--s60-apply-two-words": {
+   "tolerance": 0.005
+  },
+  "naive-bayes--s60-apply-gaussian-likelihood": {
+   "tolerance": 0.004
+  },
+  "naive-bayes--s60-apply-smoothed-count": {
+   "tolerance": 0.0005
+  },
+  "lda--s60-transfer-error-rate": {
+   "tolerance": 0.0032
+  },
+  "rbf--s60-apply-vectors": {
+   "tolerance": 0.0016
+  },
+  "mercers-theorem--s60-transfer-jitter": {
+   "tolerance": 0.0005
+  },
+  "ensemble-methods--s60-transfer-error-reduction": {
+   "tolerance": 0.005
+  },
+  "bagging--s60-apply-repeat-prob": {
+   "tolerance": 0.0037
+  },
+  "random-forests--s60-apply-permutation-importance": {
+   "tolerance": 0.005
+  },
+  "xgboost--s60-apply-hessian-logloss": {
+   "tolerance": 0.005
+  },
+  "xgboost--s60-transfer-eta": {
+   "tolerance": 0.005
+  },
+  "pruning-trees--x-apply-ccp": {
+   "tolerance": 0.005
+  },
+  "pruning-trees--apply-cost-complexity-comparison": {
+   "tolerance": 0.00015
+  },
+  "pruning-trees--s60-apply-cost-complexity": {
+   "tolerance": 0.005
+  },
+  "pruning-trees--s60-apply-weakest-link": {
+   "tolerance": 0.005
+  },
+  "pruning-trees--s60-apply-alpha-threshold": {
+   "tolerance": 0.005
+  },
+  "pruning-trees--s60-apply-validation-choice": {
+   "tolerance": 0.005
+  },
+  "pruning-trees--s60-transfer-1se-rule": {
+   "tolerance": 0.0032
+  },
+  "t-sne--x-apply-sym": {
+   "tolerance": 0.0005
+  },
+  "t-sne--s60-apply-kl-term": {
+   "tolerance": 0.0011
+  },
+  "t-sne--s60-apply-exaggeration": {
+   "tolerance": 0.005
+  },
+  "kernel-pca--s60-apply-centring-entry": {
+   "tolerance": 0.005
+  },
+  "cnn-design-choices--s60-transfer-separable-ratio": {
+   "tolerance": 0.0023
+  },
+  "gnn-pitfalls--s60-transfer-label-rate": {
+   "tolerance": 0.001
+  },
+  "levy-khintchine-formula--pw-read-exponent-tail": {
+   "tolerance": 0.0019
+  },
+  "levy-ito-decomposition--apply-stable-tail": {
+   "tolerance": 0.0025
+  },
+  "levy-ito-decomposition--apply-realised-variance": {
+   "tolerance": 0.005
+  },
+  "ornstein-uhlenbeck-process--x-apply-feller": {
+   "tolerance": 0.00035
+  },
+  "ornstein-uhlenbeck-process--x4-apply-stat-var": {
+   "tolerance": 0.005
+  },
+  "numpy-random--s60-transfer-mc-pi-bound": {
+   "tolerance": 0.0005
+  },
+  "pandas-pivot--pw-mean-of-rates": {
+   "tolerance": 0.005
+  },
+  "autoregressive-models--s60-apply-joint-three": {
+   "tolerance": 0.005
+  },
+  "generative-adversarial-networks--s60-apply-saturating": {
+   "tolerance": 0.0021
+  },
+  "mixture-of-experts--s60-apply-fraction": {
+   "tolerance": 0.0025
+  },
+  "state-space-models--s60-apply-decay": {
+   "tolerance": 0.0025
+  },
+  "instruction-tuning-and-rlhf--s60-apply-rm-loss": {
+   "tolerance": 0.0025
+  },
+  "scaling-laws--s60-apply-exponent": {
+   "tolerance": 0.002
+  },
+  "quantization--s60-apply-max-error": {
+   "tolerance": 0.0005
+  },
+  "parameter-efficient-fine-tuning--s60-transfer-merge": {
+   "tolerance": 0.005
+  },
+  "activation-functions--s60-apply-sigmoid-derivative": {
+   "tolerance": 0.0037
+  },
+  "sgd-and-adaptive-optimizers--s60-apply-adam-first-step": {
+   "tolerance": 0.0005
+  },
+  "autoencoders--s60-apply-threshold": {
+   "tolerance": 0.0007
+  },
+  "autoencoders--s60-transfer-sparsity-kl": {
+   "tolerance": 0.00033
+  },
+  "weight-initialization--s60-apply-glorot-var": {
+   "tolerance": 0.0005
+  },
+  "weight-initialization--s60-transfer-gpt2-scale": {
+   "tolerance": 0.002
+  },
+  "learning-rate-schedules--s60-apply-step-decay": {
+   "tolerance": 0.0005
+  },
+  "learning-rate-schedules--s60-apply-exponential": {
+   "tolerance": 0.0012
+  },
+  "learning-rate-schedules--s60-apply-inverse-sqrt": {
+   "tolerance": 5e-05
+  },
+  "learning-rate-schedules--s60-apply-linear-decay": {
+   "tolerance": 5e-05
+  },
+  "learning-rate-schedules--s60-apply-cosine-floor": {
+   "tolerance": 1.1e-05
+  },
+  "learning-rate-schedules--s60-transfer-mean-lr": {
+   "tolerance": 0.0005
+  },
+  "transfer-learning--s60-apply-discriminative": {
+   "tolerance": 2.5e-06
+  },
+  "credible-intervals--pw-coverage-far-from-prior": {
+   "tolerance": 0.005
+  },
+  "posterior-predictive-checks--b-ppp": {
+   "tolerance": 0.0005
+  },
+  "beta-binomial-model--b-var": {
+   "tolerance": 0.00013
+  },
+  "gamma-poisson-model--b-p0": {
+   "tolerance": 0.00058
+  },
+  "posterior-predictive-distribution--b-p0": {
+   "tolerance": 0.00035
+  },
+  "bayesian-ab-testing--b-zero": {
+   "tolerance": 0.00038
+  },
+  "bayesian-ab-testing--b-sdA": {
+   "tolerance": 0.00021
+  },
+  "bayesian-ab-testing--b-loss-sim": {
+   "tolerance": 0.0005
+  },
+  "bayesian-ab-testing--b-diff": {
+   "tolerance": 0.0006
+  },
+  "orthonormal-function-bases--b-trunc-t": {
+   "tolerance": 0.00065
+  },
+  "approximate-bayesian-computation--b-rate": {
+   "tolerance": 0.0005
+  },
+  "tail-dependence--b-joint-exceed": {
+   "tolerance": 0.0005
+  },
+  "tail-dependence--b-joint-indep": {
+   "tolerance": 5e-05
+  },
+  "hinge-loss--s60-transfer-loo-bound": {
+   "tolerance": 0.005
+  },
+  "cosine-similarity--s60-transfer-random-sd": {
+   "tolerance": 0.005
+  },
+  "hyperparameter-search--s60-apply-log-midpoint": {
+   "tolerance": 0.0005
+  },
+  "permutation-importance--s60-apply-negative": {
+   "tolerance": 0.005
+  },
+  "permutation-importance--s60-transfer-se": {
+   "tolerance": 0.005
+  },
+  "isolation-forest--pw-trace-tree-score": {
+   "tolerance": 0.0076
+  },
+  "q-learning--s60-apply-non-greedy": {
+   "tolerance": 0.005
+  },
+  "policy-gradients--s60-transfer-kl": {
+   "tolerance": 0.00041
+  },
+  "feature-scaling--s60-transfer-coef-rescale": {
+   "tolerance": 5e-06
+  },
+  "feature-selection--s60-transfer-bonferroni": {
+   "tolerance": 5e-08
+  },
+  "class-imbalance--s60-transfer-prior-correction": {
+   "tolerance": 0.0003
+  },
+  "class-imbalance--s60-transfer-expected-cost-threshold": {
+   "tolerance": 0.00039
+  },
+  "class-imbalance--s60-transfer-precision-real": {
+   "tolerance": 0.0033
+  },
+  "precision-recall-curves--s60-apply-flag-all": {
+   "tolerance": 0.0005
+  },
+  "precision-recall-curves--s60-transfer-precision-from-rates": {
+   "tolerance": 0.0021
+  },
+  "precision-recall-curves--s60-transfer-ppv-at-recall": {
+   "tolerance": 0.0031
+  },
+  "probability-calibration--s60-apply-brier": {
+   "tolerance": 0.0033
+  },
+  "probability-calibration--s60-apply-bin-gap": {
+   "tolerance": 0.005
+  },
+  "probability-calibration--s60-apply-ece": {
+   "tolerance": 0.005
+  },
+  "probability-calibration--s60-apply-constant-brier": {
+   "tolerance": 0.005
+  },
+  "probability-calibration--s60-transfer-brier-decomposition": {
+   "tolerance": 0.005
+  },
+  "probability-calibration--s60-transfer-ece-three": {
+   "tolerance": 0.0015
+  },
+  "nested-cross-validation--s60-apply-optimism": {
+   "tolerance": 0.005
+  },
+  "nested-cross-validation--s60-apply-sd": {
+   "tolerance": 0.00052
+  },
+  "nested-cross-validation--s60-transfer-selection-optimism": {
+   "tolerance": 0.0011
+  },
+  "learning-curves--s60-apply-power-law": {
+   "tolerance": 0.005
+  },
+  "learning-curves--s60-transfer-asymptote": {
+   "tolerance": 0.005
+  },
+  "distribution-shift--s60-apply-psi": {
+   "tolerance": 0.00081
+  },
+  "distribution-shift--s60-transfer-psi-total": {
+   "tolerance": 0.0014
+  },
+  "distribution-shift--pw-cutoff-after-label-shift": {
+   "tolerance": 0.0066
+  },
+  "model-interpretability--s60-apply-permutation": {
+   "tolerance": 0.005
+  },
+  "multi-armed-bandits--s60-apply-gap": {
+   "tolerance": 0.005
+  },
+  "density-based-clustering--s60-transfer-core-fraction": {
+   "tolerance": 0.005
+  },
+  "masked-code-prediction--apply-no-mask-prob": {
+   "tolerance": 0.0039
+  },
+  "next-event-prediction--apply-joint-prob": {
+   "tolerance": 0.005
+  },
+  "next-event-prediction--apply-rollout-risk": {
+   "tolerance": 0.006
+  },
+  "next-event-prediction--apply-rare-rollout-se": {
+   "tolerance": 5e-05
+  },
+  "next-event-prediction--apply-compounding": {
+   "tolerance": 0.0027
+  },
+  "time-to-event-pretraining--apply-five-year-risk": {
+   "tolerance": 0.0036
+  },
+  "jepa-world-models--apply-l2-loss": {
+   "tolerance": 0.005
+  },
+  "jepa-world-models--apply-l1-loss": {
+   "tolerance": 0.0035
+  },
+  "jepa-world-models--apply-vicreg-covariance": {
+   "tolerance": 0.005
+  },
+  "jepa-world-models--apply-lowest-energy": {
+   "tolerance": 0.005
+  },
+  "jepa-world-models--apply-error-growth": {
+   "tolerance": 0.0025
+  },
+  "jepa-world-models--pw-two-step-plan": {
+   "tolerance": 0.005
+  },
+  "hac-standard-errors--apply-var-mean": {
+   "tolerance": 0.006
+  },
+  "partial-and-semipartial-correlation--apply-semipartial-sq": {
+   "tolerance": 0.005
+  },
+  "partial-and-semipartial-correlation--apply-r2-negative-rho": {
+   "tolerance": 0.005
+  },
+  "partial-and-semipartial-correlation--apply-r2-small": {
+   "tolerance": 0.0019
+  },
+  "partial-and-semipartial-correlation--apply-semipartial-negative": {
+   "tolerance": 0.0012
+  },
+  "structural-breaks-chow-test--apply-window-mse": {
+   "tolerance": 0.005
+  },
+  "admm--transfer-error": {
+   "tolerance": 0.0037
+  },
+  "applications-of-integration--apply-line-parabola": {
+   "tolerance": 0.0033
+  },
+  "augmented-lagrangian-method--apply-violation": {
+   "tolerance": 0.005
+  },
+  "bisection-method--apply-cubic-mid1": {
+   "tolerance": 0.0025
+  },
+  "bisection-method--apply-error-bound": {
+   "tolerance": 0.00063
+  },
+  "chain-rule--apply-nested-root": {
+   "tolerance": 0.0014
+  },
+  "chain-rule--transfer-inverse-value": {
+   "tolerance": 0.0029
+  },
+  "conjugate-gradient-method--apply-beta0": {
+   "tolerance": 0.0013
+  },
+  "conjugate-gradient-method--apply-x2": {
+   "tolerance": 0.0018
+  },
+  "evaluating-limits--apply-cube-root": {
+   "tolerance": 0.0017
+  },
+  "gradient-method-convergence--apply-optimal-step": {
+   "tolerance": 0.0036
+  },
+  "implicit-differentiation--apply-cubic-implicit": {
+   "tolerance": 0.0017
+  },
+  "implicit-differentiation--apply-rocket-angle": {
+   "tolerance": 0.00096
+  },
+  "implicit-differentiation--apply-sand-cone": {
+   "tolerance": 0.0025
+  },
+  "integration-by-parts--transfer-log-moment": {
+   "tolerance": 0.0015
+  },
+  "lagrangian-duality--transfer-relative-gap": {
+   "tolerance": 0.00059
+  },
+  "lhopitals-rule--apply-x-minus-sin": {
+   "tolerance": 0.0033
+  },
+  "lhopitals-rule--apply-fourth-order": {
+   "tolerance": 0.00083
+  },
+  "limits--apply-delta-linear-2": {
+   "tolerance": 0.005
+  },
+  "limits--apply-largest-delta-square": {
+   "tolerance": 0.0024
+  },
+  "line-search-methods--transfer-guaranteed": {
+   "tolerance": 0.0013
+  },
+  "linear-approximation--apply-log-estimate": {
+   "tolerance": 0.005
+  },
+  "logarithmic-derivatives--apply-log-base-10": {
+   "tolerance": 0.00087
+  },
+  "mean-value-theorem--apply-root-bound": {
+   "tolerance": 0.005
+  },
+  "momentum-and-acceleration--apply-hb-alpha": {
+   "tolerance": 0.00066
+  },
+  "multiple-integrals--apply-triangle": {
+   "tolerance": 0.0025
+  },
+  "newton-raphson-method--apply-error-square": {
+   "tolerance": 5e-06
+  },
+  "newton-raphson-method--transfer-halley-compare": {
+   "tolerance": 5e-07
+  },
+  "optimization-problems-and-optimality--apply-quadratic-rate": {
+   "tolerance": 5e-05
+  },
+  "power-rule--apply-root-at-9": {
+   "tolerance": 0.0033
+  },
+  "power-series--apply-arctan-coefficient": {
+   "tolerance": 0.0029
+  },
+  "secant-method--apply-error-product": {
+   "tolerance": 2e-05
+  },
+  "secant-method--transfer-yield": {
+   "tolerance": 0.0011
+  },
+  "sequences--pw-small-step-error": {
+   "tolerance": 0.0038
+  },
+  "subgradient-method--apply-constant-floor": {
+   "tolerance": 0.005
+  },
+  "subgradient-method--apply-rg-bound": {
+   "tolerance": 0.005
+  },
+  "subgradient-method--transfer-bound-value": {
+   "tolerance": 0.005
+  },
+  "taylor-series--apply-sin-cubic-coefficient": {
+   "tolerance": 0.0033
+  },
+  "taylor-series--apply-series-limit": {
+   "tolerance": 0.0033
+  },
+  "taylor-series--apply-quartic-limit": {
+   "tolerance": 0.00083
+  },
+  "taylor-series--transfer-tan-coefficient": {
+   "tolerance": 0.0027
+  },
+  "transcendental-derivatives--pw-screen-viewing-angle": {
+   "tolerance": 0.004
+  },
+  "transcendental-derivatives--apply-cube-inverse": {
+   "tolerance": 0.0017
+  },
+  "transcendental-derivatives--apply-inverse-second": {
+   "tolerance": 0.0019
+  },
+  "transcendental-derivatives--transfer-lambert": {
+   "tolerance": 0.0037
+  },
+  "u-substitution--apply-cube-root-half": {
+   "tolerance": 0.0027
+  },
+  "u-substitution--apply-log-squared": {
+   "tolerance": 0.0022
+  },
+  "coordinate-descent--pw-correlated-lasso": {
+   "tolerance": 0.002
+  },
+  "coordinate-descent--transfer-gs-second": {
+   "tolerance": 0.0021
+  },
+  "infinite-series--apply-geometric-shifted": {
+   "tolerance": 0.0033
+  },
+  "infinite-series--apply-alternating-bound": {
+   "tolerance": 0.005
+  },
+  "newton-method-optimization--transfer-decrement-stop": {
+   "tolerance": 5e-07
+  },
+  "newton-method-optimization--transfer-irls-weight": {
+   "tolerance": 0.005
+  },
+  "partial-fractions--apply-long-division": {
+   "tolerance": 0.0039
+  },
+  "partial-fractions--apply-cubic-over-quadratic": {
+   "tolerance": 0.0031
+  },
+  "partial-fractions--apply-quartic-definite": {
+   "tolerance": 0.00061
+  },
+  "riemann-sums--apply-midpoint-error": {
+   "tolerance": 0.0033
+  },
+  "riemann-sums--apply-right-minus-left": {
+   "tolerance": 0.005
+  },
+  "fama-macbeth-regression--apply-portfolio-noise": {
+   "tolerance": 5e-05
+  },
+  "fama-macbeth-regression--apply-intercept-shift": {
+   "tolerance": 0.0075
+  },
+  "granger-causality--apply-bonferroni": {
+   "tolerance": 0.0005
+  },
+  "predictive-regression-stambaugh-bias--apply-kendall-50": {
+   "tolerance": 0.0037
+  },
+  "predictive-regression-stambaugh-bias--apply-oos-r2": {
+   "tolerance": 0.005
+  },
+  "predictive-regression-stambaugh-bias--apply-residual-var": {
+   "tolerance": 0.00029
+  },
+  "predictive-regression-stambaugh-bias--apply-bonferroni": {
+   "tolerance": 0.0005
+  },
+  "unit-root-tests--apply-rho": {
+   "tolerance": 0.005
+  },
+  "unit-root-tests--apply-kendall": {
+   "tolerance": 0.0019
+  },
+  "active-statistical-inference--apply-extra-uniform": {
+   "tolerance": 0.005
+  },
+  "active-statistical-inference--apply-ci-halfwidth": {
+   "tolerance": 0.00059
+  },
+  "conformal-prediction--apply-beta-sd": {
+   "tolerance": 0.0006
+  },
+  "missing-data-mechanisms--apply-rubin-total": {
+   "tolerance": 0.001
+  },
+  "missing-data-mechanisms--apply-mar-ipw-binary": {
+   "tolerance": 0.0012
+  },
+  "prediction-powered-inference--apply-classical-se": {
+   "tolerance": 0.005
+  },
+  "prediction-powered-inference--apply-ppi-se": {
+   "tolerance": 0.0004
+  },
+  "prediction-powered-inference--apply-halfwidth": {
+   "tolerance": 0.002
+  },
+  "prediction-powered-inference--apply-infinite-n": {
+   "tolerance": 0.005
+  },
+  "prediction-powered-inference--apply-var-diff": {
+   "tolerance": 0.005
+  },
+  "prediction-powered-inference--apply-se-from-cov": {
+   "tolerance": 0.00035
   }
  },
  "difficulty": {
