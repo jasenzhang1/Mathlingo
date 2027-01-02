@@ -24625,6 +24625,2485 @@
   },
   "policy-gradients--f-baseline-proof": {
    "expectedSeconds": 200
+  },
+  "perceptron--transfer-convergence-guarantee-limits": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first-weakness",
+      "description": "One genuine weakness, explained. For example: it finds some separating hyperplane, not a good one, and which one depends on the order of the examples; or, on data that are not linearly separable, the updates never stop; or, the margin may be tiny, so the bound $(R/\\gamma)^2$ allows a huge number of mistakes first.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second-weakness",
+      "description": "A second, different weakness from the same kind of list, also explained.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-fixes-each",
+      "description": "Bonus: names a remedy, such as a maximum-margin criterion, a soft margin or a smooth loss.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "perceptron--s60-transfer-mlp-history": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "training",
+      "description": "There was no practical way to train the hidden layers. Threshold units have zero gradient almost everywhere, and the perceptron rule gives no target for a hidden unit. Either reason is enough.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Bonus: backpropagation with differentiable activations, popularised in the $1980$s, later made this practical.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "perceptron--x-apply-update": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "Draw the line through the origin where $x_1 = x_2$. A perceptron with $\\mathbf{w} = [1, -1]$ and $b = 0$ predicts $+1$ below this line and $-1$ above it. The points are $P = (2, 1)$ with label $+1$, $Q = (1, 3)$ with label $-1$, and $R = (1, 2)$ with label $+1$. The perceptron makes one update, $\\mathbf{w} \\leftarrow \\mathbf{w} + y\\mathbf{x}$, on the one point it gets wrong, and $b$ stays $0$. What does the new line do?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "It gets $R$ right, but now gets $Q$ wrong",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "It gets all three points right",
+     "correct": false,
+     "misconception": {
+      "id": "perceptron--x-apply-update--panel-2",
+      "description": "Assumes an update that fixes one point cannot break another.",
+      "blameConceptId": "perceptron"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "It gets $R$ right, but now gets $P$ wrong",
+     "correct": false,
+     "misconception": {
+      "id": "perceptron--x-apply-update--panel-3",
+      "description": "Swings the line the wrong way: the score of $P$ rises to $5$.",
+      "blameConceptId": "perceptron"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "It still gets $R$ wrong, with a better score",
+     "correct": false,
+     "misconception": {
+      "id": "perceptron--x-apply-update--panel-4",
+      "description": "One update need not fix a point, but here the score of $R$ goes from $-1$ to $4$.",
+      "blameConceptId": "perceptron"
+     }
+    }
+   ],
+   "expectedSeconds": 90,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "perceptron--explain-mistake-driven-geometry": {
+   "stem": "Give the geometric reading of the perceptron update. What does adding a misclassified positive example’s $\\mathbf{x}$ to $\\mathbf{w}$ do? And why does the rule make only finitely many corrections when the data are linearly separable?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "rotates-w-toward-x",
+      "description": "Adding $\\mathbf{x}$ turns the weight vector towards that example, which raises $\\mathbf{w} \\cdot \\mathbf{x}$ and so pushes its score in the right direction.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "why-finite",
+      "description": "Some separating direction $\\mathbf{w}^*$ has a positive margin, so every correction moves $\\mathbf{w}$ forward along $\\mathbf{w}^*$ by at least a fixed amount, while the length of $\\mathbf{w}$ grows only slowly (like the square root of the number of corrections). Both can hold only for finitely many corrections. An informal version is fine, but “each correction is bounded” alone is not enough.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "perceptron--x-transfer-proof": {
+   "stem": "A perceptron starts at $\\mathbf{w} = \\mathbf{0}$ and sets $\\mathbf{w} \\leftarrow \\mathbf{w} + y\\mathbf{x}$ on each mistake, that is, whenever $y\\,\\mathbf{w}^\\top\\mathbf{x} \\le 0$. The bias is included as a weight on a constant input. Every example has $\\|\\mathbf{x}\\| \\le R$, and some unit vector $\\mathbf{w}^*$ satisfies $y\\,\\mathbf{w}^{*\\top}\\mathbf{x} \\ge \\gamma > 0$ on all examples. Prove that the number of mistakes is at most $(R/\\gamma)^2$."
+  },
+  "neural-networks--s60-transfer-overparam": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first-idea",
+      "description": "One sound idea, with a word on how it helps. Examples: gradient descent has an implicit bias towards simple (low-norm or flat) solutions; past the interpolation threshold, test error can fall again (double descent); the architecture supplies useful priors; explicit regularisation or augmentation; real data have low-dimensional structure.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "second-idea",
+      "description": "A second, different sound idea, also explained.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "neural-networks--x4-transfer-symmetry": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "symmetry",
+      "description": "If all hidden units start identical, they receive identical gradients and stay identical, so the layer acts like one unit. Random initialisation breaks this symmetry.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "landscape",
+      "description": "Names a symmetry that leaves the function unchanged, so that minima come in families. Permuting hidden units is enough. For ReLU, one may also multiply a unit’s incoming weights and bias by $c > 0$ and its outgoing weights by $1/c$.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "neural-networks--x-recall-uat": {
+   "stem": "The universal approximation theorem says that a network with one hidden layer and a continuous, non-polynomial activation:"
+  },
+  "backpropagation--x-transfer-gradcheck": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "check",
+      "description": "Compare the analytic gradient with $\\frac{L(\\theta + \\epsilon e_i) - L(\\theta - \\epsilon e_i)}{2\\epsilon}$, for every coordinate or for some random ones, and look at the relative difference.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "central",
+      "description": "For a smooth loss, central differences have error $O(\\epsilon^2)$, against $O(\\epsilon)$ for one-sided ones. Accept “the first-order errors cancel”.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "care",
+      "description": "Bonus: uses double precision, or avoids kinks such as ReLU at $0$.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "backpropagation--s60-apply-chain": {
+   "stem": "Draw three boxes in a row. The first computes $u = 3x$, the second $v = u + 1$ and the third $L = v^2$. Send $x = 2$ forward and write the number on each arrow. Then start at the end with $\\frac{dL}{dL} = 1$ and go back, multiplying by each box’s local derivative. What number arrives at $x$?",
+   "answerKey": 42,
+   "tolerance": 0.001,
+   "expectedSeconds": 75
+  },
+  "activation-functions--x4-explain-dying": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "dying",
+      "description": "If a unit’s pre-activation is negative for all inputs, for example after a large update, its output and gradient are $0$ everywhere, so its own incoming weights get no gradient from the loss and it usually stays dead.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Leaky ReLU uses a small slope for $z < 0$, for example $0.01$, so some gradient always flows; PReLU learns that slope.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "activation-functions--transfer-piecewise-regions": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "piecewise-linear-approximation",
+      "description": "A smooth function is approximated as closely as we like by enough small linear pieces, just as a curve is approximated by a polygon with many short sides.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "many-regions",
+      "description": "Which units are on depends on the input, so one network has many regions, each with its own linear function. More units give more and smaller pieces.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "depth-is-efficient",
+      "description": "Bonus: the number of regions can grow exponentially with depth.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "activation-functions--apply-choose-hidden-activation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "answer",
+      "description": "ReLU, or a close variant such as GELU or Leaky ReLU, with a sound reason. Main reason: its derivative is $1$ where the unit is active, so the signal does not shrink, while the sigmoid’s derivative is at most $0.25$ and that of $\\tanh$ is below $1$ away from $0$ and near $0$ when saturated. Cheap computation is a further reason.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "activation-functions--transfer-why-recurrent-cells-keep-sigmoid": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "gates-need-bounds",
+      "description": "The sigmoids are gates: their output multiplies a signal to decide how much passes, which needs a value between $0$ and $1$. An unbounded ReLU cannot do this.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "different-job",
+      "description": "Gives a second point that removes the inconsistency. Examples: $\\tanh$ is not a gate, but keeps the candidate or output bounded and zero-centred, so that the state does not blow up over many steps; or, ReLU was chosen to carry gradient through a deep stack, while in an LSTM the additive cell state does that job.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "activation-functions--recall-sigmoid-range": {
+   "cognitive": "apply",
+   "stem": "Match the curve to its name. Far to the left it lies almost flat on zero. Just left of the origin it dips slightly below zero. It then passes through the origin and, further right, climbs almost like the line $y = x$. Which activation is this?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "SiLU (Swish)",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Leaky ReLU",
+     "correct": false,
+     "misconception": {
+      "id": "activation-functions--recall-sigmoid-range--panel-2",
+      "description": "Leaky ReLU keeps falling to the left along a sloped line; it does not return to zero.",
+      "blameConceptId": "activation-functions"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Softplus",
+     "correct": false,
+     "misconception": {
+      "id": "activation-functions--recall-sigmoid-range--panel-3",
+      "description": "Softplus is positive everywhere and equals $\\ln 2$ at the origin.",
+      "blameConceptId": "activation-functions"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "$\\tanh$",
+     "correct": false,
+     "misconception": {
+      "id": "activation-functions--recall-sigmoid-range--panel-4",
+      "description": "This levels off at $-1$ and $1$ instead of climbing.",
+      "blameConceptId": "activation-functions"
+     }
+    }
+   ],
+   "expectedSeconds": 45
+  },
+  "activation-functions--explain-saturation-vs-dying": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "saturation",
+      "description": "A saturated sigmoid or $\\tanh$ unit sits on a flat tail, so its derivative is close to zero but not exactly zero. It still passes a tiny gradient and learns very slowly.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "dying",
+      "description": "A dead ReLU has a negative pre-activation for every input, so its derivative is exactly zero and its own weights get no gradient from the loss. It can come back only through something else, such as changes in earlier layers or weight decay. Do not require this last remark, but do not accept that saturation also gives exactly zero gradient.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "activation-functions--transfer-relu-and-depth": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "what-relu-fixes",
+      "description": "ReLU’s derivative is $1$ where the unit is active, so the activation itself does not shrink the gradient. The sigmoid’s derivative is at most $0.25$, and that of $\\tanh$ is below $1$ except at $0$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-it-does-not-fix",
+      "description": "The gradient must still pass through every weight matrix and through inactive units, so in a very deep stack it can still shrink, grow or become hard to use. Residual connections give it a near-identity path around each block, whatever the activation does. Accept one clearly explained remaining problem.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "sgd-and-adaptive-optimizers--x4-explain-nesterov": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "lookahead",
+      "description": "Nesterov evaluates the gradient at the look-ahead point, where the current velocity is about to carry the weights, rather than at the current weights.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "help",
+      "description": "It can correct the velocity before overshooting, which damps oscillations.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "rate",
+      "description": "Bonus: with exact gradients, a smooth convex function and a suitable momentum schedule, it reaches the rate $O(1/t^2)$, against $O(1/t)$ for gradient descent.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sgd-and-adaptive-optimizers--explain-adaptive-as-scaling": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "per-parameter-scaling",
+      "description": "Dividing by $\\sqrt{v}$ gives a parameter with consistently large gradients a smaller step relative to its gradient, and one with small gradients a larger one. Also accept: the step size is insensitive to the scale of the gradient.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "link-to-feature-scale",
+      "description": "A feature on a large scale gives its weight large gradients, so this division reduces the effect of differences in scale between features. Plain gradient descent must use one learning rate for all of them.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "not-a-substitute",
+      "description": "Bonus: the effect is only reduced. Adam rescales each coordinate by gradient size; it does not centre the features or remove correlations between them, so it is not the same as standardising.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sgd-and-adaptive-optimizers--explain-adam-not-always-better": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "mechanism",
+      "description": "A plausible mechanism tied to gradient noise. For example: dividing by $\\sqrt{v}$ changes the size and direction of the noise that plain SGD carries, and that noise is thought to push training away from sharp minima.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "empirical-not-universal",
+      "description": "Bonus: says that this is a tendency seen on some tasks, not a law, and that tuning can remove the gap.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "sgd-and-adaptive-optimizers--transfer-warmup": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "early-steps-are-unsafe",
+      "description": "Gives one sound reason why early full-size steps are unsafe. Examples: Adam’s estimate of squared gradients rests on very few samples; gradients are large just after initialisation; the loss is sharply curved there.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "Such a step can move the weights far enough to make training unstable, and the run may not recover. Warmup keeps steps small until this risk has passed.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "sgd-and-adaptive-optimizers--explain-momentum-as-physical-analogy": {
+   "stem": "Momentum uses $\\mathbf{v} \\leftarrow \\beta\\mathbf{v} + \\nabla L$ and then $\\mathbf{w} \\leftarrow \\mathbf{w} - \\eta\\mathbf{v}$. It is often compared with a ball rolling downhill. Which parts of the update act as the ball’s velocity and as friction, and where does the comparison break down?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-correspondence",
+      "description": "$\\mathbf{v}$ acts as the velocity. The factor $\\beta$ keeps part of the old velocity, so the lost fraction $1 - \\beta$ acts as friction: $\\beta$ near $1$ means little friction and a ball that is hard to redirect.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "where-it-breaks-down",
+      "description": "One sound limit of the comparison. Examples: steps are discrete, so the ball can jump across a valley or diverge; $\\beta$ and $\\eta$ are chosen for training, not given by physics; minibatch gradients are noisy, unlike a fixed slope.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "sgd-and-adaptive-optimizers--x4-transfer-robbins": {
+   "stem": "SGD minimises a smooth, strongly convex function. Its gradient estimates are unbiased and have bounded variance. Which two conditions on the step sizes $\\eta_t$ (Robbins–Monro) then guarantee convergence to the minimiser, and what does each one do?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "conditions",
+      "description": "$\\sum_t \\eta_t = \\infty$ and $\\sum_t \\eta_t^2 < \\infty$, for example $\\eta_t \\propto 1/t$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "why",
+      "description": "The first lets the steps cover any distance, so the iterates cannot stall before the minimiser. The second keeps the total effect of the gradient noise finite, so the iterates settle.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "dropout--x4-transfer-l2": {
+   "cognitive": "transfer",
+   "stem": "A linear model predicts $\\hat{y} = \\sum_j w_j x_j$ and is trained with the squared loss $(y - \\hat{y})^2$. Inverted dropout acts on the inputs: each $x_j$ is independently set to $0$ with probability $p$, and otherwise divided by $1 - p$. For one example, average the loss over all masks. Show that the result is the loss without dropout plus a penalty on the weights, and find the penalty.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "split",
+      "description": "The dropped-out prediction has mean $\\hat{y}$, so the average loss is $(y - \\hat{y})^2$ plus the variance of the prediction over the masks. Any correct expansion of the square is fine.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "penalty",
+      "description": "The penalty is $\\frac{p}{1 - p}\\sum_j w_j^2 x_j^2$, using that the masks are independent and that each scaled input has variance $\\frac{p}{1 - p}x_j^2$.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "meaning",
+      "description": "Bonus: this is an L2 penalty in which weights on large inputs are penalised more.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   },
+   "expectedSeconds": 300
+  },
+  "batch-normalization--x4-transfer-why": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "evidence",
+      "description": "Batch norm seems to help mainly by making the loss landscape smoother, with better-behaved gradients. Accept also that it still helps when covariate shift is deliberately added back, so reducing that shift cannot be the main reason.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "effect",
+      "description": "Bonus: names a result, such as larger learning rates, more stable training or regularisation through batch noise.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "batch-normalization--s60-apply-buffers": {
+   "stem": "A batch normalisation layer works on $128$ channels. Besides its learned parameters, it stores running statistics for use at inference. How many running-statistic values does it store in total, over all channels?"
+  },
+  "batch-normalization--transfer-batch-dependence": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "benefit",
+      "description": "It adds noise to each example’s representation, which has a mild regularising effect.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "problem",
+      "description": "One genuine problem caused by this dependence. Examples: training and inference use different statistics, so behaviour can differ; the statistics are poor for small batches; information leaks between examples, which matters for privacy or contrastive learning.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "batch-normalization--recall-gamma-beta-names": {
+   "format": "numeric",
+   "cognitive": "apply",
+   "stem": "Write a minibatch as a table with one row per example and one column per feature: $\\begin{bmatrix} 1 & 10 \\\\ 2 & 30 \\\\ 6 & 20 \\end{bmatrix}$. During training, batch normalisation is applied to it. Which mean is subtracted from the entry $30$?",
+   "answerKey": 20,
+   "tolerance": 0.001,
+   "expectedSeconds": 45,
+   "rubric": null
+  },
+  "convolutional-neural-networks--s60-transfer-rotation": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first-way",
+      "description": "One sound way. Examples: augment the training data with rotated images; use group-equivariant or steerable convolutions; rotate the input to a standard pose, for example with a spatial transformer; average predictions over rotated copies at test time.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "second-way",
+      "description": "A second, different sound way.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "convolutional-neural-networks--s60-apply-params": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "A tiny photo is dark on the left and bright on the right. Every row of pixels reads $[0, 0, 0, 5, 5, 5]$. The kernel $[-1, 1]$ slides along a row with stride $1$ and no padding. What is the output?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "$[0, 0, 5, 0, 0]$",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "$[0, 0, 0, 5, 5]$",
+     "correct": false,
+     "misconception": {
+      "id": "convolutional-neural-networks--s60-apply-params--panel-2",
+      "description": "Copies the brightness; the kernel responds only where neighbours differ.",
+      "blameConceptId": "convolutional-neural-networks"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "$[5, 5, 5, 5, 5]$",
+     "correct": false,
+     "misconception": {
+      "id": "convolutional-neural-networks--s60-apply-params--panel-3",
+      "description": "Gives the same response everywhere, though only one pair of neighbours differs.",
+      "blameConceptId": "convolutional-neural-networks"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "$[0, 0, -5, 0, 0]$",
+     "correct": false,
+     "misconception": {
+      "id": "convolutional-neural-networks--s60-apply-params--panel-4",
+      "description": "Subtracts the right pixel from the left one; the kernel has $+1$ on the right.",
+      "blameConceptId": "convolutional-neural-networks"
+     }
+    }
+   ],
+   "expectedSeconds": 45,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "convolutional-neural-networks--explain-hierarchy-follows-receptive-field": {
+   "stem": "In trained CNNs, early layers often detect edges and late layers detect parts of objects. How does the growth of the receptive field with depth make this possible? And why does it not guarantee it?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "receptive-field-grows",
+      "description": "An early unit sees only a small patch, so it can respond only to small local patterns. A late unit depends on a large region, so it can respond to whole parts or objects.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "not-forced",
+      "description": "What is learned also depends on the data, the task and the training. A large receptive field allows a complex feature but does not require one. Accept any valid reason or example, such as training on random labels or a deep layer that learns something simple.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "cnn-stride-and-padding--transfer-segmentation-resolution": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first-way",
+      "description": "One sound way, with its trade-off. Examples: upsample back with transposed convolutions or interpolation, ideally with skip connections (cheap, but fine detail must be recovered); remove later strides and use dilated convolutions (keeps detail, but costs much more compute and memory).",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second-way",
+      "description": "A second, different way with its trade-off. Other examples: predict from a higher-resolution stage or a feature pyramid; run the classifier on overlapping tiles.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "cnn-stride-and-padding--s60-transfer-transposed": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "A 1-D transposed convolution works like a stamp. Each input value prints a copy of the kernel, multiplied by that value, and overlapping prints add up. The input is $[1, 2]$, the kernel is $[1, 1, 1]$ and the stride is $2$, so the second print starts $2$ cells after the first. There is no padding. What is the output?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "$[1, 1, 3, 2, 2]$",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "$[1, 1, 1, 2, 2, 2]$",
+     "correct": false,
+     "misconception": {
+      "id": "cnn-stride-and-padding--s60-transfer-transposed--panel-2",
+      "description": "Puts the prints side by side; with stride $2$ and width $3$ they share one cell.",
+      "blameConceptId": "cnn-stride-and-padding"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "$[1, 1, 2, 2, 2]$",
+     "correct": false,
+     "misconception": {
+      "id": "cnn-stride-and-padding--s60-transfer-transposed--panel-3",
+      "description": "Lets the second print overwrite the first instead of adding to it.",
+      "blameConceptId": "cnn-stride-and-padding"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "$[1, 3, 3, 2]$",
+     "correct": false,
+     "misconception": {
+      "id": "cnn-stride-and-padding--s60-transfer-transposed--panel-4",
+      "description": "Starts the second print after $1$ cell, which is stride $1$.",
+      "blameConceptId": "cnn-stride-and-padding"
+     }
+    }
+   ],
+   "expectedSeconds": 90,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "cnn-pooling--s60-transfer-gem-limit": {
+   "stem": "GeM pooling of non-negative values $x_1, \\dots, x_N$ is $\\left(\\frac{1}{N}\\sum_i x_i^p\\right)^{1/p}$. As $p \\to \\infty$, it approaches:"
+  },
+  "cnn-design-choices--s60-transfer-mobile": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "efficient-model",
+      "description": "One sound choice that cuts compute, with a reason. Examples: depthwise separable or inverted-residual blocks, fewer channels, lower input resolution, or a small ready-made architecture such as MobileNet.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "second-choice",
+      "description": "A second, different sound choice, such as another item from that list, quantising to fewer bits, pruning, or downsampling early.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "deployment",
+      "description": "Bonus: measures the time on the device rather than trusting the number of operations.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "recurrent-neural-networks--x4-transfer-reservoir": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "reservoir",
+      "description": "A large, fixed, random recurrent network turns the inputs into rich dynamics. Bonus detail, not needed: its weights are scaled so that the effect of the initial state fades (the echo state property). A spectral radius below about $1$ is a common rule of thumb for this, not a guarantee.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "train",
+      "description": "Only a linear readout is trained, for example by ridge regression, with no backpropagation through time.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "recurrent-neural-networks--explain-why-gating-helps": {
+   "stem": "A network reads “The keys to the old cabinet in the hall” and must still know, many words later, that the subject was plural. An LSTM’s cell state is updated mainly by addition rather than by repeated matrix multiplication. Explain why this lets the gradient reach back to the word “keys”, and what the forget gate must do for it to work.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-problem-restated",
+      "description": "In a plain recurrent network the gradient is a product of one Jacobian per step. Such a product can shrink or grow exponentially with the number of steps, so the gradient can vanish or explode.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "additive-path",
+      "description": "The additive update gives the cell state a near-identity path, so the gradient can flow along it across many steps without a full matrix multiplication at each one.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "forget-gate",
+      "description": "The forget gate must stay near $1$ (open) over those steps. The gradient along this path is multiplied by the gate at every step, so smaller values make it fade.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "recurrent-neural-networks--x4-explain-clipping": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "explode",
+      "description": "Backpropagation through time multiplies by the recurrent Jacobian at every step. If these factors keep stretching the gradient, it grows exponentially with the number of steps. Accept “repeated factors above $1$”. Do not accept the claim that a spectral radius of $\\mathbf{W}$ above $1$ always causes this, as the activation derivatives can shrink the product.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "clip",
+      "description": "Clipping rescales the gradient when its norm exceeds a threshold. This prevents huge steps and keeps the direction.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "attention-mechanism--explain-why-sqrt-dk-specifically": {
+   "stem": "The components of $\\mathbf{q}$ and $\\mathbf{k}$ are independent, with mean $0$ and variance $1$. Explain why attention divides the scores $\\mathbf{q} \\cdot \\mathbf{k}$ by $\\sqrt{d_k}$ rather than by some fixed constant. Derive it from how the variance of the dot product depends on the dimension $d_k$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "variance-scales-with-dk",
+      "description": "Each product $q_i k_i$ has mean $0$ and variance $1$, which uses independence and mean $0$. The $d_k$ products are independent, so their variances add: the dot product has variance $d_k$ and standard deviation $\\sqrt{d_k}$.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "dividing-restores-unit-variance",
+      "description": "Dividing by $\\sqrt{d_k}$ brings the standard deviation back to $1$ for every $d_k$. With a fixed constant, the spread of the scores would still grow with the dimension.",
+      "weight": 5,
+      "required": true
+     }
+    ]
+   }
+  },
+  "attention-mechanism--s60-apply-sqrt": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "In “The cat slept because it was tired”, the word “it” must find out what it refers to. In self-attention, which word asks the question, and which word should match it best?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "“it” supplies the query, and the key of “cat” should match best",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "“cat” supplies the query, and the key of “it” should match best",
+     "correct": false,
+     "misconception": {
+      "id": "attention-mechanism--s60-apply-sqrt--panel-2",
+      "description": "Swaps the roles: the word that is looking for information supplies the query.",
+      "blameConceptId": "attention-mechanism"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "“it” supplies the query, and the key of “tired” should match best",
+     "correct": false,
+     "misconception": {
+      "id": "attention-mechanism--s60-apply-sqrt--panel-3",
+      "description": "Picks a related word, but “tired” is not what “it” refers to.",
+      "blameConceptId": "attention-mechanism"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "“it” supplies the key, and the query of “cat” should match best",
+     "correct": false,
+     "misconception": {
+      "id": "attention-mechanism--s60-apply-sqrt--panel-4",
+      "description": "The key is what a word offers to others; the searching word uses its query.",
+      "blameConceptId": "attention-mechanism"
+     }
+    }
+   ],
+   "expectedSeconds": 45,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "attention-mechanism--apply-diagnose-unscaled-scores": {
+   "stem": "A newly implemented attention layer with $d_k = 512$ omits the $\\sqrt{d_k}$ scaling by mistake, and the training loss stays almost flat from the very first steps. Diagnose the likely cause.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "diagnosis",
+      "description": "Without the scaling, the scores have a large spread, so the softmax saturates and is almost one-hot. Its gradient is then close to zero, so the query and key weights hardly learn whom to attend to. Accept this without further detail. The value weights still receive some gradient, so do not require, and do not reward, the claim that nothing at all can learn.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "transformers--s60-apply-model-params": {
+   "stem": "A $24$-layer model with $d = 1{,}024$ has about $12 \\cdot 24 \\cdot d^{2}$ non-embedding parameters. How many million is that, to the nearest million?",
+   "answerKey": 302,
+   "tolerance": 0.005
+  },
+  "transformers--s60-explain-decoder-only": {
+   "stem": "Give two reasons why decoder-only transformers have become the dominant design for large language models.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "first",
+      "description": "Gives one sound reason. Examples: next-token prediction needs no labels and scales to huge amounts of raw text; every position gives a training signal; one model handles many tasks through prompting or in-context learning; the design is simple and scales predictably; generation reuses cached keys and values.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "second",
+      "description": "Gives a second sound reason that is distinct from the first.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "transformers--recall-block-repeated-n-times": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "A transformer has $12$ blocks, each with its own weights. You change it so that all $12$ blocks use one shared set of weights. What happens to the number of block parameters and to the compute of one forward pass?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Parameters fall to $1/12$; compute stays the same",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Parameters and compute both fall to $1/12$",
+     "correct": false,
+     "misconception": {
+      "id": "transformers--recall-block-repeated-n-times--panel-2",
+      "description": "Sharing weights saves storage, but all twelve blocks still run.",
+      "blameConceptId": "transformers"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Parameters stay the same; compute falls to $1/12$",
+     "correct": false,
+     "misconception": {
+      "id": "transformers--recall-block-repeated-n-times--panel-3",
+      "description": "This swaps the two effects: fewer weights are stored, but no block is skipped.",
+      "blameConceptId": "transformers"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Parameters and compute both stay the same",
+     "correct": false,
+     "misconception": {
+      "id": "transformers--recall-block-repeated-n-times--panel-4",
+      "description": "Normally each block stores its own weights, so sharing one set removes eleven copies.",
+      "blameConceptId": "transformers"
+     }
+    }
+   ],
+   "expectedSeconds": 45,
+   "rubric": null
+  },
+  "transformers--apply-why-decoder-only-insufficient-for-translation": {
+   "stem": "A decoder-only model translates by continuing the source sentence with its translation. Which mechanism of an encoder–decoder model does it lack, and how does it read the source instead?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "answer",
+      "description": "It has no cross-attention to a separate encoder’s representation of the source. It treats the source as earlier tokens in one sequence and reads them with the same causal self-attention it uses for everything else.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "transformers--transfer-residual-stream-as-shared-backbone": {
+   "stem": "Every transformer block adds its output to a shared “residual stream” instead of replacing it. Why does this let you ask what one block contributed to the final representation? What would go wrong if blocks replaced the stream?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "additive",
+      "description": "The final stream is the sum of the embedding and every block’s output, so one block’s contribution is simply its own term in the sum. Saying that later blocks also react to that term is fine.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "replace",
+      "description": "If blocks replaced the stream, earlier outputs would survive only inside later nonlinear transformations, so there would be no separate term to read off.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "embeddings--x4-transfer-pmi": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "pmi",
+      "description": "Names the word–context pointwise mutual information (PMI) matrix, shifted by the log of the number of negatives: $\\mathbf{w} \\cdot \\mathbf{c} = \\mathrm{PMI}(w, c) - \\log k$ at the optimum.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "link",
+      "description": "Connects this to count-based methods such as an SVD of a PPMI matrix.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "embeddings--x4-apply-analogy": {
+   "stem": "In word2vec, you compute $\\vec{\\text{king}} - \\vec{\\text{man}} + \\vec{\\text{woman}}$ and look for the nearest word, leaving out the three input words. Which word is the classic result?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "queen",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "prince",
+     "correct": false,
+     "misconception": {
+      "id": "embeddings--x4-apply-analogy--panel-2",
+      "description": "The offset from man to woman changes gender, not age.",
+      "blameConceptId": "embeddings"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "kingdom",
+     "correct": false,
+     "misconception": {
+      "id": "embeddings--x4-apply-analogy--panel-3",
+      "description": "The offset keeps a royal person, not a place.",
+      "blameConceptId": "embeddings"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "throne",
+     "correct": false,
+     "misconception": {
+      "id": "embeddings--x4-apply-analogy--panel-4",
+      "description": "Royalty stays in the sum, but the result still points to a person.",
+      "blameConceptId": "embeddings"
+     }
+    }
+   ]
+  },
+  "embeddings--x4-transfer-anisotropy": {
+   "stem": "Why can raw cosine similarity between contextual embeddings (for example from BERT) be misleading, and what could you do about it?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "aniso",
+      "description": "The vectors occupy a narrow cone, so most pairs have high cosine similarity whatever their meaning. Blaming a few dominant dimensions that inflate the score is also fine.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Names one sound remedy, such as subtracting the mean, whitening, removing the top principal components, or using a model trained for similarity.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "autoencoders--x4-explain-pca": {
+   "stem": "What does a linear autoencoder with a $k$-dimensional bottleneck and squared-error loss learn? Must its weights be the principal components themselves?"
+  },
+  "architecture-families--transfer-prior-mismatch-diagnosis": {
+   "stem": "A convolutional network classifies satellite images well, but does far worse when the same images are rotated by $90$ degrees. Why does convolution not protect against this? Suggest one fix."
+  },
+  "architecture-families--recall-transformer-vs-cnn": {
+   "stem": "What is the main structural difference between a self-attention layer over image patches and a convolutional layer with a small kernel?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Self-attention lets any two patches interact directly; the convolution mixes only nearby positions in each layer",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Self-attention has no learnable weights; the convolution learns its kernel",
+     "correct": false,
+     "misconception": {
+      "id": "architecture-families--recall-transformer-vs-cnn--panel-2",
+      "description": "The query, key, value and output projections are all learned.",
+      "blameConceptId": "attention-mechanism"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "There is none: once trained, the two layers compute the same function",
+     "correct": false,
+     "misconception": {
+      "id": "architecture-families--recall-transformer-vs-cnn--panel-3",
+      "description": "Attention weights depend on the input; a kernel is fixed after training.",
+      "blameConceptId": "architecture-families"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Self-attention mixes only nearby patches; the convolution sees the whole image at once",
+     "correct": false,
+     "misconception": {
+      "id": "architecture-families--recall-transformer-vs-cnn--panel-4",
+      "description": "This swaps the two: a small kernel is the local one.",
+      "blameConceptId": "architecture-families"
+     }
+    }
+   ]
+  },
+  "residual-networks--explain-effective-depth": {
+   "format": "mcq",
+   "cognitive": "explain",
+   "stem": "In a residual network with $50$ blocks, the gradient can go through each block’s branch or skip it. Every branch it goes through makes it smaller. Why does the network train as if it were much shallower than $50$ blocks?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Most of the gradient arrives along paths that go through only a few branches",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Most of the possible paths go through only a few branches",
+     "correct": false,
+     "misconception": {
+      "id": "residual-networks--explain-effective-depth--panel-2",
+      "description": "Most of the paths go through about half of the branches; they are long but carry little gradient.",
+      "blameConceptId": "residual-networks"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Most of the blocks end training with a branch that outputs zero",
+     "correct": false,
+     "misconception": {
+      "id": "residual-networks--explain-effective-depth--panel-3",
+      "description": "The blocks still do useful work; the effect comes from how gradient divides among paths.",
+      "blameConceptId": "residual-networks"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Most of the gradient skips every branch, so only the last block learns",
+     "correct": false,
+     "misconception": {
+      "id": "residual-networks--explain-effective-depth--panel-4",
+      "description": "Each block’s branch gets gradient from the short paths that go through it.",
+      "blameConceptId": "residual-networks"
+     }
+    }
+   ],
+   "expectedSeconds": 60,
+   "rubric": null
+  },
+  "lstm-and-gru--transfer-eigenvalue-connection": {
+   "stem": "In a state space layer with fixed matrices, eigenvalues of the transition matrix with modulus near $1$ give long memory. What plays the same role in an LSTM, and how? Name one structural difference between the two mechanisms.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "analogy",
+      "description": "The forget gate does: both multiply the stored state at every step, so a value near $1$ keeps information for a long time and a smaller value makes it decay.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "difference",
+      "description": "Gives one valid difference. Examples: the gate is computed from the current input and previous hidden state, so it changes from step to step, while the eigenvalues are fixed after training; eigenvalues can be complex and so oscillate, while a gate lies between $0$ and $1$; the fixed linear update can be computed as a convolution or parallel scan, while the LSTM’s cannot.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "lstm-and-gru--explain-additive-path": {
+   "stem": "An LSTM updates its cell by $\\mathbf{c}_t = \\mathbf{f}_t \\odot \\mathbf{c}_{t-1} + \\mathbf{i}_t \\odot \\tilde{\\mathbf{c}}_t$. Why does this ease the vanishing gradient of a plain recurrent network, and which gradients can still vanish?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "derivative",
+      "description": "Along the cell path the gradient is multiplied by the forget gate, which the network can hold near $1$, instead of by the recurrent weight matrix and activation slope at every step.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "limit",
+      "description": "Gradients through the gates, candidate and hidden state still pass through weight matrices and can vanish; so can the cell path when forget gates are well below $1$. Either one is enough.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "lstm-and-gru--transfer-why-attention-won": {
+   "stem": "LSTMs eased the long-range gradient problem, yet transformers replaced them at large scale. Apart from accuracy, what is the main reason? Why does adding more parallel hardware widen the gap?"
+  },
+  "autoregressive-models--explain-perplexity-improves-with-model": {
+   "stem": "Explain why perplexity falls as a model gets better at predicting the data. What does a perplexity equal to the vocabulary size $V$ tell you about the model?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "why-it-falls",
+      "description": "A better model gives the actual next tokens higher probability, which lowers the mean cross-entropy, and perplexity is the exponential of that.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "the-extreme",
+      "description": "On average the model predicts no better than guessing uniformly among the $V$ tokens. Its predictions need not be uniform: it may be confident and often wrong.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "autoregressive-models--pw-speculative-speedup": {
+   "stem": "A large model takes $1$ unit of time per pass and normally gives one token per pass. A small model first drafts $4$ tokens, taking $0.1$ units each, and the large model checks all $4$ in one pass. Each draft is accepted with probability $0.8$, independently, until the first rejection. The pass always adds one more token of its own. How many tokens per unit of time does this give on average? Give $2$ decimal places."
+  },
+  "state-space-models--explain-parallel-scan-enables-speed": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "A parallel scan computes all the states of $h_k = a_kh_{k-1} + b_k$ at once by combining neighbouring steps into one step of the same form. Which change would break this method?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Applying $\\tanh$ to the right-hand side at every step",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Letting $a_k$ be computed from the current input $u_k$",
+     "correct": false,
+     "misconception": {
+      "id": "state-space-models--explain-parallel-scan-enables-speed--panel-2",
+      "description": "The update stays linear in $h_{k-1}$, so two steps still combine into one of the same form.",
+      "blameConceptId": "state-space-models"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Letting $b_k$ be a nonlinear function of the input $u_k$",
+     "correct": false,
+     "misconception": {
+      "id": "state-space-models--explain-parallel-scan-enables-speed--panel-3",
+      "description": "Only the dependence on $h_{k-1}$ has to be linear.",
+      "blameConceptId": "state-space-models"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Replacing the numbers $a_k$ with square matrices",
+     "correct": false,
+     "misconception": {
+      "id": "state-space-models--explain-parallel-scan-enables-speed--panel-4",
+      "description": "Matrix products are associative, so steps still combine.",
+      "blameConceptId": "state-space-models"
+     }
+    }
+   ],
+   "expectedSeconds": 60,
+   "rubric": null
+  },
+  "mamba-selective-ssm--x-explain-memory": {
+   "stem": "For every number a Mamba layer outputs, its scan computes $N$ state numbers on the way. Why would it be slow to write all these states to the GPU’s large main memory, and what does Mamba’s GPU code do instead?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "size",
+      "description": "There are $N$ times as many state numbers as outputs, so moving them to and from main memory would take longer than the arithmetic.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "instead",
+      "description": "It keeps the states in small, fast on-chip memory while scanning and writes out only the results. Mentioning that states are recomputed in the backward pass is welcome but not needed.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "graph-neural-networks--apply-receptive-field-branching": {
+   "stem": "Every node of a graph has exactly $6$ neighbours, and there are no short cycles. A colleague says that $6^{3} = 216$ nodes are exactly $3$ hops away from any given node. What is the correct number?",
+   "answerKey": 150,
+   "tolerance": 0.001
+  },
+  "message-passing-neural-networks--s60-explain-edge-features": {
+   "stem": "Give two ways in which edge features, such as bond types, can enter a message passing layer.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "first",
+      "description": "Gives one valid way. Examples: use the edge feature as an extra input to the message function; give each edge type its own weight matrix; use the edge feature in the attention score; let a small network turn the edge feature into message weights.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "second",
+      "description": "Gives a second valid way that is distinct from the first.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "generative-adversarial-networks--explain-discriminator-as-learned-loss": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-role",
+      "description": "The generator's gradient comes entirely from backpropagating through the discriminator, so what counts as a good or bad sample is defined by what the discriminator has currently learned, not by a fixed formula such as pixel-wise distance. Any wording of this idea earns the point.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "adapts",
+      "description": "Says that this loss changes during training: as the discriminator learns new differences between real and generated samples, the generator is penalised for them.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "cost",
+      "description": "Bonus: notes that the loss is only as reliable and stable as the discriminator is at that moment.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "generative-adversarial-networks--x4-transfer-wgan": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "vanishing",
+      "description": "Gives one valid reason for the vanishing gradient. Either: with (almost) disjoint supports the optimal discriminator is perfect and the Jensen–Shannon divergence is constant at $\\ln 2$. Or: when $D(G(\\mathbf{z}))$ is near $0$, $\\ln(1 - D(G(\\mathbf{z})))$ is flat in the discriminator's logit, so almost no gradient reaches the generator.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "wgan",
+      "description": "Wasserstein GAN uses a $1$-Lipschitz critic to estimate the Earth-Mover (Wasserstein) distance, which changes smoothly as the distributions move and so gives useful gradients even without overlap.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "generative-adversarial-networks--apply-equilibrium-value": {
+   "stem": "A GAN's objective is $\\mathbb{E}_{\\mathbf{x} \\sim p_{\\text{data}}}[\\ln D(\\mathbf{x})] + \\mathbb{E}_{\\mathbf{x} \\sim p_g}[\\ln(1 - D(\\mathbf{x}))]$. What value does it take when the generator matches the data distribution and the discriminator is optimal? Give $4$ decimal places."
+  },
+  "generative-adversarial-networks--explain-mode-collapse": {
+   "stem": "A GAN trained on all ten digits produces only convincing $3$s and $8$s. Explain why the generator’s training loss can fail to penalise this, and why the training curves may not reveal it.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "no-coverage-term",
+      "description": "The generator’s loss scores each sample by whether the current discriminator accepts it. No term directly asks it to cover every digit, so a narrow generator that fools the current discriminator can have a low loss.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "no-signal",
+      "description": "The losses measure only how the two networks do against each other, so they can look normal (for example near their balanced values) while digits are missing. Diversity has to be measured on the samples.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "dynamics",
+      "description": "Bonus, either one: an optimal discriminator would penalise the missing digits, but the real one is only an approximation; or the discriminator learns to reject the collapsed mode, the generator moves to another, and the two cycle.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "normalizing-flows--x-transfer-ood": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "surprise",
+      "description": "One expects a model to give its own training distribution a higher likelihood than images from a different one.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "explain",
+      "description": "Likelihood is dominated by low-level statistics such as smoothness and pixel variance, not by what the image shows. SVHN images are simpler and smoother, so they can receive a higher density. An argument from density versus typical set is equally valid.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "remedy",
+      "description": "Bonus: mentions typicality tests or likelihood ratios as better detectors.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "normalizing-flows--s60-transfer-hutchinson": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "estimator",
+      "description": "Hutchinson's estimator: $\\operatorname{tr}(J) = \\mathbb{E}[\\mathbf{v}^{\\top}J\\mathbf{v}]$ for random $\\mathbf{v}$ with $\\mathbb{E}[\\mathbf{v}\\mathbf{v}^{\\top}] = I$, for example zero mean and identity covariance. Naming standard normal or random-sign probes is enough.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "cheap",
+      "description": "Each $\\mathbf{v}^{\\top}J$ is one vector–Jacobian product, so the cost is about one backward pass instead of $d$.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "score-matching--x-apply-langevin": {
+   "stem": "Langevin dynamics updates $x \\leftarrow x + \\frac{\\epsilon}{2}s(x) + \\sqrt{\\epsilon}\\,\\eta$. Take one step with $\\epsilon = 0.2$ and score $s(x) = -x$ from $x = 3$, with noise draw $\\eta = 0$. What is the new $x$?"
+  },
+  "score-matching--s60-transfer-ebm-training": {
+   "stem": "Compare training an energy-based model by maximum likelihood with training it by score matching. For each method, say what makes it expensive.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "mle",
+      "description": "Maximum likelihood needs samples from the model (for example by MCMC) to estimate the gradient of $\\ln Z$, which is slow and can be biased.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "sm",
+      "description": "Score matching avoids both the sampling and $Z$, but needs second derivatives of the energy, or a sliced or denoising variant that avoids them.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "weights",
+      "description": "Bonus: score matching is nearly blind to the relative weights of well-separated modes.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "score-matching--s60-transfer-location": {
+   "stem": "The model score $s(x) = -(x - \\mu)$ is fitted by minimising the sample mean of $s'(x) + \\frac{1}{2}s(x)^2$ over $\\mu$. What is $\\hat{\\mu}$ for the data $1$, $2$ and $6$?",
+   "expectedSeconds": 75
+  },
+  "score-matching--x-apply-exp-family": {
+   "answerKey": 0.5,
+   "tolerance": 0.01,
+   "stem": "The model $p_\\theta(x) \\propto e^{-\\theta x^2/2}$ has score $s(x) = -\\theta x$. It is fitted by minimising the sample mean of $s'(x) + \\frac{1}{2}s(x)^2$ over $\\theta$. What is $\\hat{\\theta}$ for the data $-1$, $1$ and $2$?",
+   "expectedSeconds": 120
+  },
+  "score-matching--x-transfer-consistency": {
+   "stem": "Under what conditions does score matching recover the true density as the sample grows? With a large sample and a correct model, can it be more precise than maximum likelihood?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "consistent",
+      "description": "The model family contains the true density, and the integration by parts is valid (a smooth, positive density whose boundary terms vanish). Then the minimiser of the objective is the true density. Full credit for naming the correct model and at least one regularity or boundary condition.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "efficiency",
+      "description": "No: maximum likelihood is asymptotically efficient (it reaches the Cramér–Rao bound), so score matching can at best equal it, as for a Gaussian, and generally has larger variance.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "denoising-score-matching--s60-transfer-v-prediction": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "what",
+      "description": "The network predicts $v = \\sqrt{\\bar{\\alpha}}\\,\\epsilon - \\sqrt{1 - \\bar{\\alpha}}\\,x_0$, a mix of noise and signal.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "why",
+      "description": "At very high noise, recovering $x_0$ from a noise prediction divides by a tiny $\\sqrt{\\bar{\\alpha}}$, so small errors are hugely amplified. The $v$ target avoids this and stays informative at every noise level. Saying that this helps few-step sampling or distillation is also valid, if the high-noise problem is explained.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "diffusion-models--explain-noise-schedule-tradeoff": {
+   "stem": "Explain the trade-off in choosing how fast the noise schedule destroys the signal, that is, a small versus a large $\\beta_t$ at each step.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "too-fast",
+      "description": "Destroying the signal too quickly makes each reverse step harder: it must undo a larger change, and a single Gaussian step approximates it less well, which can hurt sample quality.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "too-slow",
+      "description": "Destroying it too slowly makes each reverse step easier but needs many more steps to reach pure noise, so step-by-step sampling needs more network evaluations. If the number of steps is fixed instead, the process ends before the signal is gone. Either consequence earns the point.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "diffusion-models--explain-score-function-relation": {
+   "stem": "Explain the relationship between predicting the noise $\\epsilon$ added to a sample and estimating the score function $\\nabla_{\\mathbf{x}}\\ln p(\\mathbf{x})$ at that noise level.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-relationship",
+      "description": "At a given noise level, the score is the expected noise multiplied by a known negative constant, $-\\frac{1}{\\sqrt{1 - \\bar{\\alpha}_t}}$ (or $-\\frac{1}{\\sigma}$). So a network trained to predict the noise also estimates the score of the noised data, up to that rescaling.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "why-it-matters",
+      "description": "Bonus: this connects diffusion models to score-based models, where samples are drawn by following an estimated score.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "diffusion-models--apply-sampling-steps-tradeoff": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "gain",
+      "description": "About $100$ times fewer network evaluations per sample, so much lower latency.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "risk",
+      "description": "Sample quality or fine detail may drop, because each step now covers a much larger change in noise. Accept any sound reason: discretisation error of the sampler, or the small-step Gaussian approximation of the reverse process failing.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "remedy",
+      "description": "Bonus: a specialised few-step sampler or distillation reduces the loss.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "mixture-of-experts--s60-apply-dropped": {
+   "answerKey": 160,
+   "tolerance": 0.001,
+   "cognitive": "apply",
+   "stem": "A layer sends each of $800$ tokens to one of $4$ experts. The experts are sent $360$, $240$, $140$ and $60$ tokens. Each expert's buffer holds $1.1 \\times \\frac{\\text{tokens}}{\\text{experts}}$ tokens, and a token that arrives at a full buffer is dropped. How many tokens are dropped?",
+   "expectedSeconds": 75
+  },
+  "weight-initialization--x4-explain-residual": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "identity",
+      "description": "Each block starts as the identity, so the deep network initially behaves like a much shallower one and the signal variance does not grow with depth.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "effect",
+      "description": "This makes early training more stable, for example by keeping gradients well scaled or allowing larger learning rates.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "fixup",
+      "description": "Bonus: with such schemes (Fixup) very deep residual networks can train without normalisation layers.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "weight-initialization--s60-apply-relu-halves": {
+   "stem": "A pre-activation is $z \\sim \\mathcal{N}(0, 4)$ (variance $4$). What is $\\mathbb{E}[\\operatorname{ReLU}(z)^{2}]$?"
+  },
+  "weight-initialization--transfer-first-loss-diagnostic": {
+   "stem": "A colleague's freshly initialised classifier, with $100$ balanced classes, reports a first-step cross-entropy loss of $11.2$. What should it be, and what does the discrepancy indicate? What would a first-step loss of $0.4$ indicate instead?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "expected",
+      "description": "Near-uniform predictions over $100$ classes give $\\ln 100 \\approx 4.605$.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "too-high",
+      "description": "$11.2$ is far above that, so the initial logits are too large: the model starts confidently wrong. The usual cause is an output layer (or its input) with too large a scale.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "too-low",
+      "description": "$0.4$ is far below chance before any learning, so the measurement or setup is wrong: for example the wrong reduction or divisor, masked or padded targets counted as zero loss, wrong targets, or weights that are not really fresh. One sensible cause is enough. A leaked label alone does not explain it, because an untrained network cannot use it yet.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "weight-initialization--explain-variance-argument": {
+   "stem": "Each layer of a thirty-layer linear network has $n$ inputs and $n$ outputs. Derive why Xavier initialisation sets $\\operatorname{Var}(w) = \\frac{1}{n}$, and explain what goes wrong at $\\frac{0.5}{n}$ and at $\\frac{2}{n}$.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "derivation",
+      "description": "A pre-activation is a sum of $n$ uncorrelated weight–input products with zero-mean weights, so the variances add: $\\operatorname{Var}(y) = n\\operatorname{Var}(w)\\operatorname{Var}(x)$. Setting $n\\operatorname{Var}(w) = 1$ preserves the variance from layer to layer.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "compounding",
+      "description": "The factor applies once per layer, so the variance is multiplied by $(n\\operatorname{Var}(w))^{30}$. At $\\frac{0.5}{n}$ this is about $10^{-9}$ and the signal vanishes; at $\\frac{2}{n}$ it is about $10^{9}$ and the signal explodes.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "gradient",
+      "description": "Bonus: the same argument runs backwards, so the gradients vanish or explode too.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "layer-normalization--transfer-rmsnorm": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "scale-not-centre",
+      "description": "The benefit comes mostly from controlling the scale of the activations, not from re-centring them: if re-centring mattered much, removing it would hurt accuracy.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "savings",
+      "description": "Bonus: dropping the mean also saves some computation and one parameter vector.",
+      "weight": 1,
+      "required": false
+     },
+     {
+      "id": "caution",
+      "description": "Bonus: this is an empirical result, mainly on transformers, not a proof that centring never helps.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "layer-normalization--x4-transfer-geometry": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "geometry",
+      "description": "Subtracting the mean projects the vector onto the hyperplane orthogonal to $[1, \\ldots, 1]$. Dividing by the standard deviation then rescales it to length $\\sqrt{d}$, so it lands on a sphere in that hyperplane. The exact radius is not needed.",
+      "weight": 5,
+      "required": true
+     },
+     {
+      "id": "removes",
+      "description": "Names one thing that is lost: the overall scale (spread) of the vector, or its mean. Either one earns full credit.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "learning-rate-schedules--transfer-nan-at-step-80": {
+   "stem": "A training run's loss becomes NaN at step $80$, and no warmup is configured. Give the two changes most likely to fix it, and explain why changing the model's architecture or its dataset should not be the first response.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "fixes",
+      "description": "Names two changes that limit the early updates: adding or lengthening a warmup, lowering the peak learning rate, or clipping the gradients. Any two earn full credit. Fixing an overflowing loss scale under mixed precision can replace one of them.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "why-not-model-or-data",
+      "description": "Without warmup, full-size updates arrive while the optimiser's statistics are still unreliable, so the size of the steps is the obvious suspect and is cheap to test. Equivalent arguments count, for example that the run has seen too little data by step $80$ for model capacity or dataset quality to be the limit.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "learning-rate-schedules--apply-cosine-value": {
+   "answerKey": 0.4142,
+   "tolerance": 0.002,
+   "stem": "Two runs decay from the same peak of $4 \\times 10^{-4}$ to zero over the same number of steps, one linearly and one by cosine. When a quarter of the decay is done, how much higher is the cosine rate than the linear rate? Give the answer in units of $10^{-4}$, to $4$ decimal places.",
+   "expectedSeconds": 90
+  },
+  "learning-rate-schedules--apply-warmup-value": {
+   "stem": "A run warms up linearly from $0$ over $2{,}000$ steps to a peak rate of $3 \\times 10^{-4}$. What is the learning rate at step $500$? Give the answer in units of $10^{-5}$."
+  },
+  "learning-rate-schedules--transfer-batch-scaling-forgot-warmup": {
+   "stem": "A team doubles the global batch size and, following the linear scaling rule, doubles the peak learning rate. The warmup keeps the same number of steps. Training now diverges in the first few hundred steps. Give a likely cause and a change that addresses it.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "cause",
+      "description": "Gives one sound cause. Either the rate now climbs to twice the peak in the same number of steps, so each warmup step raises it twice as fast while the network and the optimiser's statistics are still unsettled. Or linear scaling no longer holds at this batch size, so the doubled peak is itself too high.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Proposes a change that matches the stated cause: a longer warmup, a lower peak (for example square-root scaling), or gradient clipping.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "test",
+      "description": "Bonus: says how to tell the causes apart, for example that a longer warmup only delays the divergence if the peak itself is too high.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "data-augmentation--s60-apply-mixup-label": {
+   "answerKey": 1.1784,
+   "tolerance": 0.002,
+   "stem": "Mixup trains on $0.3\\,\\mathbf{x}_A + 0.7\\,\\mathbf{x}_B$, where $\\mathbf{x}_A$ is from class A and $\\mathbf{x}_B$ is from class B. For this input the model predicts probability $0.5$ for class A and $0.25$ for class B. What is the cross-entropy loss (in nats) against the mixed label? Give $4$ decimal places.",
+   "expectedSeconds": 75
+  },
+  "data-augmentation--s60-apply-cutmix": {
+   "answerKey": 0.125,
+   "tolerance": 0.001,
+   "stem": "CutMix pastes a $16 \\times 16$ patch from image B into a $32 \\times 32$ image A. The patch is centred at the middle of A's right edge, and the part outside A is cut off. Labels are mixed by visible area. What label weight does B get? Give $3$ decimal places.",
+   "expectedSeconds": 60
+  },
+  "data-augmentation--s60-transfer-class-bias": {
+   "stem": "How can augmentation accidentally introduce a spurious cue that the model learns, and how would you prevent it?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "cue",
+      "description": "Describes one way that augmentation creates a misleading cue. Accept any valid one: it differs by class, so the transformation itself predicts the label; crops remove the object but keep the label, so the model learns the background; or it leaves artefacts, such as padding borders, that the model relies on and that are absent at test time.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "fix",
+      "description": "Gives a prevention that matches the cue described. Examples: use the same augmentation distribution for all classes; limit crops so that the object stays visible; or avoid the artefact, for example by reflecting the image at its borders, and check on clean data.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "mixed-precision-training--explain-loss-scaling-valid": {
+   "stem": "Explain why multiplying the loss by a constant and dividing the gradients by it before the update leaves the training mathematically unchanged, why this still helps in fp16, and what a dynamic scaler does when it sees an infinity."
+  },
+  "mixed-precision-training--explain-why-bf16-no-scaling": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "range",
+      "description": "bf16 keeps fp32's $8$ exponent bits, so its range is about the same, and ordinary gradients neither underflow nor overflow. The problem that loss scaling solves does not arise.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "precision",
+      "description": "It gives up precision: $7$ stored mantissa bits against fp16's $10$, which is about $2$ to $3$ significant decimal digits against a little over $3$. The idea is enough; the numbers are not required.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "Bonus: this is tolerable because delicate sums, optimiser moments and master weights are kept in fp32.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "distributed-training--transfer-straggler": {
+   "stem": "A $512$-device synchronous run is $20\\%$ slower per unit of work than a $256$-device one, and the average device utilisation looks healthy. Name a likely cause, explain why the average does not reveal it, and say what you would measure.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "cause",
+      "description": "Names a plausible cause and how it slows a synchronous step. Either a straggler: every device waits for the slowest one at each all-reduce. Or communication that grew with scale, for example because the job now crosses a slower network tier.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "average-hides",
+      "description": "Explains why the average misleads: one slow device barely moves a mean over $512$, and devices that wait or communicate can still be reported as busy.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "measure",
+      "description": "Names a measurement that would test the stated cause: per-device step or compute times for a straggler, or time spent in the all-reduce for communication.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "distributed-training--explain-why-layered-parallelism": {
+   "stem": "Large training runs usually combine data, tensor and pipeline parallelism. For each of the three, explain what stops it from scaling to thousands of devices on its own.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "tensor-limit",
+      "description": "Tensor parallelism communicates inside every layer, so it needs a very fast interconnect. Across many machines, this communication outweighs the saving in computation.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "pipeline-limit",
+      "description": "Pipeline parallelism is limited as stages are added. Accept either: the idle time (the bubble) grows relative to useful work, or the model has only so many layers to split.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "data-limit",
+      "description": "Gives one real limit of data parallelism. Accept any: each device must hold the whole model, so it fails once the model does not fit; very large batches give diminishing returns or hurt accuracy; or the all-reduce of the gradients costs too much.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "composition",
+      "description": "Bonus: says how combining them helps, for example tensor parallelism within a machine, pipeline parallelism across a few machines, and data parallelism across the rest.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "transfer-learning--apply-freeze-decision": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "the-change",
+      "description": "Names one change that limits how far the backbone can fit the small set: freezing most or all of it, a much lower learning rate with early stopping, training the head first and then fine-tuning gently, or stronger regularisation or augmentation.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "why",
+      "description": "The gap between training and validation accuracy shows overfitting: too much freedom for so little data. Links the proposed change to reducing that gap.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "transfer-learning--explain-gradient-of-generality": {
+   "stem": "Explain why a network's early layers transfer better than its late ones, and how that shapes the standard fine-tuning recipe.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "early-are-general",
+      "description": "Early layers learn general features such as edges and textures, which are useful in many image tasks, not only the original one.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "late-are-specific",
+      "description": "Late layers are tuned to the original task and labels, so they transfer less well, although partly if the tasks are similar.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "the-recipe",
+      "description": "Hence: replace the head, keep the early layers frozen or at a small learning rate, and unfreeze from the top first if more capacity is needed.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "transfer-learning--apply-dataset-size-decision": {
+   "stem": "With only $400$ labelled images, a team froze a pretrained backbone and trained a new head. They now have $50{,}000$ labelled images for the same task. Is freezing the backbone still the best choice? Explain."
+  },
+  "self-supervised-learning--transfer-denoising-autoencoder-link": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "it-qualifies",
+      "description": "The target (the clean input) is derived automatically from the input itself with no human label, and the corruption is a pretext task.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-changed",
+      "description": "Names a real change. Accept any valid one: hiding most patches instead of adding mild noise, transformer encoders on patches, an encoder that sees only visible patches with a light decoder, much larger data and models, judging by probing or fine-tuning, or (in some methods) predicting tokens or features. An answer that says masked autoencoders still reconstruct pixels is correct.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "scaling-laws--s60-apply-law": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "Two training runs, at $1$ and $2$ billion parameters, give reducible losses of $1.00$ and $0.93$. Repeating a run with a new seed moves its loss by up to $0.03$ either way. A team wants to extrapolate the power law to $1{,}000$ billion parameters. What should it do first?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Add runs at much smaller and larger sizes, because noise is a large part of the measured drop",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Extrapolate now, because two points are enough to determine the exponent of a power law",
+     "correct": false,
+     "misconception": {
+      "id": "scaling-laws--s60-apply-law--panel-2",
+      "description": "Two exact points would do, but here the noise allows exponents from about 0.02 to 0.19.",
+      "blameConceptId": "scaling-laws"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Add runs between $1$ and $2$ billion parameters, because nearby sizes give the cleanest slope",
+     "correct": false,
+     "misconception": {
+      "id": "scaling-laws--s60-apply-law--panel-3",
+      "description": "Over a short range the change in loss is small compared with the noise, so the slope stays poorly known.",
+      "blameConceptId": "scaling-laws"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Extrapolate now, because seed noise cancels when the ratio of the two losses is taken",
+     "correct": false,
+     "misconception": {
+      "id": "scaling-laws--s60-apply-law--panel-4",
+      "description": "Independent errors in two runs do not cancel in a ratio.",
+      "blameConceptId": "scaling-laws"
+     }
+    }
+   ],
+   "expectedSeconds": 110,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "tokenization--transfer-serving-memory-tax": {
+   "stem": "A language model with a multilingual vocabulary of $250{,}000$ tokens runs on many servers, each holding its own copy of the model. Explain how such a large vocabulary adds to the cost of serving the model.",
+   "rubric": {
+    "elements": [
+     {
+      "id": "serving-cost",
+      "description": "Names a real serving cost and links it to vocabulary size: the embedding table (and any separate output matrix) takes memory in every copy of the model, or the output scores and softmax over the whole vocabulary are computed for every generated token.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second-cost",
+      "description": "Names both the memory cost and the cost per generated token.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "tokenization--recall-lossless-property": {
+   "stem": "A well-built subword tokeniser can always turn a token sequence back into the exact original text. Which two properties of its design together guarantee this?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "coverage",
+      "description": "Every input can be represented (for example, all $256$ bytes are in the base vocabulary), so nothing becomes an unknown token.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "no-lossy-change",
+      "description": "The text is not altered irreversibly before or during splitting: no lowercasing or other lossy normalisation, and spaces are kept. Joining the tokens therefore restores it.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "tokenization--transfer-new-script-embedding-gap": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "tokenizer-reason",
+      "description": "Gives a reason that comes from the tokenizer and does not go away with equal fine-tuning. Accept any: the new language is still split into more, shorter pieces because the merges were learned on English; too few tokens were added for the script; or the added tokens have new embeddings that were never trained in pretraining, unlike the English ones.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "link",
+      "description": "Explains why this hurts, e.g. longer sequences, less content per training step, or weaker token representations.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "tokenization--explain-vocab-size-vs-model-capacity": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "sequence-effect",
+      "description": "A larger vocabulary generally captures more text per token, which shortens sequences and reduces attention cost per document.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "parameter-effect",
+      "description": "The embedding table and any separate output matrix grow in proportion to vocabulary size (vocabulary size times model width). These added parameters do not depend on the number of layers.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "which-dominates",
+      "description": "For a small model the added parameters are a large share of the total. For a very large model they are a small share, because the other layers grow with depth and with the square of the width, so the shorter sequences matter more.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "tokenization--x4-transfer-artifacts": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first",
+      "description": "Gives one real failure caused by subword tokens and links it to how text is split. Accept any, e.g. counting letters or spelling, arithmetic with numbers split inconsistently, higher cost and less context for some languages, erratic behaviour on rarely trained tokens, or sensitivity to spaces.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second",
+      "description": "Gives a second, different failure of this kind.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "tokenization--transfer-multilingual-cost": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "cause",
+      "description": "The tokenizer’s merges were learned mostly from other languages, so text in this language is split into many more, shorter tokens.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "consequences",
+      "description": "Gives two consequences beyond price. Accept any two: less content fits in the context window, generation is slower because more tokens are produced, or quality is lower (e.g. more prediction steps per idea, or less content seen per training token).",
+      "weight": 6,
+      "required": true
+     }
+    ]
+   }
+  },
+  "contrastive-learning--recall-definition": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "definition",
+      "description": "Training a representation by pulling together embeddings of things that should match and pushing apart embeddings of things that should not. The answer need not say “self-supervised”, since labels can also define the pairs.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "contrastive-learning--s60-transfer-modality-gap": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "matters",
+      "description": "Gives a practical consequence. Accept any: image and text similarities are not on the same scale, so mixing, averaging or swapping image and text embeddings behaves poorly; similarities across modalities stay low even for true pairs, so absolute thresholds mislead; or retrieval still works because it only ranks candidates of one modality.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "cause",
+      "description": "Says where the gap comes from, e.g. initialisation and the contrastive loss.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "contrastive-learning--apply-temperature": {
+   "stem": "An anchor has cosine similarity $0.8$ with its positive and $0.4$ with each of $5$ negatives. The temperature is $\\tau = 0.2$. What is the InfoNCE loss in nats? Give $4$ decimal places.",
+   "answerKey": 0.5168,
+   "tolerance": 0.005
+  },
+  "jepa-world-models--apply-constant-encoder": {
+   "stem": "Suppose both encoders output one constant vector for every input, and the predictor outputs that vector too. The JEPA prediction loss is:",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Zero",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Very large",
+     "correct": false,
+     "misconception": {
+      "id": "jepa-world-models--apply-constant-encoder--panel-2",
+      "description": "The prediction equals the target exactly, so there is no error.",
+      "blameConceptId": "jepa-world-models"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Undefined",
+     "correct": false,
+     "misconception": {
+      "id": "jepa-world-models--apply-constant-encoder--panel-3",
+      "description": "It is perfectly well defined: the distance between two equal vectors.",
+      "blameConceptId": "jepa-world-models"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "Equal to the pixel reconstruction loss",
+     "correct": false,
+     "misconception": {
+      "id": "jepa-world-models--apply-constant-encoder--panel-4",
+      "description": "No pixels are involved; the loss compares embeddings.",
+      "blameConceptId": "jepa-world-models"
+     }
+    }
+   ]
+  },
+  "jepa-world-models--explain-ema-asymmetry": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "sg-ema",
+      "description": "With a stop-gradient, the loss never changes the target encoder directly; the target only trails the context encoder slowly through the EMA. So training does not directly push both sides towards a constant. (A constant output is still a possible solution, so an answer that says collapse is impossible is wrong.)",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "asymmetry",
+      "description": "The predictor sits on one branch only, so the branches are not symmetric (as in BYOL). In practice this avoids the trivial solution, although the theory is incomplete.",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "jepa-world-models--apply-energy": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "A robot planner scores an action by its energy: the squared distance between the predicted embedding and the goal embedding. In a test, an action that reaches the goal has energy $0.0011$, and one that drives the robot the opposite way has energy $0.0012$. Embeddings of two unrelated scenes differ by a squared distance of about $0.002$. What do these numbers suggest?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "The embeddings barely change between scenes, so low energy says little about reaching the goal",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "Both actions come close to the goal, because both energies are far below $1$",
+     "correct": false,
+     "misconception": {
+      "id": "jepa-world-models--apply-energy--panel-2",
+      "description": "Energy has no absolute scale; it must be compared with the distance between unrelated scenes.",
+      "blameConceptId": "jepa-world-models"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "The predictor is very accurate, so the planner only needs to compare more candidate actions",
+     "correct": false,
+     "misconception": {
+      "id": "jepa-world-models--apply-energy--panel-3",
+      "description": "Small errors are easy when all embeddings nearly coincide, and more actions would not separate good from bad.",
+      "blameConceptId": "jepa-world-models"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "The goal embedding is wrong, because a correct one would give the better action zero energy",
+     "correct": false,
+     "misconception": {
+      "id": "jepa-world-models--apply-energy--panel-4",
+      "description": "Some prediction error is normal; the warning sign is that unrelated scenes are almost as close.",
+      "blameConceptId": "jepa-world-models"
+     }
+    }
+   ],
+   "expectedSeconds": 100,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "parameter-efficient-fine-tuning--apply-ratio": {
+   "stem": "For a $1024 \\times 1024$ matrix, how many times fewer parameters does rank-$16$ LoRA train than full fine-tuning of the matrix?"
+  },
+  "parameter-efficient-fine-tuning--recall-adapter-modules": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "answer",
+      "description": "Any one of: (bottleneck) adapters, prefix tuning, prompt tuning, BitFit, (IA)$^3$, or another valid method that is not a form of LoRA. QLoRA does not count, because it is LoRA on a quantised base.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "parameter-efficient-fine-tuning--x4-transfer-merge": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "merge",
+      "description": "The update can be merged: $W' = W + BA$ has the same shape as $W$, so the deployed model is an ordinary model with no extra step.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "qlora",
+      "description": "QLoRA stores the frozen base weights in $4$ bits, which cuts the largest part of the memory, while the small adapters are trained in higher precision.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "details",
+      "description": "Mentions further details, e.g. NormalFloat, double quantisation or paged optimisers.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "instruction-tuning-and-rlhf--explain-dpo": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "observation",
+      "description": "The optimum of the KL-constrained objective has a closed form relating the optimal policy to the reward. It can be inverted, so the reward is a function of the policy’s own log-ratio against the reference.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "consequence",
+      "description": "Substituting it turns preference optimisation into a supervised classification loss on preference pairs, with no separate reward model and no sampling loop.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "given-up",
+      "description": "Names one real loss. Accept either: feedback on the model’s own fresh outputs during training, or a separately trained reward model that can be reused. Saying that DPO cannot rank candidates at all is wrong, because the log-ratio still gives an implicit reward.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "knowledge-distillation--explain-self-distillation": {
+   "stem": "Self-distillation, where the student has the same architecture and size as the teacher, can still improve accuracy. What does that rule out as the explanation for distillation’s benefit, and what could explain the benefit instead?",
+   "rubric": {
+    "elements": [
+     {
+      "id": "rules-out",
+      "description": "It rules out compression, or transfer from a model with more capacity, as the whole story: the student is as large as the teacher.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "what-remains",
+      "description": "Gives one plausible explanation that is still possible. Accept any: soft targets carry information about each example, they act as a regulariser (as in label smoothing), or the student combines features that it and the teacher would each learn alone, as in an ensemble.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "link",
+      "description": "Bonus: contrasts it with label smoothing. Both soften the target, but a teacher’s smoothing differs for every example.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "knowledge-distillation--explain-teacher-quality-ceiling": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "first",
+      "description": "Gives one valid reason with an explanation. Accept any, e.g. the student lacks the capacity to follow a better teacher, a more accurate teacher can give sharper targets that carry less information, the transfer data do not cover what the teacher knows, or the better teacher’s function is harder to imitate.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second",
+      "description": "Gives a second, different valid reason with an explanation.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
+  },
+  "knowledge-distillation--transfer-capacity-gap": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "why-hard-inputs-fail",
+      "description": "Gives a valid reason. Accept either: the student is about $700$ times smaller and cannot represent the teacher’s function everywhere, so training matches the easy majority first; or hard inputs are rare in the distillation data, so the average loss barely counts them.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "options",
+      "description": "Names a sensible change: a larger student, an intermediate teacher, more distillation data on hard cases or more weight on them, sending hard inputs to the teacher, or a narrower task.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "not-a-loss-problem",
+      "description": "Bonus: notes that a larger weight on the whole distillation loss would not help much, because it adds neither capacity nor hard examples.",
+      "weight": 2,
+      "required": false
+     }
+    ]
+   }
+  },
+  "quantization--pw-asymmetric-round-trip": {
+   "stem": "Activations in $[-1, 3]$ are quantised to unsigned $4$-bit integers $0$ to $15$. The range is not symmetric, so an integer $z$, the zero point, stands for the real value $0$. Use scale $s = \\frac{3 - (-1)}{15}$, zero point $z = \\operatorname{round}(1/s)$ and $q = \\operatorname{round}(x/s) + z$. What value does $x = 1$ come back as after dequantising? Give $4$ decimal places."
+  },
+  "bespoke-vs-foundation-models--transfer-public-model": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "reason",
+      "description": "Gives a valid reason and explains it. Accept either kind: your patients, coding practices or code vocabularies differ from those used in pretraining; or the published gains came from different tasks, a single site, or weak baselines.",
+      "weight": 4,
+      "required": true
+     },
+     {
+      "id": "second",
+      "description": "Gives reasons of both kinds.",
+      "weight": 2,
+      "required": false
+     },
+     {
+      "id": "remedy",
+      "description": "Suggests local validation or local adaptation.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "masked-code-prediction--pw-unlabelled-leak": {
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "Fitting the probe on training patients’ $2022$ labels, with inputs that end before $2022$",
+     "correct": false,
+     "misconception": {
+      "id": "masked-code-prediction--pw-unlabelled-leak--panel-1",
+      "description": "Both the inputs and the labels were available before the prediction date, so nothing leaks.",
+      "blameConceptId": "masked-code-prediction"
+     }
+    },
+    {
+     "id": "choice-2",
+     "text": "Building the code vocabulary from training patients’ records before $2023$",
+     "correct": false,
+     "misconception": {
+      "id": "masked-code-prediction--pw-unlabelled-leak--panel-2",
+      "description": "This uses no test patient and no future data; it may leave some test codes unknown.",
+      "blameConceptId": "embeddings"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "Pretraining the encoder on full records of all patients to the end of $2023$",
+     "correct": true
+    },
+    {
+     "id": "choice-4",
+     "text": "Dropping every code dated after 1 January $2023$ from the encoder’s input",
+     "correct": false,
+     "misconception": {
+      "id": "masked-code-prediction--pw-unlabelled-leak--panel-4",
+      "description": "This removes future information from the input, so it prevents leakage.",
+      "blameConceptId": "masked-code-prediction"
+     }
+    }
+   ]
+  },
+  "masked-code-prediction--transfer-fit-to-question": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "provides",
+      "description": "A summary of the patient’s state learned from which codes go together, usable by a probe or a survival head.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "lacks",
+      "description": "It gives no time-to-event prediction: the pretraining objective never asked when something happens or handled censoring, so a survival model must still be fitted with labels. (Claiming that the encoder cannot use order is wrong, since position or time embeddings supply it.)",
+      "weight": 2,
+      "required": true
+     }
+    ]
+   }
+  },
+  "next-event-prediction--apply-outcome-share": {
+   "stem": "In a patient timeline, routine codes are $90\\%$ of positions and have loss $0.5$. Rare outcome codes, such as a stroke, are the other $10\\%$ and have loss $4$. What fraction of the total loss comes from the outcome codes? Give $4$ decimal places."
+  },
+  "next-event-prediction--transfer-tokenisation-design": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "design",
+      "description": "Covers both lab values and gaps with a workable method. For labs, accept e.g. quantile-bin tokens or a continuous embedding of the value. For gaps, accept e.g. time tokens on a log scale or a continuous time or age embedding.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "justify",
+      "description": "Justifies two of the choices with a correct reason, e.g. quantile bins adapt to each lab’s units, a continuous embedding keeps precision, or a log scale covers minutes to years.",
+      "weight": 3,
+      "required": true
+     }
+    ]
+   }
+  },
+  "time-to-event-pretraining--explain-informative-censoring": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "example",
+      "description": "A concrete example in which leaving the record is related to risk, e.g. the sickest patients transfer to another hospital, or healthy patients stop visiting.",
+      "weight": 2,
+      "required": true
+     },
+     {
+      "id": "bias",
+      "description": "Explains the bias: the likelihood treats leaving as unrelated to risk. The direction must fit the example: if high-risk patients leave, risk is underestimated; if healthy patients leave, risk is overestimated.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "pretraining",
+      "description": "Notes that pretraining on more records from this source does not remove the bias.",
+      "weight": 1,
+      "required": false
+     }
+    ]
+   }
+  },
+  "time-to-event-pretraining--apply-hazard-exp": {
+   "format": "mcq",
+   "cognitive": "apply",
+   "stem": "Two treatments have smooth survival curves. Curve $A$ lies below curve $B$ during the first year, the curves cross at one year, and $A$ lies above $B$ afterwards. What can you conclude?",
+   "choices": [
+    {
+     "id": "choice-1",
+     "text": "The hazard under $A$ was already below the hazard under $B$ at some time before one year",
+     "correct": true
+    },
+    {
+     "id": "choice-2",
+     "text": "The hazards under $A$ and $B$ are equal at one year, because the curves meet at that point",
+     "correct": false,
+     "misconception": {
+      "id": "time-to-event-pretraining--apply-hazard-exp--panel-2",
+      "description": "Equal survival means equal accumulated hazard up to one year, not equal hazard at that moment.",
+      "blameConceptId": "time-to-event-pretraining"
+     }
+    },
+    {
+     "id": "choice-3",
+     "text": "The hazard under $A$ was above the hazard under $B$ at every time in the first year",
+     "correct": false,
+     "misconception": {
+      "id": "time-to-event-pretraining--apply-hazard-exp--panel-3",
+      "description": "The gap has to close before the curves meet, which needs a lower hazard under A for a while.",
+      "blameConceptId": "time-to-event-pretraining"
+     }
+    },
+    {
+     "id": "choice-4",
+     "text": "The hazard under $A$ is a constant multiple of the hazard under $B$, with a multiple below $1$",
+     "correct": false,
+     "misconception": {
+      "id": "time-to-event-pretraining--apply-hazard-exp--panel-4",
+      "description": "With a constant multiple the curves could never cross.",
+      "blameConceptId": "kaplan-meier-estimator"
+     }
+    }
+   ],
+   "expectedSeconds": 120,
+   "answerKey": null,
+   "tolerance": null
+  },
+  "vae--apply-latent-dim-choice": {
+   "rubric": {
+    "elements": [
+     {
+      "id": "too-small",
+      "description": "With too few dimensions the code cannot carry enough information, so reconstruction suffers.",
+      "weight": 3,
+      "required": true
+     },
+     {
+      "id": "too-large",
+      "description": "With more dimensions reconstruction can improve, but every dimension that carries information costs KL. Dimensions that do not help enough match the prior at zero KL cost (they collapse), so beyond some point extra ones bring little. Either statement earns the credit; overfitting need not be mentioned.",
+      "weight": 4,
+      "required": true
+     }
+    ]
+   }
   }
  },
  "difficulty": {
@@ -38748,7 +41227,7 @@
   "activation-functions--x4-explain-dying": -1.5,
   "activation-functions--recall-why-needed": -2.5,
   "activation-functions--explain-output-choices": -1.5,
-  "activation-functions--recall-sigmoid-range": -4.5,
+  "activation-functions--recall-sigmoid-range": -2.5,
   "activation-functions--recall-softmax-purpose": -4.5,
   "activation-functions--apply-compute-shrinkage-three-layers": -3.5,
   "activation-functions--x4-apply-sig-deriv": -3.0,
@@ -38826,7 +41305,7 @@
   "dropout--s60-apply-all-dropped": -3.0,
   "dropout--recall-p-parameter": -4.5,
   "dropout--recall-spatial-dropout-for-conv": -1.5,
-  "dropout--x4-transfer-l2": 2.5,
+  "dropout--x4-transfer-l2": 2.0,
   "dropout--apply-diagnose-inconsistent-test-predictions": -2.5,
   "dropout--x4-apply-variance": -2.5,
   "dropout--recall-mask-independent-per-unit": -3.5,
@@ -38849,7 +41328,7 @@
   "batch-normalization--recall-normalises-over-batch-dim": -4.5,
   "batch-normalization--recall-affine-transform-order": -4.5,
   "batch-normalization--recall-no-labels-needed": -3.5,
-  "batch-normalization--recall-gamma-beta-names": -3.5,
+  "batch-normalization--recall-gamma-beta-names": -2.5,
   "batch-normalization--recall-operation": -3.5,
   "batch-normalization--recall-running-averages-definition": -3.5,
   "batch-normalization--recall-layer-norm-axis": -4.0,
@@ -38928,7 +41407,7 @@
   "cnn-stride-and-padding--s60-transfer-even-kernel": -1.5,
   "cnn-stride-and-padding--x-apply-transposed": -3.5,
   "cnn-stride-and-padding--transfer-dilation": -2.5,
-  "cnn-stride-and-padding--s60-transfer-transposed": -3.5,
+  "cnn-stride-and-padding--s60-transfer-transposed": -1.5,
   "cnn-stride-and-padding--s60-apply-pad-for-5": -4.0,
   "cnn-stride-and-padding--x-explain-stride-vs-pool": -1.5,
   "cnn-stride-and-padding--x-transfer-transposed": 0.5,
@@ -39078,7 +41557,7 @@
   "transformers--recall-decoder-only-use-case": -4.0,
   "transformers--s60-transfer-icl": -4.0,
   "transformers--recall-encoder-decoder-for-translation": -4.0,
-  "transformers--recall-block-repeated-n-times": -4.5,
+  "transformers--recall-block-repeated-n-times": -2.5,
   "transformers--s60-apply-training-flops": -3.0,
   "transformers--x4-transfer-induction": 1.5,
   "transformers--transfer-layer-norm-choice": 0.5,
@@ -39436,7 +41915,7 @@
   "graph-neural-networks--s60-transfer-wl": -3.5,
   "graph-neural-networks--recall-adjacency-matrix-def": -4.5,
   "graph-neural-networks--recall-aggregation-function-def": -4.0,
-  "graph-neural-networks--apply-receptive-field-branching": -3.5,
+  "graph-neural-networks--apply-receptive-field-branching": -2.5,
   "graph-neural-networks--s60-transfer-oversquashing": 0.5,
   "graph-neural-networks--recall-readout-def": -4.0,
   "graph-neural-networks--s60-apply-layers-hops": -4.0,
@@ -39609,7 +42088,7 @@
   "score-matching--s60-transfer-ebm": -3.5,
   "score-matching--s60-transfer-score-norm": -3.5,
   "score-matching--x-apply-langevin-noise": -3.0,
-  "score-matching--x-apply-exp-family": -3.5,
+  "score-matching--x-apply-exp-family": -1.0,
   "score-matching--x-apply-langevin": -3.5,
   "score-matching--x-transfer-mixture-weights": 1.5,
   "score-matching--x-transfer-consistency": 1.5,
@@ -39632,7 +42111,7 @@
   "score-matching--x4-transfer-low-density": 1.0,
   "score-matching--x-recall-objective": -4.0,
   "score-matching--x-recall-langevin": -4.0,
-  "score-matching--s60-transfer-location": -3.5,
+  "score-matching--s60-transfer-location": -2.0,
   "score-matching--explain-low-density": -1.5,
   "score-matching--x4-transfer-stein": 2.5,
   "denoising-score-matching--x4-apply-eps": -4.0,
@@ -39724,7 +42203,7 @@
   "mixture-of-experts--recall-routing-not-directly-differentiable": -2.5,
   "mixture-of-experts--x4-transfer-balance": -1.5,
   "mixture-of-experts--recall-define": -4.0,
-  "mixture-of-experts--s60-apply-dropped": -4.0,
+  "mixture-of-experts--s60-apply-dropped": -2.0,
   "mixture-of-experts--recall-expert-def": -4.5,
   "mixture-of-experts--recall-dense-comparison": -3.5,
   "mixture-of-experts--recall-top-k-routing-def": -4.0,
@@ -39822,7 +42301,7 @@
   "learning-rate-schedules--s60-transfer-mean-lr": -2.5,
   "learning-rate-schedules--s60-transfer-decay-drop": -1.0,
   "learning-rate-schedules--recall-too-high": -4.5,
-  "learning-rate-schedules--apply-cosine-value": -2.5,
+  "learning-rate-schedules--apply-cosine-value": -1.0,
   "learning-rate-schedules--explain-why-decay": 0.0,
   "learning-rate-schedules--recall-standard-shape": -2.5,
   "learning-rate-schedules--s60-transfer-averaging": 0.0,
@@ -40087,7 +42566,7 @@
   "tokenization--recall-vocabulary-definition": -4.5,
   "tokenization--recall-shared-across-languages": -3.0,
   "tokenization--recall-vocabulary-definition-alt": -4.5,
-  "tokenization--recall-lossless-property": -1.5,
+  "tokenization--recall-lossless-property": -2.5,
   "tokenization--transfer-cost-estimate-mismatch": -0.5,
   "tokenization--transfer-vocabulary-change": 0.5,
   "tokenization--x4-transfer-artifacts": -1.5,
@@ -40148,7 +42627,7 @@
   "contrastive-learning--s60-transfer-supcon": -3.5,
   "contrastive-learning--apply-infonce-06-05": -1.5,
   "contrastive-learning--recall-positive-pair-definition": -4.0,
-  "contrastive-learning--apply-temperature": -1.5,
+  "contrastive-learning--apply-temperature": -0.5,
   "jepa-world-models--transfer-ehr-jepa": 2.5,
   "jepa-world-models--explain-large-targets": -2.5,
   "jepa-world-models--transfer-data-recipe": -0.5,
@@ -40166,7 +42645,7 @@
   "jepa-world-models--recall-probe-protocol": -3.5,
   "jepa-world-models--apply-predictions": -4.0,
   "jepa-world-models--apply-block-size": -4.0,
-  "jepa-world-models--apply-energy": -3.5,
+  "jepa-world-models--apply-energy": -0.5,
   "jepa-world-models--apply-vicreg-covariance": -3.5,
   "jepa-world-models--explain-replan": -2.5,
   "jepa-world-models--apply-visible-tokens": -3.5,
@@ -40384,7 +42863,7 @@
   "time-to-event-pretraining--apply-first-year-risk": -3.0,
   "time-to-event-pretraining--apply-param-ratio": -4.0,
   "time-to-event-pretraining--transfer-piece-boundaries": 0.5,
-  "time-to-event-pretraining--apply-hazard-exp": -4.0,
+  "time-to-event-pretraining--apply-hazard-exp": 0.5,
   "time-to-event-pretraining--explain-censored-contribution": -3.0,
   "time-to-event-pretraining--apply-adapt-new-outcome": -2.5,
   "time-to-event-pretraining--apply-one-year-risk": -3.5,
@@ -46035,7 +48514,22 @@
   "hierarchical-clustering--transfer-phylogenetics-connection": 0.5,
   "isolation-forest--s60-apply-c2": -3.5,
   "markov-decision-processes--s60-explain-discounting": -1.5,
-  "policy-gradients--f-baseline-proof": 1.5
+  "policy-gradients--f-baseline-proof": 1.5,
+  "perceptron--x-apply-update": -1.5,
+  "backpropagation--s60-apply-chain": -2.0,
+  "convolutional-neural-networks--s60-explain-vs-dense": -1.5,
+  "convolutional-neural-networks--s60-apply-params": -3.0,
+  "attention-mechanism--x4-transfer-kernel": 1.5,
+  "embeddings--x4-transfer-pmi": 0.5,
+  "residual-networks--explain-effective-depth": -1.5,
+  "state-space-models--explain-parallel-scan-enables-speed": -0.5,
+  "graph-neural-networks--explain-inductive-transductive-consequence": -0.5,
+  "message-passing-neural-networks--x-apply-self-loop": -3.5,
+  "message-passing-neural-networks--s60-explain-edge-features": -2.5,
+  "data-augmentation--s60-apply-mixup-label": -1.5,
+  "distributed-training--pw-best-pipeline-depth": 0.5,
+  "self-supervised-learning--pw-recording-hum-shortcut": 0.5,
+  "scaling-laws--s60-apply-law": -0.5
  },
  "retired": {
   "basis--x4l-same-size": "Same question as `basis--x-transfer-exchange` in the same lesson.",
@@ -50600,6 +53094,406 @@
   "policy-gradients--f-entropy": "Same entropy formula as `policy-gradients--s60-apply-entropy`.",
   "policy-gradients--s60-apply-gaussian-score": "Duplicate of `policy-gradients--f-gauss2`, where the student must know the formula.",
   "policy-gradients--s60-transfer-ratio": "A single division with the formula given.",
-  "policy-gradients--s60-apply-reinforce-term": "A single multiplication; `policy-gradients--s60-apply-step` uses the same product in an update."
+  "policy-gradients--s60-apply-reinforce-term": "A single multiplication; `policy-gradients--s60-apply-step` uses the same product in an update.",
+  "perceptron--x-transfer-minsky": "Repeats `perceptron--explain-xor`, which stays.",
+  "perceptron--s60-apply-update": "Repeats `perceptron--apply-update-step`, which stays.",
+  "perceptron--r2": "Repeats `perceptron--recall-learning-rule`, which stays.",
+  "perceptron--x4-apply-and": "Repeats `perceptron--x-apply-or`, which stays.",
+  "perceptron--recall-describe": "Repeats `perceptron--s60-recall-linear`, which stays.",
+  "perceptron--x4-apply-margin": "Repeats `perceptron--s60-apply-bound`, which stays.",
+  "neural-networks--x4-apply-params": "Repeats `neural-networks--s60-apply-dense-params`, which stays.",
+  "neural-networks--x-transfer-linear-regions": "Repeats `neural-networks--x4-transfer-depth`, which stays.",
+  "neural-networks--s60-apply-symmetry": "Repeats `neural-networks--explain-symmetric-initialisation` and `neural-networks--x4-transfer-symmetry`, which both stay.",
+  "neural-networks--s60-transfer-three-layer": "Repeats `neural-networks--x-apply-total-params`, which stays.",
+  "neural-networks--x-apply-flops": "The stem hands over the calculation.",
+  "neural-networks--x-recall-layers": "Repeats `neural-networks--recall-describe`, which stays.",
+  "neural-networks--s60-apply-softmax": "Repeats `neural-networks--x-apply-softmax-out`, which stays.",
+  "neural-networks--apply-parameter-count": "Repeats `neural-networks--s60-apply-mlp-params`, which stays.",
+  "neural-networks--x-recall-why-nonlinear": "Repeats `neural-networks--recall-linear-collapse`, which stays.",
+  "neural-networks--x-explain-depth": "Repeats `neural-networks--explain-depth-vs-width`, which stays.",
+  "backpropagation--s60-transfer-checkpoint": "A bare square root; `backpropagation--x-transfer-memory` tests checkpointing properly.",
+  "backpropagation--r1": "Repeats `backpropagation--recall-describe`, which stays.",
+  "backpropagation--x-recall-reverse": "Repeats `backpropagation--transfer-why-reverse-mode`, which stays.",
+  "backpropagation--x4-transfer-reverse": "Repeats `backpropagation--transfer-why-reverse-mode`, which stays.",
+  "backpropagation--x-recall-what": "Repeats `backpropagation--recall-what-it-is-not` and `backpropagation--recall-describe`, which stay.",
+  "backpropagation--x-apply-outer": "Repeats `backpropagation--s60-apply-outer`, which stays.",
+  "backpropagation--x4-apply-vanish": "Repeats `backpropagation--apply-sigmoid-shrinkage`, which stays, with confusing wording.",
+  "backpropagation--x4-apply-weight-grad": "Repeats `backpropagation--s60-apply-loss-grad`, which stays.",
+  "backpropagation--s60-apply-square": "School calculus, not backpropagation.",
+  "backpropagation--transfer-vanishing-gradients": "Repeats `backpropagation--x-explain-vanishing` and `backpropagation--t1`, which stay.",
+  "backpropagation--e1": "Repeats `backpropagation--explain-efficiency`, which stays.",
+  "activation-functions--apply-sigmoid-shrinkage": "Repeats `activation-functions--apply-compute-shrinkage-three-layers`, which stays.",
+  "activation-functions--recall-sigmoid-at-zero": "Repeats 80 and 136 in earlier lessons, which stay.",
+  "activation-functions--recall-vanishing-gradient-definition": "Repeats 147 in the backpropagation lesson, which stays.",
+  "activation-functions--s60-recall-relu-positive": "Repeats `activation-functions--x4-apply-relu`, which stays.",
+  "activation-functions--s60-apply-sigmoid-ln4": "Repeats 75, which stays.",
+  "sgd-and-adaptive-optimizers--recall-adam-name": "Name trivia.",
+  "sgd-and-adaptive-optimizers--s60-recall-small-lr": "Trivial and guessable; `sgd-and-adaptive-optimizers--recall-lr-too-large-symptom` tests the symptoms of a bad learning rate.",
+  "sgd-and-adaptive-optimizers--apply-adagrad-stall-scenario": "Repeats `sgd-and-adaptive-optimizers--explain-adagrad-flaw`, which stays.",
+  "sgd-and-adaptive-optimizers--recall-adagrad-name": "Repeats `sgd-and-adaptive-optimizers--explain-adagrad-flaw`, which stays.",
+  "dropout--recall-dropconnect-variant": "Name trivia; `dropout--x4-explain-variants` covers DropConnect.",
+  "dropout--recall-subnetwork-count": "Repeats `dropout--s60-apply-masks`, which stays.",
+  "dropout--s60-apply-variance": "Repeats `dropout--x4-apply-variance`, which stays.",
+  "dropout--x4-recall-what": "Repeats `dropout--recall-what-it-does`, which stays.",
+  "dropout--apply-inverted-scaling": "Repeats `dropout--x4-apply-scale`, which stays.",
+  "dropout--s60-explain-mc-dropout": "Repeats `dropout--transfer-mc-dropout`, which stays.",
+  "dropout--x4-transfer-large": "Repeats `dropout--explain-less-needed-at-large-data-scale`, which stays.",
+  "dropout--recall-inverted-dropout-definition": "Covered by `dropout--recall-original-vs-inverted-rescaling`, `dropout--x4-recall-test` and `dropout--x4-apply-scale`, which stay.",
+  "dropout--s60-apply-all-dropped": "The same one-step product of probabilities as `dropout--s60-apply-kept-thrice`, which stays.",
+  "dropout--s60-recall-when": "Repeats `dropout--recall-what-it-does` and `dropout--x4-recall-test`, which stay.",
+  "batch-normalization--transfer-with-dropout": "Repeats 275 in the dropout lesson, which stays.",
+  "batch-normalization--transfer-leakage-parallel-to-feature-scaling": "Leans on another lesson; `batch-normalization--apply-diagnose-inference-mismatch` and `batch-normalization--recall-inference-statistics` test the same point.",
+  "batch-normalization--s60-apply-fold-scale": "Plain division; `batch-normalization--s60-apply-fold-bias` covers folding.",
+  "batch-normalization--recall-affine-transform-order": "The order is printed in the formula.",
+  "batch-normalization--s60-explain-train-eval": "Repeats `batch-normalization--apply-diagnose-inference-mismatch`, which stays.",
+  "convolutional-neural-networks--x4-recall-sharing": "Repeats `convolutional-neural-networks--s60-recall-slide`, which stays.",
+  "convolutional-neural-networks--recall-weight-sharing-parameter-saving": "Repeats `convolutional-neural-networks--recall-extrapolation-of-size`, which stays.",
+  "cnn-stride-and-padding--x4-apply-stride2": "The same formula with a stride as `cnn-stride-and-padding--s60-apply-alexnet` and `cnn-stride-and-padding--x-apply-stride2`, which stay.",
+  "cnn-stride-and-padding--s60-transfer-flops-ratio": "Repeats `cnn-stride-and-padding--x-apply-stride-flops`, which stays.",
+  "cnn-stride-and-padding--s60-apply-same-5": "Repeats `cnn-stride-and-padding--x-apply-same` and 380, which stay.",
+  "cnn-stride-and-padding--x4-apply-out1": "Repeats 416, which stays.",
+  "cnn-stride-and-padding--x-explain-aliasing": "Repeats 390, which stays.",
+  "cnn-stride-and-padding--s60-transfer-dilation": "Repeats `cnn-stride-and-padding--x-apply-dilated`, which stays.",
+  "cnn-stride-and-padding--transfer-dilation": "Repeats `cnn-stride-and-padding--x-apply-dilated`, which stays.",
+  "cnn-stride-and-padding--x4-transfer-checkerboard": "Repeats `cnn-stride-and-padding--x-transfer-transposed`, which stays.",
+  "cnn-stride-and-padding--x-apply-flops": "The formula is given; only a long multiplication is left.",
+  "cnn-pooling--x-apply-gem": "Repeats `cnn-pooling--s60-transfer-gem-two`, which stays.",
+  "cnn-pooling--apply-overlapping-pool-size": "Repeats `cnn-pooling--x-apply-overlap`, which stays.",
+  "cnn-pooling--x-apply-fc-params": "Dense-layer multiplication, not pooling.",
+  "cnn-pooling--x-recall-invariance": "Repeats `cnn-pooling--explain-invariance-tradeoff`, which stays.",
+  "cnn-pooling--x4-explain-strided": "Repeats 441 in the previous lesson, which stays.",
+  "cnn-design-choices--x4-apply-two33": "The stem gives the formula; `cnn-design-choices--recall-stack-small-kernels` covers the idea.",
+  "cnn-design-choices--x-apply-conv-count": "Three times three.",
+  "cnn-design-choices--x-apply-two-vs-one": "The stem gives the formula; `cnn-design-choices--apply-stacked-parameter-count` stays.",
+  "cnn-design-choices--explain-strided-conv-vs-pool": "Repeats 441 in an earlier lesson, which stays.",
+  "cnn-design-choices--x-apply-depthwise": "The stem gives the whole calculation; `cnn-design-choices--x-apply-ratio` and `cnn-design-choices--explain-depthwise-separable` cover separable convolutions.",
+  "cnn-design-choices--x-apply-resolution-cost": "Mirrors `cnn-design-choices--x-apply-width-cost`, which stays; `cnn-design-choices--s60-apply-compound` includes resolution.",
+  "recurrent-neural-networks--x4-apply-zero": "Everything is zero.",
+  "recurrent-neural-networks--apply-compute-param-count": "Repeats `recurrent-neural-networks--x4-apply-params`, which stays.",
+  "recurrent-neural-networks--transfer-when-still-right": "Covered by `recurrent-neural-networks--x4-transfer-vs-transformer` and `recurrent-neural-networks--s60-transfer-inference-memory`, which stay.",
+  "recurrent-neural-networks--x4-apply-decay": "Repeats `recurrent-neural-networks--s60-apply-vanish`, which stays.",
+  "attention-mechanism--apply-score-variance": "Repeats `attention-mechanism--apply-compute-sqrt-dk-16`, which stays.",
+  "attention-mechanism--x4-explain-scale": "Repeats `attention-mechanism--explain-why-sqrt-dk-specifically`, which stays.",
+  "transformers--s60-recall-paper": "Paper-title trivia; `transformers--recall-encoder-only-use-case`, `transformers--apply-choose-architecture-for-summarisation` and `transformers--recall-decoder-only-use-case` already ask when to use encoders and decoders.",
+  "transformers--apply-causal-mask": "Repeats `transformers--x4-explain-causal`, which stays.",
+  "transformers--x4-recall-positional": "Repeats `transformers--recall-positional-encoding`, which stays.",
+  "transformers--s60-recall-stack": "Says only that blocks are stacked; `transformers--recall-two-sublayers-per-block` and the new `transformers--recall-block-repeated-n-times` cover it.",
+  "transformers--s60-apply-layer-params": "Same formula as `transformers--s60-apply-model-params` and `transformers--x4-apply-layer-params`, which stay.",
+  "transformers--s60-apply-head-dim": "Repeats `transformers--apply-head-dimension`, which stays.",
+  "transformers--x4-apply-ffn": "Same factor of four as `transformers--explain-ffn-dominates-parameter-count`, which stays.",
+  "embeddings--s60-recall-learned": "The answer is a giveaway; `embeddings--explain-where-geometry-comes-from` stays and asks how training places the vectors.",
+  "embeddings--recall-jointly-trainable": "The answer is a giveaway; `embeddings--explain-where-geometry-comes-from` stays and asks how training places the vectors.",
+  "embeddings--recall-shared-across-occurrences": "The stem gives the answer away; `embeddings--explain-static-vs-contextual` stays.",
+  "embeddings--s60-recall-similar": "Repeats `embeddings--recall-similarity-as-geometry`, which stays.",
+  "embeddings--recall-rare-item-row-barely-updates": "Repeats `embeddings--explain-why-rare-items-poorly-placed`, which stays.",
+  "embeddings--recall-lookup-is-a-matmul": "Repeats `embeddings--x4-explain-lookup`, which stays.",
+  "embeddings--s60-apply-dot": "A bare dot product; `embeddings--pw-skip-gram-update` uses dot products for something.",
+  "embeddings--x4-apply-cos0": "A bare cosine; `embeddings--apply-compute-cosine-similarity` and `embeddings--s60-apply-cos` stay.",
+  "autoencoders--explain-why-loss-stops-being-useful-near-identity": "Repeats `autoencoders--apply-identity-trap`, which stays.",
+  "autoencoders--recall-overcomplete-needs-constraint": "Repeats `autoencoders--recall-objective`, which stays.",
+  "autoencoders--recall-encoder-role": "Mirror image of `autoencoders--recall-decoder-role`, which stays.",
+  "autoencoders--recall-bottleneck-definition": "Repeats `autoencoders--x4-recall-bottleneck`, which stays.",
+  "autoencoders--s60-recall-use": "`autoencoders--recall-use-cases` stays and asks for the uses.",
+  "autoencoders--recall-decoder-mirrors-encoder": "A guessable design convention, and the stem itself says it is not required.",
+  "architecture-families--x4-recall-inductive": "Repeats `architecture-families--recall-cnn-assumption`, which stays.",
+  "architecture-families--s60-recall-transformer": "Repeats 693 in the transformers lesson, which stays.",
+  "architecture-families--apply-dense-param-count": "Repeats `architecture-families--s60-apply-dense`, which stays.",
+  "architecture-families--apply-conv-weight-count": "Repeats `architecture-families--apply-conv-weight-count-small`, which stays.",
+  "architecture-families--s60-transfer-convnext": "Model-history trivia.",
+  "architecture-families--recall-inductive-bias-term": "Asks only for the name; `architecture-families--recall-inductive-bias-def` stays and asks for the meaning.",
+  "architecture-families--recall-what-architecture-means": "A vocabulary check; `architecture-families--recall-hypothesis-space-term` stays and uses the idea.",
+  "residual-networks--s60-recall-imagenet": "Competition trivia.",
+  "residual-networks--recall-what-problem-motivated-it": "Repeats `residual-networks--recall-degradation-problem-term`, which stays.",
+  "residual-networks--s60-recall-adds": "Repeats `residual-networks--recall-block-form`, which stays.",
+  "residual-networks--recall-what-f-represents": "Repeats `residual-networks--recall-block-form`, which stays.",
+  "lstm-and-gru--s60-apply-lstm-params": "Repeats `lstm-and-gru--apply-parameter-count`, which stays.",
+  "lstm-and-gru--recall-output-gate-purpose": "Repeats `lstm-and-gru--recall-three-gates`, which stays.",
+  "lstm-and-gru--recall-input-gate-purpose": "Repeats `lstm-and-gru--recall-three-gates`, which stays.",
+  "lstm-and-gru--recall-gru-gate-count": "Repeats `lstm-and-gru--s60-recall-gru-merge`, which stays.",
+  "lstm-and-gru--recall-no-separate-cell-state": "Repeats `lstm-and-gru--s60-recall-gru-merge`, which stays.",
+  "lstm-and-gru--apply-forget-gate-product": "Repeats `lstm-and-gru--apply-forget-gate-product-two`, which stays.",
+  "lstm-and-gru--recall-full-names": "Name trivia.",
+  "lstm-and-gru--s60-recall-inventors": "Name trivia.",
+  "autoregressive-models--apply-perplexity": "Same answer as `autoregressive-models--s60-transfer-perplexity-mean`, which stays; `autoregressive-models--apply-perplexity-alt` also stays with a different loss.",
+  "autoregressive-models--s60-transfer-beam-open-ended": "Repeats `autoregressive-models--explain-mode-not-best`, which stays.",
+  "autoregressive-models--recall-what-is-teacher-forcing": "Repeats `autoregressive-models--recall-teacher-forcing-def`, which stays.",
+  "autoregressive-models--recall-top-p-def": "Repeats `autoregressive-models--apply-nucleus-sampling-mechanics`, which stays.",
+  "state-space-models--s60-apply-readout": "Bare multiplication.",
+  "state-space-models--recall-input-matrix-def": "Same one-line recall as `state-space-models--recall-what-is-a-and-b`, which stays and asks about the other matrix.",
+  "state-space-models--recall-transition-matrix-def": "Repeats `state-space-models--recall-what-is-a-and-b`, which stays as a quick multiple choice.",
+  "state-space-models--s60-recall-fixed-state": "Repeats `state-space-models--apply-state-size-independent-of-length`, which stays.",
+  "state-space-models--recall-why-fixed-size-state": "Repeats `state-space-models--apply-state-size-independent-of-length`, which stays.",
+  "state-space-models--s60-recall-control": "History trivia.",
+  "state-space-models--s60-apply-half-life": "Repeats `state-space-models--apply-memory-half-life-two`, which stays.",
+  "state-space-models--recall-main-appeal": "Repeats `state-space-models--s60-recall-cost`, which stays.",
+  "structured-state-spaces-s4--x-transfer-lra": "Benchmark trivia; `structured-state-spaces-s4--x4-explain-lra` stays and asks why S4 did well there.",
+  "structured-state-spaces-s4--x-apply-euler": "Repeats 1136 in the state space lesson, which stays.",
+  "structured-state-spaces-s4--s60-transfer-stable": "Repeats `structured-state-spaces-s4--x-explain-stability`, which stays.",
+  "structured-state-spaces-s4--x4-explain-diagonal": "Repeats `structured-state-spaces-s4--s60-transfer-dplr` and `structured-state-spaces-s4--x-transfer-s4d`, which stay.",
+  "structured-state-spaces-s4--x-recall-hippo": "Repeats `structured-state-spaces-s4--recall-hippo`, which stays.",
+  "structured-state-spaces-s4--x-recall-name": "Name trivia.",
+  "structured-state-spaces-s4--s60-recall-authors": "Name trivia.",
+  "mamba-selective-ssm--x-apply-gate": "Bare multiplication; `mamba-selective-ssm--s60-apply-gate-zero` stays.",
+  "mamba-selective-ssm--explain-hardware-aware": "Repeats `mamba-selective-ssm--x4-apply-hardware`, which stays.",
+  "mamba-selective-ssm--x-recall-scaling": "Repeats 1124 in the state space lesson, which stays.",
+  "mamba-selective-ssm--s60-transfer-attention-per-token": "Repeats `mamba-selective-ssm--x-apply-throughput`, which stays.",
+  "mamba-selective-ssm--apply-state-size": "Repeats `mamba-selective-ssm--x4-apply-state`, which stays.",
+  "mamba-selective-ssm--x-apply-decay": "Repeats `mamba-selective-ssm--s60-transfer-product`, which stays.",
+  "mamba-selective-ssm--s60-transfer-jamba": "Repeats `mamba-selective-ssm--x-transfer-limits`, which stays.",
+  "mamba-selective-ssm--x4-recall-selective": "Repeats `mamba-selective-ssm--recall-input-dependent`, which stays.",
+  "mamba-selective-ssm--s60-recall-authors": "Name trivia.",
+  "graph-neural-networks--s60-apply-gcn-coefficient": "Repeats `graph-neural-networks--apply-gcn-edge-weight-two`, which stays.",
+  "graph-neural-networks--x4-transfer-wl": "Repeats `graph-neural-networks--transfer-wl-limit`, which stays.",
+  "graph-neural-networks--recall-gcn-acronym": "Only expands an acronym.",
+  "graph-neural-networks--x4-recall-input": "Repeats `graph-neural-networks--s60-recall-nodes-edges`, which stays.",
+  "graph-neural-networks--recall-message-passing-oneliner": "`graph-neural-networks--recall-message-passing` stays and asks for all the stages of a layer.",
+  "graph-neural-networks--recall-aggregation-function-def": "`graph-neural-networks--recall-message-passing` stays and asks for all the stages of a layer.",
+  "message-passing-neural-networks--x4-apply-gcn-norm": "Repeats `message-passing-neural-networks--s60-apply-gcn-weight`, which stays.",
+  "message-passing-neural-networks--x-explain-sum-vs-mean": "Repeats `message-passing-neural-networks--x4-apply-sum-agg`, which stays.",
+  "message-passing-neural-networks--apply-which-aggregator": "Repeats `message-passing-neural-networks--x4-apply-sum-agg`, which stays.",
+  "message-passing-neural-networks--x4-apply-hops": "Repeats `message-passing-neural-networks--s60-apply-path-reach`, which stays.",
+  "message-passing-neural-networks--x4-apply-edges": "Repeats `message-passing-neural-networks--s60-explain-edge-features`, which stays.",
+  "message-passing-neural-networks--x-explain-edge-features": "Repeats `message-passing-neural-networks--s60-explain-edge-features`, which stays.",
+  "message-passing-neural-networks--x4-apply-mean": "Repeats `message-passing-neural-networks--s60-apply-sum`, which stays.",
+  "message-passing-neural-networks--x-recall-perm": "Repeats 1250 in the graph neural networks lesson, which stays.",
+  "message-passing-neural-networks--x4-apply-gin": "Repeats `message-passing-neural-networks--apply-gin-update`, which stays.",
+  "message-passing-neural-networks--x-apply-attention": "Repeats `message-passing-neural-networks--s60-transfer-gat`, which stays.",
+  "gnn-pitfalls--x-apply-std": "Plain averaging with no graph content; `gnn-pitfalls--s60-apply-sd` and `gnn-pitfalls--s60-apply-splits` cover reporting over splits.",
+  "gnn-pitfalls--x4-transfer-pe": "Repeats 1316 in the message passing lesson, which stays.",
+  "gnn-pitfalls--x4-explain-squash": "Repeats 1279 in the graph neural networks lesson, which stays; `gnn-pitfalls--recall-over-squashing` also stays.",
+  "gnn-pitfalls--x-recall-oversquashing": "Repeats 1279 in the graph neural networks lesson, which stays; `gnn-pitfalls--recall-over-squashing` also stays.",
+  "gnn-pitfalls--x-apply-split": "Repeats `gnn-pitfalls--s60-transfer-label-rate`, which stays.",
+  "generative-adversarial-networks--recall-minimax-structure": "Repeats `generative-adversarial-networks--recall-two-player-game-framing`, which stays.",
+  "generative-adversarial-networks--s60-recall-discriminator": "Repeats `generative-adversarial-networks--recall-discriminator-def`, which stays.",
+  "generative-adversarial-networks--recall-real-fake-labels": "Repeats `generative-adversarial-networks--recall-discriminator-def`, which stays.",
+  "generative-adversarial-networks--recall-generator-def": "Repeats `generative-adversarial-networks--recall-generator-input`, which stays.",
+  "generative-adversarial-networks--apply-optimal-discriminator-alt": "Repeats `generative-adversarial-networks--s60-apply-optimal-d`, which stays.",
+  "generative-adversarial-networks--s60-apply-ns-loss": "Repeats `generative-adversarial-networks--s60-apply-d-loss`, which stays.",
+  "generative-adversarial-networks--s60-apply-logit": "Repeats `generative-adversarial-networks--apply-sigmoid-from-logit`, which stays.",
+  "generative-adversarial-networks--recall-conditional-gan-def": "Repeats `generative-adversarial-networks--apply-conditional-gan`, which stays.",
+  "generative-adversarial-networks--explain-why-not-mle": "Repeats `generative-adversarial-networks--explain-why-likelihood-untracked`, which stays.",
+  "generative-adversarial-networks--transfer-perfect-discriminator": "Repeats `generative-adversarial-networks--explain-non-saturating-loss`, which stays.",
+  "generative-adversarial-networks--explain-why-hard-to-optimize": "Repeats `generative-adversarial-networks--explain-why-likelihood-untracked`, which stays.",
+  "generative-adversarial-networks--transfer-vs-diffusion-tradeoff": "Repeats `generative-adversarial-networks--s60-transfer-diffusion-shift`, which stays.",
+  "generative-adversarial-networks--recall-adversarial-training-def": "Repeats `generative-adversarial-networks--recall-two-player-game-framing`, which stays.",
+  "generative-adversarial-networks--s60-recall-mode-collapse": "Repeats `generative-adversarial-networks--apply-diagnose-mode-collapse`, which stays.",
+  "generative-adversarial-networks--s60-transfer-ttur": "Bare division of two given learning rates; no GAN idea is tested.",
+  "generative-adversarial-networks--s60-apply-wgan": "Bare subtraction; repairing the hint still leaves a level 1 sum.",
+  "generative-adversarial-networks--recall-full-name": "The acronym is the lesson title.",
+  "normalizing-flows--x4-apply-maf": "Repeats `normalizing-flows--explain-maf-vs-iaf`, which stays.",
+  "normalizing-flows--x-explain-autoregressive": "Repeats `normalizing-flows--explain-maf-vs-iaf`, which stays.",
+  "normalizing-flows--recall-coupling-layer": "Repeats `normalizing-flows--s60-apply-coupling`, which stays.",
+  "normalizing-flows--x-recall-coupling": "Repeats `normalizing-flows--s60-apply-coupling`, which stays.",
+  "normalizing-flows--s60-transfer-density": "Repeats `normalizing-flows--apply-one-d-density`, which stays.",
+  "normalizing-flows--x4-transfer-dequant": "Repeats `normalizing-flows--x-explain-dequant`, which stays.",
+  "normalizing-flows--explain-topology": "Repeats `normalizing-flows--x4-explain-topology`, which stays.",
+  "normalizing-flows--s60-apply-log-density": "Adds two given numbers; `normalizing-flows--pw-coupling-density-2d` does this inside a real problem.",
+  "normalizing-flows--x-apply-cost": "Arithmetic on given costs; `normalizing-flows--s60-apply-coupling` asks why the triangular determinant is cheap.",
+  "normalizing-flows--s60-transfer-det-cost": "Arithmetic on given costs; `normalizing-flows--s60-apply-coupling` asks why the triangular determinant is cheap.",
+  "score-matching--x-apply-langevin-noise": "Repeats `score-matching--apply-langevin-step`, which stays.",
+  "score-matching--s60-apply-langevin-drift": "Repeats `score-matching--apply-langevin-step`, which stays.",
+  "score-matching--x-apply-sliced": "Repeats `score-matching--s60-transfer-hutchinson`, which stays.",
+  "score-matching--x-transfer-mixture-weights": "Repeats `score-matching--transfer-mode-weights`, which stays.",
+  "score-matching--x-transfer-ebm": "Repeats `score-matching--s60-transfer-ebm-training`, which stays.",
+  "score-matching--s60-explain-no-z": "Repeats `score-matching--s60-transfer-ebm-training`, which stays.",
+  "score-matching--x-recall-normalizer": "Repeats `score-matching--s60-recall-normaliser`, which stays.",
+  "score-matching--s60-recall-direction": "Repeats `score-matching--x-recall-score`, which stays.",
+  "score-matching--s60-apply-narrow": "Repeats `score-matching--s60-apply-gaussian-shifted`, which stays.",
+  "score-matching--x4-apply-shifted": "Repeats `score-matching--apply-gaussian-score`, which stays.",
+  "score-matching--x4-transfer-low-density": "Repeats `score-matching--x-explain-low-density`, which stays.",
+  "score-matching--explain-low-density": "Repeats `score-matching--x-explain-low-density`, which stays.",
+  "score-matching--x-explain-hessian-cost": "Repeats `score-matching--x4-explain-sliced`, which stays.",
+  "score-matching--s60-apply-laplace": "Repeats `score-matching--x4-apply-laplace`, which stays.",
+  "score-matching--x-apply-gaussian": "The stem prints the score, so only the substitution is left; `score-matching--s60-apply-gaussian-shifted` stays.",
+  "score-matching--s60-transfer-score-norm": "The stem prints the score; only a squared length is left.",
+  "denoising-score-matching--s60-transfer-gaussian-posterior": "Repeats `denoising-score-matching--apply-tweedie`, which stays.",
+  "denoising-score-matching--x4-apply-target": "Repeats `denoising-score-matching--x-apply-eps-relation`, which stays.",
+  "denoising-score-matching--s60-apply-weight": "Repeats `denoising-score-matching--x4-explain-weighting`, which stays.",
+  "denoising-score-matching--x-apply-target": "Repeats `denoising-score-matching--apply-target-value`, which stays.",
+  "denoising-score-matching--s60-recall-conditional": "Repeats `denoising-score-matching--x-recall-conditioning`, which stays.",
+  "denoising-score-matching--x-apply-geometric": "Repeats `denoising-score-matching--x4-apply-ratio`, which stays.",
+  "denoising-score-matching--x4-apply-eps": "Repeats `denoising-score-matching--x-apply-eps-relation`, which stays.",
+  "denoising-score-matching--x-apply-tweedie": "Repeats `denoising-score-matching--apply-tweedie`, which stays.",
+  "denoising-score-matching--s60-explain-noise-tradeoff": "Repeats `denoising-score-matching--explain-multiple-scales`, which stays.",
+  "denoising-score-matching--s60-transfer-guidance": "Repeats 1627, which stays.",
+  "denoising-score-matching--x4-explain-dae": "Repeats `denoising-score-matching--x-explain-equivalence`, which stays.",
+  "denoising-score-matching--s60-apply-geometric": "Halving three times; `denoising-score-matching--x4-apply-ratio` asks about geometric noise levels properly.",
+  "denoising-score-matching--x-apply-count": "Counts subscripts.",
+  "diffusion-models--recall-classifier-free-guidance-idea": "Repeats `diffusion-models--x4-transfer-cfg`, which stays.",
+  "diffusion-models--s60-apply-alpha-bar": "Repeats `diffusion-models--apply-alpha-bar-two`, which stays.",
+  "diffusion-models--s60-recall-reverse-learned": "Repeats `diffusion-models--recall-forward-process`, which stays.",
+  "diffusion-models--s60-apply-snr": "Repeats 1608, which stays.",
+  "diffusion-models--apply-diagnose-absence-of-gan-symptoms": "Repeats `diffusion-models--recall-stability-source`, which stays.",
+  "diffusion-models--s60-apply-ddim": "One division of given numbers; `diffusion-models--s60-transfer-ddim` asks how the shorter sampler works.",
+  "diffusion-models--apply-signal-coefficient": "Square root of a given number; `diffusion-models--pw-deterministic-jump` uses the same coefficient in a real problem.",
+  "diffusion-models--s60-apply-alpha": "Subtraction with the formula given.",
+  "diffusion-models--recall-ddpm-acronym": "Spells out an acronym.",
+  "diffusion-models--recall-denoising-def": "Restates an everyday word; `diffusion-models--recall-sampling-loop-def` covers the sampling loop.",
+  "diffusion-models--s60-recall-example": "Brand recognition, answerable without the lesson.",
+  "diffusion-models--recall-many-steps-typical": "Guessable trivia about a typical step count.",
+  "mixture-of-experts--x4-transfer-balance": "Repeats `mixture-of-experts--explain-routing-collapse`, which stays.",
+  "mixture-of-experts--recall-load-balancing-purpose": "Repeats `mixture-of-experts--explain-routing-collapse`, which stays.",
+  "mixture-of-experts--apply-diagnose-imbalance": "Repeats `mixture-of-experts--explain-routing-collapse`, which stays.",
+  "mixture-of-experts--s60-recall-expert": "Repeats `mixture-of-experts--recall-which-layer-replaced`, which stays.",
+  "mixture-of-experts--s60-apply-balance": "Repeats `mixture-of-experts--s60-apply-imbalance`, which stays.",
+  "mixture-of-experts--recall-dense-comparison": "Repeats `mixture-of-experts--recall-what-is-not-saved`, which stays.",
+  "mixture-of-experts--s60-recall-router": "Repeats `mixture-of-experts--x4-recall-router`, which stays.",
+  "mixture-of-experts--recall-routing-not-directly-differentiable": "Repeats `mixture-of-experts--explain-gradient-flow-through-router`, which stays.",
+  "mixture-of-experts--recall-main-motivation": "Repeats `mixture-of-experts--recall-dense-vs-active-params`, which stays.",
+  "mixture-of-experts--recall-full-name": "The acronym is the lesson title.",
+  "weight-initialization--recall-symmetry-breaking-term": "Repeats `weight-initialization--recall-why-not-zero`, which stays.",
+  "weight-initialization--recall-same-nonzero-value": "Repeats `weight-initialization--recall-why-not-zero`, which stays.",
+  "weight-initialization--x4-recall-zeros": "Repeats `weight-initialization--recall-why-not-zero`, which stays.",
+  "weight-initialization--s60-apply-bias-prior": "Repeats `weight-initialization--s60-transfer-bias-value`, which stays.",
+  "weight-initialization--apply-xavier-std-n1000": "Repeats `weight-initialization--apply-he-std`, which stays.",
+  "weight-initialization--recall-xavier-uniform-bound": "Repeats `weight-initialization--s60-apply-xavier-uniform`, which stays.",
+  "weight-initialization--s60-apply-xavier-var": "Evaluates 1/400 with the formula given; `weight-initialization--x4-apply-var-prop` uses it properly.",
+  "weight-initialization--recall-xavier-formula": "`weight-initialization--recall-lecun` prints this formula; `weight-initialization--explain-variance-argument` asks for its derivation.",
+  "layer-normalization--recall-same-at-test-time": "Repeats `layer-normalization--recall-batch-independence`, which stays.",
+  "layer-normalization--recall-elementwise-affine": "Repeats `layer-normalization--recall-param-count-formula`, which stays.",
+  "layer-normalization--apply-token-10-12-14-16": "Repeats `layer-normalization--apply-one-token`, which stays.",
+  "layer-normalization--s60-apply-mean": "Repeats `layer-normalization--apply-one-token`, which stays.",
+  "layer-normalization--s60-apply-normalise": "Repeats `layer-normalization--apply-one-token`, which stays.",
+  "layer-normalization--s60-apply-rms": "Repeats `layer-normalization--x4-apply-rms`, which stays.",
+  "layer-normalization--s60-apply-rmsnorm": "Repeats `layer-normalization--x4-apply-rms`, which stays.",
+  "layer-normalization--recall-epsilon": "Repeats `layer-normalization--explain-epsilon-tradeoff`, which stays.",
+  "layer-normalization--x4-recall-batch": "Repeats `layer-normalization--recall-axis`, which stays.",
+  "layer-normalization--s60-recall-inference": "Repeats `layer-normalization--recall-batch-independence`, which stays.",
+  "layer-normalization--s60-transfer-final-ln": "Repeats `layer-normalization--x4-transfer-massive`, which stays.",
+  "layer-normalization--recall-not-batch-reduction": "Repeats `layer-normalization--recall-batch-independence`, which stays.",
+  "layer-normalization--x4-recall-axis": "Repeats `layer-normalization--recall-which-axis`, which stays.",
+  "layer-normalization--s60-recall-transformers": "Repeats `layer-normalization--recall-typical-architectures`, which stays.",
+  "layer-normalization--s60-apply-affine": "Evaluates a given line; nothing about layer norm is needed.",
+  "layer-normalization--s60-apply-rmsnorm-params": "The stem says one parameter per feature; `layer-normalization--recall-param-count-formula` asks for a count properly.",
+  "layer-normalization--x4-apply-norm": "Mean and standard deviation are given; `layer-normalization--apply-one-token` asks for the whole calculation.",
+  "learning-rate-schedules--apply-cosine-p-half": "Repeats `learning-rate-schedules--s60-apply-cosine-floor`, which stays.",
+  "learning-rate-schedules--x4-transfer-averaging": "Repeats `learning-rate-schedules--s60-transfer-averaging`, which stays.",
+  "learning-rate-schedules--apply-warmup-4000-steps": "Repeats `learning-rate-schedules--apply-warmup-value`, which stays.",
+  "learning-rate-schedules--apply-warmup-1500-steps": "Repeats `learning-rate-schedules--x4-apply-warmup`, which stays.",
+  "learning-rate-schedules--x4-apply-cos-half": "Repeats `learning-rate-schedules--s60-apply-cosine-floor`, which stays.",
+  "learning-rate-schedules--apply-cosine-p-three-quarters": "Repeats `learning-rate-schedules--apply-cosine-value`, which stays.",
+  "learning-rate-schedules--recall-cosine-formula": "Formulas in `learning-rate-schedules--s60-apply-cosine-floor` and `learning-rate-schedules--s60-apply-cosine-end` print it, and `learning-rate-schedules--apply-cosine-value` now needs it from memory.",
+  "data-augmentation--recall-train-only": "Repeats `data-augmentation--x4-recall-where`, which stays.",
+  "data-augmentation--recall-as-regulariser": "Repeats `data-augmentation--transfer-tuning-interaction`, which stays.",
+  "data-augmentation--recall-no-new-information": "Repeats `data-augmentation--apply-crop-count-meaning`, which stays.",
+  "data-augmentation--apply-crop-count-with-flip": "Doubles a given number; `data-augmentation--apply-crop-count-256-to-224` asks for the crop count itself.",
+  "data-augmentation--x4-apply-mixup": "Repeats `data-augmentation--s60-apply-mixup-label`, which stays in a stronger form.",
+  "data-augmentation--s60-transfer-specaugment": "One division, 20/400.",
+  "data-augmentation--s60-apply-flip-views": "Counts an image and its mirror image; `data-augmentation--apply-tta-cost-multiplier` uses the same fact.",
+  "data-augmentation--s60-recall-flip": "The wrong options are jokes, so no knowledge is needed.",
+  "mixed-precision-training--recall-bf16-vs-fp16-range": "Repeats `mixed-precision-training--x4-recall-bf16`, which stays.",
+  "mixed-precision-training--s60-recall-bf16-range": "Repeats `mixed-precision-training--x4-recall-bf16`, which stays.",
+  "mixed-precision-training--x4-transfer-fp8": "Repeats `mixed-precision-training--s60-transfer-fp8`, which stays.",
+  "mixed-precision-training--apply-loss-scale": "Repeats `mixed-precision-training--apply-loss-scale-5e8-32768`, which stays.",
+  "mixed-precision-training--s60-apply-scaled-gradient": "Repeats `mixed-precision-training--apply-loss-scale-5e8-32768`, which stays.",
+  "mixed-precision-training--x4-transfer-bf16-fp16": "Repeats `mixed-precision-training--explain-why-bf16-no-scaling`, which stays.",
+  "mixed-precision-training--s60-transfer-activations": "Repeats `mixed-precision-training--s60-apply-bf16-memory`, which stays.",
+  "mixed-precision-training--explain-why-reductions-stay-fp32": "Repeats `mixed-precision-training--s60-transfer-fp32-accumulate`, which stays.",
+  "mixed-precision-training--x4-explain-dynamic": "Repeats `mixed-precision-training--explain-loss-scaling-valid`, which stays.",
+  "mixed-precision-training--s60-apply-adam-bytes": "Repeats `mixed-precision-training--apply-optimizer-memory-1b`, which stays.",
+  "mixed-precision-training--recall-bytes-per-master-weight": "Converts 32 bits to 4 bytes.",
+  "mixed-precision-training--s60-transfer-epsilon": "Evaluates a given power of two.",
+  "mixed-precision-training--x4-recall-bits": "The answer is in the name fp16.",
+  "mixed-precision-training--x4-apply-scale": "One multiplication of given numbers; `mixed-precision-training--apply-loss-scale-5e8-32768` stays.",
+  "mixed-precision-training--recall-what-loss-scale-changes": "The stem and the correct option give the answer away, and `mixed-precision-training--explain-loss-scaling-valid` tests the same idea.",
+  "distributed-training--recall-zero-fsdp": "Repeats `distributed-training--x4-explain-zero`, which stays.",
+  "distributed-training--x4-apply-global": "Repeats `distributed-training--s60-apply-global-batch`, which stays.",
+  "distributed-training--s60-apply-accumulation": "Repeats `distributed-training--recall-gradient-accumulation`, which stays.",
+  "distributed-training--s60-recall-tensor": "Repeats `distributed-training--recall-tensor-parallel-definition`, which stays.",
+  "distributed-training--s60-transfer-weak-scaling": "Repeats `distributed-training--s60-apply-efficiency`, which stays.",
+  "distributed-training--x4-apply-bubble": "Repeats `distributed-training--apply-pipeline-bubble-p16-m8`, which stays.",
+  "distributed-training--recall-synchronous-vs-async": "Repeats `distributed-training--x4-recall-allreduce`, which stays.",
+  "distributed-training--recall-checkpointing-purpose": "Repeats `distributed-training--s60-transfer-checkpointing`, which stays.",
+  "distributed-training--s60-apply-traffic": "`distributed-training--x4-apply-ring` already asks this with the device count given, and it stays.",
+  "distributed-training--s60-apply-steps": "One division, nothing about distribution.",
+  "transfer-learning--recall-lr-scale": "Repeats `transfer-learning--explain-why-lower-lr`, which stays.",
+  "transfer-learning--s60-apply-probe": "Repeats `transfer-learning--s60-apply-head`, which stays.",
+  "transfer-learning--s60-apply-lp-ft": "Repeats `transfer-learning--x4-transfer-lpft`, which stays.",
+  "transfer-learning--x4-explain-negative": "Repeats `transfer-learning--transfer-negative-transfer`, which stays.",
+  "transfer-learning--explain-catastrophic-forgetting": "Repeats `transfer-learning--x4-explain-forgetting`, which stays.",
+  "transfer-learning--x4-recall-probe": "Repeats `transfer-learning--s60-recall-feature-extraction`, which stays.",
+  "transfer-learning--apply-lr-arithmetic": "Division with the factor given; `transfer-learning--explain-why-lower-lr` asks why the rate is lower.",
+  "transfer-learning--s60-apply-trainable-percent": "Percentage arithmetic, no transfer.",
+  "transfer-learning--s60-apply-steps": "Generic step counting, no transfer.",
+  "transfer-learning--s60-apply-total-params": "One addition of given numbers.",
+  "transfer-learning--recall-warm-start-term": "Asks the learner to guess one phrase for something the stem already describes.",
+  "self-supervised-learning--apply-negatives-per-anchor": "Repeats `self-supervised-learning--s60-apply-negatives`, which stays.",
+  "self-supervised-learning--explain-collapse": "Repeats `self-supervised-learning--x4-explain-collapse`, which stays.",
+  "self-supervised-learning--x4-recall-what": "Repeats `self-supervised-learning--recall-define`, which stays.",
+  "self-supervised-learning--s60-apply-evaluation": "Repeats `self-supervised-learning--x4-recall-linear-eval`, which stays.",
+  "self-supervised-learning--recall-what-is-kept": "Repeats `self-supervised-learning--explain-why-representations-are-good`, which stays.",
+  "self-supervised-learning--s60-transfer-scaling": "Repeats `self-supervised-learning--explain-scale-changes-the-tradeoff`, which stays.",
+  "self-supervised-learning--x4-apply-bert-mask": "One-step percentage; `self-supervised-learning--s60-apply-masked` already asks it.",
+  "self-supervised-learning--s60-apply-bert-mask": "One-step percentage with no idea behind it.",
+  "scaling-laws--s60-transfer-emergence": "Repeats `scaling-laws--explain-loss-vs-capability`, which stays.",
+  "scaling-laws--recall-inference-optimal-vs-compute-optimal": "Repeats `scaling-laws--transfer-inference-optimal`, which stays.",
+  "scaling-laws--apply-compute-budget-13b": "Repeats `scaling-laws--apply-compute-budget-7b`, which stays.",
+  "scaling-laws--recall-compute-optimal-definition-alt": "Repeats `scaling-laws--recall-compute-optimal-definition`, which stays.",
+  "scaling-laws--recall-definition": "Repeats `scaling-laws--recall-form`, which stays.",
+  "scaling-laws--recall-plotting-axes": "Repeats `scaling-laws--explain-why-log-log`, which stays.",
+  "scaling-laws--recall-scale-vs-architecture": "Repeats `scaling-laws--explain-exponent-not-universal`, which stays.",
+  "scaling-laws--recall-chinchilla": "Repeats `scaling-laws--x4-transfer-chinchilla`, which stays.",
+  "scaling-laws--recall-chinchilla-ratio": "Repeats `scaling-laws--s60-recall-chinchilla`, which stays.",
+  "scaling-laws--apply-tokens-per-parameter": "One division, and the answer is the ratio that `scaling-laws--s60-recall-chinchilla` asks for.",
+  "tokenization--recall-character-level-cost": "Repeats `tokenization--recall-why-subwords`, which stays.",
+  "tokenization--recall-vocabulary-definition-alt": "Repeats `tokenization--recall-vocabulary-definition`, which stays.",
+  "tokenization--s60-recall-byte-level": "Repeats `tokenization--explain-byte-fallback`, which stays.",
+  "tokenization--s60-transfer-perplexity": "Repeats `tokenization--explain-perplexity-incomparable`, which stays.",
+  "tokenization--apply-fertility-2200-1600": "Repeats `tokenization--apply-fertility-900-1000`, which stays.",
+  "tokenization--s60-transfer-multilingual": "Repeats `tokenization--transfer-multilingual-cost`, which stays.",
+  "tokenization--s60-apply-chars": "One division; `tokenization--apply-fertility-900-1000` already covers ratios of this kind.",
+  "contrastive-learning--recall-positive-pair-definition": "Repeats `contrastive-learning--recall-labels-are-manufactured`, which stays.",
+  "contrastive-learning--recall-projection-head": "Repeats `contrastive-learning--explain-projection-head-purpose`, which stays.",
+  "contrastive-learning--recall-clip-modalities": "Repeats `contrastive-learning--s60-recall-clip`, which stays.",
+  "contrastive-learning--recall-embedding-normalisation": "Two choices and guessable at a glance.",
+  "contrastive-learning--s60-apply-self-similarity": "Any reader answers 1 without the lesson.",
+  "contrastive-learning--recall-siamese-encoder": "Two choices and guessable at a glance.",
+  "jepa-world-models--explain-vs-mae": "Repeats `jepa-world-models--explain-why-latent`, which stays.",
+  "jepa-world-models--explain-lecun-argument": "Repeats `jepa-world-models--explain-why-latent`, which stays.",
+  "parameter-efficient-fine-tuning--s60-recall-low-rank": "Repeats `parameter-efficient-fine-tuning--x4-recall-lora`, which stays.",
+  "parameter-efficient-fine-tuning--apply-ratio-4096-r8": "Repeats `parameter-efficient-fine-tuning--apply-ratio`, which stays.",
+  "parameter-efficient-fine-tuning--recall-which-layers": "Repeats `parameter-efficient-fine-tuning--explain-why-attention-projections`, which stays.",
+  "parameter-efficient-fine-tuning--s60-transfer-multi-tenant": "Repeats `parameter-efficient-fine-tuning--transfer-multi-tenant`, which stays.",
+  "parameter-efficient-fine-tuning--recall-merging-definition": "Merging is already covered by `parameter-efficient-fine-tuning--x4-transfer-merge` and `parameter-efficient-fine-tuning--s60-transfer-merge`, which stay.",
+  "instruction-tuning-and-rlhf--recall-reward-hacking-definition": "Repeats `instruction-tuning-and-rlhf--explain-reward-hacking-defined`, which stays.",
+  "instruction-tuning-and-rlhf--recall-bradley-terry-formula": "Repeats `instruction-tuning-and-rlhf--recall-what-bt-model-learns`, which stays.",
+  "instruction-tuning-and-rlhf--explain-dpo-derivation-sketch": "Repeats `instruction-tuning-and-rlhf--x4-transfer-dpo`, which stays.",
+  "instruction-tuning-and-rlhf--s60-transfer-length-bias": "Repeats `instruction-tuning-and-rlhf--transfer-length-bias`, which stays.",
+  "instruction-tuning-and-rlhf--x4-recall-stages": "Repeats `instruction-tuning-and-rlhf--recall-three-stages`, which stays.",
+  "instruction-tuning-and-rlhf--s60-recall-acronym": "Asks only what the letters stand for; the wrong choices are jokes.",
+  "instruction-tuning-and-rlhf--s60-apply-penalised": "One subtraction with every number given.",
+  "knowledge-distillation--s60-apply-t1": "Repeats `knowledge-distillation--apply-softmax-t1-alt`, which stays.",
+  "knowledge-distillation--apply-softmax-t4-alt": "Repeats `knowledge-distillation--apply-softmax-t4`, which stays.",
+  "knowledge-distillation--s60-recall-soft": "Repeats `knowledge-distillation--recall-student-defined`, which stays.",
+  "knowledge-distillation--recall-hard-label-limitation": "Repeats `knowledge-distillation--recall-soft-targets`, which stays.",
+  "knowledge-distillation--recall-temperature-role": "Repeats `knowledge-distillation--x4-transfer-dark`, which stays.",
+  "knowledge-distillation--s60-recall-hinton": "Authorship trivia.",
+  "knowledge-distillation--apply-softmax-temperature": "`knowledge-distillation--apply-temperature-comparison`, which stays, prints this answer in its stem.",
+  "knowledge-distillation--apply-softmax-t1": "`knowledge-distillation--apply-temperature-comparison`, which stays, prints this answer in its stem.",
+  "quantization--recall-int8-levels": "Repeats `quantization--recall-int4-levels`, which stays.",
+  "quantization--s60-recall-ptq": "Repeats `quantization--recall-ptq-vs-qat`, which stays.",
+  "quantization--s60-transfer-outliers": "Repeats `quantization--transfer-outliers`, which stays.",
+  "quantization--s60-apply-clip": "The answer can be read straight from the range in the stem.",
+  "quantization--s60-apply-scale": "One division, and `quantization--apply-dequantise-negative-weight` already includes it.",
+  "bespoke-vs-foundation-models--apply-break-even": "Repeats `bespoke-vs-foundation-models--apply-break-even-labels-only`, which stays.",
+  "bespoke-vs-foundation-models--transfer-base-update": "Repeats `bespoke-vs-foundation-models--explain-homogenisation-risk`, which stays.",
+  "bespoke-vs-foundation-models--apply-label-ratio": "One division with both numbers given.",
+  "bespoke-vs-foundation-models--apply-total-cost": "One multiplication and an addition; `bespoke-vs-foundation-models--apply-break-even-upkeep` covers the costs.",
+  "masked-code-prediction--apply-selected-count": "Repeats `masked-code-prediction--apply-random-count`, which stays.",
+  "masked-code-prediction--apply-perplexity": "Repeats `masked-code-prediction--apply-perplexity-factor`, which stays.",
+  "masked-code-prediction--explain-span-masking": "Repeats `masked-code-prediction--transfer-design-masking`, which stays.",
+  "masked-code-prediction--apply-mask-fraction": "The masking scheme is already covered by `masked-code-prediction--recall-801010` and `masked-code-prediction--apply-random-count`, which stay.",
+  "next-event-prediction--apply-per-token-nll": "Repeats `next-event-prediction--apply-seq-nll`, which stays.",
+  "next-event-prediction--apply-kv-cache": "Cache size belongs to serving transformers, not to predicting events.",
+  "time-to-event-pretraining--apply-pwe-event-loglik": "Repeats `time-to-event-pretraining--apply-three-piece-loglik`, which stays.",
+  "time-to-event-pretraining--explain-keep-censored": "Repeats `time-to-event-pretraining--explain-censored-as-negative`, which stays.",
+  "time-to-event-pretraining--apply-param-ratio": "One division with both numbers given.",
+  "time-to-event-pretraining--apply-projection-params": "A layer-size sum that has nothing to do with survival.",
+  "variational-inference-vaes--s60-recall-decoder": "Repeats `variational-inference-vaes--x-recall-parts`, which stays.",
+  "variational-inference-vaes--a1": "Repeats `vae--apply-reparameterization`, which stays.",
+  "variational-inference-vaes--x-transfer-posterior-collapse": "Repeats `variational-inference-vaes--x4-explain-collapse`, which stays.",
+  "variational-inference-vaes--r2": "Repeats `vae--recall-generalisation`, which stays.",
+  "variational-inference-vaes--s60-transfer-collapse": "Repeats `vae--explain-posterior-collapse`, which stays.",
+  "variational-inference-vaes--s60-apply-elbo": "Repeats `variational-inference-vaes--x4-apply-elbo`, which stays."
  }
 }

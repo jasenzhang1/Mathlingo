@@ -119,7 +119,8 @@ const weightInitialization: WikiArticle = {
           text:
             "A ten-class classifier should start at a loss of about ln(10) ≈ 2.303. Starting much " +
             "higher means the output layer is initialised too large and the network is confidently " +
-            "wrong; starting much lower usually means a label is leaking into the input. Reading " +
+            "wrong; starting much lower usually means a bug in the loss itself, such as a wrong reduction " +
+            "or masked targets, since an untrained network cannot yet exploit even a leaked label. Reading " +
             "that single number before training is the cheapest debugging step available.",
         },
       ],

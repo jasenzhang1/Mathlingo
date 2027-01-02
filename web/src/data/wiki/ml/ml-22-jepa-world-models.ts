@@ -102,7 +102,7 @@ const jepaWorldModels: WikiArticle = {
         {
           kind: "list",
           items: [
-            "Stop-gradient: the loss cannot move the target encoder directly, so the two sides cannot cooperate to shrink to a constant.",
+            "Stop-gradient: the loss cannot move the target encoder directly, so training does not directly push both sides towards a constant (a constant is still a possible solution).",
             "EMA: the target changes slowly — with $m = 0.996$ it averages over roughly $1/(1 - 0.996) = 250$ steps — giving the predictor a stable thing to chase.",
             "A predictor on one branch only: the context branch has extra capacity the target branch lacks, which breaks the symmetry a collapse would need.",
             "Alternatively, regularise the embeddings directly: VICReg keeps each dimension's standard deviation above a floor and decorrelates dimensions.",

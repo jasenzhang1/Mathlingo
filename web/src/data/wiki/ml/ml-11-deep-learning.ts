@@ -60,7 +60,7 @@ const activationFunctions: WikiArticle = {
             {
               term: "Dying ReLU",
               description:
-                "A unit whose pre-activation is negative for every input outputs 0 always, so its derivative is 0 always and it never recovers. A large learning rate can kill a substantial fraction of a layer in one step.",
+                "A unit whose pre-activation is negative for every input outputs 0 always, so its derivative is 0 always and its own weights get no gradient. It usually stays dead unless its inputs change or weight decay moves it. A large learning rate can kill a substantial fraction of a layer in one step.",
             },
             {
               term: "Non-zero-centred output (sigmoid, ReLU)",
@@ -171,7 +171,7 @@ const sgdAndAdaptiveOptimizers: WikiArticle = {
           title: "Dividing by √v is automatic feature scaling, inside the optimiser",
           text:
             "A parameter that consistently receives large gradients gets a large v and therefore a " +
-            "small step; one with small gradients gets a large step. That is the same correction " +
+            "small step; one with small gradients gets a large step. That resembles the scaling correction " +
             "standardising the inputs would have made to the loss surface, applied per parameter at " +
             "run time — which is why Adam is far more forgiving of unscaled inputs than plain " +
             "gradient descent, and why it needs less learning-rate tuning to get started.",
@@ -568,8 +568,8 @@ const recurrentNeuralNetworks: WikiArticle = {
           text:
             "A 500-step sequence is a 500-layer network sharing one weight matrix. The gradient " +
             "reaching step 1 has been multiplied by that matrix 500 times, so it either vanishes to " +
-            "nothing or explodes, depending on whether the relevant singular value is below or above " +
-            "1. This is the vanishing-gradient problem in its most acute form, and it is the reason " +
+            "nothing or explodes, depending on how much each step stretches or shrinks it. With tanh, it must vanish if the largest singular value is below 1, " +
+            "and it can explode only if that value is above 1. This is the vanishing-gradient problem in its most acute form, and it is the reason " +
             "plain recurrent networks cannot learn long-range dependencies.",
         },
       ],
